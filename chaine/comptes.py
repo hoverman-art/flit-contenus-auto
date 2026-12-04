@@ -2,7 +2,7 @@
 invité en collaborateur et identifié sur l'image (Instagram) ; mentionné seulement (TikTok).
 Garde fou : un compte n'est retenu que s'il est CERTIFIÉ et que son nom correspond à l'organisation. Sinon personne n'est identifié :
 une identification manquée ne coûte rien, une mauvaise identification se voit. Les comptes trouvés sont gardés dans etat/comptes.json."""
-import re, json, os
+import concurrent.futures as cf, re, json, os
 from commun import ETAT, RACINE, apify, log, normaliser
 
 CACHE = os.path.join(ETAT, 'comptes.json')
@@ -40,13 +40,19 @@ def trouver(organisations):
             a_chercher.append(org)
     # L'acteur refuse toute ponctuation dans la recherche (« Musée d'Orsay » : 400) ; « Musée Orsay » trouve @museeorsay
     termes = {org: re.sub(r'\s+', ' ', re.sub(r'[!?.,:;\-+=*&%$#@/\\~^|<>()\[\]{}"\'`’]', ' ', org)).strip() for org in a_chercher}
-    a_chercher = [o for o in a_chercher if termes[o]]
+    a_chercher = [o for o in a_chercher if termes[o]][:6]
     if a_chercher:
-        res = apify('apify/instagram-search-scraper', {'search': ','.join(termes[o] for o in a_chercher), 'searchType': 'user', 'searchLimit': 5})
-        if res is None:  # panne : rien n'est retenu en cache, on recherchera demain
-            return sortie
+        # UNE recherche par nom, en parallèle : un nom sans compte Instagram fait réessayer l'acteur jusqu'à expirer, et une recherche
+        # groupée perdait alors TOUS les noms (journal Apify du 04/12 : « Atelier Simon Marq », « British Summer Time »)
+        with cf.ThreadPoolExecutor(6) as ex:
+            par_org = dict(zip(a_chercher, ex.map(lambda o: apify('apify/instagram-search-scraper', {'search': termes[o], 'searchType': 'user',
+                                                                                                     'searchLimit': 5}, delai=110, essais=1), a_chercher)))
         for org in a_chercher:
-            bons = [r for r in res if (r.get('searchTerm') or '').strip() == termes[org] and r.get('verified') and not r.get('private')
+            res = par_org[org]
+            if res is None:  # panne ou nom introuvable : rien n'est retenu en cache, on recherchera au prochain sujet
+                log('compte officiel', org, '→ recherche sans réponse')
+                continue
+            bons = [r for r in res if r.get('verified') and not r.get('private')
                     and _correspond(org, r.get('fullName', ''), r.get('username', ''))]
             bons.sort(key=lambda r: -(r.get('followersCount') or 0))
             trouve = {'instagram': bons[0]['username']} if bons else {}

@@ -400,10 +400,10 @@ def pfm_publier(compte, medias, legende, conf, quand):
 
 # ---------- Apify (comptes et hashtags) ----------
 
-def apify(acteur, entree, delai=240):
+def apify(acteur, entree, delai=240, essais=2):
     """Les résultats d'un acteur Apify, ou None en cas de panne (une panne ne coûte que les identifications, jamais la publication)."""
     url = f'https://api.apify.com/v2/acts/{acteur.replace("/", "~")}/run-sync-get-dataset-items?timeout={delai}&token={urllib.parse.quote(secret("APIFY_API"))}'
-    for essai in range(2):  # « run-failed » passager vu le 04/12 sur GitHub : une seconde tentative
+    for essai in range(essais):  # « run-failed » passager vu le 04/12 sur GitHub : une seconde tentative
         try:
             return http_json(url, donnees=json.dumps(entree).encode(), entetes={'Content-Type': 'application/json'}, methode='POST', delai=delai + 30)
         except Exception as e:
@@ -413,8 +413,8 @@ def apify(acteur, entree, delai=240):
                     detail = json.loads(e.read()).get('error', {}).get('type', '')
                 except Exception:
                     pass
-            log('Apify indisponible :', acteur, type(e).__name__, getattr(e, 'code', ''), detail, '(nouvel essai)' if essai == 0 else '')
-            if essai == 0:
+            log('Apify indisponible :', acteur, type(e).__name__, getattr(e, 'code', ''), detail, '(nouvel essai)' if essai < essais - 1 else '')
+            if essai < essais - 1:
                 time.sleep(20)
     return None
 
