@@ -31,14 +31,14 @@ def sons_du_moment():
     return sortie
 
 
-def ecrire_script(actus, sons, photos_par_actu):
+def ecrire_script(actus, sons, photos_par_actu, avec_photos=None):
     resume = [{'numero': i, 'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'],
                'photos': [p['description'] for p in photos_par_actu[i]]} for i, a in enumerate(actus)]
     articles = '\n\n'.join(f'### ACTU {i}\n' + '\n'.join(t[:2500] for t in a['textes']) for i, a in enumerate(actus))
     return gemini(f"""{A.CONSIGNES}
 
 Écris en français correct, avec tous les accents (même en capitales), le texte d'une vidéo verticale de 25 à 35 secondes, lue par une voix d'homme vive et chaleureuse, sur UNE des actus ci dessous :
-choisis celle qui touchera le plus de monde (un nom ou un événement connu) et qui apprend quelque chose.
+choisis celle qui touchera le plus de monde (un nom ou un événement connu) et qui apprend quelque chose.{(chr(10) + 'Choisis OBLIGATOIREMENT parmi les actus numéros ' + str(avec_photos) + ' : les autres n’ont pas assez de photos pour une vidéo.') if avec_photos else ''}
 
 Actus (avec les photos disponibles pour chacune) :
 {json.dumps(resume, ensure_ascii=False, indent=1)}
@@ -82,6 +82,8 @@ def controler(d, actus):
         d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
     d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []]
     d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »" ')
+    if d['sujet'].isupper():  # « CINÉMA » : on tape « Cinéma »
+        d['sujet'] = d['sujet'][:1] + d['sujet'][1:].lower()
     if not d['sujet']:
         raise ValueError('sujet à taper dans Flit absent')
     flit = {'dit': f"Tape « {d['sujet']} » dans Flit.", 'sous_titre': f"Tape « [[{d['sujet']}]] » dans Flit.", 'scene': 'flit'}
@@ -116,7 +118,18 @@ def main():
     # Les photos : celle du carrousel, plus jusqu'à 4 autres par actu (un appel Gemini pour toutes)
     choix = etape('video_photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']], n=8) for a in actus], combien=5))
     sons = etape('video_sons', sons_du_moment)
-    d = etape('video_script', lambda: ecrire_script(actus, sons, choix))
+    avec_photos = [i for i, c in enumerate(choix) if len(c) >= 3]  # une vidéo à une seule photo est terne : trois au moins si possible
+
+    def script_valide():  # gardé en réserve seulement s'il est bien formé : une relance réécrit un texte raté, elle ne le rejoue pas
+        for essai in range(2):
+            d = ecrire_script(actus, sons, choix, avec_photos)
+            if avec_photos and d.get('actu') not in avec_photos and essai == 0:
+                log('actu choisie sans assez de photos : nouvel essai')
+                continue
+            controler(json.loads(json.dumps(d)), actus)
+            return d
+        return d
+    d = etape('video_script', script_valide)
     manque = controler(d, actus)
     if manque:
         log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')

@@ -354,6 +354,8 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
     refs = [x for a in actus for x in [a['phrase'], a['detail'], a['rubrique']] + list(a.get('textes') or [])]
     d['titre'] = morceaux_titre([{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []])
+    if (d.get('sujet_flit') or '').isupper():
+        d['sujet_flit'] = d['sujet_flit'][:1] + d['sujet_flit'][1:].lower()
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
         d[c] = accentuer(sans_tirets(d.get(c, '')), refs)
     d['hashtags'] = list(dict.fromkeys('#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)))[:8]
