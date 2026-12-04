@@ -2,7 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
-from commun import accentuer, gemini, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import accentuer, gemini, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -90,15 +90,45 @@ CONSIGNES = """Tu es le rédacteur en chef de Flit, un compte TikTok et Instagra
 dans l'esprit de Le Média Positif. Le lecteur doit APPRENDRE quelque chose (culture, sciences, patrimoine, histoire, nature, espace,
 sport, cinéma, musique, records, découvertes), et finir de bonne humeur.
 Refuse : politique, faits divers, drame, mort, maladie annoncée comme menace, guerre, crime, procès, polémique, publicité pour un produit,
-promotion commerciale, pur divertissement people, sujet déjà traité ces derniers jours."""
+promotion commerciale, pur divertissement people, sujet déjà traité ces derniers jours.
+Style : français correct, avec tous les accents. Jamais de question à inversion qui demande un trait d'union (« connais-tu ») : écris
+« Tu connais… ? ». Aucun jugement ni superlatif que les articles ne donnent pas (« avec talent », « incroyable », « magnifique »).
+Une reformulation ne change jamais le sens d'un fait (un film de fiction n'est pas un film d'animation, une annonce n'est pas une sortie)."""
+
+
+def verifier_faits(textes, articles):
+    """Relecture par le modèle, en plus du recoupement des chiffres en code : chaque affirmation de `textes` ({clé: texte}) est comparée
+    aux articles. Rend {clé: [problèmes]} pour les textes qui affirment une chose absente des articles ou qui la déforment."""
+    d = gemini(f"""Tu es correcteur et vérificateur de faits. Pour chaque texte ci dessous, compare CHAQUE affirmation aux articles fournis.
+Signale seulement : un fait absent des articles, un fait déformé ou exagéré (sens changé, chiffre, date, lieu, nom, « premier » abusif),
+un jugement de valeur que les articles ne donnent pas. Ne signale ni le style, ni la ponctuation, ni une simplification fidèle.
+
+Textes : {json.dumps(textes, ensure_ascii=False, indent=1)}
+
+Articles :
+{articles}
+
+JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage fautif", "pourquoi": "ce que disent les articles"}}]}}""", temperature=0.1)
+    sortie = {}
+    for x in d.get('problemes') or []:
+        if isinstance(x, dict) and str(x.get('cle')) in {str(k) for k in textes}:
+            sortie.setdefault(str(x['cle']), []).append(f"{x.get('affirmation', '')} : {x.get('pourquoi', '')}")
+    return sortie
 
 
 def choisir(items, n=6):
     deja = [h['sujet'] for h in historique()[-60:]]
+    try:
+        publies = sujets_publies()
+    except Exception as e:  # Post for Me injoignable : l'historique de la chaîne reste, et le carrousel ne part pas sans Post for Me
+        log('derniers posts illisibles :', e)
+        publies = []
     lignes = '\n'.join(f'{x["id"]} | {x["source"]} | {x["titre"]} | {x["resume"][:140]}' for x in items)
     d = gemini(f"""{CONSIGNES}
 
-Sujets déjà traités (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
+Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
+Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps(publies, ensure_ascii=False)}
+Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.
 
 Voici les articles parus depuis hier (id | source | titre | résumé) :
 {lignes}
@@ -188,9 +218,16 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
         a['articles'] = [{'source': x['source'], 'titre': x['titre'], 'lien': x['lien']} for x in h['articles']]
         a['textes'] = textes
         actus.append(a)
-        if len(actus) == garder:
+        if len(actus) == garder + 1:
             break
-    log('actus rédigées et recoupées :', len(actus))
+    if actus:  # relecture des faits : une actu qui affirme ou déforme quelque chose sort du carrousel
+        problemes = verifier_faits({str(k): f"{a['phrase']} {a['detail']}" for k, a in enumerate(actus)},
+                                   '\n\n'.join(f'### Articles du texte {k}\n' + '\n'.join(t[:3500] for t in a['textes']) for k, a in enumerate(actus)))
+        for k, p in problemes.items():
+            log('actu écartée à la relecture des faits :', actus[int(k)]['sujet'], p)
+        actus = [a for k, a in enumerate(actus) if str(k) not in problemes]
+    actus = actus[:garder]
+    log('actus rédigées, recoupées et relues :', len(actus))
     return actus
 
 

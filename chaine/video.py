@@ -81,7 +81,10 @@ def controler(d, actus):
     for c in ('titre_tiktok', 'legende_tiktok', 'legende_instagram', 'sous_ligne'):
         d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
     d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []]
-    d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »"')
+    d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »" ')
+    for p in d['phrases']:  # la phrase Flit est toujours la même, guillemets compris (le joueur doit savoir quoi taper)
+        if p.get('scene') == 'flit' or 'dans Flit' in p['dit']:
+            p['dit'], p['sous_titre'], p['scene'] = f"Tape « {d['sujet']} » dans Flit.", f"Tape « [[{d['sujet']}]] » dans Flit.", 'flit'
     dits = [p['dit'] for p in d['phrases']]
     total = sum(len(t) for t in dits)
     if not 5 <= len(dits) <= 9 or not 330 <= total <= 720:
@@ -123,6 +126,30 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
         if manque:
             raise RuntimeError(f'chiffres non recoupés : {manque} : pas de vidéo aujourd’hui')
     actu = actus[d['actu']]
+    articles = '\n\n'.join(t[:4000] for t in actu['textes'])
+    for tour in range(2):  # relecture des faits du texte lu et des encadrés, une réécriture au plus
+        faits = {str(k): ' '.join(x for x in (p['dit'], p.get('chiffre', ''), p.get('legende', ''), p.get('carte_texte', '')) if x)
+                 for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit',)}
+        problemes = A.verifier_faits(faits, articles)
+        if not problemes:
+            break
+        log('relecture des faits de la vidéo :', problemes)
+        if tour == 1:
+            raise RuntimeError(f'faits à corriger dans la vidéo : {problemes} : pas de vidéo aujourd’hui')
+        r = gemini(f"""{A.CONSIGNES}
+
+Corrige ces phrases de vidéo : les passages signalés ci dessous sont absents des articles, déformés ou jugent sans source. Réécris SEULEMENT
+les phrases concernées, fidèles aux articles, même longueur, mêmes scènes, aucun tiret ; garde [[ ]] autour de 1 à 3 mots clés dans
+"sous_titre", qui reprend exactement "dit".
+Problèmes (par numéro de phrase) : {json.dumps(problemes, ensure_ascii=False)}
+Phrases : {json.dumps(d['phrases'], ensure_ascii=False)}
+Articles : {articles[:9000]}
+JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2)
+        if len(r.get('phrases', [])) == len(d['phrases']):
+            d['phrases'] = r['phrases']
+        manque = controler(d, actus)
+        if manque:
+            raise RuntimeError(f'chiffres non recoupés après correction : {manque} : pas de vidéo aujourd’hui')
     photos = choix[d['actu']]
     if not photos:
         raise RuntimeError('aucune photo libre pour l’actu de la vidéo')

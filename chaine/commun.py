@@ -296,6 +296,16 @@ def heure_utc(heure, minute):
     return quand.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def sujets_publies(n=40):
+    """Règle du fondateur (journal du 03/12) : « vérifier les 40 derniers posts avant de retenir un sujet ». Le début de leur légende."""
+    vus = []
+    for p in pfm('GET', f'/v1/social-posts?limit={n}').get('data', []):
+        debut = re.sub(r'\s+', ' ', (p.get('caption') or '').split('Sources')[0]).strip()[:220]
+        if debut and debut not in vus and p.get('status') != 'deleted':
+            vus.append(debut)
+    return vus
+
+
 def posts_tiktok_du_jour():
     """Les posts TikTok du jour (heure de Paris) déjà programmés ou publiés, par la chaîne ou à la main : [(heure, id)]."""
     d = aujourdhui()
