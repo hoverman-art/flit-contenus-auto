@@ -2,7 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
-from commun import gemini, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import accentuer, gemini, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -200,7 +200,8 @@ def habiller(actus):
 Voici les actus du carrousel du jour, dans l'ordre (la première fait la couverture) :
 {json.dumps(resume, ensure_ascii=False, indent=1)}
 
-Écris, en français, SANS aucun tiret ni trait d'union, avec seulement des faits présents ci dessus :
+Écris, en français correct AVEC tous les accents et les apostrophes (les capitales gardent leurs accents : É, À, È), SANS aucun tiret ni trait
+d'union, avec seulement des faits présents ci dessus :
 - "titre" : le titre de couverture de l'actu 1, en CAPITALES, 4 à 9 mots, en morceaux ; deux morceaux au plus sont surlignés (h: true) ;
 - "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules ;
 - "sujet_flit" : un sujet de culture générale lié à l'actu 1, 1 à 3 mots, qu'on taperait dans Flit (« génétique », « Néandertal ») ;
@@ -208,13 +209,14 @@ Voici les actus du carrousel du jour, dans l'ordre (la première fait la couvert
 - "legende_tiktok" : l'actu 1 racontée en 2 ou 3 phrases, puis une ligne par autre actu, puis « Envoie ça à quelqu'un qui… », puis une
   question au lecteur et « Réponds en commentaire 👇 » ; 600 à 1100 caractères ; les emojis sont permis, jamais d'icône étoile ;
 - "legende_instagram" : la même chose, une ligne par actu commençant par un emoji, puis « 🔖 Enregistre ce post… », puis la question ;
-- "hashtags" : 6 à 8 hashtags du jour, en minuscules, sans accents, dont #infodujour et #bonnenouvelle.
+- "hashtags" : 6 à 8 hashtags du jour (seuls les hashtags s'écrivent sans accents), en minuscules, dont #infodujour et #bonnenouvelle.
 
 JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
-    d['titre'] = morceaux_titre(d.get('titre'))
+    refs = [x for a in actus for x in [a['phrase'], a['detail'], a['rubrique']] + list(a.get('textes') or [])]
+    d['titre'] = morceaux_titre([{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []])
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
-        d[c] = sans_tirets(d.get(c, ''))
+        d[c] = accentuer(sans_tirets(d.get(c, '')), refs)
     d['hashtags'] = list(dict.fromkeys('#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)))[:8]
     d['date'] = f"L'INFO CULTURE DU {date_longue()}"
     return d

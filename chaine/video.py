@@ -6,7 +6,7 @@ import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I
-from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
+from commun import (RACINE, accentuer, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
@@ -37,7 +37,7 @@ def ecrire_script(actus, sons, photos_par_actu):
     articles = '\n\n'.join(f'### ACTU {i}\n' + '\n'.join(t[:2500] for t in a['textes']) for i, a in enumerate(actus))
     return gemini(f"""{A.CONSIGNES}
 
-Écris le texte d'une vidéo verticale de 25 à 35 secondes, lue par une voix d'homme vive et chaleureuse, sur UNE des actus ci dessous :
+Écris en français correct, avec tous les accents (même en capitales), le texte d'une vidéo verticale de 25 à 35 secondes, lue par une voix d'homme vive et chaleureuse, sur UNE des actus ci dessous :
 choisis celle qui touchera le plus de monde (un nom ou un événement connu) et qui apprend quelque chose.
 
 Actus (avec les photos disponibles pour chacune) :
@@ -72,11 +72,15 @@ def controler(d, actus):
     i = d.get('actu')
     if not isinstance(i, int) or not 0 <= i < len(actus):
         raise ValueError('actu inconnue')
+    refs = [actus[i]['phrase'], actus[i]['detail']] + list(actus[i].get('textes') or [])
     for p in d['phrases']:
         for c in ('dit', 'sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte'):
-            p[c] = sans_tirets(p.get(c) or '')
+            p[c] = accentuer(sans_tirets(p.get(c) or ''), refs)
         if re.sub(r'\[\[|\]\]', '', p['sous_titre']) != p['dit']:
             p['sous_titre'] = p['dit']
+    for c in ('titre_tiktok', 'legende_tiktok', 'legende_instagram', 'sous_ligne'):
+        d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
+    d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []]
     d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »"')
     dits = [p['dit'] for p in d['phrases']]
     total = sum(len(t) for t in dits)

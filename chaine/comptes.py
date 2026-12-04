@@ -2,7 +2,7 @@
 invité en collaborateur et identifié sur l'image (Instagram) ; mentionné seulement (TikTok).
 Garde fou : un compte n'est retenu que s'il est CERTIFIÉ et que son nom correspond à l'organisation. Sinon personne n'est identifié :
 une identification manquée ne coûte rien, une mauvaise identification se voit. Les comptes trouvés sont gardés dans etat/comptes.json."""
-import json, os
+import re, json, os
 from commun import ETAT, RACINE, apify, log, normaliser
 
 CACHE = os.path.join(ETAT, 'comptes.json')
@@ -38,15 +38,20 @@ def trouver(organisations):
                 sortie[org] = cache[k]
         elif k and org not in a_chercher:
             a_chercher.append(org)
+    # L'acteur refuse toute ponctuation dans la recherche (« Musée d'Orsay » : 400) ; « Musée Orsay » trouve @museeorsay
+    termes = {org: re.sub(r'\s+', ' ', re.sub(r'[!?.,:;\-+=*&%$#@/\\~^|<>()\[\]{}"\'`’]', ' ', org)).strip() for org in a_chercher}
+    a_chercher = [o for o in a_chercher if termes[o]]
     if a_chercher:
-        res = apify('apify/instagram-search-scraper', {'search': ', '.join(a_chercher), 'searchType': 'user', 'searchLimit': 5})
+        res = apify('apify/instagram-search-scraper', {'search': ','.join(termes[o] for o in a_chercher), 'searchType': 'user', 'searchLimit': 5})
+        if res is None:  # panne : rien n'est retenu en cache, on recherchera demain
+            return sortie
         for org in a_chercher:
-            bons = [r for r in res if r.get('searchTerm') == org and r.get('verified') and not r.get('private')
+            bons = [r for r in res if (r.get('searchTerm') or '').strip() == termes[org] and r.get('verified') and not r.get('private')
                     and _correspond(org, r.get('fullName', ''), r.get('username', ''))]
             bons.sort(key=lambda r: -(r.get('followersCount') or 0))
             trouve = {'instagram': bons[0]['username']} if bons else {}
             if trouve:
-                tk = apify('xmolodtsov/tiktok-search-scraper', {'keywords': [org], 'location': 'FR', 'maxItems': 20})
+                tk = apify('xmolodtsov/tiktok-search-scraper', {'keywords': [termes[org]], 'location': 'FR', 'maxItems': 20}) or []
                 for v in tk:
                     pseudo = v.get('channel', {}).get('username') if isinstance(v.get('channel'), dict) else v.get('channel.username')
                     nom = v.get('channel', {}).get('name') if isinstance(v.get('channel'), dict) else v.get('channel.name')
@@ -76,7 +81,7 @@ def mentions(trouves, reseau):
 
 def hashtags_tendance(mot):
     """Les hashtags les plus portés cette semaine sur TikTok France pour le mot du sujet (Apify), proposés à la légende."""
-    res = apify('xmolodtsov/tiktok-search-scraper', {'keywords': [mot], 'location': 'FR', 'maxItems': 30})
+    res = apify('xmolodtsov/tiktok-search-scraper', {'keywords': [mot], 'location': 'FR', 'maxItems': 30}) or []
     compte = {}
     for v in res:
         for h in v.get('hashtags') or []:

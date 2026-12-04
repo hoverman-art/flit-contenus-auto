@@ -133,6 +133,35 @@ def morceaux_titre(liste, maxi=90):
     return morceaux
 
 
+def _sans_accents(t):
+    return unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
+
+
+MOT = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿŒœ]+")
+
+
+def accentuer(texte, references):
+    """Remet les accents qu'un modèle a oubliés (« PULVERISE », « musee d Orsay ») : un mot écrit sans accent est remplacé par sa forme
+    accentuée SEULEMENT si les articles l'écrivent toujours accentué (« a » et « à » existent tous deux : jamais touchés)."""
+    formes = {}
+    for ref in references:
+        for w in MOT.findall(ref or ''):
+            formes.setdefault(_sans_accents(w).lower(), set()).add(w.lower())
+    def remplacer(m):
+        w = m.group(0)
+        if _sans_accents(w) != w or len(w) <= 2:  # a/à, ou/où, la/là : jamais devinés
+            return w
+        vues = formes.get(w.lower(), set())
+        accentuees = {f for f in vues if f != w.lower()}
+        if w.lower() in vues or len(accentuees) != 1:
+            return w
+        f = accentuees.pop()
+        return f.upper() if w.isupper() and len(w) > 1 else (f[0].upper() + f[1:] if w[0].isupper() else f)
+    texte = MOT.sub(remplacer, texte or '')
+    texte = re.sub(r"(?<=[a-zà-ÿ,] )a (?=[A-ZÀ-Ü][a-zà-ÿ])", 'à ', texte)  # « record a Pékin » : « a » devant un nom propre est « à »
+    return re.sub(r"\b([dDlLjJnNsScC]|[qQ]u) (?=[AEIOUYHÀÂÉÈÊÎÔŒaeiouyhàâéèêîôœ])", r"\1'", texte)
+
+
 def normaliser(t):
     t = unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]', '', t)
@@ -283,8 +312,14 @@ def apify(acteur, entree, delai=240):
     try:
         return http_json(url, donnees=json.dumps(entree).encode(), entetes={'Content-Type': 'application/json'}, methode='POST', delai=delai + 30)
     except Exception as e:  # une panne d'Apify ne coûte que les identifications, jamais la publication
-        log('Apify indisponible :', type(e).__name__)
-        return []
+        detail = ''
+        if isinstance(e, urllib.error.HTTPError):
+            try:
+                detail = json.loads(e.read()).get('error', {}).get('type', '')
+            except Exception:
+                pass
+        log('Apify indisponible :', type(e).__name__, getattr(e, 'code', ''), detail)
+        return None
 
 
 def chrome():
