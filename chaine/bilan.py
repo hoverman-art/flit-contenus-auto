@@ -4,7 +4,7 @@ carrousel Instagram refusé à cause de l'invitation en collaborateur (republié
 Usage : python3 chaine/bilan.py carrousel|video"""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from commun import RACINE, cle_jour, en_service, etat_ecrire, etat_lire, log, pfm
+from commun import DEBUT, RACINE, aujourdhui, cle_jour, en_service, etat_ecrire, etat_lire, log, pfm
 
 
 def resultat(pid, essais=20):
@@ -33,6 +33,8 @@ def main(quoi):
         return
     e = etat_lire()
     pub = e.get(quoi)
+    if not pub and aujourdhui() < DEBUT:
+        log(f'la chaîne publie à partir du {DEBUT:%d/%m} : rien à vérifier'); return
     if not pub:
         raise RuntimeError(f'aucun {quoi} publié aujourd’hui (voir le journal du job du matin ou du soir)')
     lignes, echecs = [], 0

@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARIS = ZoneInfo('Europe/Paris')
+DEBUT = datetime.date(2026, 12, 5)
 FIN = datetime.date(2026, 12, 11)
 TIKTOK = 'spc_SqKByie2TVqRd3jF32FV'      # flitquiz1
 INSTAGRAM = 'spc_xlJygSf74qcXdApCdW7UI'  # quiz_flit_app
