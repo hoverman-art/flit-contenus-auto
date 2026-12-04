@@ -94,7 +94,7 @@ def controler(d, actus):
     total = sum(len(t) for t in dits)
     if not 5 <= len(dits) <= 9 or not 330 <= total <= 720:
         raise ValueError(f'longueur hors cadre : {len(dits)} phrases, {total} caractères')
-    faits = ' '.join(dits + [p['chiffre'] + ' ' + p['legende'] + ' ' + p['carte_texte'] for p in d['phrases']])
+    faits = ' '.join(dits + [f"{p.get('chiffre', '')} {p.get('legende', '')} {p.get('carte_texte', '')}" for p in d['phrases']])
     return verifier_chiffres(faits, actus[i]['textes'])
 
 
