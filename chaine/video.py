@@ -133,7 +133,8 @@ def main():
     manque = controler(d, actus)
     if manque:
         log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
-        r = gemini(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources). Garde le même nombre de phrases, les mêmes
+        r = gemini(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources) : retire l'information entière,
+ne la remplace JAMAIS par une formule vague (« au début des années à venir »). Garde le même nombre de phrases, les mêmes
 scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
 {json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2, cle_liste='phrases')
         if len(r.get('phrases', [])) == len(d['phrases']):

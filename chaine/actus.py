@@ -305,7 +305,8 @@ Réponds en JSON : {{"actus": [{{
         manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
         if manque:
             log('chiffres non recoupés dans', h['sujet'], ':', manque, ': réécriture')
-            r = gemini(f"""Réécris cette slide SANS les nombres {manque}, qui ne sont pas confirmés par deux sources. Garde le reste, mêmes règles
+            r = gemini(f"""Réécris cette slide SANS les nombres {manque}, qui ne sont pas confirmés par deux sources : retire l'information
+entière, ne la remplace JAMAIS par une formule vague (« au début des années à venir »). Garde le reste, mêmes règles
 (aucun tiret, faits des articles seulement). JSON : {{"phrase": "...", "detail": "..."}}
 Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}""", temperature=0.2)
             a['phrase'], a['detail'] = accentuer(sans_tirets(r.get('phrase', '')), refs), accentuer(sans_tirets(r.get('detail', '')), refs)
