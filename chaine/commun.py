@@ -138,12 +138,23 @@ def _sans_accents(t):
 
 
 MOT = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿŒœ]+")
+_DICO = None
+
+
+def dico():
+    """Le dictionnaire français du système (paquet wfrench, installé par les jobs GitHub) ; vide sur le Mac."""
+    global _DICO
+    if _DICO is None:
+        p = os.environ.get('FLIT_DICO') or '/usr/share/dict/french'
+        _DICO = {l.strip().lower() for l in open(p, encoding='utf-8', errors='ignore')} if os.path.exists(p) else set()
+    return _DICO
 
 
 def accentuer(texte, references):
     """Remet les accents qu'un modèle a oubliés (« PULVERISE », « musee d Orsay ») : un mot écrit sans accent est remplacé par sa forme
-    accentuée si les articles l'écrivent au moins trois fois plus souvent accentué (une coquille ou une adresse web sans accent ne bloque
-    rien) ; les mots de deux lettres (a/à, ou/où, la/là) ne sont jamais devinés."""
+    accentuée trouvée dans les articles, SAUF si le mot existe tel quel en français (« donne » n'est jamais changé en « donné »). Sans
+    dictionnaire (sur le Mac), un mot n'est remplacé que si les articles ne l'écrivent jamais sans accent. Les mots de deux lettres
+    (a/à, ou/où, la/là) ne sont jamais devinés."""
     formes = {}
     for ref in references:
         for w in MOT.findall(ref or ''):
@@ -155,7 +166,8 @@ def accentuer(texte, references):
             return w
         vues = formes.get(w.lower(), {})
         accentuees = sorted(((n, f) for f, n in vues.items() if f != w.lower()), reverse=True)
-        if not accentuees or accentuees[0][0] < 3 * vues.get(w.lower(), 0):
+        d = dico()
+        if not accentuees or (w.lower() in d if d else vues.get(w.lower(), 0) > 0):
             return w
         f = accentuees[0][1]
         return f.upper() if w.isupper() and len(w) > 1 else (f[0].upper() + f[1:] if w[0].isupper() else f)
@@ -240,7 +252,7 @@ def lire_json(texte):
     raise json.JSONDecodeError('aucun JSON', t, 0)
 
 
-def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12):
+def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12, cle_liste=None):
     n = etat_lire().get('appels_gemini', 0)
     if n >= PLAFOND_GEMINI:
         raise RuntimeError(f'plafond de {PLAFOND_GEMINI} appels Gemini atteint aujourd’hui')
@@ -262,7 +274,9 @@ def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12):
             d = json.loads(urllib.request.urlopen(r, timeout=240).read())
             texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'] if not p.get('thought'))
             v = lire_json(texte)
-            if isinstance(v, list) and len(v) == 1 and isinstance(v[0], dict):
+            if isinstance(v, list) and cle_liste:  # « JSON : {"phrases": [...]} » : flash-lite rend parfois la liste seule
+                v = {cle_liste: v}
+            elif isinstance(v, list) and len(v) == 1 and isinstance(v[0], dict):
                 v = v[0]
             if not isinstance(v, dict):  # toutes les demandes attendent un objet : une liste nue part sur un autre modèle
                 raise ValueError(f'réponse de forme inattendue ({type(v).__name__})')

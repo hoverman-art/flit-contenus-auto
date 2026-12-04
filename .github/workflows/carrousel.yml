@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
+      jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
@@ -18,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
       - name: Carrousel
         run: |
           # Gemini gratuit peut être saturé un moment : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
@@ -30,11 +31,12 @@ jobs:
           GOOGLE_TTS_CLE: ${{ secrets.GOOGLE_TTS_CLE }}
           FLIT_PUBLIER: ${{ inputs.publier || 'oui' }}
           FLIT_CHROME: /usr/bin/google-chrome
+          FLIT_JOUR: ${{ inputs.publier == 'non' && inputs.jour || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: carrousel, path: sortie/*/carrousel/*.jpg, retention-days: 14, if-no-files-found: ignore}
       - name: Garder l'état du jour (sujets déjà traités, publications, rapport)
-        if: always()
+        if: always() && inputs.publier != 'non'
         run: |
           git config user.name "flit-contenus"
           git config user.email "flit-contenus@users.noreply.github.com"

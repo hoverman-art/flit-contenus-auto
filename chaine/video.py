@@ -100,7 +100,7 @@ def main():
         return
     cle = cle_jour()
     e = etat_lire()
-    if e.get('video', {}).get('instagram') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('vidéo déjà publiée aujourd’hui :', e['video']); return
     actus = e.get('actus')
     if actus:
@@ -119,7 +119,7 @@ def main():
         log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
         r = gemini(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources). Garde le même nombre de phrases, les mêmes
 scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
-{json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2)
+{json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2, cle_liste='phrases')
         if len(r.get('phrases', [])) == len(d['phrases']):
             d['phrases'] = r['phrases']
         manque = controler(d, actus)
@@ -144,7 +144,7 @@ les phrases concernées, fidèles aux articles, même longueur, mêmes scènes, 
 Problèmes (par numéro de phrase) : {json.dumps(problemes, ensure_ascii=False)}
 Phrases : {json.dumps(d['phrases'], ensure_ascii=False)}
 Articles : {articles[:9000]}
-JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2)
+JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2, cle_liste='phrases')
         if len(r.get('phrases', [])) == len(d['phrases']):
             d['phrases'] = r['phrases']
         manque = controler(d, actus)

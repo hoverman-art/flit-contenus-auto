@@ -106,7 +106,7 @@ def main():
     if not en_service():
         return
     e = etat_lire()
-    if e.get('carrousel', {}).get('instagram') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if e.get('carrousel', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('carrousel déjà publié aujourd’hui :', e['carrousel']); return
     jour, actus, habit, jpgs = preparer()
     pub = publier(jour, actus, habit, jpgs)

@@ -108,7 +108,8 @@ Textes : {json.dumps(textes, ensure_ascii=False, indent=1)}
 Articles :
 {articles}
 
-JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage fautif", "pourquoi": "ce que disent les articles"}}]}}""", temperature=0.1)
+JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage fautif", "pourquoi": "ce que disent les articles"}}]}}""", temperature=0.1,
+               cle_liste='problemes')
     sortie = {}
     for x in d.get('problemes') or []:
         if isinstance(x, dict) and str(x.get('cle')) in {str(k) for k in textes}:
@@ -142,7 +143,7 @@ Choisis les {n} meilleures HISTOIRES du jour. Une histoire doit être racontée 
 à un nom ou un événement que tout le monde connaît (la portée), qui apprend quelque chose (la culture).
 
 Réponds en JSON : {{"histoires": [{{"sujet": "nom court de l'histoire", "rubrique": "UN OU DEUX MOTS EN CAPITALES", "ids": [ids des articles,
-au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperature=0.3)
+au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='histoires')
     par_id = {x['id']: x for x in items}
     retenues = []
     for h in d.get('histoires', []):
@@ -196,7 +197,7 @@ Réponds en JSON : {{"actus": [{{
 }}]}}
 
 {corps}"""
-    d = gemini(consignes, temperature=0.4)
+    d = gemini(consignes, temperature=0.4, cle_liste='actus')
     actus = []
     for a in d.get('actus', []):
         i = a.get('histoire')
