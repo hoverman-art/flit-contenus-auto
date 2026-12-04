@@ -1,0 +1,112 @@
+"""Les photos : Wikimedia Commons seulement, licences libres seulement (domaine public, CC0, CC BY, CC BY SA), créditées.
+Gemini (clé gratuite) regarde les vignettes et écarte une personne reconnaissable, un logo, un texte, une image hors sujet."""
+import html, json, os, re, time, urllib.parse
+from commun import gemini, http, http_json, licence_affichee, log, sans_tirets
+
+API = 'https://commons.wikimedia.org/w/api.php'
+LIBRES = re.compile(r'^(cc0|public domain|pd\b|pd-|cc by(-sa)? \d(\.\d)?( [a-z]+)?$|cc by(-sa)? \d\.\d igo$)', re.I)
+
+
+def _propre(t):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
+
+
+def chercher(requete, n=8):
+    params = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{requete} filetype:bitmap', 'gsrnamespace': 6,
+              'gsrlimit': 20, 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1600}
+    try:
+        d = http_json(API + '?' + urllib.parse.urlencode(params), delai=40)
+    except Exception as e:
+        log('Commons indisponible :', type(e).__name__)
+        return []
+    time.sleep(1.5)
+    sortie = []
+    for p in sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 99)):
+        ii = (p.get('imageinfo') or [{}])[0]
+        meta = ii.get('extmetadata') or {}
+        lic = _propre((meta.get('LicenseShortName') or {}).get('value'))
+        if ii.get('mime') not in ('image/jpeg', 'image/png') or not LIBRES.match(lic or ''):
+            continue
+        if (ii.get('width') or 0) < 1100 or (ii.get('height') or 0) < 700:
+            continue
+        auteur = _propre((meta.get('Artist') or {}).get('value'))
+        auteur = re.sub(r'\s*\(.*?\)', '', auteur)[:48].strip(' ,;') or 'auteur inconnu'
+        sortie.append({'titre': p['title'], 'url': ii.get('thumburl') or ii['url'], 'page': ii.get('descriptionurl'),
+                       'licence': 'domaine public' if re.match(r'^(public domain|pd)', lic, re.I) else lic, 'auteur': auteur,
+                       'largeur': ii.get('width'), 'hauteur': ii.get('height')})
+        if len(sortie) == n:
+            break
+    return sortie
+
+
+def vignette(url, largeur=500):  # Wikimedia ne sert que des largeurs standard (480 : refus 400)
+    petite = re.sub(r'/(\d+)px-', f'/{largeur}px-', url) if '/thumb/' in url else url
+    try:
+        return http(petite, delai=40)
+    except Exception:
+        return None
+
+
+def candidates(requetes, n=6):
+    vus, sortie = set(), []
+    for q in requetes[:3]:
+        for c in chercher(q):
+            if c['titre'] not in vus:
+                vus.add(c['titre']); sortie.append(c)
+        if len(sortie) >= n:
+            break
+    return sortie[:n]
+
+
+def choisir(sujets, listes, combien=1):
+    """sujets[i] : ce que l'image doit montrer ; listes[i] : ses candidates. Rend, pour chaque sujet, jusqu'à `combien` images retenues
+    (dans l'ordre de préférence), chacune avec une courte description en français pour le crédit. Un seul appel à Gemini."""
+    images, index = [], []
+    for i, cands in enumerate(listes):
+        for j, c in enumerate(cands):
+            v = vignette(c['url'])
+            if v:
+                images.append(v); index.append((i, j))
+                time.sleep(1.2)
+    if not images:
+        return [[] for _ in sujets]
+    plan = '\n'.join(f'image {k} : pour le sujet {i}' for k, (i, j) in enumerate(index))
+    d = gemini(f"""Tu choisis des photos pour un carrousel d'actualité culturelle positive.
+Sujets : {json.dumps({i: s for i, s in enumerate(sujets)}, ensure_ascii=False)}
+Les images jointes sont dans cet ordre :
+{plan}
+
+Pour chaque sujet, garde jusqu'à {combien} images, de la meilleure à la moins bonne, qui illustrent VRAIMENT le sujet (le lieu, l'objet,
+l'œuvre, l'animal, le phénomène), belles en plein écran. Écarte toute image avec une personne reconnaissable au premier plan, un logo ou
+un texte dominant, une carte, un schéma, une image floue ou hors sujet, une scène triste ou violente.
+JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "description": "ce que montre la photo, 3 à 8 mots, en français"}}]}}]}}""",
+               images=images, modele='gemini-3.5-flash', temperature=0.2)
+    sortie = [[] for _ in sujets]
+    for c in d.get('choix', []):
+        i = c.get('sujet')
+        if not isinstance(i, int) or not 0 <= i < len(sujets):
+            continue
+        for im in c.get('images', [])[:combien]:
+            k = im.get('image')
+            if isinstance(k, int) and 0 <= k < len(index) and index[k][0] == i:
+                choisie = dict(listes[i][index[k][1]])
+                choisie['description'] = sans_tirets(im.get('description', '')).rstrip('.')
+                sortie[i].append(choisie)
+    return sortie
+
+
+def credit(c):
+    return sans_tirets(f'{c["description"][:1].upper()}{c["description"][1:]} : {c["auteur"]}') + f', {licence_affichee(c["licence"])}'
+
+
+def telecharger(c, chemin):
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    for essai in range(4):
+        try:
+            open(chemin, 'wb').write(http(c['url'], delai=60))
+            time.sleep(5)  # Wikimedia répond 429 sous 5 s d'écart (relevé dans le guide du contenu du jour)
+            return chemin
+        except Exception as e:
+            log('téléchargement refusé, nouvel essai', type(e).__name__, getattr(e, 'code', ''))
+            time.sleep(12 * (essai + 1))
+    raise RuntimeError(f'image impossible à télécharger : {c["titre"]}')

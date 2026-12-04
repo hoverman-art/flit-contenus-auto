@@ -1,0 +1,220 @@
+"""Les actus du jour : flux gratuits (aucune clé, Brave n'est plus gratuit), choix et rédaction par Gemini (clé gratuite),
+puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
+import concurrent.futures as cf, datetime, email.utils, html, json, re
+import xml.etree.ElementTree as ET
+from commun import gemini, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+
+FLUX = {
+    'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
+                   'https://www.francetvinfo.fr/titres.rss'],
+    'Le Monde': ['https://www.lemonde.fr/sciences/rss_full.xml', 'https://www.lemonde.fr/culture/rss_full.xml', 'https://www.lemonde.fr/planete/rss_full.xml'],
+    'Le Figaro': ['https://www.lefigaro.fr/rss/figaro_sciences.xml', 'https://www.lefigaro.fr/rss/figaro_culture.xml'],
+    '20 Minutes': ['https://www.20minutes.fr/feeds/rss-sciences.xml', 'https://www.20minutes.fr/feeds/rss-culture.xml'],
+    'Sciences et Avenir': ['https://www.sciencesetavenir.fr/rss.xml'],
+    'Futura': ['https://www.futura-sciences.com/rss/actualites.xml'],
+    'Numerama': ['https://www.numerama.com/feed/'],
+    'Connaissance des Arts': ['https://www.connaissancedesarts.com/feed/'],
+    'Beaux Arts': ['https://www.beauxarts.com/feed/'],
+    'Libération': ['https://www.liberation.fr/arc/outboundfeeds/rss/category/culture/'],
+    'Ouest France': ['https://www.ouest-france.fr/rss/une'],
+    'AlloCiné': ['https://www.allocine.fr/rss/news.xml'],
+    'actu.fr': ['https://actu.fr/rss.xml'],
+    'RFI': ['https://www.rfi.fr/fr/rss'],
+    "L'Équipe": ['https://dwh.lequipe.fr/api/edito/rss?path=/'],
+    'Positivr': ['https://positivr.fr/feed/'],
+    'La Dépêche': ['https://www.ladepeche.fr/rss.xml'],
+    'HuffPost': ['https://www.huffingtonpost.fr/feeds/index.xml'],
+    'ICI': ['https://www.francebleu.fr/rss/infos.xml'],
+    'Le Dauphiné': ['https://www.ledauphine.com/rss'],
+}
+A = '{http://www.w3.org/2005/Atom}'
+
+
+def _texte(x):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x or ''))).strip()
+
+
+def _lire_flux(source, url):
+    try:
+        racine = ET.fromstring(http(url, delai=25))
+    except Exception as e:
+        log('flux illisible', source, url, type(e).__name__)
+        return []
+    sortie = []
+    for it in racine.findall('.//item') + racine.findall(f'.//{A}entry'):
+        titre = _texte(it.findtext('title') or it.findtext(f'{A}title'))
+        lien = (it.findtext('link') or '').strip() or (it.find(f'{A}link').get('href') if it.find(f'{A}link') is not None else '')
+        date = it.findtext('pubDate') or it.findtext(f'{A}updated') or it.findtext(f'{A}published') or ''
+        try:
+            quand = email.utils.parsedate_to_datetime(date) if ',' in date else datetime.datetime.fromisoformat(date.replace('Z', '+00:00'))
+        except Exception:
+            quand = None
+        resume = _texte(it.findtext('description') or it.findtext(f'{A}summary'))[:300]
+        if titre and lien:
+            sortie.append({'source': source, 'titre': titre, 'lien': lien, 'quand': quand, 'resume': resume})
+    return sortie
+
+
+def collecter(heures=40):
+    taches = [(s, u) for s, us in FLUX.items() for u in us]
+    with cf.ThreadPoolExecutor(12) as ex:
+        tous = [x for l in ex.map(lambda t: _lire_flux(*t), taches) for x in l]
+    limite = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=heures)
+    vus, items = set(), []
+    for x in tous:
+        q = x['quand']
+        if q is None or (q.tzinfo and q < limite):
+            continue
+        if x['lien'] in vus:
+            continue
+        vus.add(x['lien'])
+        items.append(x)
+    for k, x in enumerate(items):
+        x['id'] = k
+    log(len(items), 'articles des dernières', heures, 'heures, dans', len({x['source'] for x in items}), 'sources')
+    return items
+
+
+def lire_article(url):
+    try:
+        brut = http(url, delai=25).decode('utf-8', 'ignore')
+    except Exception:
+        return ''
+    brut = re.sub(r'(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>', ' ', brut)
+    paras = [_texte(p) for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', brut)]
+    paras = [p for p in paras if len(p) > 60 and 'cookie' not in p.lower()]
+    return ' '.join(paras)[:7000]
+
+
+CONSIGNES = """Tu es le rédacteur en chef de Flit, un compte TikTok et Instagram qui publie chaque matin « l'info culture positive du jour »,
+dans l'esprit de Le Média Positif. Le lecteur doit APPRENDRE quelque chose (culture, sciences, patrimoine, histoire, nature, espace,
+sport, cinéma, musique, records, découvertes), et finir de bonne humeur.
+Refuse : politique, faits divers, drame, mort, maladie annoncée comme menace, guerre, crime, procès, polémique, publicité pour un produit,
+promotion commerciale, pur divertissement people, sujet déjà traité ces derniers jours."""
+
+
+def choisir(items, n=6):
+    deja = [h['sujet'] for h in historique()[-60:]]
+    lignes = '\n'.join(f'{x["id"]} | {x["source"]} | {x["titre"]} | {x["resume"][:140]}' for x in items)
+    d = gemini(f"""{CONSIGNES}
+
+Sujets déjà traités (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
+
+Voici les articles parus depuis hier (id | source | titre | résumé) :
+{lignes}
+
+Choisis les {n} meilleures HISTOIRES du jour. Une histoire doit être racontée par AU MOINS DEUX SOURCES DIFFÉRENTES de la liste
+(deux médias distincts, pas deux flux du même média). Classe les de la plus forte à la moins forte : en tête, une actu positive accrochée
+à un nom ou un événement que tout le monde connaît (la portée), qui apprend quelque chose (la culture).
+
+Réponds en JSON : {{"histoires": [{{"sujet": "nom court de l'histoire", "rubrique": "UN OU DEUX MOTS EN CAPITALES", "ids": [ids des articles,
+au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperature=0.3)
+    par_id = {x['id']: x for x in items}
+    retenues = []
+    for h in d.get('histoires', []):
+        arts = [par_id[i] for i in h.get('ids', []) if isinstance(i, int) and i in par_id]
+        if len({a['source'] for a in arts}) < 2:
+            log('écartée (une seule source) :', h.get('sujet'))
+            continue
+        h['articles'] = arts[:4]
+        retenues.append(h)
+    log('histoires retenues :', [h['sujet'] for h in retenues])
+    return retenues
+
+
+def enrichir(histoires):
+    """Lit le texte de chaque article ; un article illisible garde son résumé. Une histoire doit garder deux sources lisibles."""
+    with cf.ThreadPoolExecutor(8) as ex:
+        textes = list(ex.map(lambda a: lire_article(a['lien']), [a for h in histoires for a in h['articles']]))
+    k = 0
+    for h in histoires:
+        for a in h['articles']:
+            t = textes[k]; k += 1
+            a['texte'] = t if len(t) > 400 else (a['titre'] + '. ' + a['resume'])
+    return [h for h in histoires if len({a['source'] for a in h['articles'] if len(a['texte']) > 150}) >= 2]
+
+
+def rediger(histoires, garder=5):
+    """Écrit les slides de chaque histoire, puis vérifie chaque nombre sur deux sources ; une actu fautive est réécrite une fois, puis écartée."""
+    def bloc(i, h):
+        arts = '\n\n'.join(f'[{a["source"]}] {a["titre"]}\n{a["texte"][:3500]}' for a in h['articles'])
+        return f'### HISTOIRE {i} : {h["sujet"]} (rubrique {h["rubrique"]})\n{arts}'
+    corps = '\n\n'.join(bloc(i, h) for i, h in enumerate(histoires))
+    consignes = f"""{CONSIGNES}
+
+Écris, pour CHAQUE histoire ci dessous, une slide de carrousel, en français, avec UNIQUEMENT des faits présents dans les articles fournis.
+Un chiffre, une date, un nom ne peut venir que des articles ; écris les nombres en chiffres (« 150 000 », « 1987 »), jamais en lettres.
+AUCUN tiret ni trait d'union : écris « Pas de Calais », « box office », « peut être ». Pas d'emoji dans les champs de slide.
+
+Réponds en JSON : {{"actus": [{{
+  "histoire": numéro de l'histoire,
+  "rubrique": "UN OU DEUX MOTS EN CAPITALES",
+  "phrase": "la nouvelle en UNE phrase de 60 à 95 caractères, au présent, qui donne envie",
+  "detail": "2 ou 3 phrases, 220 à 330 caractères : où, qui, combien, depuis quand ; des faits concrets et vérifiables",
+  "sources": "Sources : média 1, média 2 (les médias réellement utilisés)",
+  "images": ["2 à 3 recherches Wikimedia Commons en anglais ou en français pour une photo LIBRE qui illustre le sujet : un lieu, un objet,
+              un monument, un animal, une œuvre, un paysage ; JAMAIS une personne vivante"],
+  "organisations": ["les institutions, musées, agences, clubs ou événements officiels cités (noms exacts), 0 à 3"]
+}}]}}
+
+{corps}"""
+    d = gemini(consignes, temperature=0.4)
+    actus = []
+    for a in d.get('actus', []):
+        i = a.get('histoire')
+        if not isinstance(i, int) or not 0 <= i < len(histoires):
+            continue
+        h = histoires[i]
+        textes = [x['texte'] for x in h['articles']]
+        for c in ('rubrique', 'phrase', 'detail', 'sources'):
+            a[c] = sans_tirets(a.get(c, ''))
+        manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
+        if manque:
+            log('chiffres non recoupés dans', h['sujet'], ':', manque, ': réécriture')
+            r = gemini(f"""Réécris cette slide SANS les nombres {manque}, qui ne sont pas confirmés par deux sources. Garde le reste, mêmes règles
+(aucun tiret, faits des articles seulement). JSON : {{"phrase": "...", "detail": "..."}}
+Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}""", temperature=0.2)
+            a['phrase'], a['detail'] = sans_tirets(r.get('phrase', '')), sans_tirets(r.get('detail', ''))
+            manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
+            if manque:
+                log('actu écartée, chiffres toujours non recoupés :', h['sujet'], manque)
+                continue
+        if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380):
+            log('actu écartée (longueurs) :', h['sujet'], len(a['phrase']), len(a['detail']))
+            continue
+        a['sujet'] = h['sujet']
+        a['articles'] = [{'source': x['source'], 'titre': x['titre'], 'lien': x['lien']} for x in h['articles']]
+        a['textes'] = textes
+        actus.append(a)
+        if len(actus) == garder:
+            break
+    log('actus rédigées et recoupées :', len(actus))
+    return actus
+
+
+def habiller(actus):
+    """Le titre de couverture, la ligne « Et aussi », la légende, les hashtags et le sujet à taper dans Flit."""
+    resume = [{'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'], 'sources': a['sources']} for a in actus]
+    d = gemini(f"""{CONSIGNES}
+
+Voici les actus du carrousel du jour, dans l'ordre (la première fait la couverture) :
+{json.dumps(resume, ensure_ascii=False, indent=1)}
+
+Écris, en français, SANS aucun tiret ni trait d'union, avec seulement des faits présents ci dessus :
+- "titre" : le titre de couverture de l'actu 1, en CAPITALES, 4 à 9 mots, en morceaux ; deux morceaux au plus sont surlignés (h: true) ;
+- "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules ;
+- "sujet_flit" : un sujet de culture générale lié à l'actu 1, 1 à 3 mots, qu'on taperait dans Flit (« génétique », « Néandertal ») ;
+- "titre_tiktok" : 40 à 80 caractères ;
+- "legende_tiktok" : l'actu 1 racontée en 2 ou 3 phrases, puis une ligne par autre actu, puis « Envoie ça à quelqu'un qui… », puis une
+  question au lecteur et « Réponds en commentaire 👇 » ; 600 à 1100 caractères ; les emojis sont permis, jamais d'icône étoile ;
+- "legende_instagram" : la même chose, une ligne par actu commençant par un emoji, puis « 🔖 Enregistre ce post… », puis la question ;
+- "hashtags" : 6 à 8 hashtags du jour, en minuscules, sans accents, dont #infodujour et #bonnenouvelle.
+
+JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
+"legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
+    d['titre'] = morceaux_titre(d.get('titre'))
+    for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
+        d[c] = sans_tirets(d.get(c, ''))
+    d['hashtags'] = list(dict.fromkeys('#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)))[:8]
+    d['date'] = f"L'INFO CULTURE DU {date_longue()}"
+    return d

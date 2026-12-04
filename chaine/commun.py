@@ -1,0 +1,261 @@
+"""Socle de la chaîne automatique du contenu Flit (fondateur, 04/12/2026 : « automatise les 7 prochains jours depuis le serveur »).
+
+Tourne dans GitHub Actions (dépôt privé hoverman-art/flit-contenus). Les clés viennent des secrets du dépôt, jamais d'un fichier,
+et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en code :
+  - la chaîne s'arrête d'elle même après FIN (7 jours) ;
+  - aucun tiret dans un texte montré ou publié ;
+  - la voix Gemini est interdite (payante) : la voix est Google Cloud Chirp 3 HD, gratuite (google_tts.py) ;
+  - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
+  - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail).
+"""
+import base64, datetime, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PARIS = ZoneInfo('Europe/Paris')
+FIN = datetime.date(2026, 12, 11)
+TIKTOK = 'spc_SqKByie2TVqRd3jF32FV'      # flitquiz1
+INSTAGRAM = 'spc_xlJygSf74qcXdApCdW7UI'  # quiz_flit_app
+UA = 'FlitContenus/1.0 (https://flitnco.com)'
+MOIS = ['JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE']
+TIRETS = re.compile(r'[‐‒–—―]| - ')
+PLAFOND_GEMINI = 40  # appels par jour : la clé gratuite est celle de l'app, on lui en laisse l'essentiel
+
+
+def secret(nom):
+    v = os.environ.get(nom, '').strip()
+    if not v:
+        sys.exit(f'secret manquant : {nom}')
+    return v
+
+
+def aujourdhui():
+    force = os.environ.get('FLIT_JOUR', '').strip()
+    return datetime.date.fromisoformat(force) if force else datetime.datetime.now(PARIS).date()
+
+
+def cle_jour(d=None):
+    d = d or aujourdhui()
+    return f'{d.day:02d}{d.month:02d}'
+
+
+def date_longue(d=None):
+    d = d or aujourdhui()
+    return f'{"1ER" if d.day == 1 else d.day} {MOIS[d.month - 1]}'
+
+
+def en_service():
+    d = aujourdhui()
+    if d > FIN:
+        print(f'La chaîne automatique s’est arrêtée le {FIN:%d/%m/%Y} (7 jours voulus par le fondateur) : rien à faire.')
+        return False
+    return True
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------- état du jour (versionné dans le dépôt) ----------
+
+def etat_chemin(cle=None):
+    return os.path.join(RACINE, 'etat', f'{cle or cle_jour()}.json')
+
+
+def etat_lire(cle=None):
+    p = etat_chemin(cle)
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+def etat_ecrire(e, cle=None):
+    os.makedirs(os.path.join(RACINE, 'etat'), exist_ok=True)
+    json.dump(e, open(etat_chemin(cle), 'w'), ensure_ascii=False, indent=1)
+
+
+def etape(nom, faire):
+    """Résultat d'une étape du jour gardé dans sortie/JJMM/etapes : une relance ne refait (ni ne repaie en appels Gemini) que ce qui manque."""
+    p = os.path.join(RACINE, 'sortie', cle_jour(), 'etapes', f'{nom}.json')
+    if os.path.exists(p):
+        log(f'étape « {nom} » reprise')
+        return json.load(open(p))
+    v = faire()
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(v, open(p, 'w'), ensure_ascii=False)
+    return v
+
+
+def historique():
+    p = os.path.join(RACINE, 'etat', 'historique.json')
+    return json.load(open(p)) if os.path.exists(p) else []
+
+
+def historique_ajouter(sujets):
+    h = historique() + [{'jour': aujourdhui().isoformat(), 'sujet': s} for s in sujets]
+    json.dump(h[-200:], open(os.path.join(RACINE, 'etat', 'historique.json'), 'w'), ensure_ascii=False, indent=1)
+
+
+# ---------- textes ----------
+
+def sans_tirets(t):
+    """Aucun tiret montré (règle du fondateur) : les tirets longs deviennent des virgules, les traits d'union des espaces."""
+    if t is None:
+        return t
+    t = re.sub(r'\s*[–—―]\s*', ', ', t)
+    t = re.sub(r'\s+-\s+', ', ', t)
+    t = re.sub(r'(?<=\w)[-‐‒](?=\w)', ' ', t)
+    return re.sub(r'\s{2,}', ' ', t).strip()
+
+
+def licence_affichee(lic):
+    """Les codes de licence gardent leur trait, en insécable U+2011 (déjà validé sur les carrousels)."""
+    return (lic or '').replace('-', '‑')
+
+
+def morceaux_titre(liste, maxi=90):
+    """Un titre en morceaux [{t, h}] : capitales, sans tiret, espaces hors des surlignages (comme JOUR_0412)."""
+    morceaux = []
+    for m in liste or []:
+        t = sans_tirets(m.get('t', '')).strip().upper()
+        if t:
+            if morceaux and m.get('h') and morceaux[-1].get('h'):
+                morceaux.append({'t': ' '})
+            morceaux.append({'t': t, 'h': True} if m.get('h') else {'t': t})
+    for k, m in enumerate(morceaux):
+        if not m.get('h') and m['t'] != ' ':
+            m['t'] = (' ' if k > 0 else '') + m['t'] + (' ' if k < len(morceaux) - 1 else '')
+    if not morceaux or len(''.join(m['t'] for m in morceaux)) > maxi:
+        raise RuntimeError('titre absent ou trop long')
+    return morceaux
+
+
+def normaliser(t):
+    t = unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]', '', t)
+
+
+def nombres(t):
+    """Les nombres d'un texte, écrits sans séparateur (« 100 000 » et « 100.000 » donnent 100000)."""
+    t = (t or '').replace(' ', ' ').replace('\xa0', ' ')
+    vus = []
+    for m in re.finditer(r'\d[\d .,]*\d|\d', t):
+        brut = m.group(0).strip(' .,')
+        entier = re.sub(r'(?<=\d)[ .](?=\d{3}\b)', '', brut)
+        vus.append(entier.replace(',', '.'))
+    return vus
+
+
+def verifier_chiffres(texte, sources):
+    """Les nombres de `texte` absents d'au moins DEUX des `sources` (textes d'articles). Liste vide : tout est recoupé."""
+    sans = []
+    jeux = [set(nombres(s)) | set(n.split('.')[0] for n in nombres(s)) for s in sources]
+    for n in nombres(texte):
+        if len(n) == 1 and n in '0123456789':  # « 1 » ou « 2 » isolés : ordinaux, pas des faits
+            continue
+        if sum(1 for j in jeux if n in j) < 2:
+            sans.append(n)
+    return sans
+
+
+# ---------- Gemini (clé gratuite) ----------
+
+def gemini(prompt, images=None, modele=None, temperature=0.5, essais=8):
+    compteur = etat_lire()
+    n = compteur.get('appels_gemini', 0)
+    if n >= PLAFOND_GEMINI:
+        raise RuntimeError(f'plafond de {PLAFOND_GEMINI} appels Gemini atteint aujourd’hui')
+    modeles = [modele or 'gemini-3.5-flash', 'gemini-3.5-flash-lite']
+    parts = [{'text': prompt}] + [{'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(i).decode()}} for i in images or []]
+    corps = {'contents': [{'parts': parts}], 'generationConfig': {'responseMimeType': 'application/json', 'temperature': temperature}}
+    derniere = None
+    for k in range(essais):
+        m = modeles[k % 2]  # 503 « high demand » vise un modèle : on alterne, et on attend de plus en plus (9 min au total)
+        try:
+            r = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=json.dumps(corps).encode(),
+                                       headers={'Content-Type': 'application/json', 'x-goog-api-key': secret('FLIT_GEMINI_FREE_TIER')})
+            d = json.loads(urllib.request.urlopen(r, timeout=180).read())
+            texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+            e = etat_lire(); e['appels_gemini'] = e.get('appels_gemini', 0) + 1; etat_ecrire(e)
+            return json.loads(texte)
+        except urllib.error.HTTPError as ex:
+            derniere = f'{ex.code} {ex.read()[:200]!r}'
+            if ex.code not in (429, 500, 502, 503, 504):
+                break
+        except (KeyError, json.JSONDecodeError, urllib.error.URLError, TimeoutError) as ex:
+            derniere = repr(ex)[:200]
+        if k < essais - 1:
+            log(f'Gemini {m} : {derniere[:60]}, nouvel essai')
+            time.sleep(min(120, 20 * (k + 1)))
+    raise RuntimeError(f'Gemini n’a pas répondu : {derniere}')
+
+
+# ---------- réseau ----------
+
+def http(url, donnees=None, entetes=None, methode=None, delai=60):
+    h = {'User-Agent': UA}
+    h.update(entetes or {})
+    r = urllib.request.Request(url, data=donnees, headers=h, method=methode)
+    return urllib.request.urlopen(r, timeout=delai).read()
+
+
+def http_json(url, **k):
+    return json.loads(http(url, **k) or b'{}')
+
+
+# ---------- Post for Me ----------
+
+def pfm(methode, chemin, corps=None):
+    h = {'Authorization': f'Bearer {secret("POST_FORME")}', 'Content-Type': 'application/json'}
+    try:
+        return http_json('https://api.postforme.dev' + chemin, donnees=json.dumps(corps).encode() if corps is not None else None, entetes=h, methode=methode, delai=300)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Post for Me {methode} {chemin} : {e.code} {e.read()[:300]!r}')
+
+
+def pfm_envoyer(fichier):
+    up = pfm('POST', '/v1/media/create-upload-url', {})
+    type_ = 'image/jpeg' if fichier.endswith('.jpg') else 'video/mp4'
+    http(up['upload_url'], donnees=open(fichier, 'rb').read(), entetes={'Content-Type': type_}, methode='PUT', delai=600)
+    return up['media_url']
+
+
+def heure_utc(heure, minute):
+    """L'heure de Paris du jour, en UTC ISO ; None si elle est passée (on publie alors tout de suite)."""
+    d = aujourdhui()
+    quand = datetime.datetime(d.year, d.month, d.day, heure, minute, tzinfo=PARIS)
+    if quand <= datetime.datetime.now(PARIS) + datetime.timedelta(minutes=3):
+        return None
+    return quand.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def pfm_publier(compte, medias, legende, conf, quand):
+    corps = {'caption': legende, 'social_accounts': [compte], 'media': medias, 'platform_configurations': conf}
+    if quand:
+        corps['scheduled_at'] = quand
+    if os.environ.get('FLIT_PUBLIER', 'oui') != 'oui':
+        log('ESSAI : rien n’est envoyé à Post for Me', json.dumps(conf, ensure_ascii=False)[:300])
+        return 'essai'
+    p = pfm('POST', '/v1/social-posts', corps)
+    return p.get('id')
+
+
+# ---------- Apify (comptes et hashtags) ----------
+
+def apify(acteur, entree, delai=240):
+    url = f'https://api.apify.com/v2/acts/{acteur.replace("/", "~")}/run-sync-get-dataset-items?timeout={delai}&token={urllib.parse.quote(secret("APIFY_API"))}'
+    try:
+        return http_json(url, donnees=json.dumps(entree).encode(), entetes={'Content-Type': 'application/json'}, methode='POST', delai=delai + 30)
+    except Exception as e:  # une panne d'Apify ne coûte que les identifications, jamais la publication
+        log('Apify indisponible :', type(e).__name__)
+        return []
+
+
+def chrome():
+    for c in [os.environ.get('FLIT_CHROME'), '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium-browser',
+              os.path.expanduser('~/Documents/Flit_contenus/flit-reels/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell')]:
+        if c and os.path.exists(c):
+            return c
+    sys.exit('Chrome introuvable')
+
+
+def lancer(cmd, **k):
+    subprocess.run(cmd, check=True, **k)

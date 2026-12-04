@@ -1,0 +1,190 @@
+"""La vidéo du soir, de A à Z : une actu du carrousel du jour, le texte par Gemini (clé gratuite), recoupé en code, la voix Fenrir
+(Google Chirp 3 HD, gratuite ; JAMAIS la voix Gemini, payante), le gabarit vidéo HTML capturé image par image, le son TikTok du moment
+posé à la publication, comptes officiels identifiés. TikTok à 18 h 49, réel Instagram à 19 h 15 (heure de Paris).
+Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
+import json, os, re, shutil, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
+import actus as A, comptes as C, images as I
+from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
+                    pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
+from google_tts import synthetiser_phrases
+import gabarit_video as V
+
+VOIX, VITESSE = 'Fenrir', 1.05   # validées par le fondateur le 04/12/2026 (Aoede, la voix de la soirée quiz, est l'autre voix permise)
+HEURE_TIKTOK, HEURE_INSTAGRAM = (18, 49), (19, 15)
+CASTOR = os.path.join(RACINE, 'public', 'FlitMiniCheer.png')
+
+
+def sons_du_moment():
+    try:
+        d = pfm('GET', f'/v1/platform-audio/{TIKTOK}')
+    except Exception as e:
+        log('sons TikTok indisponibles :', e)
+        return []
+    sortie = []
+    for x in d.get('data', [])[:25]:
+        p = x.get('platform_data') or {}
+        clip = (p.get('full_duration_song_clip') or {}).get('song_clip_id')
+        if clip:
+            sortie.append({'id': clip, 'titre': x.get('title', ''), 'artiste': x.get('artist') or '', 'genres': p.get('genres') or []})
+    return sortie
+
+
+def ecrire_script(actus, sons, photos_par_actu):
+    resume = [{'numero': i, 'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'],
+               'photos': [p['description'] for p in photos_par_actu[i]]} for i, a in enumerate(actus)]
+    articles = '\n\n'.join(f'### ACTU {i}\n' + '\n'.join(t[:2500] for t in a['textes']) for i, a in enumerate(actus))
+    return gemini(f"""{A.CONSIGNES}
+
+Écris le texte d'une vidéo verticale de 25 à 35 secondes, lue par une voix d'homme vive et chaleureuse, sur UNE des actus ci dessous :
+choisis celle qui touchera le plus de monde (un nom ou un événement connu) et qui apprend quelque chose.
+
+Actus (avec les photos disponibles pour chacune) :
+{json.dumps(resume, ensure_ascii=False, indent=1)}
+
+Règles :
+- 6 à 8 phrases parlées, 420 à 620 caractères en tout, en français oral, simple, positif, jamais moralisateur ;
+- phrase 1 : l'accroche, la nouvelle elle même ; puis des faits concrets (où, qui, combien, depuis quand) ;
+- avant dernière phrase EXACTEMENT : « Tape « SUJET » dans Flit. » (SUJET : 1 à 3 mots de culture générale liés à l'actu) ;
+- dernière phrase : une question au spectateur, qui commence par « Et toi » ;
+- UNIQUEMENT des faits des articles ; les nombres en chiffres ; AUCUN tiret ni trait d'union ;
+- chaque phrase a une scène : "titre" pour la phrase 1 ; "chiffre" pour une phrase portée par un nombre fort (chiffre court, 12 caractères
+  au plus, et une légende de 2 à 6 mots) ; "carte" pour un fait à poser en encadré (titre 1 à 3 mots, texte 6 à 14 mots) ; "photo" sinon ;
+  "flit" pour la phrase « Tape … dans Flit. » ; "fin" pour la question finale ;
+- "photo" : le numéro d'une photo de l'actu choisie (0 = la première) ; varie les photos ;
+- "sous_titre" : EXACTEMENT les mots de "dit", avec 1 à 3 mots clés entre [[ ]].
+
+Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt instrumental ou doux) :
+{json.dumps([{'numero': i, **{k: s[k] for k in ('titre', 'artiste', 'genres')}} for i, s in enumerate(sons)], ensure_ascii=False)}
+
+JSON : {{"actu": numéro, "titre": [{{"t": "MORCEAU EN CAPITALES", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
+"phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|chiffre|carte|flit|fin", "photo": 0, "chiffre": "", "legende": "",
+"carte_titre": "", "carte_texte": ""}}], "son": numéro du son,
+"titre_tiktok": "40 à 80 caractères", "legende_tiktok": "la nouvelle en 2 ou 3 phrases, « Envoie ça à… », une question, « Réponds en commentaire 👇 »",
+"legende_instagram": "la même chose, une ligne par fait commençant par un emoji, puis la question", "hashtags": ["6 à 8, minuscules, sans accents"]}}
+
+Articles :
+{articles}""", temperature=0.6)
+
+
+def controler(d, actus):
+    i = d.get('actu')
+    if not isinstance(i, int) or not 0 <= i < len(actus):
+        raise ValueError('actu inconnue')
+    for p in d['phrases']:
+        for c in ('dit', 'sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte'):
+            p[c] = sans_tirets(p.get(c) or '')
+        if re.sub(r'\[\[|\]\]', '', p['sous_titre']) != p['dit']:
+            p['sous_titre'] = p['dit']
+    d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »"')
+    dits = [p['dit'] for p in d['phrases']]
+    total = sum(len(t) for t in dits)
+    if not 5 <= len(dits) <= 9 or not 330 <= total <= 720:
+        raise ValueError(f'longueur hors cadre : {len(dits)} phrases, {total} caractères')
+    if not any('dans Flit' in t for t in dits) or not dits[-1].lower().startswith('et toi'):
+        raise ValueError('il manque « Tape … dans Flit » ou la question finale')
+    faits = ' '.join(dits + [p['chiffre'] + ' ' + p['legende'] + ' ' + p['carte_texte'] for p in d['phrases']])
+    return verifier_chiffres(faits, actus[i]['textes'])
+
+
+def main():
+    if not en_service():
+        return
+    cle = cle_jour()
+    e = etat_lire()
+    if e.get('video', {}).get('tiktok') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+        log('vidéo déjà publiée aujourd’hui :', e['video']); return
+    actus = e.get('actus')
+    if actus:
+        for a, t in zip(actus, e.get('textes_actus', [])):
+            a['textes'] = t
+    else:  # le carrousel du matin a échoué : la vidéo cherche ses propres actus
+        actus = etape('video_actus', lambda: A.rediger(A.enrichir(A.choisir(A.collecter())), garder=3))
+        if not actus:
+            raise RuntimeError('aucune actu recoupée : pas de vidéo aujourd’hui')
+    # Les photos : celle du carrousel, plus jusqu'à 4 autres par actu (un appel Gemini pour toutes)
+    choix = etape('video_photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']], n=8) for a in actus], combien=5))
+    sons = etape('video_sons', sons_du_moment)
+    d = etape('video_script', lambda: ecrire_script(actus, sons, choix))
+    manque = controler(d, actus)
+    if manque:
+        log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
+        r = gemini(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources). Garde le même nombre de phrases, les mêmes
+scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
+{json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2)
+        if len(r.get('phrases', [])) == len(d['phrases']):
+            d['phrases'] = r['phrases']
+        manque = controler(d, actus)
+        if manque:
+            raise RuntimeError(f'chiffres non recoupés : {manque} : pas de vidéo aujourd’hui')
+    actu = actus[d['actu']]
+    photos = choix[d['actu']]
+    if not photos:
+        raise RuntimeError('aucune photo libre pour l’actu de la vidéo')
+    dossier = os.path.join(RACINE, 'sortie', cle, 'video')
+    os.makedirs(dossier, exist_ok=True)
+    fichiers = [I.telecharger(p, os.path.join(RACINE, 'public', 'jour', cle, f'video{k + 1}.jpg')) for k, p in enumerate(photos)]
+    # La voix, phrase par phrase : le minutage exact cale les scènes et les sous titres
+    voix = os.path.join(dossier, 'voix.wav')
+    minutage = synthetiser_phrases([p['dit'] for p in d['phrases']], voix, VOIX, VITESSE)
+    try:
+        titre = morceaux_titre(d.get('titre'), maxi=60)
+    except RuntimeError:
+        titre = [{'t': actu['rubrique']}]
+    plan = {'titre': titre, 'sous_ligne': sans_tirets(d.get('sous_ligne', '')), 'sujet': d['sujet'], 'phrases': []}
+    for p in d['phrases']:
+        k = p.get('photo') if isinstance(p.get('photo'), int) and 0 <= p.get('photo') < len(fichiers) else 0
+        type_ = p.get('scene') if p.get('scene') in ('titre', 'photo', 'chiffre', 'carte', 'flit', 'fin') else 'photo'
+        if type_ == 'chiffre' and not p.get('chiffre'):
+            type_ = 'photo'
+        if type_ == 'carte' and not p.get('carte_texte'):
+            type_ = 'photo'
+        plan['phrases'].append({'type': type_, 'sous_titre': p['sous_titre'], 'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') else None,
+                                'credit': I.credit(photos[k]), 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
+                                'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', '')})
+    page = os.path.join(dossier, 'video.html')
+    duree = V.ecrire(plan, minutage, page, 'file://' + CASTOR)
+    images = os.path.join(dossier, 'images')
+    shutil.rmtree(images, ignore_errors=True)
+    lancer(['node', os.path.join(RACINE, 'gabarits', 'capture_video.mjs'), page, str(duree), images], env={**os.environ, 'FLIT_CHROME': chrome()})
+    mp4 = os.path.join(dossier, f'flit_{cle}.mp4')
+    lancer(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', '30', '-i', os.path.join(images, 'f%05d.jpg'), '-i', voix,
+            '-filter:a', 'highpass=f=70,apad,loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '44100', '-ac', '2', '-shortest',
+            '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-crf', '21', '-maxrate', '4.5M', '-bufsize', '9M',
+            '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-map_metadata', '-1', mp4])
+    shutil.rmtree(images, ignore_errors=True)
+    # Légendes, comptes, publication
+    trouves = C.trouver(actu.get('organisations') or [])
+    ig_p, tk_p = C.mentions(trouves, 'instagram'), C.mentions(trouves, 'tiktok')
+    sources = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in tk_p)) if tk_p else '')
+    sources_ig = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in ig_p)) if ig_p else '')
+    credits = 'Images : ' + ' ; '.join(dict.fromkeys(re.sub(r'^.*? : ', '', I.credit(p)) for p in photos))
+    tags = ' '.join(dict.fromkeys('#' + A.normaliser(h) for h in d.get('hashtags', []) if A.normaliser(h)))
+    tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
+    ig = (f"{sans_tirets(d['legende_instagram'])}\n\nTape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse."
+          f"\n\n{sources_ig}\n{credits}\n\n{tags}")
+    if TIRETS.search(tk) or TIRETS.search(ig):
+        raise RuntimeError('tiret dans une légende')
+    son = sons[d['son']] if isinstance(d.get('son'), int) and 0 <= d['son'] < len(sons) else (sons[0] if sons else None)
+    essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
+    media = mp4 if essai else pfm_envoyer(mp4)
+    conf_tk = {'title': sans_tirets(d['titre_tiktok'])[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True,
+               'disclose_your_brand': True, 'disclose_branded_content': False}
+    if son:
+        conf_tk['music_sound_info'] = {'music_sound_id': son['id'], 'music_sound_volume': 14, 'video_original_sound_volume': 100}
+    id_tk = pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, heure_utc(*HEURE_TIKTOK))
+    media_ig = {'url': media}
+    if ig_p:
+        media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
+    conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
+    id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, heure_utc(*HEURE_INSTAGRAM))
+    e = etat_lire()
+    e['video'] = {'tiktok': id_tk, 'instagram': id_ig, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
+                  'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE)}
+    etat_ecrire(e)
+    log('VIDÉO', json.dumps({k: e['video'][k] for k in ('tiktok', 'instagram', 'actu', 'duree')}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
