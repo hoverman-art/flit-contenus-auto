@@ -19,7 +19,7 @@ _HORS_POLICE = re.compile(r'[\u3000-\uffff\U00010000-\U0010ffff\u2600-\u27bf\u2b
 
 
 def E(t):  # les polices n'ont ni idéogrammes ni émojis (« NEIRO ▯▯ » vu le 04/12) : ces caractères ne s'affichent pas
-    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))).strip())
+    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))))  # jamais strip : la saisie animée passe lettre par lettre, espaces compris
 
 CSS = f"""
 *{{box-sizing:border-box}} body{{margin:0;background:{ENCRE}}}
@@ -86,7 +86,7 @@ def scene(k, s, debut, fin):
     elif t == 'flit':
         lettres = list(s['sujet'])
         pas = min(.11, 1.3 / max(1, len(lettres)))
-        tape = ''.join(f'<span style="{anim("lettre", .01, debut + .55 + i * pas, "step-end")}">{E(c)}</span>' for i, c in enumerate(lettres))
+        tape = ''.join(f'<span style="{anim("lettre", .01, debut + .55 + i * pas, "step-end")}">{E(c) if c != " " else "&nbsp;"}</span>' for i, c in enumerate(lettres))
         morceaux.append(
             f'<div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,#2A3A6E 0%,{ENCRE} 70%)"></div>'
             f'<div style="position:absolute;left:90px;right:90px;top:760px;background:{PAPIER};border-radius:40px;padding:38px 40px 46px;'

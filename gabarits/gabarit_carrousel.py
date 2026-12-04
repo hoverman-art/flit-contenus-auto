@@ -23,7 +23,7 @@ _HORS_POLICE = re.compile(r'[\u3000-\uffff\U00010000-\U0010ffff\u2600-\u27bf\u2b
 
 
 def E(t):  # les polices n'ont ni idéogrammes ni émojis (« NEIRO ▯▯ » vu le 04/12) : ces caractères ne s'affichent pas
-    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))).strip())
+    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))))  # jamais strip : la saisie animée passe lettre par lettre, espaces compris
 
 
 def img(chemin, style):

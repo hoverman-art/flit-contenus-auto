@@ -286,7 +286,8 @@ Réponds en JSON : {{"actus": [{{
   "sources": "Sources : média 1, média 2 (les médias réellement utilisés)",
   "images": ["2 à 3 recherches Wikimedia Commons en anglais ou en français pour une photo LIBRE qui illustre le sujet : un lieu, un objet,
               un monument, un animal, une œuvre, un paysage ; JAMAIS une personne vivante"],
-  "organisations": ["les institutions, musées, agences, clubs ou événements officiels cités (noms exacts), 0 à 3"]
+  "organisations": ["les institutions, musées, agences, clubs, artistes ou événements AU CŒUR de l'actu (noms exacts), 0 à 3 ; jamais un
+sponsor, une marque commerciale, une banque ni un média"]
 }}]}}
 
 {corps}"""

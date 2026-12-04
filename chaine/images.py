@@ -107,6 +107,9 @@ JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "descripti
             if isinstance(k, int) and 0 <= k < len(index) and index[k][0] == i:
                 choisie = dict(listes[i][index[k][1]])
                 choisie['description'] = sans_tirets(im.get('description', '')).rstrip('.')
+                if re.search(r"\b(panneau|plaque|affiche|écriteau|inscription|texte|logo|carte|graphique|schéma|enseigne|couverture)\b", choisie['description'], re.I):
+                    log('photo écartée (un texte ou un schéma domine) :', choisie['titre'][:80])  # un panneau de rue illustrait Alice Guy le 04/12
+                    continue
                 # une personne ne s'affiche que si c'est celle du sujet : un inconnu souriant illustrait Angèle le 04/12
                 if PERSONNE.search(choisie['description']) and not (_noms(choisie['titre'] + ' ' + choisie['description']) & _noms(str(sujets[i]))):
                     log('photo écartée (une personne qui n’est pas le sujet) :', choisie['titre'][:80])

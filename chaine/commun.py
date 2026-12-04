@@ -8,6 +8,7 @@ et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en 
   - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
   - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail).
 """
+import difflib
 import base64, datetime, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -159,6 +160,29 @@ def dico():
     return _DICO
 
 
+def orthographe(texte, references):
+    """Répare un mot écorché par le modèle (« Prénjugés ») : un mot de 5 lettres ou plus, absent du dictionnaire ET des articles, est
+    remplacé par le mot des articles le plus proche s'il l'est vraiment. Sans dictionnaire (Mac), rien ne change."""
+    d = dico()
+    if not d:
+        return texte
+    connus = {}
+    for t in references:
+        for w in re.findall(r"[A-Za-zÀ-ÿ]+", t or ''):
+            connus.setdefault(w.lower(), w)
+    def remplacer(m):
+        w = m.group(0)
+        if len(w) < 5 or w.lower() in d or w.lower() in connus:
+            return w
+        proche = difflib.get_close_matches(w.lower(), list(connus), n=1, cutoff=0.86)
+        if not proche:
+            return w
+        bon = connus[proche[0]]
+        log('orthographe :', w, '→', bon)
+        return bon[:1].upper() + bon[1:] if w[:1].isupper() else bon
+    return re.sub(r"[A-Za-zÀ-ÿ]+", remplacer, texte or '')
+
+
 def accentuer(texte, references):
     """Remet les accents qu'un modèle a oubliés (« PULVERISE », « musee d Orsay ») : un mot écrit sans accent est remplacé par sa forme
     accentuée trouvée dans les articles, SAUF si le mot existe tel quel en français (« donne » n'est jamais changé en « donné »). Sans
@@ -182,7 +206,7 @@ def accentuer(texte, references):
         return f.upper() if w.isupper() and len(w) > 1 else (f[0].upper() + f[1:] if w[0].isupper() else f)
     texte = MOT.sub(remplacer, texte or '')
     texte = re.sub(r"(?<=[a-zà-ÿ,] )a (?=[A-ZÀ-Ü][a-zà-ÿ])", 'à ', texte)  # « record a Pékin » : « a » devant un nom propre est « à »
-    return re.sub(r"\b([dDlLjJnNsScC]|[qQ]u) (?=[AEIOUYHÀÂÉÈÊÎÔŒaeiouyhàâéèêîôœ])", r"\1'", texte)
+    return orthographe(re.sub(r"\b([dDlLjJnNsScC]|[qQ]u) (?=[AEIOUYHÀÂÉÈÊÎÔŒaeiouyhàâéèêîôœ])", r"\1'", texte), references)
 
 
 GENERIQUES = set("""france francais francaise paris monde mondial mondiale europe europeen unesco musee prix grand grande nouveau nouvelle
