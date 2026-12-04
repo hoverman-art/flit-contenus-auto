@@ -103,7 +103,9 @@ def verifier_faits(textes, articles):
     d = gemini(f"""Tu es correcteur et vérificateur de faits. Pour chaque texte ci dessous, compare CHAQUE affirmation aux articles fournis.
 Signale SEULEMENT ce qui est FAUX : un fait absent des articles ou contredit par eux, un fait déformé ou exagéré (sens changé, chiffre,
 date, lieu, nom, « premier » abusif), un jugement de valeur que les articles ne donnent pas. Ne signale JAMAIS une omission (une date sans
-année, un détail en moins), le style, la ponctuation, une question au lecteur ni une simplification fidèle. Dans le doute, ne signale rien.
+année, un détail en moins), le style, la ponctuation, une question au lecteur ni une simplification fidèle. Une formulation équivalente
+ou arrondie (« près de 20 ans » écrit « vingt ans », « 555 jours » écrit « un an et demi »), un accent ou une graphie différente d'un nom
+ne sont PAS des erreurs. Dans le doute, ne signale rien.
 
 Textes : {json.dumps(textes, ensure_ascii=False, indent=1)}
 
@@ -318,14 +320,36 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
         a['articles'] = [{'source': x['source'], 'titre': x['titre'], 'lien': x['lien']} for x in h['articles']]
         a['textes'] = textes
         actus.append(a)
-        if len(actus) == garder + 1:
-            break
-    if actus:  # relecture des faits : une actu qui affirme ou déforme quelque chose sort du carrousel
-        problemes = verifier_faits({str(k): f"{a['phrase']} {a['detail']}" for k, a in enumerate(actus)},
-                                   '\n\n'.join(f'### Articles du texte {k}\n' + '\n'.join(t[:3500] for t in a['textes']) for k, a in enumerate(actus)))
+    if actus:  # relecture des faits : une actu fautive est corrigée une fois, puis sort du carrousel si elle l'est encore
+        def relire(liste):
+            return verifier_faits({str(k): f"{a['phrase']} {a['detail']}" for k, a in enumerate(liste)},
+                                  '\n\n'.join(f'### Articles du texte {k}\n' + '\n'.join(t[:3500] for t in a['textes']) for k, a in enumerate(liste)))
+        problemes = relire(actus)
+        fautives = []
         for k, p in problemes.items():
-            log('actu écartée à la relecture des faits :', actus[int(k)]['sujet'], p)
-        actus = [a for k, a in enumerate(actus) if str(k) not in problemes]
+            a = actus[int(k)]
+            log('actu à corriger après relecture :', a['sujet'], p)
+            refs = a['textes'] + [x['titre'] for x in a['articles']]
+            try:
+                c = gemini(f"""Corrige cette slide : retire ou rectifie les passages signalés pour qu'elle ne dise QUE ce que disent les articles.
+Mêmes règles : aucun tiret, accents, phrase de 40 à 110 caractères, détail de 150 à 380 caractères.
+Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}
+Passages signalés : {json.dumps(p, ensure_ascii=False)}
+Articles :
+{chr(10).join(t[:3500] for t in a['textes'])}
+JSON : {{"phrase": "...", "detail": "..."}}""", temperature=0.2)
+                a['phrase'], a['detail'] = accentuer(sans_tirets(c.get('phrase', '')), refs), accentuer(sans_tirets(c.get('detail', '')), refs)
+            except Exception as e:
+                log('correction impossible :', type(e).__name__)
+            ok = (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380 and not verifier_chiffres(a['phrase'] + ' ' + a['detail'], a['textes']))
+            fautives.append((int(k), ok))
+        if fautives:
+            a_relire = [actus[k] for k, ok in fautives if ok]
+            encore = relire(a_relire) if a_relire else {}
+            sortent = {k for k, ok in fautives if not ok} | {[k for k, ok in fautives if ok][int(j)] for j in encore}
+            for k in sorted(sortent):
+                log('actu écartée à la relecture des faits :', actus[k]['sujet'])
+            actus = [a for k, a in enumerate(actus) if k not in sortent]
     actus = actus[:garder]
     log('actus rédigées, recoupées et relues :', len(actus))
     return actus

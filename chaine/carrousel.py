@@ -5,7 +5,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I
-from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer,
+from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
                     log, chrome, pfm_envoyer, pfm_publier)
 import gabarit_carrousel as G
 
@@ -16,10 +16,15 @@ TIKTOK_SOIR = [(20, 49), (21, 15)]  # journal du 04/12, 14 h 10 : sur TikTok, le
 def preparer():
     cle = cle_jour()
     os.makedirs(os.path.join(RACINE, 'sortie', cle), exist_ok=True)
-    histoires = etape('histoires', lambda: A.enrichir(A.choisir(A.collecter())))
-    actus = etape('actus', lambda: A.rediger(histoires))
-    if len(actus) < 3:
-        raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel aujourd’hui')
+    histoires = etape('histoires', lambda: A.enrichir(A.choisir(A.collecter(), n=10)))
+
+    def trois_actus():  # moins de trois : rien n'est gardé, et la relance choisit d'autres histoires
+        actus = A.rediger(histoires)
+        if len(actus) < 3:
+            oublier('histoires')
+            raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel aujourd’hui')
+        return actus
+    actus = etape('actus', trois_actus)
     # Photos : une par actu, deux pour la première (la couverture en prend une autre)
     choix = etape('photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']]) for a in actus], combien=2))
     gardees = [(a, c) for a, c in zip(actus, choix) if c]

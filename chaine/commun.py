@@ -89,6 +89,15 @@ def etape(nom, faire):
     return json.loads(texte)
 
 
+def oublier(*noms):
+    """Retire des étapes gardées : la relance suivante les refait (un choix d'histoires qui ne donne pas trois actus se refait)."""
+    for nom in noms:
+        p = os.path.join(RACINE, 'sortie', cle_jour(), 'etapes', f'{nom}.json')
+        if os.path.exists(p):
+            os.remove(p)
+            log(f'étape « {nom} » oubliée : elle sera refaite')
+
+
 def historique():
     p = os.path.join(ETAT, 'historique.json')
     return json.load(open(p)) if os.path.exists(p) else []
