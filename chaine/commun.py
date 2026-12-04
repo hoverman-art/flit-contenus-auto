@@ -12,6 +12,7 @@ import base64, datetime, json, os, re, subprocess, sys, time, unicodedata, urlli
 from zoneinfo import ZoneInfo
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ETAT = os.path.join(RACINE, os.environ.get('FLIT_ETAT', 'etat'))  # essai_local.sh : etat_local, jamais versionné
 PARIS = ZoneInfo('Europe/Paris')
 DEBUT = datetime.date(2026, 12, 5)
 FIN = datetime.date(2026, 12, 11)
@@ -60,7 +61,7 @@ def log(*a):
 # ---------- état du jour (versionné dans le dépôt) ----------
 
 def etat_chemin(cle=None):
-    return os.path.join(RACINE, 'etat', f'{cle or cle_jour()}.json')
+    return os.path.join(ETAT, f'{cle or cle_jour()}.json')
 
 
 def etat_lire(cle=None):
@@ -69,7 +70,7 @@ def etat_lire(cle=None):
 
 
 def etat_ecrire(e, cle=None):
-    os.makedirs(os.path.join(RACINE, 'etat'), exist_ok=True)
+    os.makedirs(ETAT, exist_ok=True)
     json.dump(e, open(etat_chemin(cle), 'w'), ensure_ascii=False, indent=1)
 
 
@@ -89,13 +90,13 @@ def etape(nom, faire):
 
 
 def historique():
-    p = os.path.join(RACINE, 'etat', 'historique.json')
+    p = os.path.join(ETAT, 'historique.json')
     return json.load(open(p)) if os.path.exists(p) else []
 
 
 def historique_ajouter(sujets):
     h = historique() + [{'jour': aujourdhui().isoformat(), 'sujet': s} for s in sujets]
-    json.dump(h[-200:], open(os.path.join(RACINE, 'etat', 'historique.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(h[-200:], open(os.path.join(ETAT, 'historique.json'), 'w'), ensure_ascii=False, indent=1)
 
 
 # ---------- textes ----------

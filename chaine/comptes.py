@@ -3,9 +3,9 @@ invité en collaborateur et identifié sur l'image (Instagram) ; mentionné seul
 Garde fou : un compte n'est retenu que s'il est CERTIFIÉ et que son nom correspond à l'organisation. Sinon personne n'est identifié :
 une identification manquée ne coûte rien, une mauvaise identification se voit. Les comptes trouvés sont gardés dans etat/comptes.json."""
 import json, os
-from commun import RACINE, apify, log, normaliser
+from commun import ETAT, RACINE, apify, log, normaliser
 
-CACHE = os.path.join(RACINE, 'etat', 'comptes.json')
+CACHE = os.path.join(ETAT, 'comptes.json')
 CONNUS = {  # vérifiés à la main le 04/12/2026 (certifiés, bon nom)
     'afmtelethon': {'instagram': 'telethon_france', 'tiktok': 'telethon_france'},
     'telethon': {'instagram': 'telethon_france', 'tiktok': 'telethon_france'},

@@ -3,3 +3,4 @@ public/jour/
 __pycache__/
 *.pyc
 .DS_Store
+etat_local/
