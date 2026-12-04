@@ -2,7 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
-from commun import accentuer, gemini, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import accentuer, gemini, noms_propres, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -116,18 +116,22 @@ JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage faut
     return sortie
 
 
-def choisir(items, n=6):
+def choisir(items, n=8):
     deja = [h['sujet'] for h in historique()[-60:]]
     try:
         publies = sujets_publies()
     except Exception as e:  # Post for Me injoignable : l'historique de la chaîne reste, et le carrousel ne part pas sans Post for Me
         log('derniers posts illisibles :', e)
         publies = []
+    interdits = set().union(*[noms_propres(t) for t in publies + deja]) if publies or deja else set()
+    avant = len(items)
+    items = [x for x in items if not (noms_propres(x['titre']) & interdits)]
+    log(f'{avant - len(items)} articles écartés car leur sujet est déjà publié ; noms suivis : {len(interdits)}')
     lignes = '\n'.join(f'{x["id"]} | {x["source"]} | {x["titre"]} | {x["resume"][:140]}' for x in items)
     d = gemini(f"""{CONSIGNES}
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
-Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps(publies, ensure_ascii=False)}
+Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
 Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.
 
 Voici les articles parus depuis hier (id | source | titre | résumé) :
@@ -145,6 +149,10 @@ au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperatu
         arts = [par_id[i] for i in h.get('ids', []) if isinstance(i, int) and i in par_id]
         if len({a['source'] for a in arts}) < 2:
             log('écartée (une seule source) :', h.get('sujet'))
+            continue
+        deja_vu = noms_propres(str(h.get('sujet', '')) + ', ' + ', '.join(a['titre'] for a in arts)) & interdits
+        if deja_vu:
+            log('écartée (déjà publiée) :', h.get('sujet'), sorted(deja_vu))
             continue
         h['articles'] = arts[:4]
         retenues.append(h)

@@ -164,6 +164,29 @@ def accentuer(texte, references):
     return re.sub(r"\b([dDlLjJnNsScC]|[qQ]u) (?=[AEIOUYHÀÂÉÈÊÎÔŒaeiouyhàâéèêîôœ])", r"\1'", texte)
 
 
+GENERIQUES = set("""france francais francaise paris monde mondial mondiale europe europeen unesco musee prix grand grande nouveau nouvelle
+premier premiere info jour culture bonnes nouvelles sport histoire science sciences espace cinema musique record records decouverte
+patrimoine exposition festival serie film livre saison coupe championnats championnat ville region nord ouest flit quiz tape envoie
+gouvernement ministere etat national nationale international internationale association federation agence centre institut
+universite ecole fondation societe groupe president maire annonce sortie ceremonie antenne mondiaux voiture video prime store
+phone game games plan simple pass pexels unis etats royaume londres pekin rome berlin madrid tokyo york lyon marseille lune soleil terre
+mars voie lactee nasa cnes thomas john patrick victor alfred jerry madame monsieur saint sainte""".split())
+
+
+def noms_propres(texte):
+    """Les noms propres DISTINCTIFS d'un texte (« Orsay », « Marchand », « Calais ») : un mot à majuscule de 4 lettres au moins qui n'ouvre
+    pas une phrase, hors mots génériques. Sert à refuser en code un sujet déjà publié (les modèles gratuits ignorent la consigne)."""
+    noms = set()
+    for m in re.finditer(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{3,}", texte or ''):
+        avant = (texte[:m.start()].rstrip() or '.')[-1]
+        if avant in '.!?:;«»"\n☀️🎉👇' or not (avant.isalnum() or avant in ",'’()-"):
+            continue
+        n = normaliser(m.group(0))
+        if len(n) >= 4 and n not in GENERIQUES:
+            noms.add(n)
+    return noms
+
+
 def normaliser(t):
     t = unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]', '', t)
@@ -239,6 +262,10 @@ def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12):
             d = json.loads(urllib.request.urlopen(r, timeout=240).read())
             texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'] if not p.get('thought'))
             v = lire_json(texte)
+            if isinstance(v, list) and len(v) == 1 and isinstance(v[0], dict):
+                v = v[0]
+            if not isinstance(v, dict):  # toutes les demandes attendent un objet : une liste nue part sur un autre modèle
+                raise ValueError(f'réponse de forme inattendue ({type(v).__name__})')
             e = etat_lire(); e['appels_gemini'] = e.get('appels_gemini', 0) + 1; e.setdefault('modeles', {})
             e['modeles'][m] = e['modeles'].get(m, 0) + 1; etat_ecrire(e)
             return v
@@ -249,7 +276,7 @@ def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12):
                 log(f'Gemini {m} écarté pour aujourd’hui ({ex.code})')
                 _ecartes.add(m)
                 continue
-        except (KeyError, IndexError, json.JSONDecodeError, urllib.error.URLError, TimeoutError, OSError) as ex:
+        except (KeyError, IndexError, ValueError, urllib.error.URLError, TimeoutError, OSError) as ex:
             derniere = f'{m} {ex!r}'[:200]
         if k < essais - 1:
             log(f'Gemini : {derniere[:70]}, nouvel essai')
@@ -300,7 +327,7 @@ def sujets_publies(n=40):
     """Règle du fondateur (journal du 03/12) : « vérifier les 40 derniers posts avant de retenir un sujet ». Le début de leur légende."""
     vus = []
     for p in pfm('GET', f'/v1/social-posts?limit={n}').get('data', []):
-        debut = re.sub(r'\s+', ' ', (p.get('caption') or '').split('Sources')[0]).strip()[:220]
+        debut = re.sub(r'\s+', ' ', (p.get('caption') or '').split('Sources')[0]).strip()[:700]
         if debut and debut not in vus and p.get('status') != 'deleted':
             vus.append(debut)
     return vus
