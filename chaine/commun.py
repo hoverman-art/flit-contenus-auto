@@ -162,33 +162,66 @@ def verifier_chiffres(texte, sources):
 
 # ---------- Gemini (clé gratuite) ----------
 
-def gemini(prompt, images=None, modele=None, temperature=0.5, essais=8):
-    compteur = etat_lire()
-    n = compteur.get('appels_gemini', 0)
+# gemini-3.5-flash est EXCLU : 20 appels gratuits par jour, et c'est le « critique » des questions du serveur (flit-api, config/flit.php,
+# free_tier_critic_model). Le 04/12/2026, nos essais et le serveur l'avaient épuisé avant 18 h. Les modèles « lite » et Gemma ont des quotas
+# bien plus larges ; une surcharge (503) touche un modèle à la fois, d'où la rotation.
+MODELES = ['gemini-3.5-flash-lite', 'gemma-4-31b-it', 'gemini-flash-lite-latest', 'gemma-4-26b-a4b-it']
+_ecartes = set()  # modèles au quota du jour épuisé, ou qui refusent la demande : écartés jusqu'à la fin du processus
+
+
+def lire_json(texte):
+    """Gemma ne sait pas forcer le JSON : il l'entoure parfois de texte ou de balises ```json."""
+    t = texte.strip()
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        pass
+    m = re.search(r'```(?:json)?\s*(\{.*\}|\[.*\])\s*```', t, re.S)
+    if m:
+        return json.loads(m.group(1))
+    a, b = t.find('{'), t.rfind('}')
+    if a >= 0 and b > a:
+        return json.loads(t[a:b + 1])
+    raise json.JSONDecodeError('aucun JSON', t, 0)
+
+
+def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12):
+    n = etat_lire().get('appels_gemini', 0)
     if n >= PLAFOND_GEMINI:
         raise RuntimeError(f'plafond de {PLAFOND_GEMINI} appels Gemini atteint aujourd’hui')
-    modeles = [modele or 'gemini-3.5-flash', 'gemini-3.5-flash-lite']
+    ordre = ([modele] if modele and modele in MODELES else []) + [m for m in MODELES if m != modele]
     parts = [{'text': prompt}] + [{'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(i).decode()}} for i in images or []]
-    corps = {'contents': [{'parts': parts}], 'generationConfig': {'responseMimeType': 'application/json', 'temperature': temperature}}
     derniere = None
     for k in range(essais):
-        m = modeles[k % 2]  # 503 « high demand » vise un modèle : on alterne, et on attend de plus en plus (9 min au total)
+        dispo = [m for m in ordre if m not in _ecartes]
+        if not dispo:
+            break
+        m = dispo[k % len(dispo)]
+        config = {'temperature': temperature}
+        if not m.startswith('gemma'):
+            config['responseMimeType'] = 'application/json'
+        corps = {'contents': [{'parts': parts}], 'generationConfig': config}
         try:
             r = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=json.dumps(corps).encode(),
                                        headers={'Content-Type': 'application/json', 'x-goog-api-key': secret('FLIT_GEMINI_FREE_TIER')})
-            d = json.loads(urllib.request.urlopen(r, timeout=180).read())
-            texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
-            e = etat_lire(); e['appels_gemini'] = e.get('appels_gemini', 0) + 1; etat_ecrire(e)
-            return json.loads(texte)
+            d = json.loads(urllib.request.urlopen(r, timeout=240).read())
+            texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'] if not p.get('thought'))
+            v = lire_json(texte)
+            e = etat_lire(); e['appels_gemini'] = e.get('appels_gemini', 0) + 1; e.setdefault('modeles', {})
+            e['modeles'][m] = e['modeles'].get(m, 0) + 1; etat_ecrire(e)
+            return v
         except urllib.error.HTTPError as ex:
-            derniere = f'{ex.code} {ex.read()[:200]!r}'
-            if ex.code not in (429, 500, 502, 503, 504):
-                break
-        except (KeyError, json.JSONDecodeError, urllib.error.URLError, TimeoutError) as ex:
-            derniere = repr(ex)[:200]
+            corps_err = ex.read()[:600]
+            derniere = f'{m} {ex.code} {corps_err[:160]!r}'
+            if (ex.code == 429 and b'PerDay' in corps_err) or ex.code in (400, 403, 404):
+                log(f'Gemini {m} écarté pour aujourd’hui ({ex.code})')
+                _ecartes.add(m)
+                continue
+        except (KeyError, IndexError, json.JSONDecodeError, urllib.error.URLError, TimeoutError, OSError) as ex:
+            derniere = f'{m} {ex!r}'[:200]
         if k < essais - 1:
-            log(f'Gemini {m} : {derniere[:60]}, nouvel essai')
-            time.sleep(min(120, 20 * (k + 1)))
+            log(f'Gemini : {derniere[:70]}, nouvel essai')
+            time.sleep(min(90, 15 * (k + 1)))
     raise RuntimeError(f'Gemini n’a pas répondu : {derniere}')
 
 

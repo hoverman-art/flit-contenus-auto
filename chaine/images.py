@@ -80,7 +80,7 @@ Pour chaque sujet, garde jusqu'à {combien} images, de la meilleure à la moins 
 l'œuvre, l'animal, le phénomène), belles en plein écran. Écarte toute image avec une personne reconnaissable au premier plan, un logo ou
 un texte dominant, une carte, un schéma, une image floue ou hors sujet, une scène triste ou violente.
 JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "description": "ce que montre la photo, 3 à 8 mots, en français"}}]}}]}}""",
-               images=images, modele='gemini-3.5-flash', temperature=0.2)
+               images=images, temperature=0.2)
     sortie = [[] for _ in sujets]
     for c in d.get('choix', []):
         i = c.get('sujet')

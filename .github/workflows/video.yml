@@ -9,7 +9,7 @@ permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
   video:
-    timeout-minutes: 90
+    timeout-minutes: 120
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

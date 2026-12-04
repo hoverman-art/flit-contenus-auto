@@ -9,7 +9,7 @@ permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
   carrousel:
-    timeout-minutes: 60
+    timeout-minutes: 110
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
