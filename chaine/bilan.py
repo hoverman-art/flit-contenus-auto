@@ -1,10 +1,13 @@
-"""Après chaque publication : lit le VRAI résultat (« processed » ne prouve rien, jeton Instagram expiré compris), répare un réel ou un
-carrousel Instagram refusé à cause de l'invitation en collaborateur (republié tel quel, sans elle), et écrit le rapport du jour
-(rapports/JJMM.md) que le fondateur valide après publication. Un échec qui reste fait échouer le job : GitHub prévient par e-mail.
-Usage : python3 chaine/bilan.py carrousel|video"""
-import json, os, sys, time
+"""Après chaque publication : lit le VRAI résultat (« processed » ne prouve rien, jeton Instagram expiré compris), republie tel quel, sans
+collaborateur ni identification, un post Instagram refusé, et écrit le rapport du jour (rapports/JJMM.md) que le fondateur valide après
+publication. Chaque publication n'est vérifiée qu'une fois son heure passée, et une seule fois. Lancé à 8 h 45, 19 h 35 et 21 h 20.
+Un échec qui reste fait échouer le job : GitHub prévient par e-mail.
+Usage : python3 chaine/bilan.py"""
+import datetime, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from commun import DEBUT, RACINE, aujourdhui, cle_jour, en_service, etat_ecrire, etat_lire, log, pfm
+from commun import DEBUT, PARIS, RACINE, aujourdhui, cle_jour, en_service, etat_ecrire, etat_lire, log, pfm
+
+ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok')]
 
 
 def resultat(pid, essais=20):
@@ -28,54 +31,71 @@ def reparer_instagram(pid):
     return neuf.get('id')
 
 
-def main(quoi):
+def heure_passee(iso, maintenant):
+    return not iso or datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')) <= maintenant + datetime.timedelta(minutes=5)
+
+
+def main():
     if not en_service():
         return
-    e = etat_lire()
-    pub = e.get(quoi)
-    if not pub and aujourdhui() < DEBUT:
+    if aujourdhui() < DEBUT:
         log(f'la chaîne publie à partir du {DEBUT:%d/%m} : rien à vérifier'); return
-    if not pub:
-        raise RuntimeError(f'aucun {quoi} publié aujourd’hui (voir le journal du job du matin ou du soir)')
+    e = etat_lire()
+    maintenant = datetime.datetime.now(datetime.timezone.utc)
+    rapport = os.path.join(RACINE, 'rapports', f'{cle_jour()}.md')
+    os.makedirs(os.path.dirname(rapport), exist_ok=True)
+    if not os.path.exists(rapport):
+        open(rapport, 'w').write(f'# Contenu automatique du {cle_jour()[:2]}/{cle_jour()[2:]}\n\nÀ valider par le fondateur après publication.\n')
     lignes, echecs = [], 0
-    for reseau in ('tiktok', 'instagram'):
+    for quoi in ('carrousel', 'video'):
+        pub = e.get(quoi)
+        if not pub:
+            attendu = quoi == 'carrousel' or maintenant.astimezone(PARIS).hour >= 19
+            if attendu and not e.get(f'{quoi}_absence_signalee'):
+                lignes.append(f'- {quoi} : AUCUNE publication aujourd’hui (voir le job du {"matin" if quoi == "carrousel" else "soir"} sur GitHub)')
+                echecs += 1
+                e[f'{quoi}_absence_signalee'] = True
+            continue
+        if not pub.get('rapporte'):
+            with open(rapport, 'a') as f:
+                f.write(f'\n## {"Carrousel" if quoi == "carrousel" else "Vidéo"}\n\n')
+                if quoi == 'carrousel':
+                    f.write('Actus : ' + ' | '.join(a['phrase'] for a in e.get('jour', {}).get('actus', [])) + '\n')
+                else:
+                    f.write(f'Actu : {pub.get("actu")}, {pub.get("duree")} s, son : {(pub.get("son") or {}).get("titre", "aucun")}\n\nTexte lu : '
+                            + ' '.join(pub.get('texte', [])) + '\n')
+                f.write(f'\nTikTok : {pub.get("tiktok_raison", "")}\n\nComptes identifiés : {json.dumps(pub.get("comptes", {}), ensure_ascii=False)}\n')
+                f.write('\nLégende TikTok :\n\n```\n' + pub.get('legende_tiktok', '') + '\n```\n\nLégende Instagram :\n\n```\n' + pub.get('legende_instagram', '') + '\n```\n')
+            pub['rapporte'] = True
+    for quoi, reseau in ATTENDUS:
+        pub = e.get(quoi) or {}
         pid = pub.get(reseau)
-        if not pid or pid == 'essai':
+        if not pid or pid == 'essai' or f'{reseau}_ok' in pub or not heure_passee((pub.get('heures') or {}).get(reseau), maintenant):
             continue
         r = resultat(pid)
         ok = bool(r and r.get('success'))
-        if not ok and reseau == 'instagram' and 'collaborators' in json.dumps(pfm('GET', f'/v1/social-posts/{pid}').get('platform_configurations') or {}):
-            log('Instagram refusé avec un collaborateur : republication sans lui')
+        if not ok and reseau == 'instagram' and not pub.get('instagram_reparation'):
+            log('Instagram refusé : republication sans collaborateur ni identification')
             nid = reparer_instagram(pid)
             pub['instagram_reparation'] = nid
             r = resultat(nid)
             ok = bool(r and r.get('success'))
         url = ((r or {}).get('platform_data') or {}).get('url') or ''
-        pub[f'{reseau}_url'] = url
-        pub[f'{reseau}_ok'] = ok
+        pub[f'{reseau}_url'], pub[f'{reseau}_ok'] = url, ok
         echecs += not ok
-        lignes.append(f'- {quoi} {reseau} : {"publié" if ok else "ÉCHEC"} {url} {"" if ok else str((r or {}).get("error") or "sans résultat")[:300]}')
-    e[quoi] = pub
+        repare = ' (republié sans collaborateur)' if ok and pub.get('instagram_reparation') and reseau == 'instagram' else ''
+        lignes.append(f'- {quoi} {reseau} : {"publié" + repare if ok else "ÉCHEC"} {url} {"" if ok else str((r or {}).get("error") or "sans résultat")[:300]}')
+        e[quoi] = pub
     etat_ecrire(e)
-    rapport = os.path.join(RACINE, 'rapports', f'{cle_jour()}.md')
-    os.makedirs(os.path.dirname(rapport), exist_ok=True)
-    if not os.path.exists(rapport):
-        open(rapport, 'w').write(f'# Contenu automatique du {cle_jour()[:2]}/{cle_jour()[2:]}\n\nÀ valider par le fondateur après publication.\n')
-    with open(rapport, 'a') as f:
-        f.write(f'\n## {quoi.capitalize()}\n\n' + '\n'.join(lignes) + '\n')
-        if quoi == 'carrousel':
-            j = e.get('jour', {})
-            f.write('\nActus : ' + ' | '.join(a['phrase'] for a in j.get('actus', [])) + '\n')
-        else:
-            f.write('\nTexte lu : ' + ' '.join(pub.get('texte', [])) + '\n')
-        f.write('\nComptes identifiés : ' + json.dumps(pub.get('comptes', {}), ensure_ascii=False) + '\n')
-        f.write('\nLégende TikTok :\n\n```\n' + pub.get('legende_tiktok', '') + '\n```\n')
+    if lignes:
+        with open(rapport, 'a') as f:
+            f.write(f'\n### Vérification de {maintenant.astimezone(PARIS):%H h %M}\n\n' + '\n'.join(lignes) + '\n')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(open(rapport).read())
-    log('\n'.join(lignes))
+    log('\n'.join(lignes) or 'rien à vérifier pour l’instant')
     if echecs:
         sys.exit(f'{echecs} publication(s) en échec')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'carrousel')
+    main()

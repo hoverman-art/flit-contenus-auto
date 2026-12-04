@@ -1,11 +1,10 @@
 name: Bilan des publications
 on:
   schedule:
-    - cron: '45 7 * * *'   # 8 h 45 à Paris : le carrousel
-    - cron: '35 18 * * *'  # 19 h 35 à Paris : la vidéo
+    - cron: '45 7 * * *'   # 8 h 45 à Paris : le carrousel Instagram
+    - cron: '35 18 * * *'  # 19 h 35 à Paris : la vidéo TikTok et le réel
+    - cron: '20 20 * * *'  # 21 h 20 à Paris : le carrousel TikTok
   workflow_dispatch:
-    inputs:
-      quoi: {description: 'carrousel ou video', default: 'carrousel'}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
@@ -17,10 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Bilan
-        run: |
-          QUOI="${{ inputs.quoi }}"
-          if [ -z "$QUOI" ]; then [ "$(date -u +%H)" -lt 12 ] && QUOI=carrousel || QUOI=video; fi
-          python3 chaine/bilan.py "$QUOI"
+        run: python3 chaine/bilan.py
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
       - name: Garder l'état du jour (sujets déjà traités, publications, rapport)

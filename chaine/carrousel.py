@@ -5,11 +5,12 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I
-from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer,
+from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer,
                     log, chrome, pfm_envoyer, pfm_publier)
 import gabarit_carrousel as G
 
-HEURE = (8, 30)
+HEURE_INSTAGRAM = (8, 30)        # comme Le Média Positif
+TIKTOK_SOIR = [(20, 49), (21, 15)]  # journal du 04/12, 14 h 10 : sur TikTok, le soir seulement (10 à 75 vues le matin et le midi, 445 à 767 le soir)
 
 
 def preparer():
@@ -84,24 +85,28 @@ def publier(jour, actus, habit, jpgs):
     orgs = sorted({o for a in actus[:3] for o in (a.get('organisations') or [])})
     trouves = C.trouver(orgs)
     tk, ig, orgs_ig = legendes(jour, actus, habit, trouves)
-    quand = heure_utc(*HEURE)
+    quand = heure_utc(*HEURE_INSTAGRAM)
+    quand_tk, raison_tk = creneau_tiktok(TIKTOK_SOIR, reserve=1)
+    log('TikTok :', raison_tk)
     essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
     medias = [{'url': f if essai else pfm_envoyer(f)} for f in jpgs]
-    id_tk = pfm_publier(TIKTOK, medias, tk, {'tiktok_business': {'title': habit['titre_tiktok'][:90], 'privacy_status': 'public', 'allow_comment': True,
-                        'allow_duet': True, 'allow_stitch': True, 'disclose_your_brand': True, 'disclose_branded_content': False, 'auto_add_music': True}}, quand)
+    id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, medias, tk, {'tiktok_business': {'title': habit['titre_tiktok'][:90], 'privacy_status': 'public',
+                        'allow_comment': True, 'allow_duet': True, 'allow_stitch': True, 'disclose_your_brand': True, 'disclose_branded_content': False,
+                        'auto_add_music': True}}, quand_tk)
     medias_ig = [dict(m) for m in medias]
     if orgs_ig:
         medias_ig[0]['tags'] = [{'id': p, 'type': 'user', 'platform': 'instagram', 'x': 0.5, 'y': 0.5} for p in orgs_ig]
     conf_ig = {'instagram': {'placement': 'timeline', **({'collaborators': orgs_ig} if orgs_ig else {})}}
     id_ig = pfm_publier(INSTAGRAM, medias_ig, ig, conf_ig, quand)
-    return {'tiktok': id_tk, 'instagram': id_ig, 'heure': quand or 'tout de suite', 'comptes': trouves, 'legende_tiktok': tk, 'legende_instagram': ig}
+    return {'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand},
+            'tiktok_raison': raison_tk, 'comptes': trouves, 'legende_tiktok': tk, 'legende_instagram': ig}
 
 
 def main():
     if not en_service():
         return
     e = etat_lire()
-    if e.get('carrousel', {}).get('tiktok') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if e.get('carrousel', {}).get('instagram') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('carrousel déjà publié aujourd’hui :', e['carrousel']); return
     jour, actus, habit, jpgs = preparer()
     pub = publier(jour, actus, habit, jpgs)
@@ -112,9 +117,9 @@ def main():
     e['habit'] = habit
     e['carrousel'] = pub
     etat_ecrire(e)
-    if pub['tiktok'] != 'essai':
+    if pub['instagram'] != 'essai':
         historique_ajouter([a['sujet'] for a in actus])
-    log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'heure', 'comptes')}, ensure_ascii=False))
+    log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'heures', 'tiktok_raison', 'comptes')}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

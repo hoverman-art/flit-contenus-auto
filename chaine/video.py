@@ -6,13 +6,13 @@ import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I
-from commun import (RACINE, accentuer, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
+from commun import (RACINE, accentuer, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
 
 VOIX, VITESSE = 'Fenrir', 1.05   # validées par le fondateur le 04/12/2026 (Aoede, la voix de la soirée quiz, est l'autre voix permise)
-HEURE_TIKTOK, HEURE_INSTAGRAM = (18, 49), (19, 15)
+TIKTOK_SOIR, HEURE_INSTAGRAM = [(18, 49), (19, 15), (20, 49), (21, 15)], (19, 15)
 CASTOR = os.path.join(RACINE, 'public', 'FlitMiniCheer.png')
 
 
@@ -97,7 +97,7 @@ def main():
         return
     cle = cle_jour()
     e = etat_lire()
-    if e.get('video', {}).get('tiktok') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if e.get('video', {}).get('instagram') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('vidéo déjà publiée aujourd’hui :', e['video']); return
     actus = e.get('actus')
     if actus:
@@ -177,14 +177,18 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
                'disclose_your_brand': True, 'disclose_branded_content': False}
     if son:
         conf_tk['music_sound_info'] = {'music_sound_id': son['id'], 'music_sound_volume': 14, 'video_original_sound_volume': 100}
-    id_tk = pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, heure_utc(*HEURE_TIKTOK))
+    quand_tk, raison_tk = creneau_tiktok(TIKTOK_SOIR)
+    log('TikTok :', raison_tk)
+    id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk)
     media_ig = {'url': media}
     if ig_p:
         media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
     conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
-    id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, heure_utc(*HEURE_INSTAGRAM))
+    quand_ig = heure_utc(*HEURE_INSTAGRAM)
+    id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
     e = etat_lire()
-    e['video'] = {'tiktok': id_tk, 'instagram': id_ig, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
+    e['video'] = {'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig},
+                  'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
                   'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE)}
     etat_ecrire(e)
     log('VIDÉO', json.dumps({k: e['video'][k] for k in ('tiktok', 'instagram', 'actu', 'duree')}, ensure_ascii=False))

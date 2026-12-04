@@ -166,15 +166,17 @@ Réponds en JSON : {{"actus": [{{
             continue
         h = histoires[i]
         textes = [x['texte'] for x in h['articles']]
+        refs = textes + [x['titre'] for x in h['articles']]
         for c in ('rubrique', 'phrase', 'detail', 'sources'):
-            a[c] = sans_tirets(a.get(c, ''))
+            a[c] = accentuer(sans_tirets(a.get(c, '')), refs)
+        a['organisations'] = [accentuer(o, refs) for o in a.get('organisations') or [] if isinstance(o, str)]
         manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
         if manque:
             log('chiffres non recoupés dans', h['sujet'], ':', manque, ': réécriture')
             r = gemini(f"""Réécris cette slide SANS les nombres {manque}, qui ne sont pas confirmés par deux sources. Garde le reste, mêmes règles
 (aucun tiret, faits des articles seulement). JSON : {{"phrase": "...", "detail": "..."}}
 Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}""", temperature=0.2)
-            a['phrase'], a['detail'] = sans_tirets(r.get('phrase', '')), sans_tirets(r.get('detail', ''))
+            a['phrase'], a['detail'] = accentuer(sans_tirets(r.get('phrase', '')), refs), accentuer(sans_tirets(r.get('detail', '')), refs)
             manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
             if manque:
                 log('actu écartée, chiffres toujours non recoupés :', h['sujet'], manque)

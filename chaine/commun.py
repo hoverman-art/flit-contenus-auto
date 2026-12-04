@@ -142,20 +142,22 @@ MOT = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿŒœ]+")
 
 def accentuer(texte, references):
     """Remet les accents qu'un modèle a oubliés (« PULVERISE », « musee d Orsay ») : un mot écrit sans accent est remplacé par sa forme
-    accentuée SEULEMENT si les articles l'écrivent toujours accentué (« a » et « à » existent tous deux : jamais touchés)."""
+    accentuée si les articles l'écrivent au moins trois fois plus souvent accentué (une coquille ou une adresse web sans accent ne bloque
+    rien) ; les mots de deux lettres (a/à, ou/où, la/là) ne sont jamais devinés."""
     formes = {}
     for ref in references:
         for w in MOT.findall(ref or ''):
-            formes.setdefault(_sans_accents(w).lower(), set()).add(w.lower())
+            f = formes.setdefault(_sans_accents(w).lower(), {})
+            f[w.lower()] = f.get(w.lower(), 0) + 1
     def remplacer(m):
         w = m.group(0)
         if _sans_accents(w) != w or len(w) <= 2:  # a/à, ou/où, la/là : jamais devinés
             return w
-        vues = formes.get(w.lower(), set())
-        accentuees = {f for f in vues if f != w.lower()}
-        if w.lower() in vues or len(accentuees) != 1:
+        vues = formes.get(w.lower(), {})
+        accentuees = sorted(((n, f) for f, n in vues.items() if f != w.lower()), reverse=True)
+        if not accentuees or accentuees[0][0] < 3 * vues.get(w.lower(), 0):
             return w
-        f = accentuees.pop()
+        f = accentuees[0][1]
         return f.upper() if w.isupper() and len(w) > 1 else (f[0].upper() + f[1:] if w[0].isupper() else f)
     texte = MOT.sub(remplacer, texte or '')
     texte = re.sub(r"(?<=[a-zà-ÿ,] )a (?=[A-ZÀ-Ü][a-zà-ÿ])", 'à ', texte)  # « record a Pékin » : « a » devant un nom propre est « à »
@@ -292,6 +294,37 @@ def heure_utc(heure, minute):
     if quand <= datetime.datetime.now(PARIS) + datetime.timedelta(minutes=3):
         return None
     return quand.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def posts_tiktok_du_jour():
+    """Les posts TikTok du jour (heure de Paris) déjà programmés ou publiés, par la chaîne ou à la main : [(heure, id)]."""
+    d = aujourdhui()
+    sortie = []
+    for p in pfm('GET', '/v1/social-posts?limit=100').get('data', []):
+        comptes = [s['id'] if isinstance(s, dict) else s for s in p.get('social_accounts') or []]
+        if TIKTOK not in comptes or not p.get('scheduled_at') or p.get('status') not in ('scheduled', 'processing', 'processed'):
+            continue
+        t = datetime.datetime.fromisoformat(p['scheduled_at'].replace('Z', '+00:00')).astimezone(PARIS)
+        if t.date() == d:
+            sortie.append((t, p['id']))
+    return sortie
+
+
+def creneau_tiktok(preferes, ecart_heures=2, reserve=0):
+    """Règle du 04/12 (journal, 14 h 10) : deux posts TikTok par jour au plus, le soir, écartés de deux heures au moins.
+    `reserve` : places gardées pour un post à venir (le carrousel du matin en garde une pour la vidéo, plus forte sur TikTok).
+    Rend (heure UTC ISO, ou None pour tout de suite ; ou 'saute' pour ne pas publier sur TikTok) et la raison."""
+    deja = posts_tiktok_du_jour()
+    if len(deja) + reserve >= 2:
+        ids = ', '.join(f'{i} à {t:%H h %M}' for t, i in deja)
+        return 'saute', (f'{ids} déjà prévu sur TikTok : la seconde place du jour est gardée pour la vidéo' if reserve and len(deja) == 1
+                         else f'déjà {len(deja)} posts TikTok aujourd’hui ({ids}) : deux au plus')
+    d = aujourdhui()
+    for h, m in preferes:
+        q = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS)
+        if all(abs((q - t).total_seconds()) >= ecart_heures * 3600 for t, _ in deja):
+            return heure_utc(h, m), f'{h} h {m:02d}'
+    return 'saute', 'aucun créneau du soir à deux heures des posts TikTok déjà programmés (' + ', '.join(f'{t:%H h %M}' for t, _ in deja) + ')'
 
 
 def pfm_publier(compte, medias, legende, conf, quand):
