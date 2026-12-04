@@ -81,8 +81,11 @@ def etape(nom, faire):
         return json.load(open(p))
     v = faire()
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump(v, open(p, 'w'), ensure_ascii=False)
-    return v
+    texte = json.dumps(v, ensure_ascii=False, default=str)  # les dates des flux deviennent du texte : elles ne servent plus après le tri
+    with open(p + '.tmp', 'w') as f:
+        f.write(texte)
+    os.replace(p + '.tmp', p)
+    return json.loads(texte)
 
 
 def historique():
