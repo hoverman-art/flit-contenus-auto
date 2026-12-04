@@ -404,7 +404,7 @@ def apify(acteur, entree, delai=240):
                     detail = json.loads(e.read()).get('error', {}).get('type', '')
                 except Exception:
                     pass
-            log('Apify indisponible :', type(e).__name__, getattr(e, 'code', ''), detail, '(nouvel essai)' if essai == 0 else '')
+            log('Apify indisponible :', acteur, type(e).__name__, getattr(e, 'code', ''), detail, '(nouvel essai)' if essai == 0 else '')
             if essai == 0:
                 time.sleep(20)
     return None

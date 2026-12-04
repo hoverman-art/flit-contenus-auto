@@ -11,6 +11,12 @@ def _propre(t):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
 
 
+PAS_UNE_PHOTO = re.compile(r"\b(chart|graph|graphique|diagram|diagramme|histogram|plot|map|maps|carte|poster|affiche|logo|infographic|"
+                           r"infographie|comparison|comparaison|timeline|sch[eé]ma|schematic|screenshot|capture|table|tableau de|statistics?|"
+                           r"figure|fig|flag|drapeau|coat of arms|blason|signature|stamp|timbre|travel bureau|cover|couverture|text|texte|per year|"
+                           r"par an|detections?|distribution|evolution|cmyk|\d+ ?x ?\d+|dossier|manuscrit|manuscript|page|journal)\b", re.I)
+
+
 def chercher(requete, n=8):
     params = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{requete} filetype:bitmap', 'gsrnamespace': 6,
               'gsrlimit': 20, 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1600}
@@ -26,6 +32,8 @@ def chercher(requete, n=8):
         meta = ii.get('extmetadata') or {}
         lic = _propre((meta.get('LicenseShortName') or {}).get('value'))
         if ii.get('mime') not in ('image/jpeg', 'image/png') or not LIBRES.match(lic or ''):
+            continue
+        if PAS_UNE_PHOTO.search(re.sub(r'[_\-.]', ' ', p['title'])):  # graphiques et affiches passaient le tri du modèle gratuit (04/12)
             continue
         if (ii.get('width') or 0) < 1100 or (ii.get('height') or 0) < 700:
             continue
