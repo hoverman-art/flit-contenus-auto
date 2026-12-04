@@ -2,7 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
-from commun import accentuer, gemini, noms_propres, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import GENERIQUES, accentuer, gemini, noms_propres, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -89,7 +89,8 @@ def lire_article(url):
 CONSIGNES = """Tu es le rédacteur en chef de Flit, un compte TikTok et Instagram qui publie chaque matin « l'info culture positive du jour »,
 dans l'esprit de Le Média Positif. Le lecteur doit APPRENDRE quelque chose (culture, sciences, patrimoine, histoire, nature, espace,
 sport, cinéma, musique, records, découvertes), et finir de bonne humeur.
-Refuse : politique, faits divers, drame, mort, maladie annoncée comme menace, guerre, crime, procès, polémique, publicité pour un produit,
+Refuse : politique, faits divers, drame, mort, maladie annoncée comme menace, guerre, crime, procès, polémique, rivalité ou querelle entre
+pays (un patrimoine que deux pays revendiquent), publicité pour un produit,
 promotion commerciale, pur divertissement people, sujet déjà traité ces derniers jours.
 Style : français correct, avec tous les accents. Jamais de question à inversion qui demande un trait d'union (« connais-tu ») : écris
 « Tu connais… ? ». Aucun jugement ni superlatif que les articles ne donnent pas (« avec talent », « incroyable », « magnifique »).
@@ -100,8 +101,9 @@ def verifier_faits(textes, articles):
     """Relecture par le modèle, en plus du recoupement des chiffres en code : chaque affirmation de `textes` ({clé: texte}) est comparée
     aux articles. Rend {clé: [problèmes]} pour les textes qui affirment une chose absente des articles ou qui la déforment."""
     d = gemini(f"""Tu es correcteur et vérificateur de faits. Pour chaque texte ci dessous, compare CHAQUE affirmation aux articles fournis.
-Signale seulement : un fait absent des articles, un fait déformé ou exagéré (sens changé, chiffre, date, lieu, nom, « premier » abusif),
-un jugement de valeur que les articles ne donnent pas. Ne signale ni le style, ni la ponctuation, ni une simplification fidèle.
+Signale SEULEMENT ce qui est FAUX : un fait absent des articles ou contredit par eux, un fait déformé ou exagéré (sens changé, chiffre,
+date, lieu, nom, « premier » abusif), un jugement de valeur que les articles ne donnent pas. Ne signale JAMAIS une omission (une date sans
+année, un détail en moins), le style, la ponctuation, une question au lecteur ni une simplification fidèle. Dans le doute, ne signale rien.
 
 Textes : {json.dumps(textes, ensure_ascii=False, indent=1)}
 
@@ -117,6 +119,51 @@ JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage faut
     return sortie
 
 
+DEBUTS = set("""pourquoi comment apres avant quand voici cette depuis selon dans pour avec quel quelle quels quelles cest mais plus tout
+tous toute toutes enfin encore deux trois quatre cinq nouveaux nouvelles nouvel voila ainsi alors comme entre faut chez sans sous vers
+leur leurs notre votre elle elles nous vous video photos photo direct infos exclusif temoignage lundi mardi mercredi jeudi vendredi
+samedi dimanche jerome pierre jean paul marie michel nicolas francois philippe alain louis christine anne julie""".split())
+
+
+def _cles(texte):
+    return {n for n in (normaliser(w) for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{3,}", texte or '')) if len(n) >= 4 and n not in GENERIQUES and n not in DEBUTS}
+
+
+def grouper(items):
+    """Les histoires racontées par DEUX MÉDIAS AU MOINS, trouvées en code (le modèle gratuit en ratait la moitié) : deux articles de médias
+    différents sont liés s'ils partagent un nom propre rare dans leur titre, ou deux dans titre et résumé. Rend des groupes d'articles."""
+    titres = [_cles(x['titre']) for x in items]
+    tout = [t | _cles(x['resume'][:240]) for t, x in zip(titres, items)]
+    df = {}
+    for c in tout:
+        for k in c:
+            df[k] = df.get(k, 0) + 1
+    rares = [{k for k in c if df[k] <= 6} for c in tout]
+    parent = list(range(len(items)))
+    def racine(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    taille = [1] * len(items)
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i]['source'] == items[j]['source']:
+                continue
+            communs_titre = titres[i] & titres[j]
+            lie = len(communs_titre) >= 2 or len(rares[i] & rares[j]) >= 2 or any(df[k] <= 3 for k in communs_titre)
+            a, b = racine(i), racine(j)
+            if lie and a != b and taille[a] + taille[b] <= 6:  # pas de groupe géant fait de proche en proche
+                parent[a] = b
+                taille[b] += taille[a]
+    groupes = {}
+    for i in range(len(items)):
+        groupes.setdefault(racine(i), []).append(items[i])
+    sortie = [g for g in groupes.values() if 2 <= len({x['source'] for x in g}) and len(g) <= 10]
+    sortie.sort(key=lambda g: -len({x['source'] for x in g}))
+    return sortie
+
+
 def choisir(items, n=8):
     deja = [h['sujet'] for h in historique()[-60:]]
     try:
@@ -128,6 +175,50 @@ def choisir(items, n=8):
     avant = len(items)
     items = [x for x in items if not (noms_propres(x['titre']) & interdits)]
     log(f'{avant - len(items)} articles écartés car leur sujet est déjà publié ; noms suivis : {len(interdits)}')
+    groupes = grouper(items)
+    log(len(groupes), 'histoires racontées par deux médias au moins (regroupées en code)')
+    if len(groupes) >= 4:
+        lignes = '\n'.join(f'G{k} : ' + ' ; '.join(f'[{x["id"]}] {x["source"]} : {x["titre"]}' for x in g[:5]) for k, g in enumerate(groupes[:60]))
+        d = gemini(f"""{CONSIGNES}
+
+Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
+Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
+Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.
+
+Voici des groupes d'articles du jour, formés automatiquement par les noms qu'ils partagent ([id] média : titre) :
+{lignes}
+
+Choisis les {n} meilleures HISTOIRES, classées de la plus forte à la moins forte : en tête, une actu positive accrochée à un nom ou un
+événement que tout le monde connaît (la portée), qui apprend quelque chose (la culture). Un groupe peut mélanger des histoires sans
+rapport : pour chaque histoire, donne SEULEMENT les ids des articles qui racontent VRAIMENT ce même événement (au moins deux médias).
+
+Réponds en JSON : {{"histoires": [{{"groupe": "G numéro", "ids": [ids], "sujet": "nom court de l'histoire", "rubrique": "UN OU DEUX MOTS
+EN CAPITALES", "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='histoires')
+        retenues = []
+        for h in d.get('histoires', []):
+            m = re.match(r'G?(\d+)$', str(h.get('groupe', '')).strip())
+            if not m or int(m.group(1)) >= len(groupes):
+                continue
+            g = groupes[int(m.group(1))]
+            ids = {i for i in h.get('ids') or [] if isinstance(i, int)}
+            g = [x for x in g if x['id'] in ids]
+            if len({x['source'] for x in g}) < 2:
+                log('écartée (moins de deux médias pour cette histoire) :', h.get('sujet'))
+                continue
+            arts, vus = [], set()
+            for x in g:  # un article par média d'abord
+                if x['source'] not in vus:
+                    arts.append(x); vus.add(x['source'])
+            h['articles'] = arts[:4]
+            deja_vu = noms_propres(str(h.get('sujet', '')) + ', ' + ', '.join(a['titre'] for a in arts)) & interdits
+            if deja_vu:
+                log('écartée (déjà publiée) :', h.get('sujet'), sorted(deja_vu))
+                continue
+            retenues.append(h)
+        if len(retenues) >= 4:
+            log('histoires retenues :', [h['sujet'] for h in retenues])
+            return retenues
+        log('trop peu d’histoires par les groupes : le modèle regroupe lui même')
     lignes = '\n'.join(f'{x["id"]} | {x["source"]} | {x["titre"]} | {x["resume"][:140]}' for x in items)
     d = gemini(f"""{CONSIGNES}
 

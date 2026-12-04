@@ -82,15 +82,18 @@ def controler(d, actus):
         d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
     d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []]
     d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »" ')
-    for p in d['phrases']:  # la phrase Flit est toujours la même, guillemets compris (le joueur doit savoir quoi taper)
-        if p.get('scene') == 'flit' or 'dans Flit' in p['dit']:
-            p['dit'], p['sous_titre'], p['scene'] = f"Tape « {d['sujet']} » dans Flit.", f"Tape « [[{d['sujet']}]] » dans Flit.", 'flit'
+    if not d['sujet']:
+        raise ValueError('sujet à taper dans Flit absent')
+    flit = {'dit': f"Tape « {d['sujet']} » dans Flit.", 'sous_titre': f"Tape « [[{d['sujet']}]] » dans Flit.", 'scene': 'flit'}
+    d['phrases'] = [p for p in d['phrases'] if not (p.get('scene') == 'flit' or 'dans Flit' in p['dit'])]  # la phrase Flit est fixe
+    if not d['phrases'] or not d['phrases'][-1]['dit'].rstrip().endswith('?'):
+        d['phrases'].append({'dit': 'Et toi, tu le savais ?', 'sous_titre': 'Et toi, tu le [[savais]] ?', 'scene': 'fin'})
+    d['phrases'][-1]['scene'] = 'fin'
+    d['phrases'].insert(len(d['phrases']) - 1, flit)
     dits = [p['dit'] for p in d['phrases']]
     total = sum(len(t) for t in dits)
     if not 5 <= len(dits) <= 9 or not 330 <= total <= 720:
         raise ValueError(f'longueur hors cadre : {len(dits)} phrases, {total} caractères')
-    if not any('dans Flit' in t for t in dits) or not dits[-1].lower().startswith('et toi'):
-        raise ValueError('il manque « Tape … dans Flit » ou la question finale')
     faits = ' '.join(dits + [p['chiffre'] + ' ' + p['legende'] + ' ' + p['carte_texte'] for p in d['phrases']])
     return verifier_chiffres(faits, actus[i]['textes'])
 
@@ -129,7 +132,7 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     articles = '\n\n'.join(t[:4000] for t in actu['textes'])
     for tour in range(2):  # relecture des faits du texte lu et des encadrés, une réécriture au plus
         faits = {str(k): ' '.join(x for x in (p['dit'], p.get('chiffre', ''), p.get('legende', ''), p.get('carte_texte', '')) if x)
-                 for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit',)}
+                 for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
         problemes = A.verifier_faits(faits, articles)
         if not problemes:
             break
