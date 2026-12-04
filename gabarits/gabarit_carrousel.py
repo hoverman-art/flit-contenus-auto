@@ -19,7 +19,11 @@ W, H = 1080, 1350
 POLICES = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&amp;family=Pacifico&amp;display=block">'
 PREMIERE_DU_CANEVAS = ('0412', '01')  # l'artboard d'entrée du canevas « Flit, carrousels du jour »
 TIRETS = re.compile(r'[‐‒–—―]| - ')
-E = html.escape
+_HORS_POLICE = re.compile(r'[\u3000-\uffff\U00010000-\U0010ffff\u2600-\u27bf\u2b00-\u2bff\ufe0f\u200d]')
+
+
+def E(t):  # les polices n'ont ni idéogrammes ni émojis (« NEIRO ▯▯ » vu le 04/12) : ces caractères ne s'affichent pas
+    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))).strip())
 
 
 def img(chemin, style):

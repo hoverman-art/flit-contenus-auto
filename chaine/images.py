@@ -1,7 +1,7 @@
 """Les photos : Wikimedia Commons seulement, licences libres seulement (domaine public, CC0, CC BY, CC BY SA), créditées.
 Gemini (clé gratuite) regarde les vignettes et écarte une personne reconnaissable, un logo, un texte, une image hors sujet."""
 import html, json, os, re, time, urllib.parse
-from commun import gemini, http, http_json, licence_affichee, log, sans_tirets
+from commun import gemini, http, http_json, licence_affichee, log, normaliser, sans_tirets
 
 API = 'https://commons.wikimedia.org/w/api.php'
 LIBRES = re.compile(r'^(cc0|public domain|pd\b|pd-|cc by(-sa)? \d(\.\d)?( [a-z]+)?$|cc by(-sa)? \d\.\d igo$)', re.I)
@@ -66,6 +66,14 @@ def candidates(requetes, n=6):
     return sortie[:n]
 
 
+PERSONNE = re.compile(r"\b(homme|femme|artiste|musicien\w*|chanteu\w+|portrait|visage|souriant\w*|personne|gros plan|gar[cç]on|fille|"
+                      r"enfant|acteur|actrice|joueu\w+|sporti\w+|rappeu\w+|selfie|public|spectat\w+|foule)\b", re.I)
+
+
+def _noms(t):
+    return {normaliser(w) for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{2,}", t or '')} - {'file', 'fichier', 'jpg', 'png', 'the'}
+
+
 def choisir(sujets, listes, combien=1):
     """sujets[i] : ce que l'image doit montrer ; listes[i] : ses candidates. Rend, pour chaque sujet, jusqu'à `combien` images retenues
     (dans l'ordre de préférence), chacune avec une courte description en français pour le crédit. Un seul appel à Gemini."""
@@ -99,6 +107,10 @@ JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "descripti
             if isinstance(k, int) and 0 <= k < len(index) and index[k][0] == i:
                 choisie = dict(listes[i][index[k][1]])
                 choisie['description'] = sans_tirets(im.get('description', '')).rstrip('.')
+                # une personne ne s'affiche que si c'est celle du sujet : un inconnu souriant illustrait Angèle le 04/12
+                if PERSONNE.search(choisie['description']) and not (_noms(choisie['titre'] + ' ' + choisie['description']) & _noms(str(sujets[i]))):
+                    log('photo écartée (une personne qui n’est pas le sujet) :', choisie['titre'][:80])
+                    continue
                 sortie[i].append(choisie)
     return sortie
 

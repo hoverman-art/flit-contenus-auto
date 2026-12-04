@@ -15,7 +15,11 @@ FIN = 3.4      # secondes de carte de fin après la dernière phrase
 ENTREE = 0.35  # fondu d'entrée d'une scène
 POLICES = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&amp;family=Pacifico&amp;display=block">'
 TIRETS = re.compile(r'[‐‒–—―]| - ')
-E = html.escape
+_HORS_POLICE = re.compile(r'[\u3000-\uffff\U00010000-\U0010ffff\u2600-\u27bf\u2b00-\u2bff\ufe0f\u200d]')
+
+
+def E(t):  # les polices n'ont ni idéogrammes ni émojis (« NEIRO ▯▯ » vu le 04/12) : ces caractères ne s'affichent pas
+    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))).strip())
 
 CSS = f"""
 *{{box-sizing:border-box}} body{{margin:0;background:{ENCRE}}}
