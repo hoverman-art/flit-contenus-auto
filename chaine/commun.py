@@ -121,6 +121,8 @@ def sans_tirets(t):
     """Aucun tiret montré (règle du fondateur) : les tirets longs deviennent des virgules, les traits d'union des espaces."""
     if t is None:
         return t
+    # une élision écrite avec un tiret ou une espace (« jusqu au 24 décembre », essai du 06/12) reprend son apostrophe
+    t = re.sub(r"\b(jusqu|lorsqu|puisqu|presqu|quelqu|qu|[ldjmnstc])(?:[-‐‒]|\s+)(?=[aeiouyhàâäéèêëîïôöûüAEIOUYHÀÂÉÈÊÎÔÛ])", r"\1'", t)
     t = re.sub(r'\s*[–—―]\s*', ', ', t)
     t = re.sub(r'\s+-\s+', ', ', t)
     t = re.sub(r'(?<=\w)[-‐‒](?=\w)', ' ', t)
