@@ -287,7 +287,9 @@ def verifier_chiffres(texte, sources):
 #  - n'appelle JAMAIS les modèles de l'app (gemini-3.5-flash-lite, gemini-3.5-flash, ni l'alias gemini-flash-lite-latest) : Gemma seulement ;
 #  - espace ses appels d'au moins INTERVALLE secondes (3 par minute au plus, contre 30 permis par modèle Gemma) ;
 #  - sur un 429 ou un 503, attend une minute pleine avant de rappeler, sans sauter aussitôt sur un autre modèle.
-MODELES = ['gemma-4-31b-it', 'gemma-4-26b-a4b-it']
+MODELES = ['gemma-4-31b-it', 'gemma-4-26b-a4b-it', 'gemini-3.1-flash-lite']  # 3.1 : un repli qui n'est pas un modèle de l'app
+# Le 05/12 après midi, Google a rendu 503 (« high demand ») sur tous ces modèles pendant plus de 20 minutes : la chaîne PERSÉVÈRE
+# (jusqu'à 30 essais par appel, une minute entre deux) au lieu de tomber, sans jamais dépasser 3 appels par minute.
 INTERVALLE = 20
 _dernier_appel = [0.0]
 _ecartes = set()  # modèles au quota du jour épuisé, ou qui refusent la demande : écartés jusqu'à la fin du processus
@@ -309,7 +311,7 @@ def lire_json(texte):
     raise json.JSONDecodeError('aucun JSON', t, 0)
 
 
-def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12, cle_liste=None):
+def gemini(prompt, images=None, modele=None, temperature=0.5, essais=30, cle_liste=None):
     n = etat_lire().get('appels_gemini', 0)
     if n >= PLAFOND_GEMINI:
         raise RuntimeError(f'plafond de {PLAFOND_GEMINI} appels Gemini atteint aujourd’hui')
@@ -332,7 +334,7 @@ def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12, cle_lis
         try:
             r = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=json.dumps(corps).encode(),
                                        headers={'Content-Type': 'application/json', 'x-goog-api-key': secret('FLIT_GEMINI_FREE_TIER')})
-            d = json.loads(urllib.request.urlopen(r, timeout=240).read())
+            d = json.loads(urllib.request.urlopen(r, timeout=150).read())
             texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'] if not p.get('thought'))
             v = lire_json(texte)
             if isinstance(v, list) and cle_liste:  # « JSON : {"phrases": [...]} » : flash-lite rend parfois la liste seule
