@@ -302,6 +302,13 @@ au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperatu
     return retenues
 
 
+COURANTS_AUSSI = set('''le la les l un une des du de au aux ce cet cette ces son sa ses leur leurs victoire victoires succès record
+records retour sacre titre titres nouvelle nouveau nouvel nouveaux festival exposition concert film série livre prix match course
+découverte découvertes logements logement protection conduite habitat pole podium médaille fleur rare neuf deux trois quatre cinq
+six sept huit dix premier première premiers premières grand grande grands grandes petit petite fête fêtes marché marchés musée
+musées sauvetage spectacle saison finale record histoire anniversaire ouverture inauguration lancement'''.split())
+
+
 def varier(histoires, maxi=2):
     """« L'info culture » ne devient pas un carrousel de sport (essai du 06/12 : trois actus de sport sur trois) : au delà de `maxi`
     histoires de la même rubrique, les suivantes passent en fin de liste ; elles ne servent que s'il manque des actus."""
@@ -364,6 +371,8 @@ sponsor, une marque commerciale, une banque ni un média"]
         refs = [x['texte'] for x in francais] + [x['titre'] for x in francais]
         for c in ('rubrique', 'phrase', 'detail', 'sources'):
             a[c] = accentuer(sans_tirets(a.get(c, '')), refs)
+        if a['sources'] and not re.match(r'sources?\s*:', a['sources'], re.I):  # le modèle oublie parfois le mot (essai du 06/12)
+            a['sources'] = 'Sources : ' + a['sources']
         a['organisations'] = [accentuer(o, refs) for o in a.get('organisations') or [] if isinstance(o, str)]
         manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
         if manque:
@@ -469,10 +478,11 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
     corps = re.sub(r'^\s*et aussi\s*:\s*', '', d['aussi'], flags=re.I)
     refs_aussi = [x for a in actus for x in (a['phrase'], a['detail'])]
     mots_refs = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", ' '.join(refs_aussi))
-    noms = {w for w in mots_refs if w[0].isupper()} - {w.capitalize() for w in mots_refs if w[0].islower()}  # « Toulouse » reste
+    # seul un mot qu'on SAIT courant perd sa majuscule : dans le doute elle reste (« toulouse domine le Racing », essai du 06/12)
+    courants = {w for w in mots_refs if w[0].islower()} | COURANTS_AUSSI
     def baisser(x):
         premier = (re.match(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", x) or [''])[0]
-        return x if premier in noms else x[:1].lower() + x[1:]
+        return x[:1].lower() + x[1:] if premier.lower() in courants else x
     corps = ', '.join(baisser(x) for x in corps.split(', '))
     d['aussi'] = majuscules(corps, refs_aussi)
     if d['aussi'] and not d['aussi'].lower().startswith('et aussi'):

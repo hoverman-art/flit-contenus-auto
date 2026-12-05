@@ -345,6 +345,18 @@ def verifier_chiffres(texte, sources):
             continue
         if sum(1 for j in jeux if n in j) < 2:
             sans.append(n)
+    # une date (« samedi 5 novembre ») doit se lire dans une source au moins : le modèle avait écrit novembre pour décembre (essai du
+    # 06/12), et le jour seul (« 5 ») échappe au recoupement des nombres
+    mois = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre']
+    def en_clair(s):
+        s = re.sub(r'\b(\d{4})-(\d{2})-(\d{2})\b', lambda m: f'{int(m[3])} {mois[int(m[2]) - 1]} {m[1]}' if 1 <= int(m[2]) <= 12 else m[0], s)
+        s = re.sub(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', lambda m: f'{int(m[1])} {mois[int(m[2]) - 1]} {m[3]}' if 1 <= int(m[2]) <= 12 else m[0], s)
+        return re.sub(r'\s+', ' ', _sans_accents(s.replace('\xa0', ' ').lower())).replace('1er ', '1 ')
+    clairs = [en_clair(s) for s in sources]
+    for j, m in re.findall(rf"\b(1er|\d{{1,2}})\s+({'|'.join(mois)})\b", en_clair(texte)):
+        j = '1' if j == '1er' else str(int(j))
+        if not any(re.search(rf'\b0?{j}\s+{m}\b', c) for c in clairs):
+            sans.append(f'{j} {m}')
     return sans
 
 
