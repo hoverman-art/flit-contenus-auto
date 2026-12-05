@@ -193,19 +193,32 @@ def accentuer(texte, references):
         for w in MOT.findall(ref or ''):
             f = formes.setdefault(_sans_accents(w).lower(), {})
             f[w.lower()] = f.get(w.lower(), 0) + 1
+    d = dico()
+
     def remplacer(m):
         w = m.group(0)
-        if _sans_accents(w) != w or len(w) <= 2:  # a/à, ou/où, la/là : jamais devinés
+        if len(w) <= 2:  # a/à, ou/où, la/là : jamais devinés
+            return w
+        if _sans_accents(w) != w:
+            # un nom propre accentué par le modèle alors que les articles ne l'écrivent jamais ainsi (« Béjo » pour Bejo, 05/12)
+            vues = formes.get(_sans_accents(w).lower(), {})
+            if w[0].isupper() and vues and w.lower() not in vues and w.lower() not in d:
+                f = max(vues.items(), key=lambda x: x[1])[0]
+                return f.upper() if w.isupper() else f[0].upper() + f[1:]
             return w
         vues = formes.get(w.lower(), {})
         accentuees = sorted(((n, f) for f, n in vues.items() if f != w.lower()), reverse=True)
-        d = dico()
         if not accentuees or (w.lower() in d if d else vues.get(w.lower(), 0) > 0):
             return w
         f = accentuees[0][1]
         return f.upper() if w.isupper() and len(w) > 1 else (f[0].upper() + f[1:] if w[0].isupper() else f)
     texte = MOT.sub(remplacer, texte or '')
-    texte = re.sub(r"(?<=[a-zà-ÿ,] )a (?=[A-ZÀ-Ü][a-zà-ÿ])", 'à ', texte)  # « record a Pékin » : « a » devant un nom propre est « à »
+    bas = ' '.join(x.lower() for x in references if x)
+    # « record a Pékin » : « a » devant un nom propre est « à » quand les articles écrivent « à Pékin » (« il a Paris en tête » reste)
+    texte = re.sub(r"(?:^|(?<=[a-zà-ÿ,] ))a (?=([A-ZÀ-Ü][a-zà-ÿ]+))", lambda m: 'à ' if f'à {m.group(1).lower()}' in bas else m.group(0), texte)
+    # en capitales (titre de couverture, découpé en morceaux : « A LONDRES » le 05/12) : « À » si les articles écrivent « à Londres »
+    texte = re.sub(r"(?:^|(?<=[A-ZÀ-Ü,] )|(?<=^ ))A (?=([A-ZÀ-Ü][A-ZÀ-Ü'’]+))",
+                   lambda m: 'À ' if f'à {m.group(1).lower()}' in bas else m.group(0), texte)
     return orthographe(re.sub(r"\b([dDlLjJnNsScC]|[qQ]u) (?=[AEIOUYHÀÂÉÈÊÎÔŒaeiouyhàâéèêîôœ])", r"\1'", texte), references)
 
 

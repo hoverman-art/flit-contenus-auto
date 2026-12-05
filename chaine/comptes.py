@@ -6,6 +6,9 @@ import concurrent.futures as cf, re, json, os
 from commun import ETAT, RACINE, apify, log, normaliser
 
 CACHE = os.path.join(ETAT, 'comptes.json')
+# Jamais identifiés, quoi que propose le modèle : sponsors, banques, cartes, assurances, opérateurs (American Express le 05/12)
+MARQUES = re.compile(r"american express|amex|visa|mastercard|banque|bank|bnp|crédit|credit|société générale|caisse d|assurance|axa|allianz|"
+                     r"orange|sfr|bouygues|free mobile|coca|pepsi|red bull|mcdonald|amazon|uber|airbnb|booking|sponsor|partenaire", re.I)
 CONNUS = {  # vérifiés à la main le 04/12/2026 (certifiés, bon nom)
     'afmtelethon': {'instagram': 'telethon_france', 'tiktok': 'telethon_france'},
     'telethon': {'instagram': 'telethon_france', 'tiktok': 'telethon_france'},
@@ -32,6 +35,9 @@ def trouver(organisations):
     cache, nouveaux, sortie = _cache(), {}, {}
     a_chercher = []
     for org in organisations:
+        if MARQUES.search(org):
+            log('compte écarté (marque ou sponsor) :', org)
+            continue
         k = normaliser(org)
         if k in cache:
             if cache[k]:
