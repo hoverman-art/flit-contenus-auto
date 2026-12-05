@@ -312,10 +312,14 @@ def nombres(t):
     """Les nombres d'un texte, écrits sans séparateur (« 100 000 » et « 100.000 » donnent 100000)."""
     t = (t or '').replace(' ', ' ').replace('\xa0', ' ')
     vus = []
-    for m in re.finditer(r'\d[\d .,]*\d|\d', t):
-        brut = m.group(0).strip(' .,')
-        entier = re.sub(r'(?<=\d)[ .](?=\d{3}\b)', '', brut)
-        vus.append(entier.replace(',', '.'))
+    # un groupe de milliers a TROIS chiffres : « 5, 6, 12 et 13 décembre » donne quatre nombres, pas « 5.6.12 » (essai du 06/12)
+    for m in re.finditer(r'\d{1,3}(?:[ .]\d{3})+(?:,\d+)?(?!\d)|\d+(?:[.,]\d+)?', t):
+        brut = m.group(0)
+        if re.fullmatch(r'\d{1,3}(?:[ .]\d{3})+(?:,\d+)?', brut):
+            entier, _, decimales = brut.partition(',')
+            vus.append(re.sub(r'[ .]', '', entier) + ('.' + decimales if decimales else ''))
+        else:
+            vus.append(brut.replace(',', '.'))
     return vus
 
 
@@ -336,7 +340,7 @@ def verifier_chiffres(texte, sources):
 # La clé gratuite est celle de l'app, qui l'appelle EN TEMPS RÉEL (fondateur, 05/12/2026 : « tu ne dois pas épuiser le quota par minute,
 # l'application tourne dessus »). L'app joue sur gemini-3.5-flash-lite (critique : gemini-3.5-flash) et, à son plafond, se replie sur les
 # autres modèles de la clé (FLIT_GEMINI_FREE_TIER_REPLIS). Donc la chaîne :
-#  - n'appelle JAMAIS les modèles de l'app (gemini-3.5-flash-lite, gemini-3.5-flash, ni l'alias gemini-flash-lite-latest) : Gemma seulement ;
+#  - n'appelle JAMAIS les modèles de l'app (gemini-3.5-flash-lite, gemini-3.5-flash, ni l'alias gemini-flash-lite-latest) ;
 #  - espace ses appels d'au moins INTERVALLE secondes (3 par minute au plus, contre 30 permis par modèle Gemma) ;
 #  - sur un 429 ou un 503, attend une minute pleine avant de rappeler, sans sauter aussitôt sur un autre modèle.
 MODELES = ['gemini-3.1-flash-lite', 'gemma-4-31b-it', 'gemma-4-26b-a4b-it']

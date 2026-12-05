@@ -166,15 +166,24 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             echec(f'chiffres non recoupés : {controler(d, actus, bornes, serie.get('jeu'))} : pas de vidéo aujourd’hui')
         actu = actus[d['actu']]
         articles = '\n\n'.join(t[:4000] for t in actu['textes'])
-        for tour in range(2):  # relecture des faits du texte lu et des encadrés, une réécriture au plus
+        for tour in range(3):  # relecture des faits du texte lu et des encadrés, deux réécritures au plus
             faits = {str(k): ' '.join(x for x in (p['dit'], p.get('chiffre', ''), p.get('legende', ''), p.get('carte_texte', '')) if x)
                      for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
             problemes = A.verifier_faits(faits, articles)
             if not problemes:
                 break
             log('relecture des faits de la vidéo :', problemes)
-            if tour == 1:
-                echec(f'faits à corriger dans la vidéo : {problemes} : pas de vidéo aujourd’hui')
+            if tour == 2:
+                # une phrase de fait encore fautive sort de la vidéo, si l'accroche est saine et qu'il reste assez de phrases
+                fautives = {int(k) for k in problemes}
+                restantes = [p for k, p in enumerate(d['phrases']) if k not in fautives]
+                if 0 in fautives or len(restantes) < bornes[0]:
+                    echec(f'faits à corriger dans la vidéo : {problemes} : pas de vidéo aujourd’hui')
+                log('phrases retirées à la relecture des faits :', sorted(fautives))
+                d['phrases'] = restantes
+                if controler(d, actus, bornes, serie.get('jeu')):
+                    echec(f'chiffres non recoupés après retrait : pas de vidéo aujourd’hui')
+                break
             r = gemini(f"""{serie['consignes'] or A.CONSIGNES}
 
     Corrige ces phrases de vidéo : les passages signalés ci dessous sont absents des articles, déformés ou jugent sans source. Réécris SEULEMENT
