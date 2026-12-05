@@ -281,10 +281,15 @@ def verifier_chiffres(texte, sources):
 
 # ---------- Gemini (clé gratuite) ----------
 
-# gemini-3.5-flash est EXCLU : 20 appels gratuits par jour, et c'est le « critique » des questions du serveur (flit-api, config/flit.php,
-# free_tier_critic_model). Le 04/12/2026, nos essais et le serveur l'avaient épuisé avant 18 h. Les modèles « lite » et Gemma ont des quotas
-# bien plus larges ; une surcharge (503) touche un modèle à la fois, d'où la rotation.
-MODELES = ['gemini-3.5-flash-lite', 'gemma-4-31b-it', 'gemini-flash-lite-latest', 'gemma-4-26b-a4b-it']
+# La clé gratuite est celle de l'app, qui l'appelle EN TEMPS RÉEL (fondateur, 05/12/2026 : « tu ne dois pas épuiser le quota par minute,
+# l'application tourne dessus »). L'app joue sur gemini-3.5-flash-lite (critique : gemini-3.5-flash) et, à son plafond, se replie sur les
+# autres modèles de la clé (FLIT_GEMINI_FREE_TIER_REPLIS). Donc la chaîne :
+#  - n'appelle JAMAIS les modèles de l'app (gemini-3.5-flash-lite, gemini-3.5-flash, ni l'alias gemini-flash-lite-latest) : Gemma seulement ;
+#  - espace ses appels d'au moins INTERVALLE secondes (3 par minute au plus, contre 30 permis par modèle Gemma) ;
+#  - sur un 429 ou un 503, attend une minute pleine avant de rappeler, sans sauter aussitôt sur un autre modèle.
+MODELES = ['gemma-4-31b-it', 'gemma-4-26b-a4b-it']
+INTERVALLE = 20
+_dernier_appel = [0.0]
 _ecartes = set()  # modèles au quota du jour épuisé, ou qui refusent la demande : écartés jusqu'à la fin du processus
 
 
@@ -316,6 +321,10 @@ def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12, cle_lis
         if not dispo:
             break
         m = dispo[k % len(dispo)]
+        attente = _dernier_appel[0] + INTERVALLE - time.time()
+        if attente > 0:
+            time.sleep(attente)
+        _dernier_appel[0] = time.time()
         config = {'temperature': temperature}
         if not m.startswith('gemma'):
             config['responseMimeType'] = 'application/json'
@@ -341,6 +350,10 @@ def gemini(prompt, images=None, modele=None, temperature=0.5, essais=12, cle_lis
             if (ex.code == 429 and b'PerDay' in corps_err) or ex.code in (400, 403, 404):
                 log(f'Gemini {m} écarté pour aujourd’hui ({ex.code})')
                 _ecartes.add(m)
+                continue
+            if ex.code in (429, 503) and k < essais - 1:  # quota de la minute ou surcharge : on laisse la place à l'app
+                log(f'Gemini : {m} {ex.code}, pause d’une minute')
+                time.sleep(65)
                 continue
         except (KeyError, IndexError, ValueError, urllib.error.URLError, TimeoutError, OSError) as ex:
             derniere = f'{m} {ex!r}'[:200]
