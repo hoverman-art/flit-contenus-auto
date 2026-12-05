@@ -22,7 +22,7 @@ INSTAGRAM = 'spc_xlJygSf74qcXdApCdW7UI'  # quiz_flit_app
 UA = 'FlitContenus/1.0 (https://flitnco.com)'
 MOIS = ['JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE']
 TIRETS = re.compile(r'[‐‒–—―]| - ')
-PLAFOND_GEMINI = 40  # appels par jour : la clé gratuite est celle de l'app, on lui en laisse l'essentiel
+PLAFOND_GEMINI = 70  # appels par jour, sur Gemma seulement (14 400 par jour permis) : jamais sur les modèles de l'app
 
 
 def secret(nom):
