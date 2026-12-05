@@ -465,7 +465,16 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
         d['sujet_flit'] = d['sujet_flit'][:1] + d['sujet_flit'][1:].lower()
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
         d[c] = accentuer(sans_tirets(d.get(c, '')), refs)
-    d['aussi'] = majuscules(d['aussi'], [x for a in actus for x in (a['phrase'], a['detail'])])
+    # chaque élément de la liste commence en minuscule (« Logements partagés, Victoire de… », essai du 06/12), les noms propres gardent la leur
+    corps = re.sub(r'^\s*et aussi\s*:\s*', '', d['aussi'], flags=re.I)
+    refs_aussi = [x for a in actus for x in (a['phrase'], a['detail'])]
+    mots_refs = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", ' '.join(refs_aussi))
+    noms = {w for w in mots_refs if w[0].isupper()} - {w.capitalize() for w in mots_refs if w[0].islower()}  # « Toulouse » reste
+    def baisser(x):
+        premier = (re.match(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", x) or [''])[0]
+        return x if premier in noms else x[:1].lower() + x[1:]
+    corps = ', '.join(baisser(x) for x in corps.split(', '))
+    d['aussi'] = majuscules(corps, refs_aussi)
     if d['aussi'] and not d['aussi'].lower().startswith('et aussi'):
         d['aussi'] = 'Et aussi : ' + d['aussi']
     d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)]))[:8]
