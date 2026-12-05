@@ -136,7 +136,7 @@ def morceaux_titre(liste, maxi=90):
     """Un titre en morceaux [{t, h}] : capitales, sans tiret, espaces hors des surlignages (comme JOUR_0412)."""
     morceaux = []
     for m in liste or []:
-        t = sans_tirets(m.get('t', '')).strip().upper()
+        t = re.sub(r'\s+(\d+)\b', '\u00a0\\1', sans_tirets(m.get('t', '')).strip().upper())  # « FORMULE 1 » ne se coupe pas avant le 1
         if t:
             if morceaux and bool(m.get('h')) == bool(morceaux[-1].get('h')):
                 # deux surlignages côte à côte : un seul bloc (l'espace entre eux s'affichait comme une barre sombre, essai du 06/12)

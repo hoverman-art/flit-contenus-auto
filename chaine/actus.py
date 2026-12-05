@@ -206,6 +206,8 @@ Voici des groupes d'articles du jour, formés automatiquement par les noms qu'il
 Choisis les {n} meilleures HISTOIRES, classées de la plus forte à la moins forte : en tête, une actu positive accrochée à un nom ou un
 événement que tout le monde connaît (la portée), qui apprend quelque chose (la culture). Un groupe peut mélanger des histoires sans
 rapport : pour chaque histoire, donne SEULEMENT les ids des articles qui racontent VRAIMENT ce même événement (au moins deux médias).
+Varie les rubriques : la culture (cinéma, musique, livres, art, expositions, patrimoine, sciences, découvertes) passe d'abord quand
+elle est là, et deux histoires de sport au plus.
 
 Réponds en JSON : {{"histoires": [{{"groupe": "G numéro", "ids": [ids], "sujet": "nom court de l'histoire", "rubrique": "UN OU DEUX MOTS
 EN CAPITALES", "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='histoires')
@@ -231,6 +233,7 @@ EN CAPITALES", "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='his
                 continue
             retenues.append(h)
         if len(retenues) >= 4:
+            retenues = varier(retenues)
             log('histoires retenues :', [h['sujet'] for h in retenues])
             return retenues
         log('trop peu d’histoires par les groupes : le modèle regroupe lui même')
@@ -247,6 +250,8 @@ Voici les articles parus depuis hier (id | source | titre | résumé) :
 Choisis les {n} meilleures HISTOIRES du jour. Une histoire doit être racontée par AU MOINS DEUX SOURCES DIFFÉRENTES de la liste
 (deux médias distincts, pas deux flux du même média). Classe les de la plus forte à la moins forte : en tête, une actu positive accrochée
 à un nom ou un événement que tout le monde connaît (la portée), qui apprend quelque chose (la culture).
+Varie les rubriques : la culture (cinéma, musique, livres, art, expositions, patrimoine, sciences, découvertes) passe d'abord quand
+elle est là, et deux histoires de sport au plus.
 
 Réponds en JSON : {{"histoires": [{{"sujet": "nom court de l'histoire", "rubrique": "UN OU DEUX MOTS EN CAPITALES", "ids": [ids des articles,
 au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='histoires')
@@ -263,8 +268,20 @@ au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperatu
             continue
         h['articles'] = arts[:4]
         retenues.append(h)
+    retenues = varier(retenues)
     log('histoires retenues :', [h['sujet'] for h in retenues])
     return retenues
+
+
+def varier(histoires, maxi=2):
+    """« L'info culture » ne devient pas un carrousel de sport (essai du 06/12 : trois actus de sport sur trois) : au delà de `maxi`
+    histoires de la même rubrique, les suivantes passent en fin de liste ; elles ne servent que s'il manque des actus."""
+    vues, devant, apres = {}, [], []
+    for h in histoires:
+        r = normaliser(str(h.get('rubrique', ''))) or '?'
+        vues[r] = vues.get(r, 0) + 1
+        (devant if vues[r] <= maxi else apres).append(h)
+    return devant + apres
 
 
 def enrichir(histoires):
