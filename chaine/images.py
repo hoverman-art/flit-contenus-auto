@@ -86,16 +86,17 @@ def choisir(sujets, listes, combien=1):
                 time.sleep(1.2)
     if not images:
         return [[] for _ in sujets]
-    plan = '\n'.join(f'image {k} : pour le sujet {i}' for k, (i, j) in enumerate(index))
+    plan = '\n'.join(f'image {k} : pour le sujet {i} (fichier « {listes[i][j]["titre"][5:90]} »)' for k, (i, j) in enumerate(index))
     d = gemini(f"""Tu choisis des photos pour un carrousel d'actualité culturelle positive.
 Sujets : {json.dumps({i: s for i, s in enumerate(sujets)}, ensure_ascii=False)}
 Les images jointes sont dans cet ordre :
 {plan}
 
 Pour chaque sujet, garde jusqu'à {combien} images, de la meilleure à la moins bonne, qui illustrent VRAIMENT le sujet (le lieu, l'objet,
-l'œuvre, l'animal, le phénomène), belles en plein écran. Écarte toute image avec une personne reconnaissable au premier plan, un logo ou
-un texte dominant, une carte, un schéma, une image floue ou hors sujet, une scène triste ou violente.
-JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "description": "ce que montre la photo, 3 à 8 mots, en français"}}]}}]}}""",
+l'œuvre, l'animal, le phénomène, ou LA personne dont parle le sujet), belles en plein écran. Une personne reconnaissable n'est acceptée que
+si c'est la personne ou l'équipe du sujet, nommée dans le nom du fichier ; écarte tout autre visage, un logo ou un texte dominant (panneau,
+affiche, nom d'une autre personne), une carte, un schéma, une image floue ou hors sujet, une scène triste ou violente.
+JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "description": "ce que montre la photo, 3 à 8 mots, en français, en nommant la personne si c'est celle du sujet"}}]}}]}}""",
                images=images, temperature=0.2)
     sortie = [[] for _ in sujets]
     for c in d.get('choix', []):

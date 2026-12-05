@@ -284,8 +284,10 @@ Réponds en JSON : {{"actus": [{{
   "phrase": "la nouvelle en UNE phrase de 60 à 95 caractères, au présent, qui donne envie",
   "detail": "2 ou 3 phrases, 220 à 330 caractères : où, qui, combien, depuis quand ; des faits concrets et vérifiables",
   "sources": "Sources : média 1, média 2 (les médias réellement utilisés)",
-  "images": ["2 à 3 recherches Wikimedia Commons en anglais ou en français pour une photo LIBRE qui illustre le sujet : un lieu, un objet,
-              un monument, un animal, une œuvre, un paysage ; JAMAIS une personne vivante"],
+  "images": ["2 à 3 recherches Wikimedia Commons, en anglais ou en français, pour une photo LIBRE qui montre PRÉCISÉMENT le sujet : d'abord
+              le nom exact de la personne, de l'équipe, du lieu, de l'œuvre ou de l'événement au cœur de l'actu (« Céline Dion », « Eurovision
+              Song Contest », « France women's national handball team »), puis un lieu ou un objet précis lié ; jamais une recherche vague
+              (« cygne », « rue », « fontaine »)"],
   "organisations": ["les institutions, musées, agences, clubs, artistes ou événements AU CŒUR de l'actu (noms exacts), 0 à 3 ; jamais un
 sponsor, une marque commerciale, une banque ni un média"]
 }}]}}
