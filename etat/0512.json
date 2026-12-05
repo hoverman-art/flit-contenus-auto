@@ -1,8 +1,8 @@
 {
  "carrousel_absence_signalee": true,
- "appels_gemini": 20,
+ "appels_gemini": 25,
  "modeles": {
-  "gemini-3.5-flash-lite": 20
+  "gemini-3.5-flash-lite": 25
  },
  "jour": {
   "date": "L'INFO CULTURE DU 5 DÉCEMBRE",
@@ -330,5 +330,44 @@
   "raison": "texte trop faible (dates répétées, peu de faits) : retirée avant publication le 05/12 à 13 h 25",
   "tiktok": "sp_9ygetCjBpoMZ6I3k4O8d",
   "instagram": "sp_w3blQifoVw6bLoUpZRHFr"
+ },
+ "video": {
+  "format": "video",
+  "tiktok": "sp_hee4hTgBocESsBzevTrX",
+  "instagram": "sp_QVhhtUv7dWxee98Bdk0",
+  "heures": {
+   "tiktok": "2026-12-05T17:49:00Z",
+   "instagram": "2026-12-05T18:15:00Z"
+  },
+  "tiktok_raison": "18 h 49",
+  "actu": "Fête des Lumières de Lyon",
+  "duree": 40.25,
+  "son": {
+   "id": "6877432066993031169",
+   "titre": "Crystal Music Box",
+   "artiste": "瓜瓜龙儿歌",
+   "genres": [
+    "EASY_LISTENING"
+   ]
+  },
+  "comptes": {
+   "Ville de Lyon": {
+    "instagram": "villedelyon"
+   }
+  },
+  "texte": [
+   "Tu connais la Fête des Lumières à Lyon ? Chaque année en décembre, la ville s'illumine avec des œuvres éphémères.",
+   "Ses origines remontent à 1643, lorsque les échevins firent vœu de rendre hommage à la Vierge si la peste cessait.",
+   "Cette manifestation populaire se tient pendant quatre jours autour du 8 décembre.",
+   "Millions",
+   "L'événement rassemble des millions de visiteurs venus admirer les installations artistiques dans les rues.",
+   "La tradition veut que chaque famille place des bougies dans des lumignons sur ses fenêtres.",
+   "Et toi, tu as déjà vu ces illuminations à Lyon ? Réponds en commentaire.",
+   "Tape « Fête des Lumières » dans Flit, et joue seul ou en soirée quiz sur la télé.",
+   "Et toi, tu le savais ?"
+  ],
+  "legende_tiktok": "La Fête des Lumières illumine Lyon chaque année en décembre depuis des siècles. Envoie ça à un ami qui aime sortir. Tu penses y aller cette année ? Réponds en commentaire 👇\n\nTape « Fête des Lumières » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : lyon.citycrunch.fr, lyoncapitale.fr, Wikipédia, Wikipedia (anglais)\nImages : AlSepPhoenix, CC BY‑SA 4.0 ; Corentin Eustacchi, CC BY‑SA 4.0 ; Ghislain Montvernay, CC BY‑SA 3.0 ; Kaloyan Krasimirov Stoyanov, CC BY‑SA 4.0\n\n#lyon #fetedeslumieres #culture #histoire #france #decembre #tradition",
+  "legende_instagram": "✨ La Fête des Lumières illumine Lyon chaque année en décembre\n🕯️ Ses origines remontent à un vœu fait en 1643\n👥 Des millions de visiteurs se rassemblent pour l'événement Tu penses y aller cette année ? Réponds en commentaire 👇\n\nTape « Fête des Lumières » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : lyon.citycrunch.fr, lyoncapitale.fr, Wikipédia, Wikipedia (anglais)\nAvec @villedelyon\nImages : AlSepPhoenix, CC BY‑SA 4.0 ; Corentin Eustacchi, CC BY‑SA 4.0 ; Ghislain Montvernay, CC BY‑SA 3.0 ; Kaloyan Krasimirov Stoyanov, CC BY‑SA 4.0\n\n#lyon #fetedeslumieres #culture #histoire #france #decembre #tradition",
+  "fichier": "sortie/0512/video/flit_video_0512.mp4"
  }
 }
