@@ -2,13 +2,14 @@
 vidéos et les carrousels), publié à 22 h 19 sur TikTok ET Instagram. Un jour une vidéo (une anecdote racontée, voix Aoede), le lendemain
 un carrousel de faits insolites.
 Les faits viennent des anecdotes « Le saviez-vous ? » de Wikipédia : proposées, discutées et sourcées par la communauté avant de passer en
-page d'accueil. Chaque fait est relu contre l'article Wikipédia qui l'explique, et ses nombres doivent figurer dans les deux textes.
+page d'accueil. Chaque fait est relu contre l'article Wikipédia qui l'explique ; un nombre doit figurer dans deux des trois textes (l'anecdote, l'article
+français, l'article anglais, écrit par d'autres auteurs).
 Usage : python3 chaine/insolite.py   (FLIT_PUBLIER=non pour un essai ; FLIT_FORMAT=video ou carrousel pour forcer le format)"""
 import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, carrousel as K, video as Vd
-from commun import (DEBUT, ETAT, aujourdhui, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, log, normaliser,
-                    noms_propres, oublier, sujets_publies)
+from commun import (DEBUT, ETAT, aujourdhui, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, log, nombres,
+                    normaliser, noms_propres, oublier, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
 PAGES = ["Wikipédia:Le saviez-vous ?/Anecdotes sur l'accueil", 'Wikipédia:Le saviez-vous ?/Archives/2025', 'Wikipédia:Le saviez-vous ?/Archives/2024']
@@ -109,6 +110,31 @@ def article(titre, anecdote, maxi=3400):  # 3 400 : la rédaction et la relectur
     return '\n'.join(paras[i] for i in sorted(garde)), pages[0].get('title') or titre
 
 
+def anglais(titre_fr, reference, maxi=3400):
+    """L'article de Wikipédia en anglais sur le même sujet : écrit par d'autres auteurs, c'est la seconde source des nombres.
+    Réduit aux paragraphes qui partagent le plus de nombres et de noms propres avec `reference` (l'anecdote et l'article français)."""
+    d = wiki(action='query', prop='langlinks', lllang='en', redirects=1, titles=titre_fr)
+    liens = ((d.get('query', {}).get('pages') or [{}])[0].get('langlinks') or [])
+    if not liens:
+        return None, None
+    titre = liens[0].get('title')
+    e = http_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(
+        {'action': 'query', 'prop': 'extracts', 'explaintext': 1, 'redirects': 1, 'titles': titre, 'format': 'json', 'formatversion': 2}), delai=60)
+    texte = ((e.get('query', {}).get('pages') or [{}])[0].get('extract') or '')
+    texte = re.sub(r'(?<=\d),(?=\d{3}\b)', '', texte)  # « 1,600 » en anglais est 1600, pas 1,6
+    paras = [x for x in texte.split('\n') if len(x) > 80]
+    if not paras:
+        return None, None
+    cles = set(nombres(reference)) | {normaliser(w) for w in noms_propres(reference)}
+    def score(x):
+        return len(cles & (set(nombres(x)) | {normaliser(w) for w in noms_propres(x)}))
+    garde, total = [0], len(paras[0])
+    for i in sorted(range(1, len(paras)), key=lambda i: -score(paras[i])):
+        if score(paras[i]) and total + len(paras[i]) <= maxi:
+            garde.append(i); total += len(paras[i])
+    return '\n'.join(paras[i] for i in sorted(garde)), titre
+
+
 def deja_publies():
     return set(json.load(open(DEJA))) if os.path.exists(DEJA) else set()
 
@@ -146,10 +172,17 @@ JSON : {{"faits": [{{"id": "id", "sujet": "nom court du fait", "rubrique": "UN O
         if len(texte) < 400:
             continue
         lien = 'https://fr.wikipedia.org/wiki/' + urllib.parse.quote(titre.replace(' ', '_'))
+        try:
+            texte_en, titre_en = anglais(titre, a['texte'] + '\n' + texte)
+        except Exception as e:
+            log('article anglais illisible :', titre, type(e).__name__)
+            texte_en = titre_en = None
+        en = ([{'source': 'Wikipedia (anglais)', 'titre': titre_en, 'texte': texte_en,
+                'lien': 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(titre_en.replace(' ', '_'))}] if texte_en and len(texte_en) > 300 else [])
         histoires.append({'id': a['id'], 'sujet': f.get('sujet') or titre, 'rubrique': f.get('rubrique') or 'INSOLITE', 'fichier': a['fichier'],
                           'article': titre, 'articles': [
                               {'source': 'Wikipédia, Le saviez-vous ?', 'titre': a['texte'], 'texte': a['texte'], 'lien': lien},
-                              {'source': 'Wikipédia', 'titre': titre, 'texte': texte, 'lien': lien}]})
+                              {'source': 'Wikipédia', 'titre': titre, 'texte': texte, 'lien': lien}] + en})
     log('faits retenus :', [h['sujet'] for h in histoires])
     return histoires
 
@@ -178,7 +211,7 @@ def main():
     fmt = os.environ.get('FLIT_FORMAT') or ('video' if (aujourdhui() - DEBUT).days % 2 == 0 else 'carrousel')
     log('format du jour :', fmt)
     nom = f'insolite_{fmt}_histoires'  # une étape par format : un essai forcé dans l'autre format ne reprend rien
-    histoires = etape(nom, lambda: choisir(7 if fmt == 'carrousel' else 4))
+    histoires = etape(nom, lambda: choisir(8 if fmt == 'carrousel' else 5))
     if fmt == 'carrousel':
         actus = etape(f'insolite_{fmt}_actus', lambda: rediger(histoires, 5, 3, nom))
         jour, actus, habit, jpgs = K.illustrer(cle_jour(), actus, lambda a: A.habiller(

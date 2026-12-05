@@ -6,7 +6,7 @@ import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I
-from commun import (RACINE, accentuer, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
+from commun import (RACINE, oublier, accentuer, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
@@ -144,8 +144,12 @@ def produire(actus, serie):
             return d
         return d
     d = etape(f'{px}_script', script_valide)
-    manque = controler(d, actus, bornes)
-    if manque:
+
+    def echec(message):  # le texte gardé en réserve est fautif : la relance suivante en écrit un autre au lieu de le rejouer
+        oublier(f'{px}_script')
+        raise RuntimeError(message)
+
+    def sans_nombres(manque):
         log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
         r = gemini(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources) : retire l'information entière,
 ne la remplace JAMAIS par une formule vague (« au début des années à venir »). Garde le même nombre de phrases, les mêmes
@@ -153,34 +157,39 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
 {json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2, cle_liste='phrases')
         if len(r.get('phrases', [])) == len(d['phrases']):
             d['phrases'] = r['phrases']
+        return controler(d, actus, bornes)
+    try:
         manque = controler(d, actus, bornes)
-        if manque:
-            raise RuntimeError(f'chiffres non recoupés : {manque} : pas de vidéo aujourd’hui')
-    actu = actus[d['actu']]
-    articles = '\n\n'.join(t[:4000] for t in actu['textes'])
-    for tour in range(2):  # relecture des faits du texte lu et des encadrés, une réécriture au plus
-        faits = {str(k): ' '.join(x for x in (p['dit'], p.get('chiffre', ''), p.get('legende', ''), p.get('carte_texte', '')) if x)
-                 for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
-        problemes = A.verifier_faits(faits, articles)
-        if not problemes:
-            break
-        log('relecture des faits de la vidéo :', problemes)
-        if tour == 1:
-            raise RuntimeError(f'faits à corriger dans la vidéo : {problemes} : pas de vidéo aujourd’hui')
-        r = gemini(f"""{serie['consignes'] or A.CONSIGNES}
+        if manque and sans_nombres(manque):
+            echec(f'chiffres non recoupés : {controler(d, actus, bornes)} : pas de vidéo aujourd’hui')
+        actu = actus[d['actu']]
+        articles = '\n\n'.join(t[:4000] for t in actu['textes'])
+        for tour in range(2):  # relecture des faits du texte lu et des encadrés, une réécriture au plus
+            faits = {str(k): ' '.join(x for x in (p['dit'], p.get('chiffre', ''), p.get('legende', ''), p.get('carte_texte', '')) if x)
+                     for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
+            problemes = A.verifier_faits(faits, articles)
+            if not problemes:
+                break
+            log('relecture des faits de la vidéo :', problemes)
+            if tour == 1:
+                echec(f'faits à corriger dans la vidéo : {problemes} : pas de vidéo aujourd’hui')
+            r = gemini(f"""{serie['consignes'] or A.CONSIGNES}
 
-Corrige ces phrases de vidéo : les passages signalés ci dessous sont absents des articles, déformés ou jugent sans source. Réécris SEULEMENT
-les phrases concernées, fidèles aux articles, même longueur, mêmes scènes, aucun tiret ; garde [[ ]] autour de 1 à 3 mots clés dans
-"sous_titre", qui reprend exactement "dit".
-Problèmes (par numéro de phrase) : {json.dumps(problemes, ensure_ascii=False)}
-Phrases : {json.dumps(d['phrases'], ensure_ascii=False)}
-Articles : {articles[:9000]}
-JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2, cle_liste='phrases')
-        if len(r.get('phrases', [])) == len(d['phrases']):
-            d['phrases'] = r['phrases']
-        manque = controler(d, actus, bornes)
-        if manque:
-            raise RuntimeError(f'chiffres non recoupés après correction : {manque} : pas de vidéo aujourd’hui')
+    Corrige ces phrases de vidéo : les passages signalés ci dessous sont absents des articles, déformés ou jugent sans source. Réécris SEULEMENT
+    les phrases concernées, fidèles aux articles, même longueur, mêmes scènes, aucun tiret ; garde [[ ]] autour de 1 à 3 mots clés dans
+    "sous_titre", qui reprend exactement "dit". N'ajoute AUCUN nombre qui n'est pas déjà dans les phrases.
+    Problèmes (par numéro de phrase) : {json.dumps(problemes, ensure_ascii=False)}
+    Phrases : {json.dumps(d['phrases'], ensure_ascii=False)}
+    Articles : {articles[:9000]}
+    JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2, cle_liste='phrases')
+            if len(r.get('phrases', [])) == len(d['phrases']):
+                d['phrases'] = r['phrases']
+            manque = controler(d, actus, bornes)
+            if manque and sans_nombres(manque):
+                echec(f'chiffres non recoupés après correction : {controler(d, actus, bornes)} : pas de vidéo aujourd’hui')
+    except Exception:  # un texte qui ne passe pas les contrôles n'est jamais rejoué par la relance
+        oublier(f'{px}_script')
+        raise
     photos = choix[d['actu']]
     if not photos:
         raise RuntimeError('aucune photo libre pour l’actu de la vidéo')

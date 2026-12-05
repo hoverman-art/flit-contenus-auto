@@ -318,8 +318,18 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
                 log('actu écartée, chiffres toujours non recoupés :', h['sujet'], manque)
                 continue
         if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380):
-            log('actu écartée (longueurs) :', h['sujet'], len(a['phrase']), len(a['detail']))
-            continue
+            log('longueurs hors cadre :', h['sujet'], len(a['phrase']), len(a['detail']), ': nouvelle écriture')
+            try:  # une slide trop longue se raccourcit, elle n'est plus perdue (essais du 05/12 : 386 et 413 caractères)
+                r = gemini(f"""Ajuste cette slide : "phrase" de 60 à 95 caractères, "detail" de 220 à 330 caractères. Garde les mêmes faits
+(raccourcis en retirant un détail, jamais en le déformant), aucun nombre nouveau, aucun tiret, tous les accents.
+JSON : {{"phrase": "...", "detail": "..."}}
+Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}""", temperature=0.2)
+                a['phrase'], a['detail'] = accentuer(sans_tirets(r.get('phrase', '')), refs), accentuer(sans_tirets(r.get('detail', '')), refs)
+            except Exception as e:
+                log('ajustement impossible :', type(e).__name__)
+            if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380) or verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes):
+                log('actu écartée (longueurs) :', h['sujet'], len(a['phrase']), len(a['detail']))
+                continue
         a['sujet'] = h['sujet']
         a['articles'] = [{'source': x['source'], 'titre': x['titre'], 'lien': x['lien']} for x in h['articles']]
         a['textes'] = textes
