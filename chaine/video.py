@@ -101,6 +101,15 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     suite = f", {jeu}" if jeu else ''  # « et joue seul ou en soirée quiz sur la télé » (fondateur, 05/12 : la soirée quiz et la partie)
     flit = {'dit': f"Tape « {d['sujet']} » dans Flit{suite}.", 'sous_titre': f"Tape « [[{d['sujet']}]] » dans Flit{suite}.", 'scene': 'flit'}
     d['phrases'] = [p for p in d['phrases'] if not (p.get('scene') == 'flit' or 'dans Flit' in p['dit'])]  # la phrase Flit est fixe
+    # Essai du 05/12 : « Millions » lu seul (un mot de scène pris pour une phrase), puis deux questions de fin
+    d['phrases'] = [p for p in d['phrases'] if len(re.findall(r"[\wÀ-ÿ']+", p['dit'])) >= 3]
+    for p in d['phrases']:  # la consigne de commentaire est écrite dans la légende, jamais lue
+        for c in ('dit', 'sous_titre'):
+            p[c] = re.sub(r'\s*R[ée]ponds?(?: moi)? en commentaires?\s*[.!]?', '', p[c]).strip()
+    if d['phrases'] and not d['phrases'][-1]['dit'].rstrip().endswith('?'):
+        dernieres = [k for k in range(max(0, len(d['phrases']) - 3), len(d['phrases'])) if d['phrases'][k]['dit'].rstrip().endswith('?')]
+        if dernieres:  # la question au spectateur, écrite un peu avant la fin, passe à la fin au lieu d'en ajouter une seconde
+            d['phrases'].append(d['phrases'].pop(dernieres[-1]))
     if not d['phrases'] or not d['phrases'][-1]['dit'].rstrip().endswith('?'):
         d['phrases'].append({'dit': 'Et toi, tu le savais ?', 'sous_titre': 'Et toi, tu le [[savais]] ?', 'scene': 'fin'})
     d['phrases'][-1]['scene'] = 'fin'
