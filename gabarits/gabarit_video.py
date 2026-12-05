@@ -66,7 +66,7 @@ def scene(k, s, debut, fin):
         morceaux.append(
             f'<div style="position:absolute;left:70px;right:70px;top:760px;{anim("pop", .6, debut + .15)}">'
             f'<div style="display:inline-block;background:{ORANGE};color:{ENCRE};font-weight:900;font-size:34px;letter-spacing:3px;padding:10px 22px;'
-            f'border-radius:12px;transform:rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.35)">INFO DU JOUR</div>'
+            f'border-radius:12px;transform:rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.35)">{E(s.get("etiquette") or "INFO DU JOUR")}</div>'
             f'<div style="margin-top:26px;font-weight:900;font-size:86px;line-height:1.24;letter-spacing:-1px;text-shadow:0 6px 30px rgba(0,0,0,.45)">'
             f'{titre_html(s["titre"])}</div>'
             + (f'<div style="margin-top:22px;font-weight:900;font-size:48px;color:{JAUNE};text-shadow:0 4px 18px rgba(0,0,0,.6)">{E(s["sous_ligne"])}</div>'
@@ -141,7 +141,7 @@ def ecrire(plan, minutage, chemin, castor):
         if p['type'] == 'fin':
             debut_fin = debut
         else:
-            s = dict(p, titre=plan['titre'], sous_ligne=plan.get('sous_ligne'), sujet=plan['sujet'], castor=castor)
+            s = dict(p, titre=plan['titre'], sous_ligne=plan.get('sous_ligne'), sujet=plan['sujet'], castor=castor, etiquette=plan.get('etiquette'))
             corps.append(scene(k, s, debut, fin))
         fin_st = m['fin'] + (.25 if k + 1 < len(minutage) else .9)
         if k + 1 < len(minutage):

@@ -7,7 +7,9 @@ import datetime, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import DEBUT, PARIS, RACINE, aujourdhui, cle_jour, en_service, etat_ecrire, etat_lire, log, pfm
 
-ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok')]
+ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram')]
+NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'insolite': 'Fait insolite'}
+HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'insolite': (22, 30)}  # avant ces heures, une absence n'est pas encore une absence
 
 
 def resultat(pid, essais=20):
@@ -47,21 +49,22 @@ def main():
     if not os.path.exists(rapport):
         open(rapport, 'w').write(f'# Contenu automatique du {cle_jour()[:2]}/{cle_jour()[2:]}\n\nÀ valider par le fondateur après publication.\n')
     lignes, echecs = [], 0
-    for quoi in ('carrousel', 'video'):
+    for quoi in ('carrousel', 'video', 'insolite'):
         pub = e.get(quoi)
         if not pub:
             h = maintenant.astimezone(PARIS)  # un bilan lancé en retard par GitHub (3 h 31 le 05/12) ne crie pas avant l'heure
-            attendu = (h.hour, h.minute) >= ((8, 40) if quoi == 'carrousel' else (19, 0))
+            attendu = (h.hour, h.minute) >= HEURES[quoi]
             if attendu and not e.get(f'{quoi}_absence_signalee'):
-                lignes.append(f'- {quoi} : AUCUNE publication aujourd’hui (voir le job du {"matin" if quoi == "carrousel" else "soir"} sur GitHub)')
+                lignes.append(f'- {NOMS[quoi]} : AUCUNE publication aujourd’hui (voir sa tâche sur GitHub)')
                 echecs += 1
                 e[f'{quoi}_absence_signalee'] = True
             continue
         if not pub.get('rapporte'):
             with open(rapport, 'a') as f:
-                f.write(f'\n## {"Carrousel" if quoi == "carrousel" else "Vidéo"}\n\n')
-                if quoi == 'carrousel':
-                    f.write('Actus : ' + ' | '.join(a['phrase'] for a in e.get('jour', {}).get('actus', [])) + '\n')
+                f.write(f'\n## {NOMS[quoi]}{" (" + pub["format"] + ")" if quoi == "insolite" and pub.get("format") else ""}\n\n')
+                if quoi == 'carrousel' or pub.get('format') == 'carrousel':
+                    j = pub.get('jour') or e.get('jour', {})
+                    f.write('Slides : ' + ' | '.join(a['phrase'] for a in j.get('actus', [])) + '\n')
                 else:
                     f.write(f'Actu : {pub.get("actu")}, {pub.get("duree")} s, son : {(pub.get("son") or {}).get("titre", "aucun")}\n\nTexte lu : '
                             + ' '.join(pub.get('texte', [])) + '\n')

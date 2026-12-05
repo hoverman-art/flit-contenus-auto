@@ -407,22 +407,29 @@ def posts_tiktok_du_jour():
     return sortie
 
 
-def creneau_tiktok(preferes, ecart_heures=2, reserve=0):
-    """Règle du 04/12 (journal, 14 h 10) : deux posts TikTok par jour au plus, le soir, écartés de deux heures au moins.
-    `reserve` : places gardées pour un post à venir (le carrousel du matin en garde une pour la vidéo, plus forte sur TikTok).
-    Rend (heure UTC ISO, ou None pour tout de suite ; ou 'saute' pour ne pas publier sur TikTok) et la raison."""
+def creneau_tiktok(preferes, ecart_heures=1):
+    """Fondateur, 05/12/2026 : chaque contenu part AUSSI sur TikTok, plus de place sautée (l'ancienne règle des deux posts par jour est levée).
+    Le premier créneau préféré à `ecart_heures` des posts TikTok du jour ; sinon le premier quart d'heure libre après lui ; sinon tout de suite.
+    Rend (heure UTC ISO, ou None pour tout de suite) et la raison."""
     deja = posts_tiktok_du_jour()
-    if len(deja) + reserve >= 2:
-        ids = ', '.join(f'{i} à {t:%H h %M}' for t, i in deja)
-        return 'saute', (f'{ids} déjà prévu sur TikTok : la seconde place du jour est gardée pour la vidéo' if reserve and len(deja) == 1
-                         else f'déjà {len(deja)} posts TikTok aujourd’hui ({ids}) : deux au plus')
     d = aujourdhui()
-    for h, m in preferes:
-        q = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS)
-        if all(abs((q - t).total_seconds()) >= ecart_heures * 3600 for t, _ in deja):
-            return heure_utc(h, m), f'{h} h {m:02d}'
-    return 'saute', 'aucun créneau du soir à deux heures des posts TikTok déjà programmés (' + ', '.join(f'{t:%H h %M}' for t, _ in deja) + ')'
+    maintenant = datetime.datetime.now(PARIS)
 
+    def libre(q, ecart):
+        return q > maintenant + datetime.timedelta(minutes=5) and all(abs((q - t).total_seconds()) >= ecart * 3600 for t, _ in deja)
+    for ecart in (ecart_heures, ecart_heures / 2):
+        for h, m in preferes:
+            q = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS)
+            if libre(q, ecart):
+                return heure_utc(h, m), f'{h} h {m:02d}'
+    h, m = preferes[0]
+    q = max(datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS), maintenant + datetime.timedelta(minutes=10))
+    fin = datetime.datetime(d.year, d.month, d.day, 23, 50, tzinfo=PARIS)
+    while q <= fin:
+        if libre(q, 0.5):
+            return q.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), f'{q:%H h %M} (créneaux préférés pris)'
+        q += datetime.timedelta(minutes=15)
+    return None, 'tout de suite (aucun créneau libre ce soir)'
 
 def pfm_publier(compte, medias, legende, conf, quand):
     corps = {'caption': legende, 'social_accounts': [compte], 'media': medias, 'platform_configurations': conf}

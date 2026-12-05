@@ -266,13 +266,13 @@ def enrichir(histoires):
     return [h for h in histoires if len({a['source'] for a in h['articles'] if len(a['texte']) > 150}) >= 2]
 
 
-def rediger(histoires, garder=5):
+def rediger(histoires, garder=5, consignes=None):
     """Écrit les slides de chaque histoire, puis vérifie chaque nombre sur deux sources ; une actu fautive est réécrite une fois, puis écartée."""
     def bloc(i, h):
         arts = '\n\n'.join(f'[{a["source"]}] {a["titre"]}\n{a["texte"][:3500]}' for a in h['articles'])
         return f'### HISTOIRE {i} : {h["sujet"]} (rubrique {h["rubrique"]})\n{arts}'
     corps = '\n\n'.join(bloc(i, h) for i, h in enumerate(histoires))
-    consignes = f"""{CONSIGNES}
+    consignes = f"""{consignes or CONSIGNES}
 
 Écris, pour CHAQUE histoire ci dessous, une slide de carrousel, en français, avec UNIQUEMENT des faits présents dans les articles fournis.
 Un chiffre, une date, un nom ne peut venir que des articles ; écris les nombres en chiffres (« 150 000 », « 1987 »), jamais en lettres.
@@ -359,12 +359,12 @@ JSON : {{"phrase": "...", "detail": "..."}}""", temperature=0.2)
     return actus
 
 
-def habiller(actus):
+def habiller(actus, consignes=None, date=None, tags=('#infodujour', '#bonnenouvelle'), quoi="les actus du carrousel du jour"):
     """Le titre de couverture, la ligne « Et aussi », la légende, les hashtags et le sujet à taper dans Flit."""
     resume = [{'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'], 'sources': a['sources']} for a in actus]
-    d = gemini(f"""{CONSIGNES}
+    d = gemini(f"""{consignes or CONSIGNES}
 
-Voici les actus du carrousel du jour, dans l'ordre (la première fait la couverture) :
+Voici {quoi}, dans l'ordre (la première fait la couverture) :
 {json.dumps(resume, ensure_ascii=False, indent=1)}
 
 Écris, en français correct AVEC tous les accents et les apostrophes (les capitales gardent leurs accents : É, À, È), SANS aucun tiret ni trait
@@ -376,7 +376,7 @@ d'union, avec seulement des faits présents ci dessus :
 - "legende_tiktok" : l'actu 1 racontée en 2 ou 3 phrases, puis une ligne par autre actu, puis « Envoie ça à quelqu'un qui… », puis une
   question au lecteur et « Réponds en commentaire 👇 » ; 600 à 1100 caractères ; les emojis sont permis, jamais d'icône étoile ;
 - "legende_instagram" : la même chose, une ligne par actu commençant par un emoji, puis « 🔖 Enregistre ce post… », puis la question ;
-- "hashtags" : 6 à 8 hashtags du jour (seuls les hashtags s'écrivent sans accents), en minuscules, dont #infodujour et #bonnenouvelle.
+- "hashtags" : 6 à 8 hashtags du jour (seuls les hashtags s'écrivent sans accents), en minuscules, dont {' et '.join(tags)}.
 
 JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
@@ -386,6 +386,6 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
         d['sujet_flit'] = d['sujet_flit'][:1] + d['sujet_flit'][1:].lower()
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
         d[c] = accentuer(sans_tirets(d.get(c, '')), refs)
-    d['hashtags'] = list(dict.fromkeys('#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)))[:8]
-    d['date'] = f"L'INFO CULTURE DU {date_longue()}"
+    d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)]))[:8]
+    d['date'] = date or f"L'INFO CULTURE DU {date_longue()}"
     return d

@@ -1,0 +1,52 @@
+name: Fait insolite (22 h 19)
+on:
+  schedule:
+    - cron: '11 17 * * *'  # 18 h 11 à Paris en hiver, publication programmée à 22 h 19 (fondateur, 05/12/2026)
+    # Horaires de secours (voir carrousel.yml) : une exécution de plus voit le fait insolite déjà publié et s'arrête
+    - cron: '47 17 * * *'
+    - cron: '23 18 * * *'
+    - cron: '59 18 * * *'
+    - cron: '37 19 * * *'
+  workflow_dispatch:
+    inputs:
+      publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
+      jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
+      format: {description: 'vide = selon le jour (vidéo un jour, carrousel le lendemain) ; video ou carrousel pour forcer', default: ''}
+permissions: {contents: write}
+concurrency: {group: flit-contenus, cancel-in-progress: false}
+jobs:
+  insolite:
+    timeout-minutes: 120
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
+      - name: Fait insolite
+        run: |
+          # Gemini gratuit peut être saturé un moment : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
+          for i in 1 2 3; do python3 chaine/insolite.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
+        env:
+          POST_FORME: ${{ secrets.POST_FORME }}
+          FLIT_GEMINI_FREE_TIER: ${{ secrets.FLIT_GEMINI_FREE_TIER }}
+          APIFY_API: ${{ secrets.APIFY_API }}
+          GOOGLE_TTS_CLE: ${{ secrets.GOOGLE_TTS_CLE }}
+          FLIT_PUBLIER: ${{ inputs.publier || 'oui' }}
+          FLIT_CHROME: /usr/bin/google-chrome
+          FLIT_JOUR: ${{ inputs.publier == 'non' && inputs.jour || '' }}
+          FLIT_FORMAT: ${{ inputs.format || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: insolite, path: "sortie/*/insolite_video/*.mp4\nsortie/*/insolite_carrousel/*.jpg", retention-days: 14, if-no-files-found: ignore}
+      - name: Garder l'état du jour (sujets déjà traités, publications, rapport)
+        if: always() && inputs.publier != 'non'
+        run: |
+          git config user.name "flit-contenus"
+          git config user.email "flit-contenus@users.noreply.github.com"
+          git add -A etat rapports
+          git diff --cached --quiet || git commit -q -m "État du jour ($(TZ=Europe/Paris date +%d/%m))"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

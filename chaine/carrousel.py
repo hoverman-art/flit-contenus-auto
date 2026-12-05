@@ -10,7 +10,7 @@ from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok,
 import gabarit_carrousel as G
 
 HEURE_INSTAGRAM = (8, 30)        # comme Le Média Positif
-TIKTOK_SOIR = [(20, 49), (21, 15)]  # journal du 04/12, 14 h 10 : sur TikTok, le soir seulement (10 à 75 vues le matin et le midi, 445 à 767 le soir)
+TIKTOK_SOIR = [(20, 49), (21, 19), (21, 49)]  # sur TikTok, le soir (journal du 04/12 : 10 à 75 vues le matin et le midi, 445 à 767 le soir)
 
 
 def preparer():
@@ -25,8 +25,13 @@ def preparer():
             raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel aujourd’hui')
         return actus
     actus = etape('actus', trois_actus)
+    return illustrer(cle, actus, lambda a: A.habiller(a))
+
+
+def illustrer(cle, actus, habiller, px=''):
+    """Photos, habillage et rendu d'un carrousel (actus du jour, ou faits insolites avec px='insolite_')."""
     # Photos : une par actu, deux pour la première (la couverture en prend une autre)
-    choix = etape('photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']]) for a in actus], combien=2))
+    choix = etape(f'{px}photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']]) for a in actus], combien=2))
     gardees = [(a, c) for a, c in zip(actus, choix) if c]
     if len(gardees) < 3:
         raise RuntimeError('pas assez de photos libres et sûres : pas de carrousel aujourd’hui')
@@ -34,13 +39,13 @@ def preparer():
     dossier_img = os.path.join(RACINE, 'public', 'jour', cle)
     for k, (a, c) in enumerate(gardees):
         a['photo_info'] = c[0]
-        a['photo'] = os.path.relpath(I.telecharger(c[0], os.path.join(dossier_img, f'actu{k + 1}.jpg')), os.path.join(RACINE, 'public'))
+        a['photo'] = os.path.relpath(I.telecharger(c[0], os.path.join(dossier_img, f'{px}actu{k + 1}.jpg')), os.path.join(RACINE, 'public'))
         a['credit'] = I.credit(c[0])
     premiere, cands = gardees[0]
     couv = cands[1] if len(cands) > 1 else cands[0]
-    couv_photo = os.path.relpath(I.telecharger(couv, os.path.join(dossier_img, 'couverture.jpg')), os.path.join(RACINE, 'public'))
+    couv_photo = os.path.relpath(I.telecharger(couv, os.path.join(dossier_img, f'{px}couverture.jpg')), os.path.join(RACINE, 'public'))
     actus = [a for a, _ in gardees]
-    habit = etape('habit', lambda: A.habiller(actus))
+    habit = etape(f'{px}habit', lambda: habiller(actus))
     jour = {
         'date': habit['date'],
         'couverture': {'photo': couv_photo, 'zoom': 1, 'pos': '50% 45%', 'titre': habit['titre'], 'aussi': habit['aussi'], 'credit': I.credit(couv)},
@@ -48,12 +53,12 @@ def preparer():
                    'sources': a['sources'], 'credit': a['credit']} for a in actus],
         'sujet': habit['sujet_flit'],
     }
-    return jour, actus, habit, rendre(cle, jour)
+    return jour, actus, habit, rendre(cle, jour, f'{px}carrousel')
 
 
-def rendre(cle, jour):
-    pages = G.ecrire_jour(jour, os.path.join(RACINE, 'sortie', cle, 'carrousel_html'))
-    sortie = os.path.join(RACINE, 'sortie', cle, 'carrousel')
+def rendre(cle, jour, nom='carrousel'):
+    pages = G.ecrire_jour(jour, os.path.join(RACINE, 'sortie', cle, f'{nom}_html'))
+    sortie = os.path.join(RACINE, 'sortie', cle, nom)
     lancer(['node', os.path.join(RACINE, 'gabarits', 'rendu.mjs'), cle, os.path.dirname(pages[0]), sortie], env={**os.environ, 'FLIT_CHROME': chrome()})
     jpgs = sorted(os.path.join(sortie, f) for f in os.listdir(sortie) if f.endswith('.jpg'))
     if len(jpgs) != len(pages):
@@ -86,12 +91,12 @@ def legendes(jour, actus, habit, trouves):
     return tk[:2150], ig[:2150], orgs_ig
 
 
-def publier(jour, actus, habit, jpgs):
+def publier(jour, actus, habit, jpgs, heure_ig=HEURE_INSTAGRAM, creneaux_tk=TIKTOK_SOIR):
     orgs = sorted({o for a in actus[:3] for o in (a.get('organisations') or [])})
     trouves = C.trouver(orgs)
     tk, ig, orgs_ig = legendes(jour, actus, habit, trouves)
-    quand = heure_utc(*HEURE_INSTAGRAM)
-    quand_tk, raison_tk = creneau_tiktok(TIKTOK_SOIR, reserve=1)
+    quand = heure_utc(*heure_ig)
+    quand_tk, raison_tk = creneau_tiktok(creneaux_tk)
     log('TikTok :', raison_tk)
     essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
     medias = [{'url': f if essai else pfm_envoyer(f)} for f in jpgs]
@@ -103,7 +108,7 @@ def publier(jour, actus, habit, jpgs):
         medias_ig[0]['tags'] = [{'id': p, 'type': 'user', 'platform': 'instagram', 'x': 0.5, 'y': 0.5} for p in orgs_ig]
     conf_ig = {'instagram': {'placement': 'timeline', **({'collaborators': orgs_ig} if orgs_ig else {})}}
     id_ig = pfm_publier(INSTAGRAM, medias_ig, ig, conf_ig, quand)
-    return {'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand},
+    return {'format': 'carrousel', 'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand},
             'tiktok_raison': raison_tk, 'comptes': trouves, 'legende_tiktok': tk, 'legende_instagram': ig}
 
 
