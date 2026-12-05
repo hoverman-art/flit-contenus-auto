@@ -1,7 +1,8 @@
 name: Carrousel du matin (8 h 30)
 on:
   schedule:
-    - cron: '40 4 * * *'   # 5 h 40 à Paris en hiver : trois heures de marge avant 8 h 30
+    - cron: '10 3 * * *'   # 4 h 10 à Paris en hiver : plus de quatre heures de marge avant 8 h 30
+    - cron: '40 4 * * *'
     # Horaires de secours : le 05/12, GitHub n'a jamais lancé celui de 4 h 40 (horaires « retardés ou abandonnés » en forte charge,
     # selon sa documentation). Une exécution de plus voit le carrousel déjà publié et s'arrête.
     - cron: '17 5 * * *'
@@ -18,7 +19,7 @@ permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
   carrousel:
-    timeout-minutes: 110
+    timeout-minutes: 240
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

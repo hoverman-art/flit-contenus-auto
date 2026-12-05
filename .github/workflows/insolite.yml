@@ -16,7 +16,7 @@ permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
   insolite:
-    timeout-minutes: 120
+    timeout-minutes: 240
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
