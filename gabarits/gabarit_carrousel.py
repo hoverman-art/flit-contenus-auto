@@ -72,9 +72,12 @@ def surligne(t, pad='0 14px', rayon=12):
 def couverture(j):
     c = j['couverture']
     titre = ''.join(surligne(m['t']) if m.get('h') else f'<span>{E(m["t"])}</span>' for m in c['titre'])
+    # Ancré par le BAS, juste au dessus de « Et aussi » : un titre de cinq lignes recouvrait la ligne (essai du 06/12) ; il monte sur la photo
+    longueur = len(''.join(m['t'] for m in c['titre']))
+    taille = 88 if longueur <= 42 else 78 if longueur <= 58 else 70
     return ''.join([
         fond(c['photo'], c.get('pos', '50% 50%'), c.get('zoom', 1), c.get('ty', 0)), degrade(30), logo(78, 56, 40), credit(c['credit']),
-        f'<div style="position:absolute;left:60px;right:60px;top:600px;text-align:center;font-family:{F};font-weight:900;font-size:88px;'
+        f'<div style="position:absolute;left:60px;right:60px;bottom:{1350 - 1030}px;text-align:center;font-family:{F};font-weight:900;font-size:{taille}px;'
         f'line-height:1.16;color:{PAPIER};letter-spacing:-1px">{titre}</div>',
         f'<div style="position:absolute;left:80px;right:80px;top:1056px;text-align:center;font-family:{F};font-weight:800;font-size:30px;'
         f'color:{CREME}">{E(c["aussi"])}</div>',

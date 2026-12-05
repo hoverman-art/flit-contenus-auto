@@ -277,7 +277,8 @@ REFUS = re.compile(r"\b(morts?|mortes?|meurt|meurent|d[ée]c[èe]s|d[ée]c[ée]d
                    r"enqu[êe]te|polic\w*|gendarm\w*|attentat|terror\w*|guerres?|arm[ée]e|militaires?|soldats?|missiles?|drones?|bombard\w*|"
                    r"frappes?|chasseurs? bombardiers?|f ?16|f ?35|crash|accident\w*|collision|naufrage|incendies?|explosion|s[ée]isme|inondations?|"
                    r"temp[êe]te|catastrophe|bless[ée]\w*|blessures?|malade|maladies?|cancer|hospitalis\w*|forfait|bronch\w*|[ée]pid[ée]mie|"
-                   r"virus|gr[èe]ves?|manifest\w*|s[ée]curit[ée]|menaces?|trump|macron|poutine|pr[ée]sident\w*|ministres?|gouvernement|"
+                   r"virus|gr[èe]ves?|manifest\w*|s[ée]curit[ée]|menaces?|racis\w*|antiracis\w*|nazi\w*|antis[ée]mit\w*|discrimin\w*|haine|"
+                   r"insultes?|injures?|violen\w*|agress\w*|incidents?|rassemblement|bagarres?|hooligan\w*|trump|macron|poutine|pr[ée]sident\w*|ministres?|gouvernement|"
                    r"[ée]lections?|d[ée]put[ée]s?|s[ée]nat\w*|parlement|politique|sanctions?|droits de douane|pol[ée]mique|scandale|controvers\w*)\b",
                    re.I)
 
