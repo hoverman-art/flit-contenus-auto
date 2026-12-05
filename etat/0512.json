@@ -326,40 +326,9 @@
   "legende_tiktok": "Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain. La chanteuse se produira les 8 et 9 juillet à Hyde Park dans le cadre du festival British Summer Time. Après une série de 16 concerts à Paris à l'automne, la star de 58 ans continue son retour sur scène et sortira un nouvel album au printemps. Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire dans une série.\nLe Canada participera pour la toute première fois à l'Eurovision en 2027.\nL'équipe de France féminine de handball débute son Euro face à la Pologne. Envoie ça à quelqu'un qui aime la musique ! Tu écoutes souvent les chansons de cette artiste ? Réponds en commentaire 👇\n\nSources : franceinfo, Le Monde, Le Figaro, 20 Minutes, HuffPost, ICI, Ouest France, L'Équipe\nAvec @gaumont_, @hbomax\nImages : Julian Herzog, CC BY 4.0 ; Julian Herzog, CC BY 4.0 ; Western Australia. Government Photographer., domaine public ; drfghde, CC BY 3.0 ; Amjaabc, CC BY‑SA 3.0\n\n#infodujour #bonnenouvelle #celinedion #musique #cinema #eurovision #handball #londres",
   "legende_instagram": "🎤 Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain dans le cadre du festival British Summer Time.\n🎬 Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire, dans une série sur HBO Max.\n🇨🇦 Le Canada participera pour la toute première fois à l'Eurovision en 2027 avec l'artiste TALK.\n🤾‍♀️ L'équipe de France féminine de handball débute son championnat d'Europe face à la Pologne. 🔖 Enregistre ce post pour ne rien rater des actualités culturelles et sportives. Tu écoutes souvent les chansons de cette artiste ?\n\nEnvie de tester ta culture ? Tape « Céline Dion » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.\n\nSources : franceinfo, Le Monde, Le Figaro, 20 Minutes, HuffPost, ICI, Ouest France, L'Équipe\nAvec @americanexpress, @gaumont_, @hbomax\nImages : Julian Herzog, CC BY 4.0 ; Julian Herzog, CC BY 4.0 ; Western Australia. Government Photographer., domaine public ; drfghde, CC BY 3.0 ; Amjaabc, CC BY‑SA 3.0\n\n#infodujour #bonnenouvelle #celinedion #musique #cinema #eurovision #handball #londres"
  },
- "video": {
-  "format": "video",
+ "video_retiree": {
+  "raison": "texte trop faible (dates répétées, peu de faits) : retirée avant publication le 05/12 à 13 h 25",
   "tiktok": "sp_9ygetCjBpoMZ6I3k4O8d",
-  "instagram": "sp_w3blQifoVw6bLoUpZRHFr",
-  "heures": {
-   "tiktok": "2026-12-05T17:49:00Z",
-   "instagram": "2026-12-05T18:15:00Z"
-  },
-  "tiktok_raison": "18 h 49",
-  "actu": "Fête des Lumières de Lyon",
-  "duree": 28.56,
-  "son": {
-   "id": "6877432066993031169",
-   "titre": "Crystal Music Box",
-   "artiste": "瓜瓜龙儿歌",
-   "genres": [
-    "EASY_LISTENING"
-   ]
-  },
-  "comptes": {
-   "Ville de Lyon": {
-    "instagram": "villedelyon"
-   }
-  },
-  "texte": [
-   "Tu connais la célèbre Fête des Lumières qui illumine la ville de Lyon pour quatre jours magiques ?",
-   "Cette manifestation populaire se tient chaque année autour du 8 décembre.",
-   "Les festivités débutent ce samedi 5 décembre et se prolongeront jusqu'au mardi 8 décembre.",
-   "Du 5 au 8 décembre 2026, des millions de visiteurs découvrent les installations artistiques.",
-   "Tape « Fête des Lumières » dans Flit, et joue seul ou en soirée quiz sur la télé.",
-   "Et toi, tu y vas cette année ?"
-  ],
-  "legende_tiktok": "La célèbre Fête des Lumières illumine Lyon chaque année en décembre. Cet événement magique trouve ses origines en 1643 suite à un vœu contre la peste. Envoie ça à un ami qui adore Lyon ! Et toi, tu y vas cette année ? Réponds en commentaire 👇\n\nTape « Fête des Lumières » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : lyon.citycrunch.fr, lyoncapitale.fr, Wikipédia, Wikipedia (anglais)\nImages : Corentin Eustacchi, CC BY‑SA 4.0 ; AlSepPhoenix, CC BY‑SA 4.0 ; Ghislain Montvernay, CC BY‑SA 3.0\n\n#lyon #fetedeslumieres #culture #histoire #france #evenement",
-  "legende_instagram": "✨ La célèbre Fête des Lumières illumine Lyon chaque année en décembre.\n📜 Cet événement magique trouve ses origines en 1643 suite à un vœu contre la peste.\n👥 Des millions de visiteurs découvrent les installations artistiques. Et toi, tu y vas cette année ?\n\nTape « Fête des Lumières » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : lyon.citycrunch.fr, lyoncapitale.fr, Wikipédia, Wikipedia (anglais)\nAvec @villedelyon\nImages : Corentin Eustacchi, CC BY‑SA 4.0 ; AlSepPhoenix, CC BY‑SA 4.0 ; Ghislain Montvernay, CC BY‑SA 3.0\n\n#lyon #fetedeslumieres #culture #histoire #france #evenement",
-  "fichier": "sortie/0512/video/flit_video_0512.mp4"
+  "instagram": "sp_w3blQifoVw6bLoUpZRHFr"
  }
 }
