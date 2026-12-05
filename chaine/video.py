@@ -230,6 +230,8 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
                                 'credit': I.credit(photos[k]), 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
                                 'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', ''),
                                 'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
+    # les effets choisis par Gemini, visibles dans le journal (fondateur, 05/12 : « des animations plus fulgurantes »)
+    log('montage (mouvement, entrée) :', [(q['type'], q.get('mouvement'), q.get('entree')) for q in plan['phrases']])
     page = os.path.join(dossier, 'video.html')
     duree = V.ecrire(plan, minutage, page, 'file://' + CASTOR)
     images = os.path.join(dossier, 'images')
