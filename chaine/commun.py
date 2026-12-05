@@ -152,6 +152,12 @@ def morceaux_titre(liste, maxi=90):
 
 
 _MOT = r"[A-Za-zÀ-ÖØ-öø-ÿ]+"
+# des mots courants qu'un article écrit parfois avec une majuscule (un titre, une citation : « Ton marché », essai du 06/12)
+_COURANTS = set('''votre notre leur leurs vous nous elle elles ils chaque toute toutes tous tout cette celui celle ceux comme avec
+pour dans sans sous vers chez mais donc puis alors ainsi aussi encore enfin depuis pendant avant apres après entre selon quand
+comment pourquoi quel quelle quels quelles voici voila voilà bien plus moins tres très trop rien jamais toujours souvent ville
+place grand grande petit petite nouveau nouvelle premier première dernier dernière annee année jour jours fete fête fetes fêtes
+marche marché marches marchés musee musée'''.split())
 _DEBUTS_NOM = {'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'au', 'aux', 'ce', 'cet', 'cette', 'ces', 'pour', 'en', 'il', 'elle',
                'sa', 'son', 'ses', 'leur', 'et', 'mais', 'avec', 'dans', 'sur', 'apres', 'après', 'avant', 'depuis', 'grâce', 'grace'}
 
@@ -179,7 +185,7 @@ def majuscules(texte, refs):
     capitales = {}
     for m in re.finditer(_MOT, corpus):
         w = m.group(0)
-        if w[0].isupper() and not w.isupper() and len(w) > 2 and not re.search(r"(^|[.!?…:;|«\n]\s*)$", corpus[max(0, m.start() - 3):m.start()]):
+        if w[0].isupper() and not w.isupper() and len(w) > 3 and w.lower() not in _COURANTS and not re.search(r"(^|[.!?…:;|«\n]\s*)$", corpus[max(0, m.start() - 3):m.start()]):
             capitales[w.lower()] = w
     def remettre(m):
         w = m.group(0)
