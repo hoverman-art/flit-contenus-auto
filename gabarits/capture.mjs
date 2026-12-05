@@ -15,7 +15,7 @@ const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'flit-capture-'));
 const chrome = spawn(CHROME, [`--remote-debugging-port=${PORT}`, '--hide-scrollbars', '--allow-file-access-from-files', '--force-device-scale-factor=1',
   '--window-size=1080,1920', `--user-data-dir=${profil}`, 'about:blank'], {stdio: 'ignore'});
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
-for (let i = 0; i < 50; i++) { try { await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await attendre(200); } }
+for (let i = 0; i < 150; i++) { try { await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await attendre(200); } }
 
 async function onglet() {
   const cible = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, {method: 'PUT'})).json();

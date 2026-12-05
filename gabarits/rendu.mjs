@@ -17,7 +17,7 @@ const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'flit-carrousel-'));
 const chrome = spawn(CHROME, [`--remote-debugging-port=${PORT}`, '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--force-device-scale-factor=1',
   `--window-size=${W},${H}`, `--user-data-dir=${profil}`, 'about:blank'], {stdio: 'ignore'});
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
-for (let i = 0; i < 50; i++) { try { await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await attendre(200); } }
+for (let i = 0; i < 150; i++) { try { await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await attendre(200); } }
 
 const cible = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, {method: 'PUT'})).json();
 const ws = new WebSocket(cible.webSocketDebuggerUrl);
