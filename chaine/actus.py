@@ -112,11 +112,21 @@ Textes : {json.dumps(textes, ensure_ascii=False, indent=1)}
 Articles :
 {articles}
 
-JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage fautif", "pourquoi": "ce que disent les articles"}}]}}""", temperature=0.1,
-               cle_liste='problemes')
+Pour chaque passage relevé, relis les articles une seconde fois puis donne ton verdict : « faux » si le passage est vraiment absent des
+articles ou contredit par eux, « exact » si, à la relecture, il est conforme (il sera alors ignoré).
+
+JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage fautif", "pourquoi": "ce que disent les articles",
+"verdict": "faux ou exact"}}]}}""", temperature=0.1, cle_liste='problemes')
     sortie = {}
     for x in d.get('problemes') or []:
-        if isinstance(x, dict) and str(x.get('cle')) in {str(k) for k in textes}:
+        if not isinstance(x, dict) or str(x.get('verdict', 'faux')).strip().lower() != 'faux':
+            continue
+        # le modèle gratuit signale parfois un passage en concluant lui même qu'il est juste (essai du 06/12 : « Il n'y a pas d'erreur
+        # factuelle ici ») : un tel signalement ne fait pas sortir l'actu
+        if re.search(r"pas d.erreur|est (?:donc )?(?:bien )?(?:correct|exact|conforme)e?|ce qui est (?:correct|exact|conforme)|aucune erreur",
+                     str(x.get('pourquoi', '')), re.I):
+            continue
+        if str(x.get('cle')) in {str(k) for k in textes}:
             sortie.setdefault(str(x['cle']), []).append(f"{x.get('affirmation', '')} : {x.get('pourquoi', '')}")
     return sortie
 
