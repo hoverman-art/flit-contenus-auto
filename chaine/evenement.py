@@ -124,7 +124,7 @@ def actus_du_soir():
         if not h:
             log('événement écarté (moins de deux sources lisibles) :', e['titre'])
             continue
-        actus = A.rediger([h], garder=1, consignes=CONSIGNES)
+        actus = A.rediger([h], garder=1, consignes=CONSIGNES, refus=False)
         if actus:
             a = actus[0]
             a['id'], a['globe'] = e['id'], e.get('globe')
