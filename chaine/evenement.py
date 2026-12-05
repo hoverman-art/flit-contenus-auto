@@ -125,7 +125,9 @@ def actus_du_soir():
         if not h:
             log('événement écarté (moins de deux sources lisibles) :', e['titre'])
             continue
-        actus = A.rediger([h], garder=1, consignes=CONSIGNES, refus=False)
+        # pas de relecture ici : ce résumé ne sert qu'à écrire la vidéo, dont le texte final est relu contre les articles (video.produire) ;
+        # la relire deux fois écartait tous les événements (essai du 06/12)
+        actus = A.rediger([h], garder=1, consignes=CONSIGNES, refus=False, relire=False)
         if actus:
             a = actus[0]
             a['id'], a['globe'], a['titre_evenement'] = e['id'], e.get('globe'), e['titre']

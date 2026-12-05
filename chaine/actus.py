@@ -296,7 +296,7 @@ def enrichir(histoires):
     return [h for h in histoires if len({a['source'] for a in h['articles'] if len(a['texte']) > 150}) >= 2]
 
 
-def rediger(histoires, garder=5, consignes=None, refus=True):
+def rediger(histoires, garder=5, consignes=None, refus=True, relire=True):
     """Écrit les slides de chaque histoire, puis vérifie chaque nombre sur deux sources ; une actu fautive est réécrite une fois, puis écartée."""
     def bloc(i, h):
         arts = '\n\n'.join(f'[{a["source"]}] {a["titre"]}\n{a["texte"][:3500]}' for a in h['articles'])
@@ -372,7 +372,7 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
             a['refs_textes'] = [x['texte'] for x in francais]
         a['rubrique'] = a['rubrique'].upper()
         actus.append(a)
-    if actus:  # relecture des faits : une actu fautive est corrigée une fois, puis sort du carrousel si elle l'est encore
+    if actus and relire:  # relecture des faits : une actu fautive est corrigée une fois, puis sort du carrousel si elle l'est encore
         def relire(liste):
             return verifier_faits({str(k): f"{a['phrase']} {a['detail']}" for k, a in enumerate(liste)},
                                   '\n\n'.join(f'### Articles du texte {k}\n' + '\n'.join(t[:3500] for t in a['textes']) for k, a in enumerate(liste)))
