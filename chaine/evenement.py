@@ -22,8 +22,10 @@ Style : français correct, avec tous les accents. Jamais de question à inversio
 
 SERIE = dict(Vd.ACTU, etiquette='EN CE MOMENT', consignes=CONSIGNES,
              consigne="le texte d'une vidéo verticale de 25 à 40 secondes, lue par une voix d'homme vive et chaleureuse, qui présente "
-                      "l'ÉVÉNEMENT CULTUREL ci dessous, celui que Flit met en avant en ce moment : ce que c'est, où et quand, d'où il vient, "
-                      "un fait étonnant de son histoire.",
+                      "l'ÉVÉNEMENT CULTUREL ci dessous, celui que Flit met en avant en ce moment. Le spectateur doit APPRENDRE : après "
+                      "l'accroche, AU MOINS TROIS faits différents tirés des textes (son origine et sa date, un personnage ou un lieu, une "
+                      "tradition, un chiffre, ce qu'on y découvre). Les dates de cette édition se disent UNE seule fois. Aucun adjectif "
+                      "creux (magique, superbe, incroyable, célèbre).",
              accroche="l'accroche : l'événement, où et quand, dit pour donner envie",
              jeu='et joue seul ou en soirée quiz sur la télé')  # l'app : « Jouer seul », « Soirée quiz sur la télé » (on y choisit ses sujets)
 
