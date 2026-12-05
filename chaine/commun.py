@@ -175,7 +175,12 @@ def majuscules(texte, refs):
         texte = re.sub(rf"(?<![A-Za-zÀ-ÖØ-öø-ÿ]){re.escape(nom)}(?![A-Za-zÀ-ÖØ-öø-ÿ])", nom, texte, flags=re.I)
     mots = re.findall(_MOT, corpus)
     minuscules = {w for w in mots if w[0].islower()}
-    capitales = {w.lower(): w for w in mots if w[0].isupper() and not w.isupper() and len(w) > 2}
+    # une majuscule en début de phrase ne prouve rien (« Depuis ») : seule compte celle d'un mot au milieu d'une phrase
+    capitales = {}
+    for m in re.finditer(_MOT, corpus):
+        w = m.group(0)
+        if w[0].isupper() and not w.isupper() and len(w) > 2 and not re.search(r"(^|[.!?…:;|«\n]\s*)$", corpus[max(0, m.start() - 3):m.start()]):
+            capitales[w.lower()] = w
     def remettre(m):
         w = m.group(0)
         return capitales[w] if w.islower() and w in capitales and w not in minuscules else w

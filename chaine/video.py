@@ -6,7 +6,7 @@ import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I
-from commun import (RACINE, oublier, accentuer, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
+from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
@@ -96,6 +96,10 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »" ')
     if d['sujet'].isupper():  # « CINÉMA » : on tape « Cinéma »
         d['sujet'] = d['sujet'][:1] + d['sujet'][1:].lower()
+    # « l'alsace », « marchés de noël » (essai du 06/12) : les noms propres reprennent leur majuscule d'après les articles
+    d['sujet'], d['sous_ligne'] = majuscules(d['sujet'], refs), majuscules(d.get('sous_ligne') or '', refs)
+    for p in d['phrases']:
+        p['dit'], p['sous_titre'] = majuscules(p['dit'], refs), majuscules(p['sous_titre'], refs)
     if not d['sujet']:
         raise ValueError('sujet à taper dans Flit absent')
     suite = f", {jeu}" if jeu else ''  # « et joue seul ou en soirée quiz sur la télé » (fondateur, 05/12 : la soirée quiz et la partie)
