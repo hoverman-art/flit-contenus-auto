@@ -147,7 +147,7 @@ def main():
     pub = Vd.produire(actus, SERIE)
     if pub.get('instagram') not in (None, 'essai'):
         os.makedirs(os.path.dirname(DEJA), exist_ok=True)
-        cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0]['titre_evenement'])}
+        cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0].get('titre_evenement') or actus[0].get('sujet') or '')}
         json.dump(sorted(deja() | cles), open(DEJA, 'w'), ensure_ascii=False, indent=1)
 
 
