@@ -226,7 +226,9 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             type_ = 'photo'
         if type_ == 'carte' and not p.get('carte_texte'):
             type_ = 'photo'
-        plan['phrases'].append({'type': type_, 'sous_titre': p['sous_titre'], 'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') else None,
+        # espace insécable avant ? ! : ; » et après « : le point d'interrogation ne tombe plus seul sur sa ligne (essai du 06/12)
+        sous_titre = re.sub(r'«\s+', '«\u00a0', re.sub(r'\s+([?!:;»])', '\u00a0\\1', p['sous_titre']))
+        plan['phrases'].append({'type': type_, 'sous_titre': sous_titre, 'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') else None,
                                 'credit': I.credit(photos[k]), 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
                                 'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', ''),
                                 'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
