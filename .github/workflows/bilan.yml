@@ -4,6 +4,8 @@ on:
     - cron: '45 7 * * *'   # 8 h 45 à Paris : le carrousel Instagram
     - cron: '35 18 * * *'  # 19 h 35 à Paris : la vidéo TikTok et le réel
     - cron: '20 20 * * *'  # 21 h 20 à Paris : le carrousel TikTok
+    - cron: '47 9 * * *'   # secours
+    - cron: '13 21 * * *'  # secours
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}

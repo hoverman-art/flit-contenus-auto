@@ -2,6 +2,11 @@ name: Vidéo du soir (18 h 49 et 19 h 15)
 on:
   schedule:
     - cron: '30 14 * * *'  # 15 h 30 à Paris en hiver
+    # Horaires de secours (voir carrousel.yml) : une exécution de plus voit la vidéo déjà publiée et s'arrête
+    - cron: '7 15 * * *'
+    - cron: '43 15 * * *'
+    - cron: '19 16 * * *'
+    - cron: '53 16 * * *'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}

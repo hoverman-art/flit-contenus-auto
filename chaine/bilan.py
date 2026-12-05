@@ -50,7 +50,8 @@ def main():
     for quoi in ('carrousel', 'video'):
         pub = e.get(quoi)
         if not pub:
-            attendu = quoi == 'carrousel' or maintenant.astimezone(PARIS).hour >= 19
+            h = maintenant.astimezone(PARIS)  # un bilan lancé en retard par GitHub (3 h 31 le 05/12) ne crie pas avant l'heure
+            attendu = (h.hour, h.minute) >= ((8, 40) if quoi == 'carrousel' else (19, 0))
             if attendu and not e.get(f'{quoi}_absence_signalee'):
                 lignes.append(f'- {quoi} : AUCUNE publication aujourd’hui (voir le job du {"matin" if quoi == "carrousel" else "soir"} sur GitHub)')
                 echecs += 1

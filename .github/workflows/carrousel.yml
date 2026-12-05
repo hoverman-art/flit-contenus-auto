@@ -2,6 +2,14 @@ name: Carrousel du matin (8 h 30)
 on:
   schedule:
     - cron: '40 4 * * *'   # 5 h 40 à Paris en hiver : trois heures de marge avant 8 h 30
+    # Horaires de secours : le 05/12, GitHub n'a jamais lancé celui de 4 h 40 (horaires « retardés ou abandonnés » en forte charge,
+    # selon sa documentation). Une exécution de plus voit le carrousel déjà publié et s'arrête.
+    - cron: '17 5 * * *'
+    - cron: '53 5 * * *'
+    - cron: '29 6 * * *'
+    - cron: '7 7 * * *'
+    - cron: '43 8 * * *'
+    - cron: '19 10 * * *'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
