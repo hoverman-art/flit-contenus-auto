@@ -9,7 +9,7 @@ import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, carrousel as K
 from commun import (ETAT, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, jour_insolite, log, nombres,
-                    normaliser, noms_propres, oublier, sujets_publies)
+                    normaliser, noms_propres, oublier, refuse, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
 PAGES = ["Wikipédia:Le saviez-vous ?/Anecdotes sur l'accueil", 'Wikipédia:Le saviez-vous ?/Archives/2025', 'Wikipédia:Le saviez-vous ?/Archives/2024']
@@ -138,7 +138,7 @@ def choisir(n):
     except Exception:
         publies = []
     interdits = set().union(*[noms_propres(t) for t in publies]) if publies else set()
-    libres = [a for a in tout if a['id'] not in deja | REFUSES and not (noms_propres(a['texte']) & interdits)]
+    libres = [a for a in tout if a['id'] not in deja | REFUSES and not refuse(a['texte']) and not (noms_propres(a['texte']) & interdits)]
     random.Random(cle_jour()).shuffle(libres)
     lot = libres[:140]
     d = gemini(f"""{CONSIGNES}

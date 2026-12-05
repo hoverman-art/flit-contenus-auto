@@ -2,7 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
-from commun import GENERIQUES, accentuer, gemini, noms_propres, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import GENERIQUES, accentuer, gemini, noms_propres, refuse, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -177,6 +177,9 @@ def choisir(items, n=8):
     avant = len(items)
     items = [x for x in items if not (noms_propres(x['titre']) & interdits)]
     log(f'{avant - len(items)} articles écartés car leur sujet est déjà publié ; noms suivis : {len(interdits)}')
+    avant = len(items)
+    items = [x for x in items if not refuse(f"{x['titre']} {x.get('resume', '')}")]
+    log(f'{avant - len(items)} articles écartés en code (décès, politique, guerre, faits divers, maladie, sécurité…)')
     groupes = grouper(items)
     log(len(groupes), 'histoires racontées par deux médias au moins (regroupées en code)')
     if len(groupes) >= 4:
@@ -331,6 +334,10 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
             if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380) or verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes):
                 log('actu écartée (longueurs) :', h['sujet'], len(a['phrase']), len(a['detail']))
                 continue
+        mot = refuse(f"{a['phrase']} {a['detail']}")
+        if mot:
+            log('actu écartée (sujet refusé, « ' + mot + ' ») :', h['sujet'])
+            continue
         a['sujet'] = h['sujet']
         a['articles'] = [{'source': x['source'], 'titre': x['titre'], 'lien': x['lien']} for x in h['articles']]
         a['textes'] = textes
@@ -396,7 +403,8 @@ d'union, avec seulement des faits présents ci dessus :
 JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
     refs = [x for a in actus for x in [a['phrase'], a['detail'], a['rubrique']] + list(a.get('refs_textes') or a.get('textes') or [])]
-    d['titre'] = morceaux_titre([{**m, 't': accentuer(m.get('t', ''), refs).upper()} for m in d.get('titre') or []])
+    d['titre'] = morceaux_titre([{**m, 't': re.sub(r'\s*[|/\\]+\s*', ' ', accentuer(m.get('t', ''), refs)).strip().upper()}
+                                 for m in d.get('titre') or []])  # « MUSICAL | DU CHEF » (essai du 06/12)
     if (d.get('sujet_flit') or '').isupper():
         d['sujet_flit'] = d['sujet_flit'][:1] + d['sujet_flit'][1:].lower()
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):

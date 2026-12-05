@@ -237,6 +237,24 @@ phone game games plan simple pass pexels unis etats royaume londres pekin rome b
 mars voie lactee nasa cnes thomas john patrick victor alfred jerry madame monsieur saint sainte""".split())
 
 
+# Les refus de la consigne, tenus EN CODE (essai du 06/12 avec Gemma : un décès, une grâce de Donald Trump, un crash d'avion militaire,
+# une ville sous haute sécurité, un forfait pour maladie). Le modèle gratuit ignore la consigne ; un sujet qui touche ces mots est écarté.
+REFUS = re.compile(r"\b(morts?|mortes?|meurt|meurent|d[ée]c[èe]s|d[ée]c[ée]d\w*|disparu\w*|disparition|salue la m[ée]moire|tu[ée]s?|tu[ée]es|victimes?|deuil|fun[ée]railles|"
+                   r"obs[èe]ques|posthume|assassin\w*|meurtre|crimes?|criminel\w*|proc[èe]s|condamn\w*|prison|d[ée]tention|gr[âa]ci[ée]\w*|"
+                   r"enqu[êe]te|polic\w*|gendarm\w*|attentat|terror\w*|guerres?|arm[ée]e|militaires?|soldats?|missiles?|drones?|bombard\w*|"
+                   r"frappes?|chasseurs? bombardiers?|f ?16|f ?35|crash|accident\w*|collision|naufrage|incendies?|explosion|s[ée]isme|inondations?|"
+                   r"temp[êe]te|catastrophe|bless[ée]\w*|blessures?|malade|maladies?|cancer|hospitalis\w*|forfait|bronch\w*|[ée]pid[ée]mie|"
+                   r"virus|gr[èe]ves?|manifest\w*|s[ée]curit[ée]|menaces?|trump|macron|poutine|pr[ée]sident\w*|ministres?|gouvernement|"
+                   r"[ée]lections?|d[ée]put[ée]s?|s[ée]nat\w*|parlement|politique|sanctions?|droits de douane|pol[ée]mique|scandale|controvers\w*)\b",
+                   re.I)
+
+
+def refuse(texte):
+    """Le mot refusé que touche `texte`, ou None."""
+    m = REFUS.search(texte or '')
+    return m.group(0) if m else None
+
+
 def noms_propres(texte):
     """Les noms propres DISTINCTIFS d'un texte (« Orsay », « Marchand », « Calais ») : un mot à majuscule de 4 lettres au moins qui n'ouvre
     pas une phrase, hors mots génériques. Sert à refuser en code un sujet déjà publié (les modèles gratuits ignorent la consigne)."""
