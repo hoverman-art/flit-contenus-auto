@@ -47,6 +47,12 @@ def date_longue(d=None):
     return f'{"1ER" if d.day == 1 else d.day} {MOIS[d.month - 1]}'
 
 
+def jour_insolite(d=None):
+    """Fondateur, 05/12/2026 : « les faits insolites sont de temps en temps pour les carrousels » : un carrousel de faits insolites
+    tous les trois jours (le 07/12 puis le 10/12), à 22 h 19, en plus du carrousel du matin. Jamais en vidéo."""
+    return ((d or aujourdhui()) - DEBUT).days % 3 == 2
+
+
 def en_service():
     d = aujourdhui()
     if d > FIN:

@@ -1,14 +1,14 @@
 """Le fait insolite du soir (fondateur, 05/12/2026 : « des variantes avec des faits insolites, #faitinsolite, comme chronosoff », pour les
-vidéos et les carrousels), publié à 22 h 19 sur TikTok ET Instagram. Un jour une vidéo (une anecdote racontée, voix Aoede), le lendemain
-un carrousel de faits insolites.
+vidéos et les carrousels), publié à 22 h 19 sur TikTok ET Instagram. Puis, le même jour : « les faits insolites sont de temps en temps
+pour les carrousels » : un carrousel de faits insolites tous les trois jours (`jour_insolite`), jamais de vidéo.
 Les faits viennent des anecdotes « Le saviez-vous ? » de Wikipédia : proposées, discutées et sourcées par la communauté avant de passer en
 page d'accueil. Chaque fait est relu contre l'article Wikipédia qui l'explique ; un nombre doit figurer dans deux des trois textes (l'anecdote, l'article
 français, l'article anglais, écrit par d'autres auteurs).
-Usage : python3 chaine/insolite.py   (FLIT_PUBLIER=non pour un essai ; FLIT_FORMAT=video ou carrousel pour forcer le format)"""
+Usage : python3 chaine/insolite.py   (FLIT_PUBLIER=non pour un essai ; FLIT_FORMAT=carrousel pour l'essayer un autre jour)"""
 import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import actus as A, carrousel as K, video as Vd
-from commun import (DEBUT, ETAT, aujourdhui, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, log, nombres,
+import actus as A, carrousel as K
+from commun import (ETAT, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, jour_insolite, log, nombres,
                     normaliser, noms_propres, oublier, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
@@ -17,6 +17,7 @@ HEURE = (22, 19)                                  # fondateur, 05/12/2026 : un f
 CRENEAUX_TK = [(22, 19), (22, 49), (23, 19)]
 DEJA = os.path.join(ETAT, 'insolites.json')       # identifiants des anecdotes déjà publiées
 TAGS = ('#faitinsolite', '#lesaviezvous')
+REFUSES = {'23808'}  # les grands dauphins et leur sifflement : refusé par le fondateur le 05/12/2026
 
 CONSIGNES = """Tu es le rédacteur en chef de Flit, un compte TikTok et Instagram qui publie chaque soir « le fait insolite du jour », dans
 l'esprit du compte chronosoff : une histoire VRAIE et surprenante, racontée simplement, qui fait dire « je ne savais pas ». Le lecteur doit
@@ -24,16 +25,6 @@ APPRENDRE quelque chose (histoire, sciences, nature, animaux, art, patrimoine, s
 Refuse : politique, drame, mort violente, guerre, crime, maladie, religion, sexe, sujet triste ou cruel.
 Style : français correct, avec tous les accents. Jamais de question à inversion qui demande un trait d'union (« connais-tu ») : écris
 « Tu connais… ? ». Aucun jugement ni superlatif que les textes ne donnent pas. Une reformulation ne change jamais le sens d'un fait."""
-
-VIDEO = {
-    'cle': 'insolite', 'prefixe': 'insolite_video', 'voix': 'Aoede', 'vitesse': 1.0, 'etiquette': 'FAIT INSOLITE', 'creneaux_tk': CRENEAUX_TK,
-    'heure_ig': HEURE, 'consignes': CONSIGNES, 'tags': list(TAGS),
-    'consigne': "le texte d'une vidéo verticale de 35 à 50 secondes, lue par une voix de femme vive et chaleureuse, qui RACONTE comme une petite "
-                "histoire UN des faits insolites ci dessous (à la manière de chronosoff) : choisis le plus surprenant pour le grand public.",
-    'longueur': "7 à 9 phrases parlées, 520 à 760 caractères en tout",
-    'accroche': "une accroche surprenante qui pose le fait insolite et donne envie d'écouter la suite",
-    'bornes': (6, 11, 430, 880),
-}
 
 LIGNE = re.compile(r"^\*\s*<!--@ID_(\d+)-->(.*)$")
 
@@ -147,7 +138,7 @@ def choisir(n):
     except Exception:
         publies = []
     interdits = set().union(*[noms_propres(t) for t in publies]) if publies else set()
-    libres = [a for a in tout if a['id'] not in deja and not (noms_propres(a['texte']) & interdits)]
+    libres = [a for a in tout if a['id'] not in deja | REFUSES and not (noms_propres(a['texte']) & interdits)]
     random.Random(cle_jour()).shuffle(libres)
     lot = libres[:140]
     d = gemini(f"""{CONSIGNES}
@@ -205,31 +196,25 @@ def rediger(histoires, garder, minimum, etape_histoires):
 def main():
     if not en_service():
         return
+    if not jour_insolite() and not os.environ.get('FLIT_FORMAT'):
+        log('pas de carrousel insolite aujourd’hui (un jour sur trois)'); return
     e = etat_lire()
     if e.get('insolite', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('fait insolite déjà publié aujourd’hui :', e['insolite']); return
-    fmt = os.environ.get('FLIT_FORMAT') or ('video' if (aujourdhui() - DEBUT).days % 2 == 0 else 'carrousel')
-    log('format du jour :', fmt)
-    nom = f'insolite_{fmt}_histoires'  # une étape par format : un essai forcé dans l'autre format ne reprend rien
-    histoires = etape(nom, lambda: choisir(8 if fmt == 'carrousel' else 5))
-    if fmt == 'carrousel':
-        actus = etape(f'insolite_{fmt}_actus', lambda: rediger(histoires, 5, 3, nom))
-        jour, actus, habit, jpgs = K.illustrer(cle_jour(), actus, lambda a: A.habiller(
-            a, consignes=CONSIGNES, date=f'LES FAITS INSOLITES DU {date_longue()}', tags=TAGS, quoi='les faits insolites du carrousel du soir'),
-            px='insolite_')  # étapes insolite_photos, insolite_habit ; rendu dans sortie/JJMM/insolite_carrousel
-        pub = K.publier(jour, actus, habit, jpgs, heure_ig=HEURE, creneaux_tk=CRENEAUX_TK)
-        e = etat_lire()
-        e['insolite'] = {**pub, 'jour': jour, 'faits': [a['phrase'] for a in actus]}
-        etat_ecrire(e)
-        ids = [a.get('id') for a in actus]
-        log('FAIT INSOLITE (carrousel)', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'heures', 'tiktok_raison')}, ensure_ascii=False))
-    else:
-        actus = etape(f'insolite_{fmt}_actus', lambda: rediger(histoires, 3, 1, nom))
-        pub = Vd.produire(actus, VIDEO)
-        ids = [a.get('id') for a in actus if a['sujet'] == pub.get('actu')]
+    nom = 'insolite_histoires'
+    histoires = etape(nom, lambda: choisir(8))
+    actus = etape('insolite_actus', lambda: rediger(histoires, 5, 3, nom))
+    jour, actus, habit, jpgs = K.illustrer(cle_jour(), actus, lambda a: A.habiller(
+        a, consignes=CONSIGNES, date=f'LES FAITS INSOLITES DU {date_longue()}', tags=TAGS, quoi='les faits insolites du carrousel du soir'),
+        px='insolite_')  # étapes insolite_photos, insolite_habit ; rendu dans sortie/JJMM/insolite_carrousel
+    pub = K.publier(jour, actus, habit, jpgs, heure_ig=HEURE, creneaux_tk=CRENEAUX_TK)
+    e = etat_lire()
+    e['insolite'] = {**pub, 'jour': jour, 'faits': [a['phrase'] for a in actus]}
+    etat_ecrire(e)
+    log('FAIT INSOLITE (carrousel)', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'heures', 'tiktok_raison')}, ensure_ascii=False))
     if pub.get('instagram') not in (None, 'essai'):
         os.makedirs(os.path.dirname(DEJA), exist_ok=True)
-        json.dump(sorted(deja_publies() | {i for i in ids if i}), open(DEJA, 'w'), ensure_ascii=False, indent=1)
+        json.dump(sorted(deja_publies() | {a.get('id') for a in actus if a.get('id')}), open(DEJA, 'w'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

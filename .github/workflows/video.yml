@@ -1,4 +1,4 @@
-name: Vidéo du soir (18 h 49 et 19 h 15)
+name: Vidéo du soir, l'événement culturel de Flit (18 h 49 et 19 h 15)
 on:
   schedule:
     - cron: '30 14 * * *'  # 15 h 30 à Paris en hiver

@@ -83,8 +83,8 @@ def legendes(jour, actus, habit, trouves):
     credits = 'Images : ' + ' ; '.join(re.sub(r'^.*? : ', '', a['credit']) for a in [jour['couverture']] + jour['actus'])
     tags = ' '.join(habit['hashtags'])
     tk = f"{habit['legende_tiktok']}\n\n{ligne_sources('tiktok')}\n{credits}\n\n{tags}"
-    ig = (f"{habit['legende_instagram']}\n\nEnvie de tester ta culture ? Tape « {habit['sujet_flit']} » dans Flit : Flit lit les sources, "
-          f"écrit tes questions et vérifie chaque réponse.\n\n{ligne_sources('instagram')}\n{credits}\n\n{tags}")
+    ig = (f"{habit['legende_instagram']}\n\nEnvie de tester ta culture ? Tape « {habit['sujet_flit']} » dans Flit et joue seul, ou en soirée "
+          f"quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\n{ligne_sources('instagram')}\n{credits}\n\n{tags}")
     for t in (tk, ig):
         if TIRETS.search(t):
             raise RuntimeError('tiret dans une légende')

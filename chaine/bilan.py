@@ -54,6 +54,8 @@ def main():
         if not pub:
             h = maintenant.astimezone(PARIS)  # un bilan lancé en retard par GitHub (3 h 31 le 05/12) ne crie pas avant l'heure
             attendu = (h.hour, h.minute) >= HEURES[quoi]
+            if quoi == 'insolite' and not jour_insolite():
+                continue
             if attendu and not e.get(f'{quoi}_absence_signalee'):
                 lignes.append(f'- {NOMS[quoi]} : AUCUNE publication aujourd’hui (voir sa tâche sur GitHub)')
                 echecs += 1

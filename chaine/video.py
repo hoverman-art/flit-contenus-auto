@@ -62,14 +62,17 @@ Règles :
   au plus, et une légende de 2 à 6 mots) ; "carte" pour un fait à poser en encadré (titre 1 à 3 mots, texte 6 à 14 mots) ; "photo" sinon ;
   "flit" pour la phrase « Tape … dans Flit. » ; "fin" pour la question finale ;
 - "photo" : le numéro d'une photo de l'actu choisie (0 = la première) ; varie les photos ;
-- "sous_titre" : EXACTEMENT les mots de "dit", avec 1 à 3 mots clés entre [[ ]].
+- "sous_titre" : EXACTEMENT les mots de "dit", avec 1 à 3 mots clés entre [[ ]] ;
+- le montage doit être vif et percutant : pour chaque phrase, "mouvement" de la photo (avance, choc, glisse, recule) et "entree" de la
+  scène (fondu, flash, balayage, secousse) ; un effet fort (choc, flash, secousse) sur l'accroche et sur les faits les plus étonnants,
+  jamais deux fois le même effet de suite.
 
 Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt instrumental ou doux) :
 {json.dumps([{'numero': i, **{k: s[k] for k in ('titre', 'artiste', 'genres')}} for i, s in enumerate(sons)], ensure_ascii=False)}
 
 JSON : {{"actu": numéro, "titre": [{{"t": "morceau en minuscules avec tous ses accents (le code le met en capitales)", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
 "phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|chiffre|carte|flit|fin", "photo": 0, "chiffre": "", "legende": "",
-"carte_titre": "", "carte_texte": ""}}], "son": numéro du son,
+"carte_titre": "", "carte_texte": "", "mouvement": "avance|choc|glisse|recule", "entree": "fondu|flash|balayage|secousse"}}], "son": numéro du son,
 "titre_tiktok": "40 à 80 caractères", "legende_tiktok": "la nouvelle en 2 ou 3 phrases, « Envoie ça à… », une question, « Réponds en commentaire 👇 »",
 "legende_instagram": "la même chose, une ligne par fait commençant par un emoji, puis la question", "hashtags": ["6 à 8, minuscules, sans accents"]}}
 
@@ -77,7 +80,7 @@ Articles :
 {articles}""", temperature=0.6)
 
 
-def controler(d, actus, bornes=ACTU['bornes']):
+def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     i = d.get('actu')
     if not isinstance(i, int) or not 0 <= i < len(actus):
         raise ValueError('actu inconnue')
@@ -95,7 +98,8 @@ def controler(d, actus, bornes=ACTU['bornes']):
         d['sujet'] = d['sujet'][:1] + d['sujet'][1:].lower()
     if not d['sujet']:
         raise ValueError('sujet à taper dans Flit absent')
-    flit = {'dit': f"Tape « {d['sujet']} » dans Flit.", 'sous_titre': f"Tape « [[{d['sujet']}]] » dans Flit.", 'scene': 'flit'}
+    suite = f", {jeu}" if jeu else ''  # « et joue seul ou en soirée quiz sur la télé » (fondateur, 05/12 : la soirée quiz et la partie)
+    flit = {'dit': f"Tape « {d['sujet']} » dans Flit{suite}.", 'sous_titre': f"Tape « [[{d['sujet']}]] » dans Flit{suite}.", 'scene': 'flit'}
     d['phrases'] = [p for p in d['phrases'] if not (p.get('scene') == 'flit' or 'dans Flit' in p['dit'])]  # la phrase Flit est fixe
     if not d['phrases'] or not d['phrases'][-1]['dit'].rstrip().endswith('?'):
         d['phrases'].append({'dit': 'Et toi, tu le savais ?', 'sous_titre': 'Et toi, tu le [[savais]] ?', 'scene': 'fin'})
@@ -110,20 +114,9 @@ def controler(d, actus, bornes=ACTU['bornes']):
 
 
 def main():
-    if not en_service():
-        return
-    e = etat_lire()
-    if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
-        log('vidéo déjà publiée aujourd’hui :', e['video']); return
-    actus = e.get('actus')
-    if actus:
-        for a, t in zip(actus, e.get('textes_actus', [])):
-            a['textes'] = t
-    else:  # le carrousel du matin a échoué : la vidéo cherche ses propres actus
-        actus = etape('video_actus', lambda: A.rediger(A.enrichir(A.choisir(A.collecter())), garder=3))
-        if not actus:
-            raise RuntimeError('aucune actu recoupée : pas de vidéo aujourd’hui')
-    produire(actus, ACTU)
+    """Fondateur, 05/12/2026 : la vidéo du soir ne parle plus que des événements culturels de Flit (chaine/evenement.py)."""
+    import evenement
+    evenement.main()
 
 
 def produire(actus, serie):
@@ -140,7 +133,7 @@ def produire(actus, serie):
             if avec_photos and d.get('actu') not in avec_photos and essai == 0:
                 log('actu choisie sans assez de photos : nouvel essai')
                 continue
-            controler(json.loads(json.dumps(d)), actus, bornes)
+            controler(json.loads(json.dumps(d)), actus, bornes, serie.get('jeu'))
             return d
         return d
     d = etape(f'{px}_script', script_valide)
@@ -157,11 +150,11 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
 {json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2, cle_liste='phrases')
         if len(r.get('phrases', [])) == len(d['phrases']):
             d['phrases'] = r['phrases']
-        return controler(d, actus, bornes)
+        return controler(d, actus, bornes, serie.get('jeu'))
     try:
-        manque = controler(d, actus, bornes)
+        manque = controler(d, actus, bornes, serie.get('jeu'))
         if manque and sans_nombres(manque):
-            echec(f'chiffres non recoupés : {controler(d, actus, bornes)} : pas de vidéo aujourd’hui')
+            echec(f'chiffres non recoupés : {controler(d, actus, bornes, serie.get('jeu'))} : pas de vidéo aujourd’hui')
         actu = actus[d['actu']]
         articles = '\n\n'.join(t[:4000] for t in actu['textes'])
         for tour in range(2):  # relecture des faits du texte lu et des encadrés, une réécriture au plus
@@ -184,9 +177,9 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2, cle_liste='phrases')
             if len(r.get('phrases', [])) == len(d['phrases']):
                 d['phrases'] = r['phrases']
-            manque = controler(d, actus, bornes)
+            manque = controler(d, actus, bornes, serie.get('jeu'))
             if manque and sans_nombres(manque):
-                echec(f'chiffres non recoupés après correction : {controler(d, actus, bornes)} : pas de vidéo aujourd’hui')
+                echec(f'chiffres non recoupés après correction : {controler(d, actus, bornes, serie.get('jeu'))} : pas de vidéo aujourd’hui')
     except Exception:  # un texte qui ne passe pas les contrôles n'est jamais rejoué par la relance
         oublier(f'{px}_script')
         raise
@@ -213,7 +206,8 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             type_ = 'photo'
         plan['phrases'].append({'type': type_, 'sous_titre': p['sous_titre'], 'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') else None,
                                 'credit': I.credit(photos[k]), 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
-                                'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', '')})
+                                'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', ''),
+                                'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
     page = os.path.join(dossier, 'video.html')
     duree = V.ecrire(plan, minutage, page, 'file://' + CASTOR)
     images = os.path.join(dossier, 'images')
@@ -233,8 +227,11 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     credits = 'Images : ' + ' ; '.join(dict.fromkeys(re.sub(r'^.*? : ', '', I.credit(p)) for p in photos))
     tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in d.get('hashtags', []) if A.normaliser(h)]))[:9])
     tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
-    ig = (f"{sans_tirets(d['legende_instagram'])}\n\nTape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse."
-          f"\n\n{sources_ig}\n{credits}\n\n{tags}")
+    appel = (f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz)."
+             if serie.get('jeu') else f"Tape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.")
+    ig = f"{sans_tirets(d['legende_instagram'])}\n\n{appel}\n\n{sources_ig}\n{credits}\n\n{tags}"
+    if serie.get('jeu'):
+        tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{appel}\n\n{sources}\n{credits}\n\n{tags}"
     if TIRETS.search(tk) or TIRETS.search(ig):
         raise RuntimeError('tiret dans une légende')
     son = sons[d['son']] if isinstance(d.get('son'), int) and 0 <= d['son'] < len(sons) else (sons[0] if sons else None)

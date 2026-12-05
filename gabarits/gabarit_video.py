@@ -41,7 +41,17 @@ CSS = f"""
 @keyframes lettre{{from{{opacity:0}}to{{opacity:1}}}}
 @keyframes curseur{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
 @keyframes saute{{0%,100%{{transform:translateY(0) rotate(-3deg)}}50%{{transform:translateY(-26px) rotate(3deg)}}}}
+@keyframes choc{{0%{{transform:scale(1.38)}}16%{{transform:scale(1.03)}}100%{{transform:scale(1.12)}}}}
+@keyframes glisse{{from{{transform:scale(1.2) translateX(-4.5%)}}to{{transform:scale(1.2) translateX(4.5%)}}}}
+@keyframes recule{{from{{transform:scale(1.28)}}to{{transform:scale(1.0)}}}}
+@keyframes eclair{{0%{{opacity:.92}}100%{{opacity:0}}}}
+@keyframes balaye{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
+@keyframes secoue{{0%,100%{{transform:none}}15%{{transform:translate(-16px,7px) rotate(-1.2deg)}}35%{{transform:translate(14px,-9px) rotate(1deg)}}55%{{transform:translate(-9px,5px)}}75%{{transform:translate(6px,-3px)}}}}
 """
+# Effets choisis par Gemini pour chaque phrase (fondateur, 05/12/2026 : « des animations plus fulgurantes ») ; un nom inconnu garde
+# l'effet d'origine (fondu, photo qui avance), donc un mauvais choix ne casse jamais la vidéo.
+MOUVEMENTS = {'avance': 'linear', 'choc': 'cubic-bezier(.2,.9,.25,1)', 'glisse': 'ease-in-out', 'recule': 'ease-out'}
+ENTREES = ('fondu', 'flash', 'balayage', 'secousse')
 
 
 def anim(nom, duree, debut, courbe='ease-out', fois='1'):
@@ -59,7 +69,9 @@ def titre_html(morceaux):
 
 def scene(k, s, debut, fin):
     duree = fin - debut
-    morceaux = [f'<img class="photo" src="{E(s["photo"])}" style="{anim("avance", duree + 1.2, debut, "linear")}">' if s.get('photo') else '',
+    mouvement = s.get('mouvement') if s.get('mouvement') in MOUVEMENTS else 'avance'
+    entree = s.get('entree') if s.get('entree') in ENTREES else 'fondu'
+    morceaux = [f'<img class="photo" src="{E(s["photo"])}" style="{anim(mouvement, duree + 1.2, debut, MOUVEMENTS[mouvement])}">' if s.get('photo') else '',
                 '<div class="voile"></div>' if s.get('photo') else '']
     t = s['type']
     if t == 'titre':
@@ -101,7 +113,11 @@ def scene(k, s, debut, fin):
             f'{anim("pop", .5, debut + .35)}">')
     if s.get('credit') and s.get('photo'):
         morceaux.append(f'<div class="credit">{E(s["credit"])}</div>')
-    return f'<div class="scene" style="z-index:{10 + k};{anim("entre", ENTREE, debut)}">{"".join(morceaux)}</div>'
+    if entree == 'flash':
+        morceaux.append(f'<div style="position:absolute;inset:0;background:#FFF8E6;{anim("eclair", .35, debut)}"></div>')
+    effet = {'balayage': f'animation:balaye .42s cubic-bezier(.7,0,.2,1) {debut:.3f}s 1 both',
+             'secousse': f'animation:entre {ENTREE:.3f}s ease-out {debut:.3f}s 1 both,secoue .5s ease-out {debut + .05:.3f}s 1 both'}.get(entree)
+    return f'<div class="scene" style="z-index:{10 + k};{effet or anim("entre", ENTREE, debut)}">{"".join(morceaux)}</div>'
 
 
 def carte_fin(debut, castor):
