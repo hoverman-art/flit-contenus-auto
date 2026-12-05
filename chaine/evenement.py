@@ -71,7 +71,8 @@ def evenements():
         sortie.append(s)
     j = aujourdhui().isoformat()
     vus = deja()
-    return [e for e in sortie if e['debut'] <= j <= e['fin'] and e['id'] not in vus and (e.get('globe') or '') not in vus]
+    return [e for e in sortie if e['debut'] <= j <= e['fin'] and e['id'] not in vus and (e.get('globe') or '') not in vus
+            and 'titre:' + normaliser(e['titre']) not in vus]  # un identifiant régénéré par le serveur ne fait pas revenir l'événement
 
 
 def wikipedia(e):
@@ -127,7 +128,7 @@ def actus_du_soir():
         actus = A.rediger([h], garder=1, consignes=CONSIGNES, refus=False)
         if actus:
             a = actus[0]
-            a['id'], a['globe'] = e['id'], e.get('globe')
+            a['id'], a['globe'], a['titre_evenement'] = e['id'], e.get('globe'), e['titre']
             # les sources citées sont les articles lus, jamais la fiche Flit (qui n'est pas une source)
             a['sources'] = 'Sources : ' + ', '.join(dict.fromkeys(x['source'] for x in h['articles'] if x['source'] != 'Flit, En ce moment'))
             a['rubrique'] = 'EN CE MOMENT'
@@ -146,7 +147,8 @@ def main():
     pub = Vd.produire(actus, SERIE)
     if pub.get('instagram') not in (None, 'essai'):
         os.makedirs(os.path.dirname(DEJA), exist_ok=True)
-        json.dump(sorted(deja() | {x for x in (actus[0].get('id'), actus[0].get('globe')) if x}), open(DEJA, 'w'), ensure_ascii=False, indent=1)
+        cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0]['titre_evenement'])}
+        json.dump(sorted(deja() | cles), open(DEJA, 'w'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
