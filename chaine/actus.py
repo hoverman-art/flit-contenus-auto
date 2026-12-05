@@ -2,7 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
-from commun import GENERIQUES, accentuer, gemini, noms_propres, refuse, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import GENERIQUES, accentuer, gemini, majuscules, noms_propres, refuse, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -402,7 +402,7 @@ Voici {quoi}, dans l'ordre (la première fait la couverture) :
 d'union, avec seulement des faits présents ci dessus :
 - "titre" : le titre de couverture de l'actu 1, 4 à 9 mots, en morceaux, écrit en minuscules avec TOUS les accents (le code le met en
   capitales) ; deux morceaux au plus sont surlignés (h: true) ;
-- "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules ;
+- "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules, les noms propres avec leur majuscule ;
 - "sujet_flit" : un sujet de culture générale lié à l'actu 1, 1 à 3 mots, qu'on taperait dans Flit (« génétique », « Néandertal ») ;
 - "titre_tiktok" : 40 à 80 caractères ;
 - "legende_tiktok" : l'actu 1 racontée en 2 ou 3 phrases, puis une ligne par autre actu, puis « Envoie ça à quelqu'un qui… », puis une
@@ -419,6 +419,7 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
         d['sujet_flit'] = d['sujet_flit'][:1] + d['sujet_flit'][1:].lower()
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
         d[c] = accentuer(sans_tirets(d.get(c, '')), refs)
+    d['aussi'] = majuscules(d['aussi'], [x for a in actus for x in (a['phrase'], a['detail'])])
     if d['aussi'] and not d['aussi'].lower().startswith('et aussi'):
         d['aussi'] = 'Et aussi : ' + d['aussi']
     d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)]))[:8]

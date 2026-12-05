@@ -138,8 +138,10 @@ def morceaux_titre(liste, maxi=90):
     for m in liste or []:
         t = sans_tirets(m.get('t', '')).strip().upper()
         if t:
-            if morceaux and m.get('h') and morceaux[-1].get('h'):
-                morceaux.append({'t': ' '})
+            if morceaux and bool(m.get('h')) == bool(morceaux[-1].get('h')):
+                # deux surlignages côte à côte : un seul bloc (l'espace entre eux s'affichait comme une barre sombre, essai du 06/12)
+                morceaux[-1]['t'] += ' ' + t
+                continue
             morceaux.append({'t': t, 'h': True} if m.get('h') else {'t': t})
     for k, m in enumerate(morceaux):
         if not m.get('h') and m['t'] != ' ':
@@ -147,6 +149,37 @@ def morceaux_titre(liste, maxi=90):
     if not morceaux or len(''.join(m['t'] for m in morceaux)) > maxi:
         raise RuntimeError('titre absent ou trop long')
     return morceaux
+
+
+_MOT = r"[A-Za-zÀ-ÖØ-öø-ÿ]+"
+_DEBUTS_NOM = {'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'au', 'aux', 'ce', 'cet', 'cette', 'ces', 'pour', 'en', 'il', 'elle',
+               'sa', 'son', 'ses', 'leur', 'et', 'mais', 'avec', 'dans', 'sur', 'apres', 'après', 'avant', 'depuis', 'grâce', 'grace'}
+
+
+def majuscules(texte, refs):
+    """Rend leur majuscule aux noms propres de `texte` d'après `refs` (« Et aussi : victoire d'éric perrot » → « d'Éric Perrot ») : un
+    nom de plusieurs mots écrit en capitales dans les refs, puis un mot qui n'y est JAMAIS écrit en minuscules."""
+    corpus = ' | '.join(refs)
+    noms = set()
+    for nom in re.findall(r"(?<![A-Za-zÀ-ÖØ-öø-ÿ])[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ]+(?:\s+[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ]+)+", corpus):
+        # « Le Stade Toulousain » en début de phrase : le nom est « Stade Toulousain » ; un article au milieu sépare deux noms
+        partie = []
+        for w in nom.split() + ['le']:
+            if w.lower() in _DEBUTS_NOM:
+                if len(partie) >= 2:
+                    noms.add(' '.join(partie))
+                partie = []
+            else:
+                partie.append(w)
+    for nom in sorted(noms, key=len, reverse=True):
+        texte = re.sub(rf"(?<![A-Za-zÀ-ÖØ-öø-ÿ]){re.escape(nom)}(?![A-Za-zÀ-ÖØ-öø-ÿ])", nom, texte, flags=re.I)
+    mots = re.findall(_MOT, corpus)
+    minuscules = {w for w in mots if w[0].islower()}
+    capitales = {w.lower(): w for w in mots if w[0].isupper() and not w.isupper() and len(w) > 2}
+    def remettre(m):
+        w = m.group(0)
+        return capitales[w] if w.islower() and w in capitales and w not in minuscules else w
+    return re.sub(_MOT, remettre, texte)
 
 
 def _sans_accents(t):
