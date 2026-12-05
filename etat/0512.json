@@ -1,3 +1,329 @@
 {
- "carrousel_absence_signalee": true
+ "carrousel_absence_signalee": true,
+ "appels_gemini": 8,
+ "modeles": {
+  "gemini-3.5-flash-lite": 8
+ },
+ "jour": {
+  "date": "L'INFO CULTURE DU 5 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/0512/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "CÉLINE DION "
+    },
+    {
+     "t": "EN CONCERT",
+     "h": true
+    },
+    {
+     "t": " A LONDRES"
+    }
+   ],
+   "aussi": "Alice Guy sur HBO, Le Canada à l'Eurovision, Les Bleues à l'Euro",
+   "credit": "Un cygne sur un lac paisible : Julian Herzog, CC BY 4.0"
+  },
+  "actus": [
+   {
+    "rubrique": "MUSIQUE",
+    "photo": "jour/0512/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain.",
+    "detail": "La chanteuse se produira les 8 et 9 juillet à Hyde Park dans le cadre du festival British Summer Time. Après une série de 16 concerts à Paris à l'automne, la star de 58 ans continue son retour sur scène et sortira un nouvel album au printemps.",
+    "sources": "Sources : franceinfo, Le Monde, Le Figaro, 20 Minutes",
+    "credit": "Un cygne sur un lac paisible : Julian Herzog, CC BY 4.0"
+   },
+   {
+    "rubrique": "CINÉMA",
+    "photo": "jour/0512/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire.",
+    "detail": "Une mini série en six épisodes disponible sur HBO Max met en lumière le destin d'Alice Guy. Longtemps oubliée par l'histoire du cinéma, cette pionnière a tourné des centaines d'œuvres à Paris puis à New York.",
+    "sources": "Sources : franceinfo, 20 Minutes",
+    "credit": "Une ancienne salle de cinéma vintage : Western Australia. Government Photographer., domaine public"
+   },
+   {
+    "rubrique": "MUSIQUE",
+    "photo": "jour/0512/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Le Canada participera pour la toute première fois à l'Eurovision en 2027.",
+    "detail": "L'artiste TALK a été sélectionné pour représenter le pays en Bulgarie en mai prochain. Jusqu'à présent, des Canadiens comme Céline Dion avaient déjà gagné le concours mais en représentant d'autres nations.",
+    "sources": "Sources : HuffPost, ICI",
+    "credit": "Une belle fontaine publique en ville : drfghde, CC BY 3.0"
+   },
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0512/actu4.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "L'équipe de France féminine de handball débute son Euro face à la Pologne.",
+    "detail": "Médaillées de bronze du dernier Mondial, les Bleues lancent leur compétition à Katowice. L'entraîneur Sébastien Gardillou retrouve plusieurs cadres de retour de maternité, avec l'ambition de décrocher un titre européen.",
+    "sources": "Sources : franceinfo, Ouest France, L'Équipe",
+    "credit": "Une grande salle de sport moderne : Amjaabc, CC BY‑SA 3.0"
+   }
+  ],
+  "sujet": "Céline Dion"
+ },
+ "actus": [
+  {
+   "histoire": 0,
+   "rubrique": "MUSIQUE",
+   "phrase": "Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain.",
+   "detail": "La chanteuse se produira les 8 et 9 juillet à Hyde Park dans le cadre du festival British Summer Time. Après une série de 16 concerts à Paris à l'automne, la star de 58 ans continue son retour sur scène et sortira un nouvel album au printemps.",
+   "sources": "Sources : franceinfo, Le Monde, Le Figaro, 20 Minutes",
+   "images": [
+    "Hyde Park London",
+    "Celine Dion stage"
+   ],
+   "organisations": [
+    "British Summer Time",
+    "Sony",
+    "American Express"
+   ],
+   "sujet": "Concerts de Céline Dion à Londres",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "La nouvelle surprise de Céline Dion à ses fans : elle sera en concert les 8 et 9 juillet à Londres",
+     "lien": "https://www.franceinfo.fr/culture/musique/la-nouvelle-surprise-de-celine-dion-a-ses-fans-elle-sera-en-concert-les-8-et-9-juillet-a-londres_8314326.html#xtor=RSS-3-%5Bculture%5D"
+    },
+    {
+     "source": "Le Monde",
+     "titre": "Céline Dion : après une série de concerts à Paris, la chanteuse se produira à Londres les 8 et 9 juillet",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/04/celine-dion-apres-une-serie-de-concerts-a-paris-la-star-se-produira-a-londres-les-8-et-9-juillet_6818242_3246.html"
+    },
+    {
+     "source": "Le Figaro",
+     "titre": "Céline Dion annonce deux dates de concert à Londres en juillet",
+     "lien": "https://www.lefigaro.fr/musique/apres-la-campagne-de-promo-du-printemps-2026-celine-dion-annonce-finalement-deux-dates-de-concert-a-londres-20261204"
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "Céline Dion annonce de nouvelles dates de concert et sera à Londres l’été prochain",
+     "lien": "https://www.20minutes.fr/arts-stars/culture/4267885-20261204-celine-dion-annonce-nouvelles-dates-concert-londres-prochain?at_medium=display&at_campaign=149"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Swan at Hyde Park London 2020 01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Swan_at_Hyde_Park_London_2020_01.jpg/1920px-Swan_at_Hyde_Park_London_2020_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Swan_at_Hyde_Park_London_2020_01.jpg",
+    "licence": "CC BY 4.0",
+    "auteur": "Julian Herzog",
+    "largeur": 3425,
+    "hauteur": 3964,
+    "description": "Un cygne sur un lac paisible"
+   },
+   "photo": "jour/0512/actu1.jpg",
+   "credit": "Un cygne sur un lac paisible : Julian Herzog, CC BY 4.0"
+  },
+  {
+   "histoire": 1,
+   "rubrique": "CINÉMA",
+   "phrase": "Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire.",
+   "detail": "Une mini série en six épisodes disponible sur HBO Max met en lumière le destin d'Alice Guy. Longtemps oubliée par l'histoire du cinéma, cette pionnière a tourné des centaines d'œuvres à Paris puis à New York.",
+   "sources": "Sources : franceinfo, 20 Minutes",
+   "images": [
+    "Early cinema camera",
+    "Paris 1900 architecture"
+   ],
+   "organisations": [
+    "HBO Max",
+    "Gaumont"
+   ],
+   "sujet": "Alice Guy, première cinéaste du monde",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Bérénice Béjo, dans \"Alice\" : \"Alice Guy a été effacée de l'histoire du cinéma\"",
+     "lien": "https://www.franceinfo.fr/replay-radio/l-empire-des-series/berenice-bejo-dans-alice-alice-guy-a-ete-effacee-de-l-histoire-du-cinema_8293208.html#xtor=RSS-3-%5Bculture%5D"
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "Bérénice Bejo fait revivre Alice Guy, première cinéaste du monde",
+     "lien": "https://www.20minutes.fr/arts-stars/serie/4267377-20261204-berenice-bejo-fait-revivre-alice-guy-premiere-cineaste-monde?at_medium=display&at_campaign=149"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Oriana Cinema, Fremantle 1950.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Oriana_Cinema%2C_Fremantle_1950.jpg/1920px-Oriana_Cinema%2C_Fremantle_1950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Oriana_Cinema,_Fremantle_1950.jpg",
+    "licence": "domaine public",
+    "auteur": "Western Australia. Government Photographer.",
+    "largeur": 2858,
+    "hauteur": 2250,
+    "description": "Une ancienne salle de cinéma vintage"
+   },
+   "photo": "jour/0512/actu2.jpg",
+   "credit": "Une ancienne salle de cinéma vintage : Western Australia. Government Photographer., domaine public"
+  },
+  {
+   "histoire": 2,
+   "rubrique": "MUSIQUE",
+   "phrase": "Le Canada participera pour la toute première fois à l'Eurovision en 2027.",
+   "detail": "L'artiste TALK a été sélectionné pour représenter le pays en Bulgarie en mai prochain. Jusqu'à présent, des Canadiens comme Céline Dion avaient déjà gagné le concours mais en représentant d'autres nations.",
+   "sources": "Sources : HuffPost, ICI",
+   "images": [
+    "Bulgaria Burgas",
+    "Canada flag nature"
+   ],
+   "organisations": [
+    "European Broadcasting Union",
+    "Canadian Broadcasting Corporation",
+    "Radio-Canada"
+   ],
+   "sujet": "Première participation du Canada à l'Eurovision",
+   "articles": [
+    {
+     "source": "HuffPost",
+     "titre": "Eurovision 2027 : qui est TALK, le tout premier représentant du Canada au concours de chant européen",
+     "lien": "https://www.huffingtonpost.fr/divertissement/article/eurovision-2027-qui-est-talk-le-tout-premier-representant-du-canada-au-concours-de-chant-europeen_369536.html"
+    },
+    {
+     "source": "ICI",
+     "titre": "Pour la première fois à l'Eurovision, le Canada a choisi l'artiste qui va le représenter",
+     "lien": "https://www.ici.fr/infos/medias-people/le-canada-pour-la-premiere-fois-a-l-eurovision-a-choisi-l-artiste-qui-va-le-representer-3251280?at_medium=lien_RSS&at_locale=56"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Burgas Center, Burgas, Bulgaria - panoramio - drfghde (8).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Burgas_Center%2C_Burgas%2C_Bulgaria_-_panoramio_-_drfghde_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Burgas_Center,_Burgas,_Bulgaria_-_panoramio_-_drfghde_(8).jpg",
+    "licence": "CC BY 3.0",
+    "auteur": "drfghde",
+    "largeur": 1200,
+    "hauteur": 1600,
+    "description": "Une belle fontaine publique en ville"
+   },
+   "photo": "jour/0512/actu3.jpg",
+   "credit": "Une belle fontaine publique en ville : drfghde, CC BY 3.0"
+  },
+  {
+   "histoire": 3,
+   "rubrique": "SPORT",
+   "phrase": "L'équipe de France féminine de handball débute son Euro face à la Pologne.",
+   "detail": "Médaillées de bronze du dernier Mondial, les Bleues lancent leur compétition à Katowice. L'entraîneur Sébastien Gardillou retrouve plusieurs cadres de retour de maternité, avec l'ambition de décrocher un titre européen.",
+   "sources": "Sources : franceinfo, Ouest France, L'Équipe",
+   "images": [
+    "Handball match indoor",
+    "Katowice city"
+   ],
+   "organisations": [
+    "Équipe de France de handball"
+   ],
+   "sujet": "L'équipe de France à l'Euro de handball",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Retour de maternité pour Nze Minko, Schneider et Valentini, Foppa absente : l'équipe de France de handball à l'assaut d'un sacre à l'Euro",
+     "lien": "https://www.franceinfo.fr/sports/handball/retour-de-maternite-pour-nze-minko-schneider-et-valentini-foppa-absente-l-equipe-de-france-de-handball-a-l-assaut-d-un-sacre-a-l-euro_8310852.html#xtor=RSS-3-%5Bsports%5D"
+    },
+    {
+     "source": "Ouest France",
+     "titre": "Euro féminin de handball. Comment l’équipe de France peut assurer son ticket pour les JO 2028 dès ce mois de décembre ?",
+     "lien": "https://www.ouest-france.fr/sport/handball/equipe-de-france-feminine/euro-feminin-de-handball-comment-lequipe-de-france-peut-assurer-son-ticket-pour-les-jo-2028-des-ce-mois-de-decembre-97ea4f5a-f081-11f1-bc2f-c3f38f7e51a5?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "« Notre principal atout est sans aucun doute de jouer à domicile » : La Pologne, le premier défi des Bleues pour lancer l'Euro",
+     "lien": "https://www.lequipe.fr/Handball/Actualites/-notre-principal-atout-est-sans-aucun-doute-de-jouer-a-domicile-la-pologne-le-premier-defi-des-bleues-pour-lancer-l-euro/1748497#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Beach handball - EC 2013 - Denmark-Poland.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Beach_handball_-_EC_2013_-_Denmark-Poland.JPG/1920px-Beach_handball_-_EC_2013_-_Denmark-Poland.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beach_handball_-_EC_2013_-_Denmark-Poland.JPG",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Amjaabc",
+    "largeur": 4288,
+    "hauteur": 3216,
+    "description": "Une grande salle de sport moderne"
+   },
+   "photo": "jour/0512/actu4.jpg",
+   "credit": "Une grande salle de sport moderne : Amjaabc, CC BY‑SA 3.0"
+  }
+ ],
+ "textes_actus": [
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Les organisateurs de ses shows en ont fait l'annonce vendredi. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par franceinfo Culture avec AFP France Télévisions - Rédaction Culture Publié le 04/12/2026 13:32 Temps de lecture : 2min Céline Dion, à Paris, le 28 septembre 2026. (LAURENT VU / SIPA) La chanteuse a, comme à son habitude, lancé le compte à rebours de l'annonce sur les réseaux sociaux jeudi 3 décembre. Les organisateurs de ses spectacles, également propriétaires du festival British Summer Time (BST), l'ont confirmé vendredi 4 décembre vers midi : Céline Dion donnera deux concerts à Londres, les 8 et 9 juillet 2027, dans le cadre du festival BST de Hyde Park. Des affiches avaient intrigué Londres la veille : un panneau de la gare de Waterloo reprenait une phrase de The Power of Love prévoyant une annonce de Céline Dion le vendredi 4 décembre à midi. A special announcement coming soon 👀❤️ https://t.co/NgIaBArLra Les fans étaient sur les starting-blocks depuis jeudi, car des messages de la chanteuse étaient également apparus sur les réseaux sociaux. \"Hello London! Deux soirées inoubliables\" , ont affiché peu 13 heures les comptes de la star sur les réseaux sociaux. Hello London! Two unforgettable nights. BST Hyde Park. Tickets on sale Friday 11 December. To sign up for BST presale and more information: https://t.co/9Fs5a69L15 https://t.co/ZC22saLQfL Ce sera la première prestation britannique de Céline Dion depuis son passage dans ce même festival en 2019. Cette année-là, elle avait chanté devant environ 60 000 personnes à Hyde Park, pour son seul concert européen de l'année. Deux pré-ventes sont prévues, dès ce vendredi pour les clients d'American Express et une autre le 8 décembre. La vente générale ouvrira le 11 décembre. Les billets les moins chers sont fixés à 104,15 livres (123,40 euros). La chanteuse québécoise a repris la scène en septembre 2026 après plus de six ans d'absence, suscitant un immense engouement. Ses concerts, devant 30 000 personnes chaque soir, ont attiré attiré une foule de célébrités (Rihanna, Michelle Obama, Zinédine Zidane, Lewis Hamilton...). Sa résidence parisienne a compté 16 concerts entre le 12 septembre et le 17 octobre à la Plénitude Arena, et dix dates ont été ajoutées en mai 2027 face à la demande, les concerts affichant tous complets dès la mise en vente des billets, malgré des tarifs pouvant atteindre plusieurs centaines d'euros. Celle qui a vendu 260 millions d'albums finalise son prochain opus, dont la sortie chez Sony est attendue au printemps prochain : il devrait recéler de nombreuses collaborations, avec Stromae, Grand Corps Malade ou Mosimann. Céline Dion avait créé l'événement en annonçant fin mars 2026, dans une vidéo et un message projeté sur la tour Eiffel, son retour sur scène après six ans loin du public. En décembre 2022, la diva avait annulé des concerts après l'annonce de son diagnostic de syndrome de la personne raide, et les dates européennes restantes de son Courage World Tour avaient été annulées en mai 2023. Sa dernière apparition en France avant la résidence remontait à la cérémonie d'ouverture des JO de Paris en juillet 2024, où elle avait chanté L'Hymne à l'amour d'Edith Piaf depuis la tour Eiffel. \"Je vais bien\" , a répété Céline Dion à son public lors des concerts parisiens. AEG, l'un des plus gros groupes mondiaux du spectacle vivant qui a organisé son retour à Paris, détient aussi le festival BST de Londres. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? audio Léon Marchand, le champion qui a \"le goût du voyage, le goût de l'aventure\"... et de la musique \"Devenir Loup\" : le chanteur et musicien rochelais Mathieu Lescop signe un premier roman très personnel, au style fantastique et cinématographique vidéo On vous explique la trend du “jumeau musical” lancée par Spotify \"J'espère que tu vas bien\" : les utilisateurs de Spotify recherchent leurs \"jumeaux musicaux\" ukrainiens et s'inquiètent pour leur sécurité On vous explique la trend du “jumeau musical” lancée par Spotify L’Algérie fait inscrire l’art du zellige au patrimoine immatériel de l’Unesco Dans cette résidence pour séniors, les résidents jouent au jeu-vidéo phénomène du moment GTA 6 \"Astérix - Le Royaume de Nubie\" : une histoire inédite et féministe La cuisine chinoise fait son entrée au patrimoine immatériel de l'Unesco Ces adolescents ne vont plus à la salle de sport depuis la sortie du jeu vidéo GTA VI \"Starfighter\" le prochain \"Star Wars\", dévoile ses premières images Le prix Goncourt des lycéens est attribué à Lilia Hassaine pour son roman \"JE\" Le pape François raconte avoir vu le diable 3 fois dans sa vie L'histoire de la musique composée par le groupe français Justice pour le jeu vidéo GTA 6 \"Billie, à la croisée des mondes\", le film Disney de Noël présenté par ses voix françaises Une chanteuse iranienne subit 74 coups de fouet pour avoir chanté sans voile Comment Guy Marchand est devenu correspondant des services secrets Le hip-hop pourrait rejoindre le patrimoine immatériel de l'Unesco ? La maison de \"Coup de foudre à Notting Hill\" à vendre pour 9 millions d'euros A Bergerac, une école adopte le nom d’Irène Sapir, communiste et rescapée de la Rafle du Vel’ d’Hiv’ Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Musique, cinéma, arts & expos, littérature & BD, mode… Tous les jours, le meilleur de l’actualité culturelle Musique, cinéma, arts & expos, littérature & BD, mode… Tous les jours, le meilleur de l’actualité culturelle France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Culture\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Céline Dion : après une série de concerts à Paris, la chanteuse se produira à Londres les 8 et 9 juillet. La rumeur bruissait depuis jeudi. L’annonce des deux concerts londoniens est finalement tombée peu avant 13 heures, vendredi, sur le site du festival British Summer Time Hyde Park.",
+   "Passer la publicité Passer la publicité Publicité Suivez l’actu en temps réel avec l’application Le Figaro Céline Dion annonce deux dates de concert à Londres en juillet Par Le Figaro avec AFP Google (ouvre un nouvel onglet) Google Discover (ouvre un nouvel onglet) Google News (ouvre un nouvel onglet) Sujets Londres Concerts Lire dans l’app Sauvegarder Fermer Sauvegarder un article Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Copier le lien Lien copié Mail Facebook X Linkedin Messenger WhatsApp Céline Dion lors de son premier concert parisien en septembre. La chanteuse a ajouté deux dates anglaises à son programme l’été prochain. THOMAS SAMSON / AFP La Canadienne, qui revient à Paris au printemps 2027, a ajouté vendredi deux représentations les 8 et 9 juillet à Hyde Park. Il y a quelques mois, ses producteurs hésitaient entre un retour sur scène en France ou en Angleterre. Ses fans britanniques se réjouissent déjà: Céline Dion, qui a fait son grand retour sur scène en septembre avec une série de concerts à Paris, se produira à Hyde Park à Londres les 8 et 9 juillet 2027. La rumeur bruissait depuis la veille. Des messages faisant part d’une «annonce spéciale» de la diva québécoise étaient apparus sur ses réseaux sociaux et sur des panneaux publicitaires dans la capitale britannique. L’annonce des deux concerts londoniens est finalement tombée peu avant 12 heures GMT sur le site du festival British Summer Time (BST) Hyde Park. Donnez-nous votre avis sur les hors-série du Figaro PODCAST - Écoutez le club Le Figaro Culture avec Jean-Christophe Buisson TV ce soir : retrouver notre sélection du jour «Hello London! Deux soirées inoubliables» , ont affiché peu après les comptes de la star sur les réseaux sociaux. L’interprète de Pour que tu m’aimes encore, On ne change pas ou encore My Heart Will Go On avait déjà chanté dans ce même cadre en juillet 2019, pour son dernier concert au Royaume-Uni. Deux pré-ventes sont prévues, dès ce vendredi pour les clients d’American Express et une autre le 8 décembre. La vente générale ouvrira le 11 décembre. Les billets les moins chers sont fixés à 104,15 livres (123,40 euros). Après six ans loin du public, entre pandémie et problèmes de santé persistants, la star de 58 ans a donné 16 concerts en septembre et octobre près de Paris, qui ont suscité une effervescence mondiale. Elle reviendra en France en mai , pour dix dates supplémentaires dans la même salle, la Plenitude Arena de Nanterre, qui affichent complet, malgré des tarifs pouvant atteindre plusieurs centaines d’euros. Un album est aussi prévu en 2027. Ses concerts parisiens, devant 30 000 personnes chaque soir, ont attiré une foule de célébrités (Rihanna, Michelle Obama, Zinédine Zidane, Lewis Hamilton...). Celle qui a vendu 260 millions d’albums finalise son prochain opus, dont la sortie chez Sony est attendue au printemps prochain : il devrait recéler de nombreuses collaborations, avec Stromae, Grand Corps Malade ou Mosimann. Céline Dion avait créé l’événement en annonçant fin mars 2026, dans une vidéo et un message projeté sur la tour Eiffel, son retour sur scène après six ans loin du public. Elle est atteinte depuis 2022 du syndrome de la personne raide, une pathologie neurologique rare et incurable. «Je vais bien», a répété Céline Dion à son public lors des concerts parisiens. Le retour de l’interprète de All by Myself avait en réalité commencé en 2024, lors de la cérémonie d’ouverture des Jeux olympiques de Paris, quand elle avait depuis la Tour Eiffel, dans une robe scintillante et sous une pluie battante, interprété l’ Hymne à l’amour d’Édith Piaf. La star francophone, qui pendant 16 ans a donné des concerts sous forme de résidences à Las Vegas, avait en 2023 été contrainte d’annuler pour raisons de santé une série de shows prévus en Europe. Lire dans l’app Passer les contenus recommandés La rédaction vous conseille Ce que Céline Dion réserve à ses fans après son dernier concert à Paris Retour de Céline Dion : tout savoir pour décrocher son billet pour les 10 concerts exceptionnels qui auront lieu uniquement à Paris Céline Dion annonce deux dates de concert à Londres en juillet Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Mail Facebook X WhatsApp Copier le lien Lien copié Messenger 3 commentaires Plus d'options Imprimer Signaler une faute d'orthographe S'abonner Passer la publicité Passer la publicité 3 commentaires Croccantino Le conseil régional Grand Est a voté le gel provisoire des 90 000 euros d’aides financières allouées au Jardin du Michel, en Meurthe-et-Moselle. Une polémique vieille de plus de 20 ans. Du Printemps de Bourges aux Vieilles Charrues, en passant par We Love Green ou Garorock, les manifestations musicales commencent à révéler leurs prochaines têtes d’affiche. Le chanteur de 74 ans, qui a « toujours été engagé contre le FN, puis le RN », votera « sans hésiter » pour le candidat LFI afin d’empêcher l’arrivée de l’extrême droite au pouvoir. Au premier tour, il soutiendra le communiste Fabien Roussel. LA SÉLECTION DU FIGARO - À Paris, Lyon, Strasbourg ou Marseille, les salles rivalisent d’inventivité pour séduire le public pendant la période des fêtes. MUSIQUE - Alors que l’un de ses chœurs emblématiques fête ses 80 ans, cette polyphonie du Sud-Ouest est désormais confrontée au défi de séduire la nouvelle génération. NOTRE SÉLECTION - Les fondus de musique classique, les fans de pop, de rock et de jazz, ainsi que les amateurs éclairés de théâtre, de photographie et de littérature auront de quoi rassasier leur soif de culture et échapper, s’ils le souhaitent à la Coupe du monde de football. DÉCRYPTAGE - Omniprésente à la télévision dans les années 1980, star mondiale avec Jean-Jacques Goldman, la chanteuse n’a donné qu’une poignée de concerts en France. Jusqu’aux grandes retrouvailles des JO de Paris. DÉCRYPTAGE - En restant d’une semaine à deux mois dans une même salle, artistes et organisateurs cherchent à réduire les coûts pour mieux rentabiliser des concerts de plus en plus chers à produire. RÉCIT - Packs VIP, événements exclusifs, produits dérivés ... Ces fans prêts à dépenser sans limite se voient dérouler le tapis rouge. En concert à Wembley samedi 6 septembre, Chris Martin a annoncé 138 dates supplémentaires sur la tournée mondiale Music of the Spheres , portant la recette provisoire à 2,3 milliards de dollars. RÉCIT - Stands face aux stades, pop-up stores en ville… Les fans s’arrachent les vêtements, sacs et gadgets à l’effigie des stars de la chanson. De quoi gonfler les revenus des artistes, mais aussi ceux des salles et des producteurs. ENQUÊTE - Ces offres, originellement destinées aux entreprises, sont désormais vendues aux fans plusieurs centaines d’euros. Salles, producteurs et artistes, tous s’y retrouvent. Le groupe de pop-rock virtuel montera sur scène à Londres en août et septembre 2025. En parallèle, l’expos",
+   "Actualité Actualité Société Monde Economie Faits divers Santé Politique Justice Fake Off Conflit israélo-palestinien Guerre en Iran Guerre en Ukraine Locales Locales Nos villes Île-de-France Occitanie Nouvelle Aquitaine Grand Est Auvergne-Rhône-Alpes Bretagne Provence Alpes Côte d'Azur Divertissement Divertissement Culture T'as vu ? People Web Télévision Médias Cinéma Série Eurovision 2026 Céline Dion Sport Sport Football Rugby Tennis Cyclisme Formule 1 Handball Biathlon Basket Coupe du monde 2026 Ligue 1 Ligue des champions Top 14 High-Tech High-Tech Sciences Espace Réseaux sociaux Intelligence artificielle Amazon Google Méta Apple Planète Planète Environnement Énergie Animaux Écologie Météo Instant Instant Bien-être Habitat Style Explorer A table 20Minus Animaux Animaux Chien Chat NAC Animaux sauvages Protection des animaux Générateur de prénoms Gaming Gaming Jeux vidéo eSport Twitch Vie Pro Vie Pro Fiches métiers Vie de bureau Entrepreneuriat Reconversion professionnelle Conso Conso Nos comparatifs Rappel de produit Pour Elles Pour Elles Guide d'achat Guide d'achat Bons plans Comparatifs Tests produits Evènements Résultats et tirages FDJ High-Tech Loisirs Soins Jeux Jeux Jeux de lettres Jeux de chiffres Jeux Inclassables Quiz et jeux concours Services Services Annonces légales Minutes Maison Sportune Bébés et Mamans Journal des Seniors Cuisine d'Annie Mes Notices Infos trafic 20 Minutes : Actualités et infos en direct Céline Dion annonce qu’elle sera en concert les 8 et 9 juillet à Londres Une bonne nouvelle pour ses fans britanniques ! Céline Dion, qui a fait son grand retour sur scène en septembre avec une série de concerts à Paris, se produira à Londres les 8 et 9 juillet prochains. La rumeur bruissait depuis la veille. Des messages faisant part d’une « annonce spéciale » de la diva québécoise étaient apparus sur ses réseaux sociaux et sur des panneaux publicitaires dans la capitale britannique. L’annonce des deux concerts londoniens est finalement tombée peu avant 13 heures sur le site du festival British Summer Time (BST) Hyde Park. « Hello London ! Deux soirées inoubliables », ont affiché peu après les comptes de la star sur les réseaux sociaux. L’interprète de « Pour que tu m’aimes encore » , « On ne change pas » ou encore « My Heart Will Go On » avait déjà chanté à Hyde Park en juillet 2019, pour son dernier concert au Royaume-Uni. Deux préventes sont prévues, dès ce vendredi pour les clients d’American Express et une autre le 8 décembre. La vente générale ouvrira le 11 décembre. Les billets les moins chers sont fixés à 104,15 livres (123,40 euros). Après six ans loin du public, entre pandémie et problèmes de santé persistants, la star de 58 ans a donné 16 concerts en septembre et octobre près de Paris, qui ont suscité une effervescence mondiale. Elle reviendra en France en mai, pour dix dates supplémentaires dans la même salle, la Plenitude Arena de Nanterre, qui affichent complet, malgré des tarifs pouvant atteindre plusieurs centaines d’euros. Un album est aussi prévu en 2027. Ses concerts parisiens, devant 30.000 personnes chaque soir, ont attiré une foule de célébrités comme Rihanna, Michelle Obama, Zinédine Zidane ou encore Lewis Hamilton. Celle qui a vendu 260 millions d’albums finalise son prochain opus, dont la sortie chez Sony est attendue au printemps prochain : il devrait recéler de nombreuses collaborations, avec Stromae, Grand Corps Malade ou Mosimann. Céline Dion avait créé l’événement en annonçant fin mars 2026, dans une vidéo et un message projeté sur la tour Eiffel, son retour sur scène après six ans loin du public. Elle est atteinte depuis 2022 du syndrome de la personne raide , une pathologie neurologique rare et incurable. « Je vais bien », a répété Céline Dion à son public lors des concerts parisiens. Le retour de l’interprète de « All by Myself\" avait en réalité commencé en 2024, lors de la cérémonie d’ouverture des Jeux olympiques de Paris, quand elle avait depuis la tour Eiffel, dans une robe scintillante et sous une pluie battante, interprété l'« Hymne à l’amour » d’Édith Piaf. La star francophone, qui pendant seize ans a donné des concerts sous forme de résidences à Las Vegas, avait en 2023 été contrainte d’annuler pour raisons de santé une série de shows prévus en Europe. 311 Commenter On pose la QUESTION Quel président a fait le « mandat le plus raté » de la Ve République ? 01:02 309 Commenter Le Direct FOOTBALL Sur quelle chaîne TV et à quelle heure voir Monaco - Angers en Ligue 1 tendance maquillage C’est quoi la tendance du semi-halo eye-liner adoptée par Kim K ? FOOTBALL Sur quelle chaîne & à quelle heure voir Paris FC-Le Mans en Ligue 1 plus barbare que barbu Ne vous fiez pas à sa bonhomie, le père Noël peut être une ordure au cinéma joy in repetition Qu’est-ce que l’effet de vérité illusoire ? nez creux Sentir pour ressentir, la tendance est au tourisme olfactif LIVE live EN DIRECT Présidentielle 2027 : Philippe doit défendre les « thèmes de la droite sociale » selon Darmanin… chère annulation C’est légal qu’une compagnie aérienne n’ait qu’un numéro surtaxé ? Précédent Suivant Voir plus d'articles Actualité joy in repetition Qu’est-ce que l’effet de vérité illusoire ? LIVE live EN DIRECT Présidentielle 2027 : Philippe doit défendre les « thèmes de la droite sociale » selon Darmanin… chère annulation C’est légal qu’une compagnie aérienne n’ait qu’un numéro surtaxé ? Après moi, le déluge Emmanuel Macron essaie-t-il de pourrir le prochain quinquennat ? interview Comment MaiaSpace prépare la première fusée européenne réutilisable Reportage Entre manifs et crise du pouvoir d’achat, le blues des commerçants méconnu Qui est Abdel Benyahia tué le même jour que Malik Oussekine par la police ? 02:26 Suivant Voir plus d'articles Divertissement RETROFUTUR Cinq infos à connaître sur Jean-Michel Jarre pour les 50 ans d'« Oxygène » Case 5 Calendrier de l’Avent 2026 : Un rituel soin H2O at Home à gagner En transe Depuis quinze ans, cette prof emmène ses élèves aux Trans Musicales 02:03 Suivant Voir plus d'articles Sport FOOTBALL Sur quelle chaîne TV et à quelle heure voir Monaco - Angers en Ligue 1 FOOTBALL Sur quelle chaîne & à quelle heure voir Paris FC-Le Mans en Ligue 1 LES JOIES DU CHAMPIONNAT Les affiches de la 11e journée de Top 14 à ne pas manquer BON PLAN À quelle heure et sur quelle chaîne regarder le combat Adesanya - Magomedov ? BON PLAN À quelle heure et sur quelle chaîne regarder le match France - Pologne ? 26:00"
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. L'empire des séries Laurent Valière Le samedi à 17h55, 20h25 et 22h55, le dimanche à 15h55, 17h55 et 19h54 s'abonner podcast (Nouvelle fenêtre) flux rss (Nouvelle fenêtre) Bérénice Béjo incarne la première femme réalisatrice, longtemps laissée dans l'ombre, à l'incroyable destin de Paris à New York. Elle s'appelle Alice Guy. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par Laurent Valière Radio France Publié le 05/12/2026 09:00 Temps de lecture : 1min Bérénice Bejo et Oscar Lesage, dans la série \"Alice\". (HBO MAX) En 1896, sort le premier film de fiction de l'histoire du cinéma. Son titre : La fée aux choux . Sa réalisatrice : Alice Guy. L’année précédente, les frères Lumière avaient tourné et diffusé un film montrant des ouvriers qui sortaient de leurs usines. Alice Guy, elle, imagine une histoire de fiction. Par la suite, elle tournera des centaines de films, jusqu’en 1920, à Paris puis à New York où elle s’installe. Des fictions de tous styles, humoristiques ou superproductions sur la Bible. Pourtant, elle a longtemps été la grande oubliée de l’histoire du cinéma. La série Alice raconte avec énormément d’entrain son histoire. Une série épique, en costumes, avec une pétillante Bérénice Bejo dans le rôle-titre. \"Tout m'a intéressée. D'abord, réhabiliter une femme qu'on a oubliée ou qu'on a effacée. Ensuite, le destin de cette femme est absolument hors norme, donc il est très cinématographique. Enfin, son destin est éminemment lié à l'histoire du cinéma, qui est mon propre métier.\" L'acteur Michael Caine, icône britannique du cinéma, est mort à l'âge de 93 ans Une histoire triste, puisque Alice Guy a bel et bien été \"effacée\" de l’histoire du cinéma. \"Léon Gaumont a écrit un fascicule qui retrace le parcours de la société Gaumont. Il ne la nomme pas, il l'efface, il ne la fait pas exister. Dans les années 1950, dans son dictionnaire sur le cinéma, Georges Sadoun n'a pas non plus écrit le moindre mot sur Alice Guy. Là, c'est choquant, dans les années 1950.\" La série raconte dans le détail un destin extraordinaire. Celui d'une femme sans emploi qui a l'idée d'inventer des histoires à raconter derrière la caméra. \"C'est quand même fou ! Elle a 20 ans, c'est une jeune femme qui n'a jamais travaillé de sa vie. Elle décide de raconter des histoires, c'est incroyable pour une femme qui est censée être à la maison avec les enfants. Avoir une idée comme ça et avoir convaincu Gaumont. C'est incroyable.\" Alice , une autre histoire du cinéma, passionnante. 6 épisodes sur HBO Max. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? audio \"Anatomie d'un instant\" : Quand la démocratie a failli basculer en Espagne, en 1981 vidéo Enriqué : \"J'ai été zappé pour une petite polémique stupide\" Sur Russia Today, le Kremlin ressuscite Fiodor Dostoïevski pour sa propagande vidéo Fiodor Dostoïevski ressuscité par une chaîne de TV russe On vous explique la trend du “jumeau musical” lancée par Spotify L’Algérie fait inscrire l’art du zellige au patrimoine immatériel de l’Unesco Dans cette résidence pour séniors, les résidents jouent au jeu-vidéo phénomène du moment GTA 6 \"Astérix - Le Royaume de Nubie\" : une histoire inédite et féministe La cuisine chinoise fait son entrée au patrimoine immatériel de l'Unesco Ces adolescents ne vont plus à la salle de sport depuis la sortie du jeu vidéo GTA VI \"Starfighter\" le prochain \"Star Wars\", dévoile ses premières images Le prix Goncourt des lycéens est attribué à Lilia Hassaine pour son roman \"JE\" Le pape François raconte avoir vu le diable 3 fois dans sa vie L'histoire de la musique composée par le groupe français Justice pour le jeu vidéo GTA 6 \"Billie, à la croisée des mondes\", le film Disney de Noël présenté par ses voix françaises Une chanteuse iranienne subit 74 coups de fouet pour avoir chanté sans voile Comment Guy Marchand est devenu correspondant des services secrets Le hip-hop pourrait rejoindre le patrimoine immatériel de l'Unesco ? La maison de \"Coup de foudre à Notting Hill\" à vendre pour 9 millions d'euros A Bergerac, une école adopte le nom d’Irène Sapir, communiste et rescapée de la Rafle du Vel’ d’Hiv’ Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Chaque jour, ne ratez rien des meilleurs rendez-vous matinaux de la radio Chaque jour, ne ratez rien des meilleurs rendez-vous matinaux de la radio France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Radio\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Actualité Actualité Société Monde Economie Faits divers Santé Politique Justice Fake Off Conflit israélo-palestinien Guerre en Iran Guerre en Ukraine Locales Locales Nos villes Île-de-France Occitanie Nouvelle Aquitaine Grand Est Auvergne-Rhône-Alpes Bretagne Provence Alpes Côte d'Azur Divertissement Divertissement Culture T'as vu ? People Web Télévision Médias Cinéma Série Eurovision 2026 Céline Dion Sport Sport Football Rugby Tennis Cyclisme Formule 1 Handball Biathlon Basket Coupe du monde 2026 Ligue 1 Ligue des champions Top 14 High-Tech High-Tech Sciences Espace Réseaux sociaux Intelligence artificielle Amazon Google Méta Apple Planète Planète Environnement Énergie Animaux Écologie Météo Instant Instant Bien-être Habitat Style Explorer A table 20Minus Animaux Animaux Chien Chat NAC Animaux sauvages Protection des animaux Générateur de prénoms Gaming Gaming Jeux vidéo eSport Twitch Vie Pro Vie Pro Fiches métiers Vie de bureau Entrepreneuriat Reconversion professionnelle Conso Conso Nos comparatifs Rappel de produit Pour Elles Pour Elles Guide d'achat Guide d'achat Bons plans Comparatifs Tests produits Evènements Résultats et tirages FDJ High-Tech Loisirs Soins Jeux Jeux Jeux de lettres Jeux de chiffres Jeux Inclassables Quiz et jeux concours Services Services Annonces légales Minutes Maison Sportune Bébés et Mamans Journal des Seniors Cuisine d'Annie Mes Notices Infos trafic 20 Minutes : Actualités et infos en direct Bérénice Bejo fait revivre Alice Guy, première cinéaste du monde Oscar Lesage et Bérénice Bejo dans la série « Alice » créée par Tim Loane et Claire LeMaréchal - HBO Max Avez-vous déjà entendu parler d’Alice Guy Blaché (1873-1968). Que la réponse soit oui ou non, on ne saurait trop vous conseiller de regarder la mini-série Alice créée par Tim Loane et Claire LeMaréchal et disponible sur HBO Max ce vendredi. C’est l’occasion de découvrir cette pionnière du cinéma, la première cinéaste du monde. Longtemps invisibilisée, elle reprend vie sous les traits de Bérénice Bejo pour six épisodes passionnants et érudits sur les débuts du cinéma. « Quand j’entendais les termes « première réalisatrice de fiction », je pensais tout naturellement qu’il y avait eu un homme avant elle », avoue Bérénice Bejo. La comédienne ne connaissait que La Fée aux choux qu’ Alice Guy réalisa à l’âge de 22 ans pour aider Léon Gaumont à promouvoir son Chronophotographe , caméra révolutionnaire pour l’époque. La carrière de cette jeune femme dynamique, d’abord engagée comme secrétaire, a vite pris son envol la menant jusqu’à New York. « Je ne veux pas me raconter qu’on l’a oubliée parce qu’elle était une femme, précise Bérénice Bejo. Je crois qu’il y a plusieurs raisons et c’est ce qu’on essaye de mettre en avant dans la série. » Les choix de vie d’Alice Guy ne sont sans doute pas étrangers à son effacement. Très connue en France, elle a quitté son pays pour les Etats-Unis puis est revenue à Paris alors que les professionnels du 7e Art partaient pour Hollywood. « Peut-être qu’elle était passée de mode à son retour, explique l’actrice. Il y a aussi le fait que Léon Gaumont ne la cite pas dans le fascicule sur l’histoire de sa firme. Je ne sais pas pourquoi il n’a pas voulu la mettre en avant. » Aurait-il été brin jaloux de cette intrépide qui fonda son propre studio en Amérique ? La série fait découvrir une artiste vibrante de talent et d’idées. Alice Guy y apparaît comme une fonceuse ne se laissant intimider ni par les hommes, ni par l’adversité. « Elle a tiré beaucoup de gens vers le haut, raconte Bérénice Bejo. Elle avait des convictions et elle a emmerdé les gens jusqu’à obtenir ce qu’elle voulait, mais elle les a emmerdés pour le meilleur. » Son interprétation lumineuse prend le parti de cette créatrice brillante qui a osé braver des tabous du début du XXe siècle en faisant tourner un acteur noir ou parlant d’avortement dans ses films. « Elle s’est mariée à 30 ans avec un homme qui avait dix ans de moins qu’elle, elle a eu des enfants tard, elle a pris une nounou pour s’occuper de ses gamins et pouvoir travailler, raconte Bérénice Bejo. C’était une femme très moderne qui n’est peut-être pas très loin de moi. » Après divers revers de fortune détaillés dans le film, Alice Guy a perdu plusieurs de ses films qu’elle a continué à chercher jusqu’à sa mort. « Est-ce un échec ? Est-ce une réussite ? Je ne sais pas, disait-elle pour résumer sa vie. J’ai vécu vingt-huit ans d’une vie intensément intéressante. Si mes souvenirs me donnent parfois un peu de mélancolie, je me souviens des paroles de Roosevelt : Il est dur d’échouer, il est pire de n’avoir jamais essayé ». Elle retrouve toute sa vitalité grâce à Bérénice et à la série Alice qui lui rendent un hommage mérité. 307 Commenter On pose la QUESTION Quel président a fait le « mandat le plus raté » de la Ve République ? 01:02 306 Commenter Le Direct FOOTBALL Sur quelle chaîne TV et à quelle heure voir Monaco - Angers en Ligue 1 tendance maquillage C’est quoi la tendance du semi-halo eye-liner adoptée par Kim K ? FOOTBALL Sur quelle chaîne & à quelle heure voir Paris FC-Le Mans en Ligue 1 plus barbare que barbu Ne vous fiez pas à sa bonhomie, le père Noël peut être une ordure au cinéma joy in repetition Qu’est-ce que l’effet de vérité illusoire ? nez creux Sentir pour ressentir, la tendance est au tourisme olfactif LIVE live EN DIRECT Présidentielle 2027 : Philippe doit défendre les « thèmes de la droite sociale » selon Darmanin… chère annulation C’est légal qu’une compagnie aérienne n’ait qu’un numéro surtaxé ? Précédent Suivant Voir plus d'articles Actualité joy in repetition Qu’est-ce que l’effet de vérité illusoire ? LIVE live EN DIRECT Présidentielle 2027 : Philippe doit défendre les « thèmes de la droite sociale » selon Darmanin… chère annulation C’est légal qu’une compagnie aérienne n’ait qu’un numéro surtaxé ? Après moi, le déluge Emmanuel Macron essaie-t-il de pourrir le prochain quinquennat ? interview Comment MaiaSpace prépare la première fusée européenne réutilisable Reportage Entre manifs et crise du pouvoir d’achat, le blues des commerçants méconnu Qui est Abdel Benyahia tué le même jour que Malik Oussekine par la police ? 02:26 Suivant Voir plus d'articles Divertissement RETROFUTUR Cinq infos à connaître sur Jean-Michel Jarre pour les 50 ans d'« Oxygène » Case 5 Calendrier de l’Avent 2026 : Un rituel soin H2O at Home à gagner En transe Depuis quinze ans, cette prof emmène ses élèves aux Trans Musicales 02:03 Suivant Voir plus d'articles Sport FOOTBALL Sur quelle chaîne TV et à quelle heure voir Monaco - Angers en Ligue 1 FOOTBALL Sur quelle chaîne & à quelle heure voir Paris FC-Le Mans en Ligue 1 LES JOIES DU CHAMPIONNAT Les affiches de la 11e journée de Top 14 à ne pas manquer BON PLAN À quelle heure et sur quelle chaîne regarder le combat Adesanya - Magomedov ? BON PLAN À quelle heure et sur quelle chaîne regarder le match France - Pologne ? 26:00"
+  ],
+  [
+   "Il succédera à Céline Dion et Natasha St-Pier. Le Canada a annoncé le vendredi 4 décembre dans la soirée la sélection de l’artiste TALK pour représenter le pays pour sa toute première participation au concours de chant Eurovision . Souhaitant se rapprocher de l’Europe dans un contexte de guerre commerciale avec les États-Unis, le Premier ministre canadien Mark Carney avait plaidé pour l’intégration de son pays à ce plus grand événement musical télévisé en direct au monde. « C’est à vous de décider qui montera sur scène » , avait publié Mark Carney sur son compte X en octobre, appelant le public à voter pour sélectionner le représentant du premier pays nord-américain à participer à l’Eurovision. Auteur, compositeur et interprète, TALK maîtrise l’anglais et le français, les deux langues officielles du Canada. « Merci Canada. Je vous représenterai fièrement à l’Eurovision 2027 » , a publié l’artiste de 30 ans, originaire de l’Ontario, dans un message sur son compte Instagram que vous pouvez voir ci-dessous , également partagé par Radio-Canada. L’Eurovision est organisée par l’European Broadcasting Union (EBU), qui regroupe les diffuseurs de l’événement, répartis dans plus de 50 pays. La Canadian Broadcasting Corporation (CBC), membre associée de l’EBU depuis 1950, en est devenue membre de plein droit en juin, ouvrant la voie à la participation du pays de l’érable au concours en 2027. Celle-ci est organisée à Burgas, en Bulgarie, après la victoire de Dara et de sa chanson Bangaranga lors de l’édition 2026. Le Canada a toutefois déjà une longue histoire avec l’Eurovision, puisque des artistes Canadiens se sont illustrés lors du concours… simplement pas au nom de leur propre pays. On peut citer la québécoise Natasha St-Pier, qui représentait la France en 2001 et était arrivée 4e avec Si je n’ai que mon âme , ou encore la belgo-canadienne Lara Fabian, elle aussi classée 4e lors de sa participation en 1988 pour le Luxembourg. La même année, c’était une certaine Céline Dion qui l’avait emporté avec Ne partez pas sans moi . Inscrivez-vous aux newsletters du HuffPost et recevez par email les infos les plus importantes et une sélection de nos meilleurs articles En vous inscrivant à ce service, vous acceptez que votre adresse mail soit utilisée par le Huffington Post, responsable de traitement, pour la gestion de votre inscription à la newsletter. Conformément à la loi du 06/01/1978 modifiée et au Règlement européen n°2016/679/UE du 27/04/2016, vous bénéficiez d’un droit d’accès, de modification, de portabilité, de suppression et d’opposition au traitement des informations vous concernant, que vous pouvez exercer auprès de dpo@groupelemonde.fr . Pour toute information complémentaire ou réclamation: CNIL Les données personnelles renseignées dans ce formulaire seront traitées par le Huffington Post, responsable de traitement, pour le traitement de votre signalement de correction. Conformément à la loi du 06/01/1978 modifiée et au Règlement européen n°2016/679/UE du 27/04/2016, vous bénéficiez d’un droit d’accès, de modification, de portabilité, de suppression et d’opposition au traitement des informations vous concernant, que vous pouvez exercer auprès de notre Déléguée à la protection des données . Pour toute information complémentaire ou réclamation: www.cnil.fr",
+   "L'Eurovision 2026 avait eu lieu en Autriche. L'édition 2027 aura lieu en Bulgarie, pour la première fois le Canada y participera. © AFP - TOBIAS SCHWARZ Aurélie Lagain , AFP Publié le samedi 5 décembre 2026 à 9h49 Pour la première fois, le Canada participera au concours Eurovision de la chanson qui se tiendra en mai en Bulgarie. Vendredi, le pays a annoncé avoir sélectionné l'artiste TALK pour représenter le pays. C'est une première : le Canada participera en mai en Bulgarie au concours Eurovision de la chanson . Vendredi 4 décembre, le pays a annoncé le nom de son représentant, ce sera TALK, auteur, compositeur et interprète âgé de 30 ans, originaire de l'Ontario. Il maîtrise le français et l'anglais, les deux langues officielles du Canada. Le Canada a annoncé vendredi soir la sélection de l'artiste TALK pour représenter le pays pour sa toute première participation au concours de chant Eurovision. La désignation s'est faite par vote, un scrutin de près de 600.000 votes, annonce Radio Canada. \" Je suis extrêmement heureux et honoré d’avoir été choisi pour être le tout premier artiste à représenter le Canada à l’Eurovision. Depuis des années, je suis inspiré par le côté spectaculaire du concours, le talent des musiciens et la qualité des chansons. J’ai l’impression d’être né pour ça. Je suis prêt. Je suis fier d’être Canadien, et il est temps de montrer au monde entier qui nous sommes. C’est un immense honneur de représenter notre grand pays sur la scène internationale\", explique-t-il à Radio Canada qui qualifie son univers de \"flamboyant, excentrique et résolument unique\". L'Eurovision est organisée par l'European Broadcasting Union (EBU), qui regroupe les diffuseurs de l'événement dans plus de 50 pays (dont le Canada depuis le mois de juin). Si le Canada n'a pas participé en tant que pays à l'Eurovision, l'une de ses ressortissantes les plus célèbres l'a déjà remporté : en 1988, Céline Dion, représentait la Suisse et avait gagné avec Ne partez pas sans moi, titre qui avait lancé sa carrière internationale. En 2001 et 2023, les Canadiennes Natasha St-Pier et La Zarra avaient représenté la France. Le Canada souhaite se rapprocher de l'Europe dans un contexte de guerre commerciale avec les États-Unis. Son Premier ministre Mark Carney avait plaidé pour l'intégration de son pays à ce plus grand événement musical télévisé en direct au monde évoquant \"la célébration musicale la plus remarquablement extravagante au monde\". L’info près de chez vous Recevez chaque jour l’essentiel de l’actualité locale. L'Eurovision Junior 2026 se tient samedi à Ta' Qali (Malte). Concours dérivé du programme culte, il a déjà été remporté quatre fois par la France en 2020, 2022, 2023 et 2025. Voici tout ce qu'il faut savoir sur la compétition encore mal connue dans notre pays. VIDÉO - Eurovision Junior 2026 : écoutez \"Comment tu vas ?\", la chanson d'Alec qui représente la France Auvergne-Rhône-Alpes Alec, représentant de la France à l'Eurovision Junior 2026, interprétera \"Comment tu vas ?\" à Malte, ce samedi 24 octobre à 21h sur France 4. Eurovision Junior 2026 : l’Arménie remporte le concours, la France termine 3e L'Arménie a remporté le concours de l'Eurovision Junior qui se déroulait samedi soir à Malte. Alec, le jeune Français de 12 ans, a terminé 3ᵉ. Seize pays participaient à cette 24ᵉ édition. La France avait remporté la victoire l'an dernier. Miss Univers 2026 : la mannequin Garance Authié représente la France, malgré le retrait de la société Miss France Île-de-France Âgée de 22 ans, la mannequin Garance Authié a été choisie en octobre à Paris pour représenter la France à Miss Univers, ce mardi 24 novembre à Porto Rico. Elle n'est pas Miss, elle concourt indépendamment de Miss France, dont l'organisation a décidé de boycotter l'édition 2026."
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Les Bleues de Sébastien Gardillou retrouvent une grande partie de leurs cadres un an après la troisième place au Mondial. Elles débutent l'Euro samedi à Katowice, contre l'hôte polonais, huit ans après leur dernier titre. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par Laure Gamaury France Télévisions - Rédaction Sport Publié le 05/12/2026 06:00 Temps de lecture : 4min Chloé Valentini et Estelle Nze Minko contre l'Allemagne, le 28 novembre 2026. (HARRY LANGER/DPA/SIPA) \"J'ai un groupe à qui il manque environ 900 sélections\" , rappelait Sébastien Gardillou pendant le Mondial l'an dernier, terminé avec une belle médaille de bronze. A la veille de débuter l'Euro, samedi 5 décembre (18 heures sur france.tv) contre la Pologne, l'un des cinq hôtes de la compétition, le sélectionneur tricolore a retrouvé ses cadres, exceptées Pauletta Foppa qui a accouché il y a quelques semaines. Laura Glauser et Grace Zaadi Deuna, blessées l'an dernier, Chloé Valentini, Laura Schneider (ex-Flippes) et Estelle Nze Minko qui étaient en pause maternité , vont elles de nouveau porter le maillot de l'équipe de France pour conquérir un titre européen, qu'elles n'ont plus remporté depuis 2018. Mondial de hand : les Bleues décrochent la médaille de bronze après leur victoire en prolongation contre les Pays-Bas en petite finale \"Je ne pars pas un mois sans voir ma fille pour ne rien ramener\" , pose d'ailleurs l'ailière gauche Chloé Valentini, 115 sélections et 342 buts chez les Bleues. \"L'Euro 2024 (4e place) était ma dernière compétition, et il avait un goût amer , se remémore-t-elle. Je ne l'ai jamais gagné\", ajoute-t-elle en conférence de presse à la veille de la compétition. Et pour cause seules quatre joueuses figuraient dans l'effectif d'il y a huit ans : Glauser, Schneider, Zaadi et Nze Minko. \" On est toutes très fortes, mais il faut le truc en plus\" , ajoute Chloé Valentini. Ce que confirme Sébastien Gardillou, qui vise un meilleur résultat que l'an dernier pour son deuxième Euro en tant qu'entraîneur principal. \"On a un banc riche, un savant mélange de jeunes joueuses et de joueuses aguerries. J'aimerais qu'il y ait cette volonté partagée d'apprendre des autres et de donner. Si la mayonnaise prend, cette équipe a un vrai potentiel.\" Mais l'équipe doit encore asseoir ses automatismes, imposer ses points forts, la défense et le jeu rapide. Pour y parvenir, Sébastien Gardillou compte s'appuyer sur ses taulières, en première ligne Grace Zaadi, la plus capée (212 sélections), qui va aborder sa première compétition majeure avec le brassard de capitaine. Elle en avait été empêchée l'an dernier par une blessure persistante à la cuisse. \"C'était bizarre de voir l'équipe de France jouer une compétition sans moi , se remémore-t-elle à la veille de l'Euro. C'est quand tu t'éloignes des choses que tu te rends compte à quel point elles comptent. Ça a renforcé ​l'envie que j'avais d'avancer avec cette équipe de ‌France.\" Et d'empocher un nouveau titre pour ce groupe qui a levé les bras pour la dernière fois en 2023 au Mondial. \"Une fois que tu as goûté à l'or, tu as encore envie d'y regoûter. On vise la plus haute marche. Je n'ai pas peur ​d'afficher mes ambitions. On sent qu'on a le groupe pour.\" De l'ambition et de l'envie, Estelle Nze Minko en a, elle aussi, toujours. Revenue chez les Bleues à 35 ans après avoir donné naissance à son fils en mars, l'arrière polyvalente de Györ sait qu'elle a \"une place à défendre\", un statut à retrouver. \"Depuis que j'ai eu ma première sélection en équipe de France, c'est la première fois que j'ai été absente aussi longtemps , admettait-elle avant la publication de la liste définitive sur le site de la Fédération (FFHB) . J'ai retrouvé la patte de l'équipe de France, la vitesse, et ça m'a fait chaud au cœur.\" \"Dans le jeu, elle apporte du peps. Elle est encore sur un chemin, mais elle est déjà éclairante\" , salue d'ailleurs Sébastien Gardillou, qui dès le mois de septembre espérait son retour en équipe de France comme il l'avait confié à franceinfo: sport. \"Elle est rentrée doucement, elle a toute sa place, mais elle n'en fait pas des tonnes, elle est attentive, elle questionne beaucoup. Estelle, c'est un individu exceptionnel, une sportive de grande qualité que l'on va utiliser avec parcimonie selon les différentes articulations\" , a-t-il ajouté juste avant la compétition. Chloé Valentini et Laura Schneider, elles aussi absentes l'an dernier, seront précieuses : la première pour apporter de l'expérience sur l'aile gauche au côté de la jeune Nina Dury, 22 ans et 24 sélections, la seconde avec ses 160 sélections et son bras gauche inestimable sur la base arrière. Cette dernière, revenue dans le groupe tricolore en septembre après avoir donné naissance à ses jumeaux fin 2025, avait particulièrement manqué lors du dernier Mondial. Sébastien Gardillou avait tenté plusieurs options, sans en trouver une totalement satisfaisante. Après un groupe élargi l'année dernière pour remédier aux absences, Sébastien Gardillou revient donc à ses fondamentaux. \"Notre objectif est de faire mieux que la troisième place de l'an passé, affiche-t-il. Nous avons un objectif intermédiaire de dernier carré, mais dans le groupe, on a tous très envie de faire mieux que le bronze du dernier Mondial\" , a posé le technicien tricolore à la veille de la compétition continentale. Et même de déjà valider le ticket pour les Jeux de Los Angeles en cas de titre. \"C'est une opportunité incroyable de pouvoir déjà se qualifier pour les Jeux, assurait-il en septembre. Je suis convaincu qu'on a les arguments. C'est un objectif qu'il faut se donner.\" Dans un tour préliminaire abordable, les Françaises affronteront la Pologne, les Îles Féroé et l'Ukraine, avant un potentiel tour principal plus relevé où elles pourraient croiser les Pays-Bas, la Suède ou encore l'Allemagne, vice-championne du monde et difficile adversaire en préparation (une défaite et un match nul). Elles éviteraient en revanche la Norvège, l'ogre du handball féminin contemporain, championne olympique et du monde en titre et triple tenante de la couronne européenne. \"Les nations majeures restent les mêmes. Un Euro est une compétition éreintante et il n'y a pas de trou d'air autorisé\", rappelle Sébastien Gardillou. Les Bleues savent ce qui les attend dans la compétition la plus relevée de la scène mondiale. \"Début du spectacle, dès samedi , annonçait le coach des Bleues avec malice . Avec une dernière représentation, on l'espère, le 20 décembre en fin de journée.\" Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? L'épouse de Tyson Fury se corrige et annonce que le boxeur n'a jamais été diagnostiqué schizophrène Le boxeur anglais Tyson Fury révèle ses problèmes de santé me",
+   "Euro féminin de handball. Comment l’équipe de France peut assurer son ticket pour les JO 2028 dès ce mois de décembre ?. Troisième du dernier Mondial, l’équipe de France féminine de handball lance son Euro par un choc face à la Pologne, l’un des pays hôte, ce samedi 5 décembre (18 h) à Katowice. Une entrée en matière importante pour les Bleues, dans une compétition extrêmement relevée qui, déjà, offre un ticket pour l",
+   "« Notre principal atout est sans aucun doute de jouer à domicile » : La Pologne, le premier défi des Bleues pour lancer l'Euro. Les Bleues, médaillées de bronze du dernier Mondial, doivent se méfier de la Pologne jouant à la maison et sans pression ce samedi (18 h), leur premier adversaire sur cet Euro."
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "CÉLINE DION "
+   },
+   {
+    "t": "EN CONCERT",
+    "h": true
+   },
+   {
+    "t": " A LONDRES"
+   }
+  ],
+  "aussi": "Alice Guy sur HBO, Le Canada à l'Eurovision, Les Bleues à l'Euro",
+  "sujet_flit": "Céline Dion",
+  "titre_tiktok": "Céline Dion annonce deux concerts à Londres en juillet prochain !",
+  "legende_tiktok": "Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain. La chanteuse se produira les 8 et 9 juillet à Hyde Park dans le cadre du festival British Summer Time. Après une série de 16 concerts à Paris à l'automne, la star de 58 ans continue son retour sur scène et sortira un nouvel album au printemps. Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire dans une série.\nLe Canada participera pour la toute première fois à l'Eurovision en 2027.\nL'équipe de France féminine de handball débute son Euro face à la Pologne. Envoie ça à quelqu'un qui aime la musique ! Tu écoutes souvent les chansons de cette artiste ? Réponds en commentaire 👇",
+  "legende_instagram": "🎤 Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain dans le cadre du festival British Summer Time.\n🎬 Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire, dans une série sur HBO Max.\n🇨🇦 Le Canada participera pour la toute première fois à l'Eurovision en 2027 avec l'artiste TALK.\n🤾‍♀️ L'équipe de France féminine de handball débute son championnat d'Europe face à la Pologne. 🔖 Enregistre ce post pour ne rien rater des actualités culturelles et sportives. Tu écoutes souvent les chansons de cette artiste ?",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#celinedion",
+   "#musique",
+   "#cinema",
+   "#eurovision",
+   "#handball",
+   "#londres"
+  ],
+  "date": "L'INFO CULTURE DU 5 DÉCEMBRE"
+ },
+ "carrousel": {
+  "tiktok": "sp_6m759JMx9FTpfa2Znesg",
+  "instagram": "sp_36L7xOHaG9KJepbudjNVN",
+  "heures": {
+   "tiktok": "2026-12-05T19:49:00Z",
+   "instagram": null
+  },
+  "tiktok_raison": "20 h 49",
+  "comptes": {
+   "American Express": {
+    "instagram": "americanexpress"
+   },
+   "Gaumont": {
+    "instagram": "gaumont_",
+    "tiktok": "gaumont_"
+   },
+   "HBO Max": {
+    "instagram": "hbomax",
+    "tiktok": "hbomax"
+   }
+  },
+  "legende_tiktok": "Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain. La chanteuse se produira les 8 et 9 juillet à Hyde Park dans le cadre du festival British Summer Time. Après une série de 16 concerts à Paris à l'automne, la star de 58 ans continue son retour sur scène et sortira un nouvel album au printemps. Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire dans une série.\nLe Canada participera pour la toute première fois à l'Eurovision en 2027.\nL'équipe de France féminine de handball débute son Euro face à la Pologne. Envoie ça à quelqu'un qui aime la musique ! Tu écoutes souvent les chansons de cette artiste ? Réponds en commentaire 👇\n\nSources : franceinfo, Le Monde, Le Figaro, 20 Minutes, HuffPost, ICI, Ouest France, L'Équipe\nAvec @gaumont_, @hbomax\nImages : Julian Herzog, CC BY 4.0 ; Julian Herzog, CC BY 4.0 ; Western Australia. Government Photographer., domaine public ; drfghde, CC BY 3.0 ; Amjaabc, CC BY‑SA 3.0\n\n#infodujour #bonnenouvelle #celinedion #musique #cinema #eurovision #handball #londres",
+  "legende_instagram": "🎤 Céline Dion annonce deux concerts exceptionnels à Londres en juillet prochain dans le cadre du festival British Summer Time.\n🎬 Bérénice Béjo incarne Alice Guy, la toute première cinéaste de l'histoire, dans une série sur HBO Max.\n🇨🇦 Le Canada participera pour la toute première fois à l'Eurovision en 2027 avec l'artiste TALK.\n🤾‍♀️ L'équipe de France féminine de handball débute son championnat d'Europe face à la Pologne. 🔖 Enregistre ce post pour ne rien rater des actualités culturelles et sportives. Tu écoutes souvent les chansons de cette artiste ?\n\nEnvie de tester ta culture ? Tape « Céline Dion » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.\n\nSources : franceinfo, Le Monde, Le Figaro, 20 Minutes, HuffPost, ICI, Ouest France, L'Équipe\nAvec @americanexpress, @gaumont_, @hbomax\nImages : Julian Herzog, CC BY 4.0 ; Julian Herzog, CC BY 4.0 ; Western Australia. Government Photographer., domaine public ; drfghde, CC BY 3.0 ; Amjaabc, CC BY‑SA 3.0\n\n#infodujour #bonnenouvelle #celinedion #musique #cinema #eurovision #handball #londres"
+ }
 }
