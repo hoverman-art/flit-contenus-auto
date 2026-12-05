@@ -128,7 +128,36 @@ JSON : {{"problemes": [{{"cle": "clé du texte", "affirmation": "le passage faut
             continue
         if str(x.get('cle')) in {str(k) for k in textes}:
             sortie.setdefault(str(x['cle']), []).append(f"{x.get('affirmation', '')} : {x.get('pourquoi', '')}")
-    return sortie
+    return arbitrer(sortie, articles) if sortie else sortie
+
+
+def arbitrer(problemes, articles):
+    """Second regard sur chaque passage signalé, avec une seule question. Le correcteur gratuit signale des équivalences (« le plus
+    ancien du pays » pour « le plus ancien de France ») et des précisions en moins (essais du 06/12) : la phrase sortait de la vidéo, qui
+    finissait trop courte. Un passage n'est gardé fautif que s'il CONTREDIT les articles ou affirme un fait qu'ils ne contiennent pas."""
+    liste = [{'n': k, 'cle': c, 'signalement': s} for k, (c, s) in enumerate((c, s) for c, l in problemes.items() for s in l)]
+    try:
+        d = gemini(f"""Tu arbitres des signalements d'un correcteur. Pour chacun, relis les articles et réponds à UNE question : le passage
+CONTREDIT il les articles, ou affirme t il un fait qui n'y est PAS du tout ? Réponds non si c'est une formulation équivalente (« du pays »
+pour « de France », un arrondi, un synonyme), une précision en moins, un résumé fidèle ou une simple question de style.
+
+Signalements : {json.dumps(liste, ensure_ascii=False, indent=1)}
+
+Articles :
+{articles}
+
+JSON : {{"verdicts": [{{"n": numéro, "faux": true ou false}}]}}""", temperature=0.1, cle_liste='verdicts')
+    except Exception as e:  # l'arbitre injoignable : on garde les signalements, la prudence d'avant
+        log('arbitrage impossible :', type(e).__name__)
+        return problemes
+    faux = {v.get('n') for v in d.get('verdicts') or [] if isinstance(v, dict) and v.get('faux') is True}
+    gardes = {}
+    for x in liste:
+        if x['n'] in faux:
+            gardes.setdefault(x['cle'], []).append(x['signalement'])
+    if len(gardes) < len(problemes) or sum(map(len, gardes.values())) < len(liste):
+        log('arbitrage : signalements levés', len(liste) - sum(map(len, gardes.values())), 'sur', len(liste))
+    return gardes
 
 
 DEBUTS = set("""pourquoi comment apres avant quand voici cette depuis selon dans pour avec quel quelle quels quelles cest mais plus tout
