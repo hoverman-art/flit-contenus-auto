@@ -67,7 +67,7 @@ Règles :
 Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt instrumental ou doux) :
 {json.dumps([{'numero': i, **{k: s[k] for k in ('titre', 'artiste', 'genres')}} for i, s in enumerate(sons)], ensure_ascii=False)}
 
-JSON : {{"actu": numéro, "titre": [{{"t": "MORCEAU EN CAPITALES", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
+JSON : {{"actu": numéro, "titre": [{{"t": "morceau en minuscules avec tous ses accents (le code le met en capitales)", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
 "phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|chiffre|carte|flit|fin", "photo": 0, "chiffre": "", "legende": "",
 "carte_titre": "", "carte_texte": ""}}], "son": numéro du son,
 "titre_tiktok": "40 à 80 caractères", "legende_tiktok": "la nouvelle en 2 ou 3 phrases, « Envoie ça à… », une question, « Réponds en commentaire 👇 »",
@@ -81,7 +81,7 @@ def controler(d, actus, bornes=ACTU['bornes']):
     i = d.get('actu')
     if not isinstance(i, int) or not 0 <= i < len(actus):
         raise ValueError('actu inconnue')
-    refs = [actus[i]['phrase'], actus[i]['detail']] + list(actus[i].get('textes') or [])
+    refs = [actus[i]['phrase'], actus[i]['detail']] + list(actus[i].get('refs_textes') or actus[i].get('textes') or [])
     for p in d['phrases']:
         for c in ('dit', 'sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte'):
             p[c] = accentuer(sans_tirets(p.get(c) or ''), refs)
@@ -89,7 +89,7 @@ def controler(d, actus, bornes=ACTU['bornes']):
             p['sous_titre'] = p['dit']
     for c in ('titre_tiktok', 'legende_tiktok', 'legende_instagram', 'sous_ligne'):
         d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
-    d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []]
+    d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs).upper()} for m in d.get('titre') or []]
     d['sujet'] = sans_tirets(d.get('sujet', '')).strip('« »" ')
     if d['sujet'].isupper():  # « CINÉMA » : on tape « Cinéma »
         d['sujet'] = d['sujet'][:1] + d['sujet'][1:].lower()

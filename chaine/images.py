@@ -35,7 +35,7 @@ def chercher(requete, n=8):
             continue
         if PAS_UNE_PHOTO.search(re.sub(r'[_\-.]', ' ', p['title'])):  # graphiques et affiches passaient le tri du modèle gratuit (04/12)
             continue
-        if (ii.get('width') or 0) < 1100 or (ii.get('height') or 0) < 700:
+        if (ii.get('width') or 0) < 1100 or (ii.get('height') or 0) < 1000:  # 700 de haut, agrandi deux fois dans un cadre vertical : flou (05/12)
             continue
         auteur = _propre((meta.get('Artist') or {}).get('value'))
         auteur = re.sub(r'\s*\(.*?\)', '', auteur)[:48].strip(' ,;') or 'auteur inconnu'

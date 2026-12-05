@@ -280,7 +280,7 @@ AUCUN tiret ni trait d'union : écris « Pas de Calais », « box office », « 
 
 Réponds en JSON : {{"actus": [{{
   "histoire": numéro de l'histoire,
-  "rubrique": "UN OU DEUX MOTS EN CAPITALES",
+  "rubrique": "un ou deux mots, avec leurs accents (le code les met en capitales)",
   "phrase": "la nouvelle en UNE phrase de 60 à 95 caractères, au présent, qui donne envie",
   "detail": "2 ou 3 phrases, 220 à 330 caractères : où, qui, combien, depuis quand ; des faits concrets et vérifiables",
   "sources": "Sources : média 1, média 2 (les médias réellement utilisés)",
@@ -301,7 +301,8 @@ sponsor, une marque commerciale, une banque ni un média"]
             continue
         h = histoires[i]
         textes = [x['texte'] for x in h['articles']]
-        refs = textes + [x['titre'] for x in h['articles']]
+        francais = [x for x in h['articles'] if 'anglais' not in x['source']]  # l'orthographe se règle sur le français seulement
+        refs = [x['texte'] for x in francais] + [x['titre'] for x in francais]
         for c in ('rubrique', 'phrase', 'detail', 'sources'):
             a[c] = accentuer(sans_tirets(a.get(c, '')), refs)
         a['organisations'] = [accentuer(o, refs) for o in a.get('organisations') or [] if isinstance(o, str)]
@@ -333,6 +334,9 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
         a['sujet'] = h['sujet']
         a['articles'] = [{'source': x['source'], 'titre': x['titre'], 'lien': x['lien']} for x in h['articles']]
         a['textes'] = textes
+        if len(francais) < len(h['articles']):
+            a['refs_textes'] = [x['texte'] for x in francais]
+        a['rubrique'] = a['rubrique'].upper()
         actus.append(a)
     if actus:  # relecture des faits : une actu fautive est corrigée une fois, puis sort du carrousel si elle l'est encore
         def relire(liste):
@@ -343,7 +347,7 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
         for k, p in problemes.items():
             a = actus[int(k)]
             log('actu à corriger après relecture :', a['sujet'], p)
-            refs = a['textes'] + [x['titre'] for x in a['articles']]
+            refs = (a.get('refs_textes') or a['textes']) + [x['titre'] for x in a['articles'] if 'anglais' not in x['source']]
             try:
                 c = gemini(f"""Corrige cette slide : retire ou rectifie les passages signalés pour qu'elle ne dise QUE ce que disent les articles.
 Mêmes règles : aucun tiret, accents, phrase de 40 à 110 caractères, détail de 150 à 380 caractères.
@@ -379,7 +383,8 @@ Voici {quoi}, dans l'ordre (la première fait la couverture) :
 
 Écris, en français correct AVEC tous les accents et les apostrophes (les capitales gardent leurs accents : É, À, È), SANS aucun tiret ni trait
 d'union, avec seulement des faits présents ci dessus :
-- "titre" : le titre de couverture de l'actu 1, en CAPITALES, 4 à 9 mots, en morceaux ; deux morceaux au plus sont surlignés (h: true) ;
+- "titre" : le titre de couverture de l'actu 1, 4 à 9 mots, en morceaux, écrit en minuscules avec TOUS les accents (le code le met en
+  capitales) ; deux morceaux au plus sont surlignés (h: true) ;
 - "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules ;
 - "sujet_flit" : un sujet de culture générale lié à l'actu 1, 1 à 3 mots, qu'on taperait dans Flit (« génétique », « Néandertal ») ;
 - "titre_tiktok" : 40 à 80 caractères ;
@@ -390,12 +395,14 @@ d'union, avec seulement des faits présents ci dessus :
 
 JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
-    refs = [x for a in actus for x in [a['phrase'], a['detail'], a['rubrique']] + list(a.get('textes') or [])]
-    d['titre'] = morceaux_titre([{**m, 't': accentuer(m.get('t', ''), refs)} for m in d.get('titre') or []])
+    refs = [x for a in actus for x in [a['phrase'], a['detail'], a['rubrique']] + list(a.get('refs_textes') or a.get('textes') or [])]
+    d['titre'] = morceaux_titre([{**m, 't': accentuer(m.get('t', ''), refs).upper()} for m in d.get('titre') or []])
     if (d.get('sujet_flit') or '').isupper():
         d['sujet_flit'] = d['sujet_flit'][:1] + d['sujet_flit'][1:].lower()
     for c in ('aussi', 'sujet_flit', 'titre_tiktok', 'legende_tiktok', 'legende_instagram'):
         d[c] = accentuer(sans_tirets(d.get(c, '')), refs)
+    if d['aussi'] and not d['aussi'].lower().startswith('et aussi'):
+        d['aussi'] = 'Et aussi : ' + d['aussi']
     d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)]))[:8]
     d['date'] = date or f"L'INFO CULTURE DU {date_longue()}"
     return d
