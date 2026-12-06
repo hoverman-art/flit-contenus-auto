@@ -70,6 +70,13 @@ def main():
                 else:
                     f.write(f'Actu : {pub.get("actu")}, {pub.get("duree")} s, son : {(pub.get("son") or {}).get("titre", "aucun")}\n\nTexte lu : '
                             + ' '.join(pub.get('texte', [])) + '\n')
+                    av = (pub.get('controle') or {}).get('avis') or {}
+                    if av.get('erreur'):
+                        f.write('\nAvis de Gemini avant l’envoi : indisponible (la vidéo est partie après le contrôle mesuré)\n')
+                    elif av:
+                        f.write(f'\nAvis de Gemini avant l’envoi : accroche {av.get("note_accroche") or "?"}/10 ({av.get("accroche", "")})\n'
+                                + ''.join(f'\n- à revoir à {x["instant"]} : {x["detail"]}' for x in av.get('a_revoir', []))
+                                + ''.join(f'\n- conseil : {c}' for c in av.get('conseils', [])) + '\n')
                 f.write(f'\nTikTok : {pub.get("tiktok_raison", "")}\n\nComptes identifiés : {json.dumps(pub.get("comptes", {}), ensure_ascii=False)}\n')
                 f.write('\nLégende TikTok :\n\n```\n' + pub.get('legende_tiktok', '') + '\n```\n\nLégende Instagram :\n\n```\n' + pub.get('legende_instagram', '') + '\n```\n')
             pub['rapporte'] = True

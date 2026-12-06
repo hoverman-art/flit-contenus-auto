@@ -5,7 +5,7 @@ Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publ
 import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, images as I
+import actus as A, comptes as C, controle as CV, images as I
 from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
@@ -245,6 +245,12 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-crf', '21', '-maxrate', '4.5M', '-bufsize', '9M',
             '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-map_metadata', '-1', mp4])
     shutil.rmtree(images, ignore_errors=True)
+    # La vidéo finie est regardée avant l'envoi : un défaut mesuré (noir, voix muette) l'arrête, l'avis de Gemini va au rapport
+    ecran = [x['t'] for x in titre if isinstance(x, dict)] + [plan['sous_ligne']] + [q[c] for q in plan['phrases']
+             for c in ('sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte') if q.get(c)]
+    controle = CV.controler_video(mp4, ecran, [p['dit'] for p in d['phrases']], d['sujet'])
+    if controle['bloquants']:
+        raise RuntimeError(f'vidéo arrêtée avant l’envoi : {controle["bloquants"]}')
     # Légendes, comptes, publication
     trouves = C.trouver(actu.get('organisations') or [])
     ig_p, tk_p = C.mentions(trouves, 'instagram'), C.mentions(trouves, 'tiktok')
@@ -279,7 +285,8 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     e = etat_lire()
     e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig},
                   'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
-                  'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE)}
+                  'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE),
+                  'controle': controle}
     etat_ecrire(e)
     log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'actu', 'duree')}, ensure_ascii=False))
     return e[serie['cle']]

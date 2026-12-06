@@ -394,12 +394,16 @@ def lire_json(texte):
     raise json.JSONDecodeError('aucun JSON', t, 0)
 
 
-def gemini(prompt, images=None, modele=None, temperature=0.5, essais=30, cle_liste=None):
+def gemini(prompt, images=None, modele=None, temperature=0.5, essais=30, cle_liste=None, video=None):
     n = etat_lire().get('appels_gemini', 0)
     if n >= PLAFOND_GEMINI:
         raise RuntimeError(f'plafond de {PLAFOND_GEMINI} appels Gemini atteint aujourd’hui')
     ordre = ([modele] if modele and modele in MODELES else []) + [m for m in MODELES if m != modele]
     parts = [{'text': prompt}] + [{'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(i).decode()}} for i in images or []]
+    if video:
+        # Gemma ne lit pas la vidéo : son refus (400) l'écarterait pour tous les appels suivants du processus
+        ordre = [m for m in ordre if not m.startswith('gemma')]
+        parts.append({'inline_data': {'mime_type': 'video/mp4', 'data': base64.b64encode(video).decode()}})
     derniere = None
     for k in range(essais):
         dispo = [m for m in ordre if m not in _ecartes]
