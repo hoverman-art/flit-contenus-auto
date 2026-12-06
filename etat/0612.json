@@ -1,7 +1,7 @@
 {
- "appels_gemini": 33,
+ "appels_gemini": 67,
  "modeles": {
-  "gemini-3.1-flash-lite": 33
+  "gemini-3.1-flash-lite": 67
  },
  "jour": {
   "date": "L'INFO CULTURE DU 6 DÉCEMBRE",
@@ -233,5 +233,59 @@
   "instagram_url": "https://www.instagram.com/p/Dgm0NVyG2ZB/",
   "instagram_ok": true
  },
- "video_absence_signalee": true
+ "video_absence_signalee": true,
+ "video": {
+  "format": "video",
+  "tiktok": "sp_ucrbvF3AM60lBpM79LZx9",
+  "instagram": "sp_u1DVh0j8RkZi4C7sVntL",
+  "heures": {
+   "tiktok": "2026-12-06T22:33:25Z",
+   "instagram": null
+  },
+  "tiktok_raison": "23 h 33 (créneaux préférés pris)",
+  "actu": "Exposition de photographies de Claudine Doury à Betton",
+  "duree": 33.72,
+  "son": {
+   "id": "7584037896080902145",
+   "titre": "Sunset in Girona",
+   "artiste": "Noah Preminger & Max Light",
+   "genres": [
+    "JAZZ"
+   ]
+  },
+  "comptes": {},
+  "texte": [
+   "La ville de Betton met à l'honneur le travail de la photographe française Claudine Doury.",
+   "Cette photographe française a été récompensée par le prix Niépce en 2004 pour l'ensemble de son travail.",
+   "Son œuvre, nourrie par de longs voyages en Sibérie, explore les thèmes profonds de l'identité et de la mémoire.",
+   "Ses reportages immersifs témoignent de son travail photographique sur les peuples et les territoires.",
+   "Tape « photographie d'art » dans Flit, et joue seul ou en soirée quiz sur la télé.",
+   "Et toi, quel est le photographe qui a marqué ton regard ?"
+  ],
+  "legende_tiktok": "Découvre le travail sensible de la photographe Claudine Doury en exposition. Envoie ça à un ami amateur d'art. Quel photographe t'inspire le plus ? Réponds en commentaire 👇\n\nTape « photographie d'art » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : Wikipédia, Wikipedia (anglais)\nImages : PhHays, CC BY‑SA 3.0 ; VilledeBetton, CC BY‑SA 4.0 ; SveA, CC BY‑SA 3.0 ; Envel Le Hir, CC BY‑SA 4.0 ; AirScott, CC BY‑SA 4.0\n\n#claudinedoury #betton #photographie #expo #artcontemporain #culture #flit",
+  "legende_instagram": "📸 La photographe Claudine Doury est mise à l'honneur à Betton jusqu'au 31 décembre 2026.\n🌍 Lauréate du prix Niépce, elle explore les thèmes de l'identité et de la mémoire.\n❄️ Son travail est marqué par une quête personnelle de trente ans en Sibérie. Et toi, quel photographe a marqué ton regard ?\n\nTape « photographie d'art » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : Wikipédia, Wikipedia (anglais)\nImages : PhHays, CC BY‑SA 3.0 ; VilledeBetton, CC BY‑SA 4.0 ; SveA, CC BY‑SA 3.0 ; Envel Le Hir, CC BY‑SA 4.0 ; AirScott, CC BY‑SA 4.0\n\n#claudinedoury #betton #photographie #expo #artcontemporain #culture #flit",
+  "fichier": "sortie/0612/video/flit_video_0612.mp4",
+  "controle": {
+   "bloquants": [],
+   "avis": {
+    "accroche": "La ville de Betton met à l'honneur le travail de la photographe française Claudine Doury.",
+    "note_accroche": 4,
+    "a_revoir": [
+     {
+      "instant": "00:00",
+      "detail": "Le texte est trop long et dense pour une accroche. Il manque un élément visuel fort ou une question pour capter l'attention immédiatement."
+     },
+     {
+      "instant": "00:11",
+      "detail": "Le texte est trop long et se superpose à une image qui n'a pas de lien direct avec le sujet (l'église)."
+     }
+    ],
+    "conseils": [
+     "Utilise une accroche plus dynamique, par exemple : 'Connaissez-vous cette photographe française récompensée ?'",
+     "Réduis la quantité de texte à l'écran pour le rendre plus lisible et percutant.",
+     "Assure-toi que les images illustrent directement le propos pour maintenir l'engagement visuel."
+    ]
+   }
+  }
+ }
 }
