@@ -1,1 +1,233 @@
-{}
+{
+ "appels_gemini": 33,
+ "modeles": {
+  "gemini-3.1-flash-lite": 33
+ },
+ "jour": {
+  "date": "L'INFO CULTURE DU 6 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/0612/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "LES BIATHLÈTES FRANÇAISES REMPORTENT LE RELAIS À HOCHFILZEN",
+     "h": true
+    }
+   ],
+   "aussi": "Et aussi : marathon de Valence, descente de Val Gardena",
+   "credit": "Julia Simon tenant sa médaille de biathlon : Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0"
+  },
+  "actus": [
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0612/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Les biathlètes françaises remportent le premier relais de la saison à Hochfilzen.",
+    "detail": "Camille Bened, Océane Michelon, Justine Braisaz Bouchet et Julia Simon ont dominé la course autrichienne le 6 décembre 2026. Elles devancent la Norvège et la Suède avec une performance solide au tir et sur les skis, malgré l'absence de Lou Jeanmonnot.",
+    "sources": "Sources : franceinfo, Le Dauphiné",
+    "credit": "Julia Simon tenant sa médaille de biathlon : Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0612/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "L'Éthiopien Tesfaye Deriba remporte le marathon de Valence en deux heures et trois minutes.",
+    "detail": "Le Français Emmanuel Roudolff Levisse termine à la neuvième place de cette épreuve espagnole. Ce résultat constitue un nouveau top dix pour l'athlète après sa sixième place obtenue lors du marathon de Paris. Ces performances successives illustrent ses prédispositions actuelles sur la distance reine du marathon.",
+    "sources": "Sources : Ouest France, L'Équipe",
+    "credit": "La marathonienne Ruth Chepngetich en pleine course : Clark Adams, CC BY‑SA 2.0"
+   },
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0612/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "La descente de Beaver Creek annulée est reprogrammée à Val Gardena.",
+    "detail": "La Fédération internationale de ski a déplacé l'épreuve en Italie. Cette course vient s'ajouter au programme habituel de la station de Val Gardena, qui accueille déjà des épreuves de vitesse sur la piste Saslong.",
+    "sources": "Sources : L'Équipe, Le Dauphiné",
+    "credit": "Départ de la coupe du monde à Val Gardena : Wolfgang Moroder, CC BY‑SA 3.0"
+   }
+  ],
+  "sujet": "biathlon"
+ },
+ "actus": [
+  {
+   "histoire": 1,
+   "rubrique": "SPORT",
+   "phrase": "Les biathlètes françaises remportent le premier relais de la saison à Hochfilzen.",
+   "detail": "Camille Bened, Océane Michelon, Justine Braisaz Bouchet et Julia Simon ont dominé la course autrichienne le 6 décembre 2026. Elles devancent la Norvège et la Suède avec une performance solide au tir et sur les skis, malgré l'absence de Lou Jeanmonnot.",
+   "sources": "Sources : franceinfo, Le Dauphiné",
+   "images": [
+    "Julia Simon",
+    "Hochfilzen",
+    "Biathlon"
+   ],
+   "organisations": [
+    "Équipe de France de biathlon"
+   ],
+   "sujet": "Victoire des biathlètes françaises à Hochfilzen",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Les biathlètes françaises remportent à Hochfilzen le premier relais de la saison de Coupe du monde",
+     "lien": "https://www.franceinfo.fr/sports/sports-d-hiver/biathlon/les-biathletes-francaises-remportent-a-hochfilzen-le-premier-relais-de-la-saison-de-coupe-du-monde_8317026.html#xtor=RSS-3-%5Bsports%5D"
+    },
+    {
+     "source": "franceinfo",
+     "titre": "Les biathlètes françaises remportent à Hochfilzen le premier relais de la saison de Coupe du monde",
+     "lien": "https://www.franceinfo.fr/sports/sports-d-hiver/biathlon/les-biathletes-francaises-remportent-a-hochfilzen-le-premier-relais-de-la-saison-de-coupe-du-monde_8317026.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "source": "Le Dauphiné",
+     "titre": "Biathlon - Coupe du monde. Intouchables, les championnes olympiques françaises s'offrent le premier relais de la saison à Hochfilzen",
+     "lien": "https://www.ledauphine.com/skichrono/2026/12/06/les-championnes-olympiques-francaises-s-offrent-le-premier-relais-de-la-saison-a-hochfilzen"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:2023-02-19 BMW IBU World Championships Biathlon Oberhof 2023 – Women 12.5 km Mass Start by Sandro Halank–045.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2023-02-19_BMW_IBU_World_Championships_Biathlon_Oberhof_2023_%E2%80%93_Women_12.5_km_Mass_Start_by_Sandro_Halank%E2%80%93045.jpg/1920px-2023-02-19_BMW_IBU_World_Championships_Biathlon_Oberhof_2023_%E2%80%93_Women_12.5_km_Mass_Start_by_Sandro_Halank%E2%80%93045.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-02-19_BMW_IBU_World_Championships_Biathlon_Oberhof_2023_%E2%80%93_Women_12.5_km_Mass_Start_by_Sandro_Halank%E2%80%93045.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank , Wikimedia Commons",
+    "largeur": 2814,
+    "hauteur": 2676,
+    "description": "Julia Simon tenant sa médaille de biathlon"
+   },
+   "photo": "jour/0612/actu1.jpg",
+   "credit": "Julia Simon tenant sa médaille de biathlon : Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0"
+  },
+  {
+   "histoire": 3,
+   "rubrique": "SPORT",
+   "phrase": "L'Éthiopien Tesfaye Deriba remporte le marathon de Valence en deux heures et trois minutes.",
+   "detail": "Le Français Emmanuel Roudolff Levisse termine à la neuvième place de cette épreuve espagnole. Ce résultat constitue un nouveau top dix pour l'athlète après sa sixième place obtenue lors du marathon de Paris. Ces performances successives illustrent ses prédispositions actuelles sur la distance reine du marathon.",
+   "sources": "Sources : Ouest France, L'Équipe",
+   "images": [
+    "Marathon",
+    "Valence"
+   ],
+   "organisations": [],
+   "sujet": "Le marathon de Valence 2026",
+   "articles": [
+    {
+     "source": "Ouest France",
+     "titre": "Marathon de Valence 2026. Meilleur est ton temps, plus belle est ta prime : quand quelques secondes valent quelques milliers d’euros",
+     "lien": "https://www.ouest-france.fr/sport/running/marathon/marathon-de-valence-2026-meilleur-est-ton-temps-plus-belle-est-ta-prime-quand-quelques-secondes-valent-quelques-milliers-deuros-0568e068-f15f-11f1-92a4-d1a3d49e8576?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "Tesfaye Deriba s'impose sur le marathon de Valence, le Français Emmanuel Roudolff-Levisse 9e",
+     "lien": "https://www.lequipe.fr/Athletisme/Actualites/Tesfaye-deriba-s-impose-sur-le-marathon-de-valence-le-francais-emmanuel-roudolff-levisse-8e/1748813#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Ruth Chepngetich (2021 Chichago Marathon).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Ruth_Chepngetich_%282021_Chichago_Marathon%29.jpg/1920px-Ruth_Chepngetich_%282021_Chichago_Marathon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruth_Chepngetich_(2021_Chichago_Marathon).jpg",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Clark Adams",
+    "largeur": 5579,
+    "hauteur": 8369,
+    "description": "La marathonienne Ruth Chepngetich en pleine course"
+   },
+   "photo": "jour/0612/actu2.jpg",
+   "credit": "La marathonienne Ruth Chepngetich en pleine course : Clark Adams, CC BY‑SA 2.0"
+  },
+  {
+   "histoire": 4,
+   "rubrique": "SPORT",
+   "phrase": "La descente de Beaver Creek annulée est reprogrammée à Val Gardena.",
+   "detail": "La Fédération internationale de ski a déplacé l'épreuve en Italie. Cette course vient s'ajouter au programme habituel de la station de Val Gardena, qui accueille déjà des épreuves de vitesse sur la piste Saslong.",
+   "sources": "Sources : L'Équipe, Le Dauphiné",
+   "images": [
+    "Val Gardena",
+    "Downhill skiing"
+   ],
+   "organisations": [
+    "Fédération internationale de ski",
+    "Saslong Classic Club"
+   ],
+   "sujet": "Reprogrammation de la descente de Beaver Creek",
+   "articles": [
+    {
+     "source": "L'Équipe",
+     "titre": "Val Gardena accueillera une descente supplémentaire en Coupe du monde en remplacement de celle de Beaver Creek",
+     "lien": "https://www.lequipe.fr/Ski/Actualites/Val-gardena-accueillera-une-descente-supplementaire-en-coupe-du-monde-en-remplacement-de-celle-de-beaver-creek/1748810#at_medium=RSS_feeds"
+    },
+    {
+     "source": "Le Dauphiné",
+     "titre": "Ski alpin – Coupe du monde. La descente annulée de Beaver Breek est reprogrammée à Val Gardena",
+     "lien": "https://www.ledauphine.com/skichrono/2026/12/06/la-descente-annulee-de-beaver-breek-est-reprogrammee-a-val-gardena"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Fis Ski World Cup Val Gardena Ciampinoi start.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Fis_Ski_World_Cup_Val_Gardena_Ciampinoi_start.jpg/1920px-Fis_Ski_World_Cup_Val_Gardena_Ciampinoi_start.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Fis_Ski_World_Cup_Val_Gardena_Ciampinoi_start.jpg",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Wolfgang Moroder",
+    "largeur": 7360,
+    "hauteur": 4912,
+    "description": "Départ de la coupe du monde à Val Gardena"
+   },
+   "photo": "jour/0612/actu3.jpg",
+   "credit": "Départ de la coupe du monde à Val Gardena : Wolfgang Moroder, CC BY‑SA 3.0"
+  }
+ ],
+ "textes_actus": [
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Camille Bened, Océane Michelon, Justine Braisaz-Bouchet et Julia Simon ont rendu une copie parfaite pour mater la concurrence en Autriche, dimanche. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par Andréa La Perna France Télévisions - Rédaction Sport Publié le 06/12/2026 12:39 Temps de lecture : 1min Océane Michelon donne le relais à Justine Braisaz-Bouchet à Hochfilzen, le 6 décembre 2026, en Autriche. (SIPA) Le relais féminin tricolore est toujours le meilleur de la planète biathlon. Après avoir raflé le titre olympique et remporté le classement général de la Coupe du monde, les biathlètes françaises ont tenu leur rang, dimanche 6 décembre, sur le premier rendez-vous collectif de la saison, à Hochfilzen en Autriche. Après des passages tout en maîtrise de Camille Bened et Océane Michelon, Justine Braisaz-Bouchet a fait la différence sur la Suède et la Norvège lors de son deuxième tir, creusant un écart de 27 secondes avant que Julia Simon – avec un 10/10 supersonique au tir – n'enfonce le clou. 🚨 Les Bleues remportent le relais à Hochfilzen ! Une course maîtrisée de bout en bout par Camille Bened, Océane Michelon, Justine Braisaz-Bouchet et Julia Simon 🙌 https://t.co/zTTKXj2hEd Un an après être totalement passé à côté de l'épreuve autrichienne (une sixième place à cause de nombreuses erreurs au tir), le collectif tricolore a pris sa revanche avec trois balles piochées seulement et aucun tour de pénalité, ce qui lui a permis de devancer la Norvège (à 14 secondes) et la Suède (à 42 secondes) malgré l'absence de Lou Jeanmonnot, malade. Le week-end de l'équipe de France tourne à la perfection après les succès de Julia Simon et d'Eric Perrot sur les deux poursuites de samedi. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? \"Là, c'est un vrai come-back\" : Cyprien Sarrazin se rassure en bouclant le super-G de Beaver Creek à la 8e place Eric Perrot remporte à Hochfilzen la première poursuite de la saison en Coupe du monde de biathlon Première victoire de la saison pour Julia Simon, sur la poursuite d'Hochfilzen, Océane Michelon récupère le dossard de leader de la Coupe du monde Deux ans après sa terrible chute, Cyprien Sarrazin se fait peur pour son retour et abandonne la descente de Beaver Creek Eric Perrot troisième du sprint remporté par le surprenant Norvégien Einar Hedegart lors de la 2e étape de Coupe du monde de biathlon \"Pour moi, la critique, c'est 20% de ce que j'ai vécu\", confie Edgar Grospiron, trois mois après son départ du Cojop Alpes 2030 L'incroyable nouveau record du monde de Léon Marchand à Pékin L'équipe de France, lancée par Léon Marchand, remporte l'argent sur le 4x200 m nage libre Antoine Dupont : \"On a prouvé qu'on pouvait gagner une grande compétition\" \"En forme au bon moment\", se réjouit Léon Marchand après son titre sur 200 m papillon Un mois après son abandon sur la Route du Rhum, Jérémie Beyou raconte ses deux KO : \"J'étais à deux doigts de m'évanouir\" L'extraordinaire dernière longueur de Léon Marchand, pour un nouveau record du monde et un nouveau titre \"Je suis en dedans\", regrette Léon Marchand qui a pourtant battu un record de France vieux de 24 ans Quand la NCAA attire les jeunes joueuses françaises prometteuses \"C'est l'empereur de Chine\" : Alexandre Boyon et Camille Lacourt ont vibré devant Léon Marchand à Pékin Stressé avant sa première course, Léon Marchand ravi de son record du monde : \"Je suis très content d'être en forme\" L'impressionnant record du monde de Léon Marchand, sacré aux championnats du monde en petit bassin sur 200m 4 nages \"Passer n°1 mondial envoie un message, mais on n'est pas champions du monde\", tempère Thomas Ramos \"Une sorte d'appréhension un peu bizarre\" : les candidats du projet 0 à 100 à l'attaque de leur première course \"Fiers de pouvoir remporter ce premier titre mondial pour la France\", se réjouit Maxime Lucu après l'incroyable sacre du XV de France Violences lors du match OM-Levski Sofia : des manifestants rassemblés devant l'ambassade de France à Sofia Comme si vous y étiez, les impressionnantes images du nouveau record du monde féminin de parachutisme en position haute La préparation de la biathlète Lou Jeanmonnot dans sa maison pour défendre sa couronne Une crise diplomatique après la bagarre entre marseillais et bulgares \"Le ski, le sport, ta vie, tu peux oublier\"... Deux ans après ce terrible diagnostic, Cyprien Sarrazin retrouve la Coupe du monde de ski Ces gymnastes devenus danseurs dans la troupe du Cirque du Soleil L'épouse de l'entraîneur Jean-Marc Furlan, atteint d'une maladie neurodégénérative, alerte sur les risques liés au football \"J'ai les os d'une femme de 60 ans\" : comment la biathlète Maya Cloetens vit avec le Red-s syndrome Elise Prodhomme et Lauriane Dolt, deux pionnières dans le basket masculin français \"On va se mettre à pleurer ? Non\", réagit Luis Enrique après l'hécatombe de blessures au PSG Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Sport\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Camille Bened, Océane Michelon, Justine Braisaz-Bouchet et Julia Simon ont rendu une copie parfaite pour mater la concurrence en Autriche, dimanche. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par Andréa La Perna France Télévisions - Rédaction Sport Publié le 06/12/2026 12:39 Temps de lecture : 1min Océane Michelon donne le relais à Justine Braisaz-Bouchet à Hochfilzen, le 6 décembre 2026, en Autriche. (SIPA) Le relais féminin tricolore est toujours le meilleur de la planète biathlon. Après avoir raflé le titre olympique et remporté le classement général de la Coupe du monde, les biathlètes françaises ont tenu leur rang, dimanche 6 décembre, sur le premier rendez-vous collectif de la saison, à Hochfilzen en Autriche. Après des passages tout en maîtrise de Camille Bened et Océane Michelon, Justine Braisaz-Bouchet a fait la différence sur la Suède et la Norvège lors de son deuxième tir, creusant un écart de 27 secondes avant que Julia Simon – avec un 10/10 supersonique au tir – n'enfonce le clou. 🚨 Les Bleues remportent le relais à Hochfilzen ! Une course maîtrisée de bout en bout par Camille Bened, Océane Michelon, Justine Braisaz-Bouchet et Julia Simon 🙌 https://t.co/zTTKXj2hEd Un an après être totalement passé à côté de l'épreuve autrichienne (une sixième place à cause de nombreuses erreurs au tir), le collectif tricolore a pris sa revanche avec trois balles piochées seulement et aucun tour de pénalité, ce qui lui a permis de devancer la Norvège (à 14 secondes) et la Suède (à 42 secondes) malgré l'absence de Lou Jeanmonnot, malade. Le week-end de l'équipe de France tourne à la perfection après les succès de Julia Simon et d'Eric Perrot sur les deux poursuites de samedi. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? \"Là, c'est un vrai come-back\" : Cyprien Sarrazin se rassure en bouclant le super-G de Beaver Creek à la 8e place Eric Perrot remporte à Hochfilzen la première poursuite de la saison en Coupe du monde de biathlon Première victoire de la saison pour Julia Simon, sur la poursuite d'Hochfilzen, Océane Michelon récupère le dossard de leader de la Coupe du monde Deux ans après sa terrible chute, Cyprien Sarrazin se fait peur pour son retour et abandonne la descente de Beaver Creek Eric Perrot troisième du sprint remporté par le surprenant Norvégien Einar Hedegart lors de la 2e étape de Coupe du monde de biathlon \"Pour moi, la critique, c'est 20% de ce que j'ai vécu\", confie Edgar Grospiron, trois mois après son départ du Cojop Alpes 2030 L'incroyable nouveau record du monde de Léon Marchand à Pékin L'équipe de France, lancée par Léon Marchand, remporte l'argent sur le 4x200 m nage libre Antoine Dupont : \"On a prouvé qu'on pouvait gagner une grande compétition\" \"En forme au bon moment\", se réjouit Léon Marchand après son titre sur 200 m papillon Un mois après son abandon sur la Route du Rhum, Jérémie Beyou raconte ses deux KO : \"J'étais à deux doigts de m'évanouir\" L'extraordinaire dernière longueur de Léon Marchand, pour un nouveau record du monde et un nouveau titre \"Je suis en dedans\", regrette Léon Marchand qui a pourtant battu un record de France vieux de 24 ans Quand la NCAA attire les jeunes joueuses françaises prometteuses \"C'est l'empereur de Chine\" : Alexandre Boyon et Camille Lacourt ont vibré devant Léon Marchand à Pékin Stressé avant sa première course, Léon Marchand ravi de son record du monde : \"Je suis très content d'être en forme\" L'impressionnant record du monde de Léon Marchand, sacré aux championnats du monde en petit bassin sur 200m 4 nages \"Passer n°1 mondial envoie un message, mais on n'est pas champions du monde\", tempère Thomas Ramos \"Une sorte d'appréhension un peu bizarre\" : les candidats du projet 0 à 100 à l'attaque de leur première course \"Fiers de pouvoir remporter ce premier titre mondial pour la France\", se réjouit Maxime Lucu après l'incroyable sacre du XV de France Violences lors du match OM-Levski Sofia : des manifestants rassemblés devant l'ambassade de France à Sofia Comme si vous y étiez, les impressionnantes images du nouveau record du monde féminin de parachutisme en position haute La préparation de la biathlète Lou Jeanmonnot dans sa maison pour défendre sa couronne Une crise diplomatique après la bagarre entre marseillais et bulgares \"Le ski, le sport, ta vie, tu peux oublier\"... Deux ans après ce terrible diagnostic, Cyprien Sarrazin retrouve la Coupe du monde de ski Ces gymnastes devenus danseurs dans la troupe du Cirque du Soleil L'épouse de l'entraîneur Jean-Marc Furlan, atteint d'une maladie neurodégénérative, alerte sur les risques liés au football \"J'ai les os d'une femme de 60 ans\" : comment la biathlète Maya Cloetens vit avec le Red-s syndrome Elise Prodhomme et Lauriane Dolt, deux pionnières dans le basket masculin français \"On va se mettre à pleurer ? Non\", réagit Luis Enrique après l'hécatombe de blessures au PSG Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Sport\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Pour pouvoir enregistrer un article, un compte est nécessaire. Championnes olympiques et championnes du monde en titre, les Françaises ont dominé le premier relais de la saison à Hochfilzen (Autriche), dimanche. Les meilleures, ce sont bien les Françaises ! Championnes olympiques l'an passé à Antholz-Anterselva et doubles championnes du monde sortantes (à Lenzerheide en 2025 et Nove Mesto en 2024), les Bleues ont confirmé ce dimanche à Hochfilzen (Autriche), pour le premier relais féminin de la saison 2026-2027, que ce sont bien les plus fortes. Solides sur le pas de tir et efficaces sur les skis, les Bleues (1h07'01) se sont imposées devant la Norvège (à 14 secondes) et la Suède (à 42 secondes). La décision entre les trois nations, au coude à coude une bonne partie de la course, s'est faite lors du troisième relais, et plus particulièrement sur le tir debout. Quand Justine Braisaz-Bouchet , entrée en deuxième position sur le pas de tir a vite rectifié le tir après son unique erreur. Alors que la Suédoise Heijdenberg (1 tour de pénalité) et la Norvégienne Tandrevold (2 erreurs) se sont écroulées pour ressortir avec une trentaine de secondes de retard sur la skieuse des Saisies. Plus qu'à conclure pour une Julia Simon en pleine confiance après son succès de la veille sur la poursuite . Fidèle à son tempérament, la Savoyarde n'a ni douté, ni flanché, pour aller offrir à ses coéquipières un premier succès collectif cette saison dans cette position de quatrième relayeuse qui lui sied à merveille. Deux tirs sans faute, un ski solide et un avantage géré à la perfection : du Julia Simon, en bref. Malgré l'absence de Lou Jeanmonnot , malade , les Françaises ont envoyé un message aux autres nations sur ce premier des six relais féminins de l'année, et notamment en vue de celui des Mondiaux à Otepää (Etonie), le 20 février prochain. Première relayeuse, la Haut-Savoyarde Camille Bened s'est dite « très contente de (sa) prestation du jour » après un 10 sur 10 au tir, sa grande force. La leadeuse de la Coupe de monde Océane Michelon (1 faute au couché) a également « fait du bon boulot », satisfaite « de se retrouver à l'attaque notamment sur le dernier tour » de circuit. À lire aussi : Biathlon - Coupe du monde. « J’ai rarement aussi bien attaqué une saison » : Eric Perrot, la victoire et la confiance avant le Grand-Bornand Place maintenant à quelques jours de repos avant d'enchaîner avec l'un des grands rendez-vous de la saison pour les Françaises, l'étape du Grand-Bornand à la maison : sprint le 10 décembre, poursuite le 12 décembre et mass start le 13 décembre... On a hâte ! Camille Bened (première relayeuse française) : « Je suis vraiment contente. Je me suis bien libérée que ce soit sur les skis ou derrière la carabine donc je suis vraiment très contente. J'avais moins de pression car c'est une course qui n'a pas d'enjeu ou d'incidence pour moi personnellement. En plus, on a les balles de pioches donc cette petite marge de sécurité. Je me sentais vraiment bien et je me suis vraiment fait plaisir. » Océane Michelon (deuxième relayeuse française) : « C'était une belle course électrique, il y avait encore de la densité, c'était intéressant. C'est du bon boulot. Je suis contente sur la piste : sur la fin je suis contente de me retrouver bien à l'attaque. C'est de mieux en mieux : la petite transition avant le Grand-Bornand, la petite pause à la maison vont faire du bien et on va revenir en forme. »"
+  ],
+  [
+   "Marathon de Valence 2026. Meilleur est ton temps, plus belle est ta prime : quand quelques secondes valent quelques milliers d’euros. Le marathon de Valence 2026, disputé dimanche 6 décembre, promettait une prime d’un million d’euros en cas de record du monde. Elle ne servira pas, mais les douze premiers hommes, et les douze premières femmes, toucheront quand même de l’argent, distribué en fonction de la place… et du temps. Quand ",
+   "Tesfaye Deriba s'impose sur le marathon de Valence, le Français Emmanuel Roudolff-Levisse 9e. L'Éthiopien Tesfaye Deriba a remporté ce dimanche matin le marathon de Valence en 2h03... Sixième à Paris, Emmanuel Roudolff-Levisse confirme ses belles prédispositions sur la distance reine avec un nouveau top 10 (9e)."
+  ],
+  [
+   "Val Gardena accueillera une descente supplémentaire en Coupe du monde en remplacement de celle de Beaver Creek. La descente de Beaver Creek (États-Unis), prévue jeudi dernier, avait dû être annulée. Du coup, la station italienne de Val Gardena accueillera une descente supplémentaire le 17 décembre prochain. Avant son programme classique de Coupe du monde masculine les 18 et 19.",
+   "Pour pouvoir enregistrer un article, un compte est nécessaire. La première descente de Beaver Creek (Etats-Unis), annulée vendredi à cause de la météo, a été replacée à Val Gardena (Italie) le 17 décembre. Il fallait lui retrouver une place, c'est fait : la première descente de Beaver Creek annulée jeudi 3 décembre à cause de la météo, qui avait encore repoussé le début de la vitesse, a été reprogrammée par la Fédération internationale de ski (FIS). Elle aura lieu à Val Gardena, la grande étape italienne dédiée à la vitesse, qui accueillait déjà un super-G et une descente. Une seconde descente est donc ajoutée sur la Saslong le jeudi 17 décembre. « Nous sommes désolés pour nos collègues de Beaver Creek, qui ont dû annuler une course une fois de plus. En tant qu’organisateurs, nous savons à quel point il est douloureux de devoir renoncer à une épreuve après avoir tout mis en œuvre pour qu’elle puisse avoir lieu », a déclaré Rainer Senoner, président du Saslong Classic Club. Après ses excellents débuts en super-G à Beaver Creek, une bonne occasion pour Cyprien Sarrazin de monter en puissance sur une piste qu’il apprécie . Vous gardez la possibilité de retirer votre consentement à tout moment en consultant notre politique de protection des données . Gérer mes choix"
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "LES BIATHLÈTES FRANÇAISES REMPORTENT LE RELAIS À HOCHFILZEN",
+    "h": true
+   }
+  ],
+  "aussi": "Et aussi : marathon de Valence, descente de Val Gardena",
+  "sujet_flit": "biathlon",
+  "titre_tiktok": "Victoire française en biathlon à Hochfilzen ce matin",
+  "legende_tiktok": "Camille Bened, Océane Michelon, Justine Braisaz Bouchet et Julia Simon ont remporté le premier relais de la saison à Hochfilzen le 6 décembre 2026. L'équipe française s'est imposée devant la Norvège et la Suède grâce à une maîtrise au tir et sur les skis. Tesfaye Deriba a gagné le marathon de Valence en deux heures et trois minutes tandis qu'Emmanuel Roudolff Levisse finit neuvième. La descente de Beaver Creek est officiellement reprogrammée sur la piste de Val Gardena en Italie. Envoie ça à quelqu'un qui aime le sport. Tu suis les résultats du biathlon cette saison ? Réponds en commentaire 👇",
+  "legende_instagram": "🎿 Les biathlètes françaises ont remporté le premier relais de la saison à Hochfilzen le 6 décembre 2026. 🏃 Tesfaye Deriba a gagné le marathon de Valence et Emmanuel Roudolff Levisse termine dans le top dix. 🏔️ La descente de Beaver Creek est reprogrammée à Val Gardena en Italie. 🔖 Enregistre ce post pour suivre l'actualité sportive. Tu suis les résultats du biathlon cette saison ? Réponds en commentaire 👇",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#biathlon",
+   "#sport",
+   "#ski",
+   "#marathon",
+   "#france"
+  ],
+  "date": "L'INFO CULTURE DU 6 DÉCEMBRE"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "tiktok": "sp_oWPsHtyPuHRD9EsQBcfVN",
+  "instagram": "sp_vce4fbOmawybh41LnNcC",
+  "heures": {
+   "tiktok": "2026-12-06T19:49:00Z",
+   "instagram": null
+  },
+  "tiktok_raison": "20 h 49",
+  "comptes": {},
+  "legende_tiktok": "Camille Bened, Océane Michelon, Justine Braisaz Bouchet et Julia Simon ont remporté le premier relais de la saison à Hochfilzen le 6 décembre 2026. L'équipe française s'est imposée devant la Norvège et la Suède grâce à une maîtrise au tir et sur les skis. Tesfaye Deriba a gagné le marathon de Valence en deux heures et trois minutes tandis qu'Emmanuel Roudolff Levisse finit neuvième. La descente de Beaver Creek est officiellement reprogrammée sur la piste de Val Gardena en Italie. Envoie ça à quelqu'un qui aime le sport. Tu suis les résultats du biathlon cette saison ? Réponds en commentaire 👇\n\nSources : franceinfo, Le Dauphiné, Ouest France, L'Équipe\nImages : Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0 ; Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0 ; Clark Adams, CC BY‑SA 2.0 ; Wolfgang Moroder, CC BY‑SA 3.0\n\n#infodujour #bonnenouvelle #biathlon #sport #ski #marathon #france",
+  "legende_instagram": "🎿 Les biathlètes françaises ont remporté le premier relais de la saison à Hochfilzen le 6 décembre 2026. 🏃 Tesfaye Deriba a gagné le marathon de Valence et Emmanuel Roudolff Levisse termine dans le top dix. 🏔️ La descente de Beaver Creek est reprogrammée à Val Gardena en Italie. 🔖 Enregistre ce post pour suivre l'actualité sportive. Tu suis les résultats du biathlon cette saison ? Réponds en commentaire 👇\n\nEnvie de tester ta culture ? Tape « biathlon » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : franceinfo, Le Dauphiné, Ouest France, L'Équipe\nImages : Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0 ; Sandro Halank , Wikimedia Commons, CC BY‑SA 4.0 ; Clark Adams, CC BY‑SA 2.0 ; Wolfgang Moroder, CC BY‑SA 3.0\n\n#infodujour #bonnenouvelle #biathlon #sport #ski #marathon #france"
+ }
+}
