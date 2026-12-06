@@ -4,7 +4,7 @@ Usage : python3 chaine/carrousel.py        (FLIT_PUBLIER=non pour un essai sans 
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, images as I
+import actus as A, comptes as C, images as I, performance as P
 from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
                     log, chrome, pfm_envoyer, pfm_publier)
 import gabarit_carrousel as G
@@ -129,6 +129,7 @@ def main():
     etat_ecrire(e)
     if pub['instagram'] != 'essai':
         historique_ajouter([a['sujet'] for a in actus])
+        P.noter_suite('carrousel', actus[0]['sujet'])
     log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'heures', 'tiktok_raison', 'comptes')}, ensure_ascii=False))
 
 

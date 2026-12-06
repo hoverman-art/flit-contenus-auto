@@ -5,6 +5,7 @@ Un échec qui reste fait échouer le job : GitHub prévient par e-mail.
 Usage : python3 chaine/bilan.py"""
 import datetime, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import performance as P
 from commun import DEBUT, PARIS, RACINE, aujourdhui, cle_jour, en_service, etat_ecrire, etat_lire, jour_insolite, log, pfm
 
 ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram')]
@@ -49,6 +50,11 @@ def main():
     if not os.path.exists(rapport):
         open(rapport, 'w').write(f'# Contenu automatique du {cle_jour()[:2]}/{cle_jour()[2:]}\n\nÀ valider par le fondateur après publication.\n')
     lignes, echecs = [], 0
+    if maintenant.astimezone(PARIS).hour >= 21 and not e.get('concept_rapporte'):  # le soir : la vidéo du jour a rejoint la série
+        t = P.rapport(P.lire())
+        if t:
+            open(rapport, 'a').write(t)
+            e['concept_rapporte'] = True
     for quoi in ('carrousel', 'video', 'insolite'):
         pub = e.get(quoi)
         if not pub:

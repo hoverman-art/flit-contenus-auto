@@ -2,6 +2,7 @@
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
+import performance as P
 from commun import GENERIQUES, accentuer, gemini, majuscules, noms_propres, refuse, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
@@ -227,7 +228,7 @@ def choisir(items, n=8):
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
 Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
-Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.
+Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.{P.consigne()}
 
 Voici des groupes d'articles du jour, formés automatiquement par les noms qu'ils partagent ([id] média : titre) :
 {lignes}
@@ -271,7 +272,7 @@ EN CAPITALES", "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='his
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
 Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
-Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.
+Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.{P.consigne()}
 
 Voici les articles parus depuis hier (id | source | titre | résumé) :
 {lignes}
@@ -300,6 +301,9 @@ au moins deux sources différentes], "pourquoi": "une phrase"}}]}}""", temperatu
     retenues = varier(retenues)
     log('histoires retenues :', [h['sujet'] for h in retenues])
     return retenues
+
+
+HORS_LIGNE = {'culturegenerale', 'culturegene', 'cultureg'}  # fondateur, 06/12/2026 : Flit est un quiz de culture territoriale
 
 
 COURANTS_AUSSI = set('''le la les l un une des du de au aux ce cet cette ces son sa ses leur leurs victoire victoires succès record
@@ -445,20 +449,22 @@ JSON : {{"phrase": "...", "detail": "..."}}""", temperature=0.2)
     return actus
 
 
-def habiller(actus, consignes=None, date=None, tags=('#infodujour', '#bonnenouvelle'), quoi="les actus du carrousel du jour"):
-    """Le titre de couverture, la ligne « Et aussi », la légende, les hashtags et le sujet à taper dans Flit."""
+def habiller(actus, consignes=None, date=None, tags=('#infodujour', '#bonnenouvelle'), quoi="les actus du carrousel du jour", suivre=True):
+    """Le titre de couverture, la ligne « Et aussi », la légende, les hashtags et le sujet à taper dans Flit.
+    suivre : le concept du post phare (performance.py) guide le titre, les légendes et les hashtags."""
     resume = [{'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'], 'sources': a['sources']} for a in actus]
     d = gemini(f"""{consignes or CONSIGNES}
 
 Voici {quoi}, dans l'ordre (la première fait la couverture) :
-{json.dumps(resume, ensure_ascii=False, indent=1)}
+{json.dumps(resume, ensure_ascii=False, indent=1)}{P.consigne() if suivre else ''}
 
 Écris, en français correct AVEC tous les accents et les apostrophes (les capitales gardent leurs accents : É, À, È), SANS aucun tiret ni trait
 d'union, avec seulement des faits présents ci dessus :
 - "titre" : le titre de couverture de l'actu 1, 4 à 9 mots, en morceaux, écrit en minuscules avec TOUS les accents (le code le met en
   capitales) ; deux morceaux au plus sont surlignés (h: true) ;
 - "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules, les noms propres avec leur majuscule ;
-- "sujet_flit" : un sujet de culture générale lié à l'actu 1, 1 à 3 mots, qu'on taperait dans Flit (« génétique », « Néandertal ») ;
+- "sujet_flit" : le sujet de l'actu 1 qu'on taperait dans Flit, 1 à 3 mots : son LIEU (ville, région, site) quand elle en a un
+  (« Lyon », « Pas de Calais »), sinon son sujet (« Néandertal ») ;
 - "titre_tiktok" : 40 à 80 caractères ;
 - "legende_tiktok" : l'actu 1 racontée en 2 ou 3 phrases, puis une ligne par autre actu, puis « Envoie ça à quelqu'un qui… », puis une
   question au lecteur et « Réponds en commentaire 👇 » ; 600 à 1100 caractères ; les emojis sont permis, jamais d'icône étoile ;
@@ -487,6 +493,6 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
     d['aussi'] = majuscules(corps, refs_aussi)
     if d['aussi'] and not d['aussi'].lower().startswith('et aussi'):
         d['aussi'] = 'Et aussi : ' + d['aussi']
-    d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h)]))[:8]
+    d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h) and normaliser(h) not in HORS_LIGNE]))[:8]
     d['date'] = date or f"L'INFO CULTURE DU {date_longue()}"
     return d

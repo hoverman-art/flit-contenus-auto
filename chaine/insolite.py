@@ -205,7 +205,7 @@ def main():
     histoires = etape(nom, lambda: choisir(8))
     actus = etape('insolite_actus', lambda: rediger(histoires, 5, 3, nom))
     jour, actus, habit, jpgs = K.illustrer(cle_jour(), actus, lambda a: A.habiller(
-        a, consignes=CONSIGNES, date=f'LES FAITS INSOLITES DU {date_longue()}', tags=TAGS, quoi='les faits insolites du carrousel du soir'),
+        a, consignes=CONSIGNES, date=f'LES FAITS INSOLITES DU {date_longue()}', tags=TAGS, quoi='les faits insolites du carrousel du soir', suivre=False),
         px='insolite_')  # étapes insolite_photos, insolite_habit ; rendu dans sortie/JJMM/insolite_carrousel
     pub = K.publier(jour, actus, habit, jpgs, heure_ig=HEURE, creneaux_tk=CRENEAUX_TK)
     e = etat_lire()

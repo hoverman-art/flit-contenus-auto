@@ -5,7 +5,7 @@ Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publ
 import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, controle as CV, images as I
+import actus as A, comptes as C, controle as CV, images as I, performance as P
 from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
@@ -55,7 +55,7 @@ Actus (avec les photos disponibles pour chacune) :
 Règles :
 - {serie['longueur']}, en français oral, simple, positif, jamais moralisateur ;
 - phrase 1 : {serie['accroche']} ; puis des faits concrets (où, qui, combien, depuis quand) ;
-- avant dernière phrase EXACTEMENT : « Tape « SUJET » dans Flit. » (SUJET : 1 à 3 mots de culture générale liés à l'actu) ;
+- avant dernière phrase EXACTEMENT : « Tape « SUJET » dans Flit. » (SUJET : 1 à 3 mots, le LIEU de l'actu (ville, région, site) quand elle en a un, sinon son sujet) ;
 - dernière phrase : une question au spectateur, qui commence par « Et toi » ;
 - UNIQUEMENT des faits des articles ; les nombres en chiffres ; AUCUN tiret ni trait d'union ;
 - chaque phrase a une scène : "titre" pour la phrase 1 ; "chiffre" pour une phrase portée par un nombre fort (chiffre court, 12 caractères
@@ -69,6 +69,8 @@ Règles :
 
 Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt instrumental ou doux) :
 {json.dumps([{'numero': i, **{k: s[k] for k in ('titre', 'artiste', 'genres')}} for i, s in enumerate(sons)], ensure_ascii=False)}
+
+{P.consigne() if serie.get('cle') == 'video' else ''}
 
 JSON : {{"actu": numéro, "titre": [{{"t": "morceau en minuscules avec tous ses accents (le code le met en capitales)", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
 "phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|chiffre|carte|flit|fin", "photo": 0, "chiffre": "", "legende": "",
@@ -257,7 +259,7 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     sources = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in tk_p)) if tk_p else '')
     sources_ig = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in ig_p)) if ig_p else '')
     credits = 'Images : ' + ' ; '.join(dict.fromkeys(re.sub(r'^.*? : ', '', I.credit(p)) for p in photos))
-    tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in d.get('hashtags', []) if A.normaliser(h)]))[:9])
+    tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in d.get('hashtags', []) if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:9])
     tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
     appel = (f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz)."
              if serie.get('jeu') else f"Tape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.")

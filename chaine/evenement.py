@@ -6,7 +6,7 @@ Un événement déjà présenté dans une vidéo ne revient pas (`etat/evenement
 Usage : python3 chaine/evenement.py   (FLIT_PUBLIER=non pour un essai)"""
 import concurrent.futures as cf, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import actus as A, insolite as N, video as Vd
+import actus as A, insolite as N, performance as P, video as Vd
 from commun import ETAT, aujourdhui, en_service, etape, etat_lire, http_json, log, normaliser, oublier
 
 SITE = 'https://flitnco.com/api'
@@ -120,7 +120,7 @@ def histoire(e):
 
 
 def actus_du_soir():
-    for e in evenements()[:5]:
+    for e in P.proches(evenements(), P.concept_du_jour())[:5]:
         h = histoire(e)
         if not h:
             log('événement écarté (moins de deux sources lisibles) :', e['titre'])
@@ -151,6 +151,7 @@ def main():
         os.makedirs(os.path.dirname(DEJA), exist_ok=True)
         cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0].get('titre_evenement') or actus[0].get('sujet') or '')}
         json.dump(sorted(deja() | cles), open(DEJA, 'w'), ensure_ascii=False, indent=1)
+        P.noter_suite('vidéo', actus[0].get('titre_evenement') or actus[0].get('sujet') or '')
 
 
 if __name__ == '__main__':
