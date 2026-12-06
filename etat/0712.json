@@ -1,0 +1,94 @@
+{
+ "appels_gemini": 10,
+ "modeles": {
+  "gemini-3.1-flash-lite": 10
+ },
+ "insolite": {
+  "format": "carrousel",
+  "tiktok": "sp_qLG2EHJ4UDexO6DdXTNTp",
+  "instagram": "sp_qokP6m0eH5F1KyLMoq6j",
+  "heures": {
+   "tiktok": "2026-12-07T21:19:00Z",
+   "instagram": "2026-12-07T21:19:00Z"
+  },
+  "tiktok_raison": "22 h 19",
+  "comptes": {},
+  "legende_tiktok": "Le lac Berryessa en Californie abrite un déversoir spectaculaire nommé Glory Hole. Ce système d'évacuation forme un entonnoir vertical de plus de 60 mètres de profondeur pour réguler les crues. C'est un dispositif rare qui peut absorber jusqu'à 1 360 mètres cubes d'eau par seconde lors de fortes précipitations. Tu peux voir tes propres globules blancs dans le ciel bleu.\nLa tasse à moustache protège les poils de la chaleur.\nLe rugby fauteuil se joue avec un ballon de volley. Envoie ça à quelqu'un qui aime les curiosités naturelles. Est ce que tu connais d'autres systèmes d'évacuation insolites ? Réponds en commentaire 👇\n\nSources : Wikipédia\nImages : Phoebe, CC BY‑SA 4.0 ; Phoebe, CC BY‑SA 4.0 ; Mikael Häggström . When using this image in exte, CC0 ; Geolina163, CC BY‑SA 4.0 ; 江戸村のとくぞう, CC BY‑SA 4.0\n\n#faitinsolite #lesaviezvous #californie #nature #science #histoire #sport",
+  "legende_instagram": "💧 Le lac Berryessa possède un entonnoir géant nommé Glory Hole.\n👁️ Tu peux voir tes globules blancs dans le ciel bleu.\n☕ Une tasse a été inventée pour protéger les moustaches.\n♿ Le rugby fauteuil se joue avec un ballon de volley. 🔖 Enregistre ce post pour ne pas oublier ces faits insolites. Est ce que tu connais d'autres inventions étonnantes ? Réponds en commentaire 👇\n\nEnvie de tester ta culture ? Tape « Californie » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : Wikipédia\nImages : Phoebe, CC BY‑SA 4.0 ; Phoebe, CC BY‑SA 4.0 ; Mikael Häggström . When using this image in exte, CC0 ; Geolina163, CC BY‑SA 4.0 ; 江戸村のとくぞう, CC BY‑SA 4.0\n\n#faitinsolite #lesaviezvous #californie #nature #science #histoire #sport",
+  "jour": {
+   "date": "LES FAITS INSOLITES DU 7 DÉCEMBRE",
+   "couverture": {
+    "photo": "jour/0712/insolite_couverture.jpg",
+    "zoom": 1,
+    "pos": "50% 45%",
+    "titre": [
+     {
+      "t": "CE LAC CALIFORNIEN POSSÈDE "
+     },
+     {
+      "t": "UN ENTONNOIR GÉANT",
+      "h": true
+     },
+     {
+      "t": " POUR ÉVACUER L'EAU"
+     }
+    ],
+    "aussi": "Et aussi : tes globules blancs, la tasse à moustache, le rugby fauteuil",
+    "credit": "Vue rapprochée du déversoir Glory Hole : Phoebe, CC BY‑SA 4.0"
+   },
+   "actus": [
+    {
+     "rubrique": "NATURE",
+     "photo": "jour/0712/insolite_actu1.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Le lac Berryessa possede un déversoir en forme d'entonnoir nomme Glory Hole.",
+     "detail": "Situe en Californie, ce réservoir artificiel est equipe d'un systeme d'évacuation pour les crues. Le Glory Hole presente une chute verticale de plus de 60 mètres. Ce dispositif rare a été active en 2006, 2017 et 2019 lors de fortes precipitations. Sa capacité maximale d'évacuation atteint 1 360 mètres cubes par seconde.",
+     "sources": "Source : Wikipédia",
+     "credit": "Le déversoir Glory Hole du lac Berryessa : Phoebe, CC BY‑SA 4.0"
+    },
+    {
+     "rubrique": "SCIENCES",
+     "photo": "jour/0712/insolite_actu2.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Tu peux voir tes propres globules blancs en observant simplement le ciel bleu.",
+     "detail": "Ce phénomène, nommé phénomène entoptique du fond bleu, permet de percevoir de petits points lumineux qui zigzaguent. Ce sont tes globules blancs circulant dans les capillaires de ta rétine. Ils apparaissent car ils n'absorbent pas la lumière bleue comme les globules rouges.",
+     "sources": "Source : Wikipédia",
+     "credit": "Photographie du fond d'œil humain normal : Mikael Häggström . When using this image in exte, CC0"
+    },
+    {
+     "rubrique": "HISTOIRE",
+     "photo": "jour/0712/insolite_actu3.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Une tasse spéciale a été inventée pour protéger les moustaches.",
+     "detail": "Le potier britannique Harvey Adams a créé la tasse à moustache. Elle possède un rebord interne avec une ouverture pour laisser passer le liquide tout en gardant les poils au sec. Cela évitait que la cire à moustache ne fonde dans les boissons chaudes.",
+     "sources": "Source : Wikipédia",
+     "credit": "Tasse ancienne conçue pour protéger les moustaches : Geolina163, CC BY‑SA 4.0"
+    },
+    {
+     "rubrique": "SPORT",
+     "photo": "jour/0712/insolite_actu4.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Le rugby fauteuil se joue sur un terrain de basket avec un ballon de volley.",
+     "detail": "Inventé au Canada en 1976 par 5 athlètes, ce sport mélange rugby, basket et hockey sur glace. Il oppose 2 équipes de 4 joueurs en fauteuil roulant. Contrairement au rugby classique, le ballon est sphérique et doit être transporté manuellement vers la zone de but adverse.",
+     "sources": "Source : Wikipédia",
+     "credit": "Daisuke Ikezaki jouant au rugby fauteuil : 江戸村のとくぞう, CC BY‑SA 4.0"
+    }
+   ],
+   "sujet": "Californie"
+  },
+  "faits": [
+   "Le lac Berryessa possede un déversoir en forme d'entonnoir nomme Glory Hole.",
+   "Tu peux voir tes propres globules blancs en observant simplement le ciel bleu.",
+   "Une tasse spéciale a été inventée pour protéger les moustaches.",
+   "Le rugby fauteuil se joue sur un terrain de basket avec un ballon de volley."
+  ]
+ }
+}
