@@ -71,8 +71,13 @@ def scene(k, s, debut, fin):
     duree = fin - debut
     mouvement = s.get('mouvement') if s.get('mouvement') in MOUVEMENTS else 'avance'
     entree = s.get('entree') if s.get('entree') in ENTREES else 'fondu'
-    morceaux = [f'<img class="photo" src="{E(s["photo"])}" style="{anim(mouvement, duree + 1.2, debut, MOUVEMENTS[mouvement])}">' if s.get('photo') else '',
-                '<div class="voile"></div>' if s.get('photo') else '']
+    if s.get('clip'):  # un vrai plan filmé (plans.py) : la capture pose l'image du plan qui correspond à chaque instant
+        c = s['clip']
+        fond = (f'<img class="photo clip" src="{E(c["dossier"])}/c{c["depart"] + 1:04d}.jpg" data-dossier="{E(c["dossier"])}" '
+                f'data-debut="{debut:.3f}" data-depart="{c["depart"]}" data-n="{c["n"]}">')
+    else:
+        fond = f'<img class="photo" src="{E(s["photo"])}" style="{anim(mouvement, duree + 1.2, debut, MOUVEMENTS[mouvement])}">' if s.get('photo') else ''
+    morceaux = [fond, '<div class="voile"></div>' if s.get('photo') or s.get('clip') else '']
     t = s['type']
     if t == 'titre':
         morceaux.append(
@@ -111,7 +116,7 @@ def scene(k, s, debut, fin):
             f'<span style="width:5px;height:58px;background:{ORANGE};border-radius:3px;{anim("curseur", .9, debut, "linear", "infinite")}"></span></div></div>'
             f'<img src="{E(s["castor"])}" style="position:absolute;left:770px;top:610px;width:200px;height:200px;object-fit:contain;'
             f'{anim("pop", .5, debut + .35)}">')
-    if s.get('credit') and s.get('photo'):
+    if s.get('credit') and (s.get('photo') or s.get('clip')):
         morceaux.append(f'<div class="credit">{E(s["credit"])}</div>')
     if entree == 'flash':
         morceaux.append(f'<div style="position:absolute;inset:0;background:#FFF8E6;{anim("eclair", .35, debut)}"></div>')

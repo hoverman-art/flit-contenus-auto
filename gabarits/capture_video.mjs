@@ -39,7 +39,14 @@ if (etat.manque.length || etat.polices < 2) { console.error('page incomplète', 
 const total = Math.round(Number(duree) * FPS);
 for (let k = 0; k < total; k++) {
   const t = (k / FPS) * 1000;
-  await env('Runtime.evaluate', {expression: `document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ${t}; }); new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))`, awaitPromise: true});
+  await env('Runtime.evaluate', {expression: `document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ${t}; });
+    Promise.all([...document.querySelectorAll('img.clip')].map((i) => {
+      const k = Math.min(Number(i.dataset.n) - 1, Number(i.dataset.depart) + Math.max(0, Math.floor((${t / 1000} - Number(i.dataset.debut)) * ${FPS})));
+      const src = i.dataset.dossier + '/c' + String(k + 1).padStart(4, '0') + '.jpg';
+      if (i.getAttribute('src') === src) return 1;
+      i.setAttribute('src', src);
+      return i.decode().catch(() => 0);
+    })).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))`, awaitPromise: true});
   const {data} = await env('Page.captureScreenshot', {format: 'jpeg', quality: 92});
   fs.writeFileSync(path.join(sortie, `f${String(k).padStart(5, '0')}.jpg`), Buffer.from(data, 'base64'));
   if (k % 150 === 0) console.log('image', k, '/', total);

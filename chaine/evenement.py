@@ -130,7 +130,7 @@ def actus_du_soir():
         actus = A.rediger([h], garder=1, consignes=CONSIGNES, refus=False, relire=False)
         if actus:
             a = actus[0]
-            a['id'], a['globe'], a['titre_evenement'] = e['id'], e.get('globe'), e['titre']
+            a['id'], a['globe'], a['titre_evenement'], a['ville'] = e['id'], e.get('globe'), e['titre'], e.get('ville')
             # les sources citées sont les articles lus, jamais la fiche Flit (qui n'est pas une source)
             a['sources'] = 'Sources : ' + ', '.join(dict.fromkeys(x['source'] for x in h['articles'] if x['source'] != 'Flit, En ce moment'))
             a['rubrique'] = 'EN CE MOMENT'

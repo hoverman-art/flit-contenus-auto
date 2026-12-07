@@ -5,7 +5,7 @@ Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publ
 import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, controle as CV, images as I, performance as P
+import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL
 from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
 from google_tts import synthetiser_phrases
@@ -234,6 +234,33 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
                                 'credit': I.credit(photos[k]), 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
                                 'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', ''),
                                 'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
+    # Les vrais plans filmés passent AVANT les photos (fondateur, 07/12/2026 : « prioriser des vidéos réelles type reportage, de scènes
+    # libres de droit ») ; une scène qu'aucun plan ne couvre garde sa photo, et sans plan la vidéo se fait comme avant
+    requetes = [actu.get('titre_evenement'), actu.get('ville')] + list(actu.get('images') or [actu['sujet']])
+    plans_prets = []
+    try:
+        cles = PL.cles_du_sujet(actu.get('titre_evenement') or actu['sujet'], actu.get('ville'))
+        retenus = etape(f'{px}_plans', lambda: PL.choisir(actu['phrase'], PL.candidats(requetes, f"{actu['phrase']} {actu.get('detail', '')}"),
+                                                          os.path.join(dossier, 'apercus'), cles=cles))
+        for j, c in enumerate(retenus):
+            try:
+                n = PL.preparer(c, os.path.join(dossier, 'plans', str(j)))
+                plans_prets.append({**c, 'n': n, 'dossier': 'file://' + os.path.join(dossier, 'plans', str(j))})
+            except Exception as x:
+                log('plan écarté au découpage :', c['titre'][:60], type(x).__name__)
+    except Exception as x:
+        log('plans filmés indisponibles, photos seules :', str(x)[:160])
+    plans_utilises = []
+    if plans_prets:
+        total = minutage[-1]['fin'] + V.FIN
+        scenes = [(k, (minutage[k + 1]['debut'] if k + 1 < len(minutage) else total) - (0 if k == 0 else minutage[k]['debut'] - .08))
+                  for k, q in enumerate(plan['phrases']) if q['type'] not in ('flit', 'fin')]
+        for k, (j, depart) in PL.repartir(scenes, plans_prets).items():
+            c = plans_prets[j]
+            plan['phrases'][k].update(clip={'dossier': c['dossier'], 'depart': depart, 'n': c['n']}, credit=I.credit(c))
+            if c not in plans_utilises:
+                plans_utilises.append(c)
+        log(f"scènes en plan filmé : {sum(1 for q in plan['phrases'] if q.get('clip'))} sur {len(scenes)}")
     # les effets choisis par Gemini, visibles dans le journal (fondateur, 05/12 : « des animations plus fulgurantes »)
     log('montage (mouvement, entrée) :', [(q['type'], q.get('mouvement'), q.get('entree')) for q in plan['phrases']])
     page = os.path.join(dossier, 'video.html')
@@ -258,7 +285,7 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     ig_p, tk_p = C.mentions(trouves, 'instagram'), C.mentions(trouves, 'tiktok')
     sources = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in tk_p)) if tk_p else '')
     sources_ig = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in ig_p)) if ig_p else '')
-    credits = 'Images : ' + ' ; '.join(dict.fromkeys(re.sub(r'^.*? : ', '', I.credit(p)) for p in photos))
+    credits = 'Images : ' + ' ; '.join(dict.fromkeys(re.sub(r'^.*? : ', '', I.credit(p)) for p in plans_utilises + photos))
     tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in d.get('hashtags', []) if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:9])
     tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
     appel = (f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz)."
@@ -288,7 +315,7 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig},
                   'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
                   'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE),
-                  'controle': controle}
+                  'controle': controle, 'plans': [{k: c[k] for k in ('source', 'titre', 'page', 'licence', 'auteur')} for c in plans_utilises]}
     etat_ecrire(e)
     log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'actu', 'duree')}, ensure_ascii=False))
     return e[serie['cle']]
