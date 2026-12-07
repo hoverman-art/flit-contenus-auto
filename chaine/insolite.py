@@ -8,7 +8,7 @@ Usage : python3 chaine/insolite.py   (FLIT_PUBLIER=non pour un essai ; FLIT_FORM
 import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, carrousel as K
-from commun import (ETAT, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, jour_insolite, log, nombres,
+from commun import (ETAT, cle_jour, date_longue, en_ligne, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, jour_insolite, log, nombres,
                     normaliser, noms_propres, oublier, refuse, sensible, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
@@ -204,7 +204,7 @@ def main():
     if not jour_insolite() and not os.environ.get('FLIT_FORMAT'):
         log('pas de carrousel insolite aujourd’hui (un jour sur trois)'); return
     e = etat_lire()
-    if e.get('insolite', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if en_ligne(e.get('insolite', {}).get('instagram')) not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('fait insolite déjà publié aujourd’hui :', e['insolite']); return
     nom = 'insolite_histoires'
     histoires = etape(nom, lambda: choisir(8))

@@ -71,6 +71,13 @@ def etat_chemin(cle=None):
     return os.path.join(ETAT, f'{cle or cle_jour()}.json')
 
 
+def en_ligne(pid):
+    """`pid`, sauf s'il a été retiré de Post for Me à la main (etat/retires.json ; fondateur, 07/12/2026 : le fait insolite « Glory Hole »).
+    Un post retiré n'existe plus pour la chaîne : le bilan ne le cherche plus, le contenu du jour peut être refait."""
+    f = os.path.join(ETAT, 'retires.json')
+    return None if pid and os.path.exists(f) and pid in json.load(open(f)) else pid
+
+
 def etat_lire(cle=None):
     p = etat_chemin(cle)
     return json.load(open(p)) if os.path.exists(p) else {}

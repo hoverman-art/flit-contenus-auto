@@ -6,7 +6,7 @@ Usage : python3 chaine/bilan.py"""
 import datetime, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import performance as P
-from commun import DEBUT, PARIS, RACINE, aujourdhui, cle_jour, en_service, etat_ecrire, etat_lire, jour_insolite, log, pfm
+from commun import DEBUT, PARIS, RACINE, aujourdhui, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, jour_insolite, log, pfm
 
 ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram')]
 NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'insolite': 'Fait insolite'}
@@ -88,7 +88,7 @@ def main():
             pub['rapporte'] = True
     for quoi, reseau in ATTENDUS:
         pub = e.get(quoi) or {}
-        pid = pub.get(reseau)
+        pid = en_ligne(pub.get(reseau))  # un post retiré à la main n'est plus cherché (07/12)
         if not pid or pid == 'essai' or f'{reseau}_ok' in pub or not heure_passee((pub.get('heures') or {}).get(reseau), maintenant):
             continue
         r = resultat(pid)
