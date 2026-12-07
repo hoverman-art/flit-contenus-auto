@@ -5,8 +5,9 @@ scènes qu'aucun plan ne couvre.
 Les images d'une chaîne de télé ne sont PAS libres (France Télévisions, Eurosport, les fédérations en gardent les droits) : on ne les
 prend jamais, même courtes. Les sources, toutes sous licence libre et créditées :
   - Wikimedia Commons, vidéos en domaine public, CC0, CC BY ou CC BY SA (sans clé) ;
-  - la NASA, domaine public (sans clé), seulement quand le sujet touche l'espace ;
-  - Pexels, licence Pexels, plans réels de lieux et de scènes, avec la clé gratuite PEXELS_API (sans elle, cette source est sautée).
+  - la NASA, domaine public (sans clé), seulement quand le sujet touche l'espace.
+Pas de Pexels (fondateur, 07/12/2026 : « fait sans pexels »), ni d'Internet Archive : ses « licences libres » couvrent des génériques de
+télévision et des copies de YouTube (relevé du 07/12). Commons n'a souvent aucun plan du sujet : la scène garde alors sa photo.
 Gemini (clé gratuite) regarde une image de chaque plan et écarte un inconnu au premier plan, un logo, un texte incrusté, un autre lieu.
 Un plan retenu est découpé par ffmpeg en images 1080 x 1920 à 30 i/s, que la capture du gabarit fait défiler."""
 import glob, json, os, re, subprocess, time, urllib.parse
@@ -41,12 +42,11 @@ def cles_du_sujet(titre, ville=None):
 
 
 def nomme_le_sujet(c, cles):
-    """Règle pure : le plan nomme le sujet. Commons et la NASA ont des titres descriptifs, le titre fait foi ; Pexels n'a qu'une adresse
-    en anglais, la description en français écrite au vu de l'image fait foi. Racines de 5 lettres : « lumière » vaut « lumières »."""
+    """Règle pure : le plan nomme le sujet par son titre (Commons et la NASA ont des titres descriptifs). Racines de 5 lettres :
+    « lumière » vaut « lumières »."""
     if not cles or not cles['cles']:
         return False
-    texte = c.get('titre', '') + (' ' + c.get('description', '') if c.get('source') == 'pexels' else '')
-    racines = {m[:5] for m in _mots(texte)}
+    racines = {m[:5] for m in _mots(c.get('titre', ''))}
     if cles['noms']:
         return all(k[:5] in racines for k in cles['noms'])
     return any(k[:5] in racines for k in cles['cles'])
@@ -107,31 +107,6 @@ def nasa(requete, n=3):
     return sortie
 
 
-def pexels(requete, n=6):
-    cle = os.environ.get('PEXELS_API', '').strip()
-    if not cle:
-        return []
-    sortie = []
-    for orientation in ('portrait', 'landscape'):
-        try:
-            d = http_json('https://api.pexels.com/videos/search?' + urllib.parse.urlencode({'query': requete, 'per_page': 10, 'orientation': orientation}),
-                          entetes={'Authorization': cle}, delai=40)
-        except Exception as e:
-            log('Pexels indisponible :', type(e).__name__)
-            return sortie
-        for v in d.get('videos') or []:
-            fichiers = [f for f in v.get('video_files') or [] if f.get('file_type') == 'video/mp4' and min(f.get('width') or 0, f.get('height') or 0) >= 720]
-            if not fichiers or not 4 <= (v.get('duration') or 0) <= 120:
-                continue
-            f = min(fichiers, key=lambda f: abs(max(f['width'], f['height']) - 1920))  # le plus proche de 1080 x 1920, sans 4K inutile
-            sortie.append({'source': 'pexels', 'titre': re.sub(r'[-/]', ' ', urllib.parse.urlparse(v.get('url') or '').path).strip() or f"Pexels {v.get('id')}",
-                           'url': f['link'], 'page': v.get('url'), 'auteur': ((v.get('user') or {}).get('name') or 'Pexels')[:48],
-                           'licence': 'licence Pexels', 'largeur': f['width'], 'hauteur': f['height'], 'duree': float(v.get('duration') or 0)})
-            if len(sortie) >= n:
-                return sortie
-    return sortie
-
-
 def sonder(c):
     """Dimensions et durée d'un plan dont la source ne les donne pas (NASA)."""
     if c['largeur'] and c['duree']:
@@ -150,7 +125,7 @@ def sonder(c):
 def candidats(requetes, texte_sujet='', n=8):
     vus, sortie = set(), []
     for q in [x for x in requetes if x][:4]:
-        for c in pexels(q) + commons(q) + (nasa(q) if ESPACE.search(texte_sujet + ' ' + q) else []):
+        for c in commons(q) + (nasa(q) if ESPACE.search(texte_sujet + ' ' + q) else []):
             if c['url'] not in vus:
                 vus.add(c['url']); sortie.append(c)
         if len(sortie) >= n:
@@ -176,8 +151,8 @@ def choisir(sujet, cands, dossier, combien=3, cles=None):
     """Les plans qui montrent VRAIMENT le sujet (l'événement, la personne, l'objet), du meilleur au moins bon. Un appel Gemini, puis
     la règle en code (nomme_le_sujet) : Gemini avait retenu le métro de Lyon pour la Fête des Lumières (essai du 07/12)."""
     os.makedirs(dossier, exist_ok=True)
-    if cles is not None:  # un plan dont le titre ne peut pas nommer le sujet n'est même pas montré (Pexels se juge sur sa description)
-        cands = [c for c in cands if c['source'] == 'pexels' or nomme_le_sujet(c, cles)]
+    if cles is not None:  # un plan dont le titre ne nomme pas le sujet n'est même pas montré
+        cands = [c for c in cands if nomme_le_sujet(c, cles)]
     images, gardes = [], []
     for k, c in enumerate(cands):
         im = apercu(c, os.path.join(dossier, f'apercu{k}.jpg'))

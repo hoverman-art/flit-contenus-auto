@@ -1,7 +1,7 @@
 """Règle pure de la répartition des plans filmés (chaine/plans.py). Lancer : python3 -I tests/test_plans.py"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'chaine'))
-import plans as PL
+import images as I, plans as PL
 
 
 def test_les_scenes_tournent_entre_les_plans():
@@ -37,12 +37,38 @@ def test_le_meme_genre_d_evenement_ailleurs_ne_passe_pas():
 def test_un_plan_de_l_evenement_meme_est_garde():
     cles = PL.cles_du_sujet('La Fête des Lumières de Lyon', 'Lyon')
     assert PL.nomme_le_sujet({'source': 'commons', 'titre': 'File:Fête des lumières 2019 - Place Bellecour.webm', 'description': 'façade illuminée'}, cles)
-    # Pexels n'a qu'une adresse en anglais : la description en français du plan fait foi
-    assert PL.nomme_le_sujet({'source': 'pexels', 'titre': 'video lyon city lights at night', 'description': 'illuminations de la Fête des Lumières'}, cles)
 
 
 def test_sans_plan_rien_ne_change():
     assert PL.repartir([(0, 3.0)], []) == {}
+
+
+
+# essai du 07/12 : la photo de Julia Simon restait à l'écran pendant que la voix nommait Océane Michelon et Camille Bened
+PERSONNES = ['Julia Simon', 'Océane Michelon', 'Justine Braisaz Bouchet', 'Camille Bened']
+PHOTOS = ['Julia Simon célèbre sa victoire avec médaille', 'Océane Michelon au tir', 'le stand de tir de Hochfilzen sous la neige']
+
+
+def test_une_phrase_qui_nomme_une_autre_personne_ne_garde_pas_son_visage():
+    assert I.photo_juste('Océane Michelon, née à Chambéry, prend le dossard de leader.', 0, PHOTOS, PERSONNES) == 1
+    # personne n'a de photo de Camille Bened : une photo où personne n'est nommé, jamais un autre visage
+    assert I.photo_juste('Camille Bened, venue d’Évian, a gagné le gros globe.', 0, PHOTOS, PERSONNES) == 2
+    assert I.photo_juste('Camille Bened, venue d’Évian, a gagné le gros globe.', 0, PHOTOS[:2], PERSONNES) is None
+
+
+def test_la_photo_juste_ne_change_rien_quand_rien_ne_trompe():
+    assert I.photo_juste('Les Bleues du biathlon ne s’arrêtent plus.', 0, PHOTOS, PERSONNES) == 0  # l'équipe : une de ses membres
+    assert I.photo_juste('10 sur 10 au tir pour Julia Simon.', 0, PHOTOS, PERSONNES) == 0
+    assert I.photo_juste('La Fête des Lumières illumine Lyon.', 1, PHOTOS, []) == 1  # sans personnes connues, la règle ne joue pas
+
+
+
+def test_une_photo_de_personne_porte_son_nom_de_famille():
+    # essai du 07/12 : « Camille Bened » ramenait « Ben Camille », présentateur de l'Eurovision junior
+    assert not I.personne_dans('Camille Bened', 'File:JESC 2016 presenters - Ben Camille and Valerie Vella.jpg')
+    assert I.personne_dans('Justine Braisaz Bouchet', 'File:Braisaz-Bouchet J. – Biathlon WCh 2024 Nove Mesto 2095.jpg')
+    assert I.personne_dans('Justine Braisaz Bouchet', 'File:Justine Braisaz WC 2018 Oberhof (cropped).jpg')
+    assert I.personne_dans('biathlon', 'File:Biathlon 2013-007.jpg')  # pas une personne : rien à exiger
 
 
 if __name__ == '__main__':

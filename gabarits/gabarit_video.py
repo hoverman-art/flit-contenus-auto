@@ -76,7 +76,10 @@ def scene(k, s, debut, fin):
         fond = (f'<img class="photo clip" src="{E(c["dossier"])}/c{c["depart"] + 1:04d}.jpg" data-dossier="{E(c["dossier"])}" '
                 f'data-debut="{debut:.3f}" data-depart="{c["depart"]}" data-n="{c["n"]}">')
     else:
-        fond = f'<img class="photo" src="{E(s["photo"])}" style="{anim(mouvement, duree + 1.2, debut, MOUVEMENTS[mouvement])}">' if s.get('photo') else ''
+        # une scène sans photo (photo_juste n'a trouvé aucune image qui ne trompe pas) a un fond PLEIN : transparente, elle laissait voir
+        # la photo et le crédit de la scène d'avant, donc le visage d'une autre personne (essai du 07/12)
+        fond = (f'<img class="photo" src="{E(s["photo"])}" style="{anim(mouvement, duree + 1.2, debut, MOUVEMENTS[mouvement])}">' if s.get('photo')
+                else f'<div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,#2A3A6E 0%,{ENCRE} 70%)"></div>')
     morceaux = [fond, '<div class="voile"></div>' if s.get('photo') or s.get('clip') else '']
     t = s['type']
     if t == 'titre':

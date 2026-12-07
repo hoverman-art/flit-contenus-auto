@@ -55,12 +55,26 @@ def vignette(url, largeur=500):  # Wikimedia ne sert que des largeurs standard (
         return None
 
 
-def candidates(requetes, n=6):
+def personne_dans(requete, titre):
+    """Règle pure : une requête qui nomme une personne (au moins deux mots à majuscule) ne garde que les fichiers qui portent son nom de
+    famille (essai du 07/12 : « Camille Bened » ramenait « Ben Camille », présentateur de l'Eurovision junior)."""
+    mots = requete.split()
+    if len(mots) < 2 or not all(m[:1].isupper() for m in mots):
+        return True
+    return any(len(m) >= 3 and normaliser(m) in normaliser(titre) for m in mots[1:])
+
+
+def candidates(requetes, n=6, par_requete=None):
+    """par_requete : au plus ce nombre de photos par requête, toutes les requêtes parcourues (une photo par personne nommée) ; sans lui,
+    les trois premières requêtes jusqu'à n photos."""
     vus, sortie = set(), []
-    for q in requetes[:3]:
+    for q in (requetes if par_requete else requetes[:3]):
+        pris = 0
         for c in chercher(q):
-            if c['titre'] not in vus:
-                vus.add(c['titre']); sortie.append(c)
+            if par_requete and pris >= par_requete:
+                break
+            if c['titre'] not in vus and (not par_requete or personne_dans(q, c['titre'])):
+                vus.add(c['titre']); sortie.append(c); pris += 1
         if len(sortie) >= n:
             break
     return sortie[:n]
@@ -134,3 +148,20 @@ def telecharger(c, chemin):
             log('téléchargement refusé, nouvel essai', type(e).__name__, getattr(e, 'code', ''))
             time.sleep(12 * (essai + 1))
     raise RuntimeError(f'image impossible à télécharger : {c["titre"]}')
+
+
+def photo_juste(dit, k, descriptions, personnes):
+    """Règle pure : la photo d'une scène ne montre jamais une personne pendant que la voix en nomme une autre (essai du 07/12 : le visage
+    de Julia Simon pendant « Océane Michelon, née à Chambéry… »). Une personne est reconnue par son nom de famille. Rend la photo proposée
+    si elle ne trompe pas ; sinon une photo de la personne nommée, sinon une photo où personne n'est nommé, sinon None (scène sans photo)."""
+    if not personnes or k is None or not 0 <= k < len(descriptions):
+        return k
+    nom = lambda p: normaliser(p.split()[-1]) if len(p.split()) < 3 else normaliser(' '.join(p.split()[1:]))
+    qui = lambda t: {p for p in personnes if nom(p) and nom(p) in normaliser(t)}
+    dites, montrees = qui(dit), qui(descriptions[k])
+    if not dites or not montrees or montrees & dites:
+        return k
+    for j, d in enumerate(descriptions):
+        if qui(d) & dites:
+            return j
+    return next((j for j, d in enumerate(descriptions) if not qui(d)), None)

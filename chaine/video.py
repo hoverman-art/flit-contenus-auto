@@ -55,13 +55,14 @@ Actus (avec les photos disponibles pour chacune) :
 Règles :
 - {serie['longueur']}, en français oral, simple, positif, jamais moralisateur ;
 - phrase 1 : {serie['accroche']} ; puis des faits concrets (où, qui, combien, depuis quand) ;
-- avant dernière phrase EXACTEMENT : « Tape « SUJET » dans Flit. » (SUJET : 1 à 3 mots, le LIEU de l'actu (ville, région, site) quand elle en a un, sinon son sujet) ;
+- avant dernière phrase EXACTEMENT : « Tape « SUJET » dans Flit. » (SUJET : 1 à 3 mots, {serie.get('sujet_flit') or "le LIEU de l'actu (ville, région, site) quand elle en a un, sinon son sujet"}) ;
 - dernière phrase : une question au spectateur, qui commence par « Et toi » ;
 - UNIQUEMENT des faits des articles ; les nombres en chiffres ; AUCUN tiret ni trait d'union ;
 - chaque phrase a une scène : "titre" pour la phrase 1 ; "chiffre" pour une phrase portée par un nombre fort (chiffre court, 12 caractères
   au plus, et une légende de 2 à 6 mots) ; "carte" pour un fait à poser en encadré (titre 1 à 3 mots, texte 6 à 14 mots) ; "photo" sinon ;
   "flit" pour la phrase « Tape … dans Flit. » ; "fin" pour la question finale ;
-- "photo" : le numéro d'une photo de l'actu choisie (0 = la première) ; varie les photos ;
+- "photo" : le numéro d'une photo de l'actu choisie (0 = la première) ; varie les photos ; une phrase qui nomme une personne montre SA
+  photo (sa description la nomme), jamais celle d'une autre personne ;
 - "sous_titre" : EXACTEMENT les mots de "dit", avec 1 à 3 mots clés entre [[ ]] ;
 - le montage doit être vif et percutant : pour chaque phrase, "mouvement" de la photo (avance, choc, glisse, recule) et "entree" de la
   scène (fondu, flash, balayage, secousse) ; un effet fort (choc, flash, secousse) sur l'accroche et sur les faits les plus étonnants,
@@ -70,7 +71,7 @@ Règles :
 Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt instrumental ou doux) :
 {json.dumps([{'numero': i, **{k: s[k] for k in ('titre', 'artiste', 'genres')}} for i, s in enumerate(sons)], ensure_ascii=False)}
 
-{P.consigne() if serie.get('cle') == 'video' else ''}
+{P.consigne(suite=serie.get('suite', False)) if serie.get('cle') == 'video' else ''}
 
 JSON : {{"actu": numéro, "titre": [{{"t": "morceau en minuscules avec tous ses accents (le code le met en capitales)", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
 "phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|chiffre|carte|flit|fin", "photo": 0, "chiffre": "", "legende": "",
@@ -138,7 +139,9 @@ def produire(actus, serie):
     """De la liste d'actus (ou de faits) à la vidéo publiée sur TikTok et Instagram ; l'état du jour garde le résultat sous serie['cle']."""
     cle, px, bornes = cle_jour(), serie['prefixe'], serie['bornes']
     # Les photos : celle du carrousel, plus jusqu'à 4 autres par actu (un appel Gemini pour toutes)
-    choix = etape(f'{px}_photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']], n=8) for a in actus], combien=5))
+    choix = etape(f'{px}_photos', lambda: I.choisir([a.get('sujet_photos') or a['phrase'] for a in actus],
+                                                    [I.candidates(a.get('images') or [a['sujet']], n=10, par_requete=2) if a.get('personnes')
+                                                     else I.candidates(a.get('images') or [a['sujet']], n=8) for a in actus], combien=5))
     sons = etape(f'{px}_sons', sons_du_moment)
     avec_photos = [i for i, c in enumerate(choix) if len(c) >= 3]  # une vidéo à une seule photo est terne : trois au moins si possible
 
@@ -223,6 +226,10 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     plan = {'titre': titre, 'sous_ligne': sans_tirets(d.get('sous_ligne', '')), 'sujet': d['sujet'], 'phrases': [], 'etiquette': serie['etiquette']}
     for p in d['phrases']:
         k = p.get('photo') if isinstance(p.get('photo'), int) and 0 <= p.get('photo') < len(fichiers) else 0
+        # jamais le visage d'une personne pendant que la voix en nomme une autre (règle en code, essai du 07/12)
+        juste = I.photo_juste(p['dit'], k, [ph.get('description') or '' for ph in photos], actu.get('personnes') or [])
+        if juste != k:
+            log('photo changée (la phrase nomme une autre personne) :', p['dit'][:60], k, '→', juste)
         type_ = p.get('scene') if p.get('scene') in ('titre', 'photo', 'chiffre', 'carte', 'flit', 'fin') else 'photo'
         if type_ == 'chiffre' and not p.get('chiffre'):
             type_ = 'photo'
@@ -230,8 +237,10 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             type_ = 'photo'
         # espace insécable avant ? ! : ; » et après « : le point d'interrogation ne tombe plus seul sur sa ligne (essai du 06/12)
         sous_titre = re.sub(r'«\s+', '«\u00a0', re.sub(r'\s+([?!:;»])', '\u00a0\\1', p['sous_titre']))
-        plan['phrases'].append({'type': type_, 'sous_titre': sous_titre, 'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') else None,
-                                'credit': I.credit(photos[k]), 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
+        k = juste
+        plan['phrases'].append({'type': type_, 'sous_titre': sous_titre,
+                                'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') and k is not None else None,
+                                'credit': I.credit(photos[k]) if k is not None else '', 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
                                 'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', ''),
                                 'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
     # Les vrais plans filmés passent AVANT les photos (fondateur, 07/12/2026 : « prioriser des vidéos réelles type reportage, de scènes
@@ -297,6 +306,10 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
         raise RuntimeError('tiret dans une légende')
     son = sons[d['son']] if isinstance(d.get('son'), int) and 0 <= d['son'] < len(sons) else (sons[0] if sons else None)
     essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
+    if not essai:  # dès ici, un échec ne doit plus jamais donner lieu à une autre vidéo le même jour (evenement.main)
+        e0 = etat_lire()
+        e0[serie['cle'] + '_envoi'] = actu['sujet']
+        etat_ecrire(e0)
     media = mp4 if essai else pfm_envoyer(mp4)
     conf_tk = {'title': sans_tirets(d['titre_tiktok'])[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True,
                'disclose_your_brand': True, 'disclose_branded_content': False}

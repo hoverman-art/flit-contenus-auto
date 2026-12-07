@@ -4,12 +4,17 @@ l'analyser pour suivre son concept sur la vidéo suivante, et suivre une suite l
 TikTok range ses vidéos par les mots qu'elles portent : la légende, le texte à l'écran et la voix (transcrite). Un post qui reprend le
 concept et le vocabulaire du post qui a plu va vers le même public. Chaque jour :
   1. les likes, partages, enregistrements et commentaires des posts des 7 derniers jours (Post for Me, comptes flitquiz1 et quiz_flit_app) ;
-  2. le post phare : celui qui fait au moins DEUX FOIS l'interaction médiane de son réseau, et au moins 5 (en dessous, c'est du bruit) ;
+  2. le post phare : parmi les posts qui font au moins DEUX FOIS l'interaction médiane de leur réseau, et au moins 5 (en dessous, c'est du
+     bruit), celui qui a pris le plus VITE (interactions par heure de vie, la vie comptée jusqu'à 72 h) : le biathlon du 06/12, 20 likes
+     en 13 h, passe devant les tunnels de lave, 28 likes en 5 jours (fondateur, 07/12 : « le post biathlètes françaises a bien marché ») ;
   3. son concept, analysé UNE fois par Gemini (clé gratuite, modèles de la chaîne seulement) en le comparant aux posts qui n'ont pas pris ;
   4. le concept oriente les posts suivants : le choix des histoires du carrousel, l'ordre des événements de la vidéo, l'angle de
      l'accroche et les mots clés (légende, titre, voix). Jamais un fait : un mot clé ne s'écrit que s'il est vrai pour le nouveau sujet.
 La suite logique : tant qu'aucun post ne fait mieux, le concept reste et chaque post qui le suit s'ajoute à sa série ; dès qu'un post le
 dépasse, c'est lui qui donne le concept. Un post plus vieux que 7 jours sort de la fenêtre et rend la main.
+La vidéo de suite (fondateur, 07/12 : « la vidéo peut porter sur ce sujet ») : tant que le succès a moins de 3 jours, la vidéo du soir peut
+en donner la SUITE, une fois par succès, si un média au moins en raconte du NEUF depuis le post, recoupé avec une seconde source
+(chaine/evenement.py).
 Sans Post for Me ou sans Gemini, la chaîne publie comme avant : le concept guide, il ne bloque jamais.
 Usage (essai) : python3 chaine/performance.py"""
 import datetime, json, os, re, statistics, sys
@@ -21,9 +26,12 @@ FENETRE_JOURS = 7
 AGE_MINI_H = 12       # un post de quelques heures n'a pas encore eu sa chance
 SEUIL_ABSOLU = 5      # avec 0 à 3 likes partout, un post à 4 n'est pas un succès, c'est du bruit
 SEUIL_RELATIF = 2.0   # « plus de likes que les autres » : au moins deux fois la médiane de son réseau
+PLEINE_VIE_H = 72     # TikTok pousse un post surtout ses trois premiers jours : au delà, ses likes ne montent presque plus
+SUITE_H = 72          # un succès de plus de trois jours n'appelle plus de vidéo de suite
 RESEAUX = {'tiktok': TIKTOK, 'instagram': INSTAGRAM}
 VIDES = set('''le la les l un une des du de d au aux a à en et ou sur sous pour par avec dans ce cet cette ces son sa ses leur leurs
-qui que quoi dont est sont plus tres tout tous toute toutes jour jours ans annee fete festival exposition edition'''.split())
+qui que quoi dont est sont plus tres tout tous toute toutes jour jours ans annee fete festival exposition edition
+francais francaise francaises france monde equipe sport sports victoire record saison'''.split())
 
 
 def interactions(m):
@@ -71,7 +79,9 @@ def classer(posts, maintenant):
         medianes[reseau] = med
         juges += [{**p, 'rapport': round(p['score'] / max(med, 1), 2)} for p in fen]
     juges.sort(key=lambda p: (p['rapport'], p['score']), reverse=True)
-    phare = next((p for p in juges if p['score'] >= SEUIL_ABSOLU and p['rapport'] >= SEUIL_RELATIF), None)
+    succes = [p for p in juges if p['score'] >= SEUIL_ABSOLU and p['rapport'] >= SEUIL_RELATIF]
+    vie = lambda p: min(max((maintenant - _date(p)).total_seconds() / 3600, AGE_MINI_H), PLEINE_VIE_H)
+    phare = max(succes, key=lambda p: (p['score'] / vie(p), p['date']), default=None)  # le plus vite monté, à égalité le plus récent
     return phare, medianes, juges
 
 
@@ -106,12 +116,18 @@ Réponds en JSON, en français correct avec ses accents, SANS aucun tiret :
 "angle": "ce qui accroche dans ce post, une phrase (un chiffre record, une première, un nom connu, la fierté d'une région…)",
 "accroche": "la forme de la première phrase à reprendre, applicable à un autre sujet, une phrase",
 "lieu": "le territoire du post (ville, région, pays) ou vide",
+"sujet": "le sujet précis de la PREMIÈRE histoire du post (celle de son titre et de sa première phrase), 1 à 4 mots, jamais une catégorie large (pas « résultats sportifs », mais « biathlon féminin »)",
+"mot_sujet": "LE mot qu'un titre de presse sur ce sujet contient forcément, en minuscules (ex. « biathlon », « lumières »)",
+"noms": ["les noms propres de CETTE première histoire seulement : personnes, lieux, équipes, œuvres, 1 à 6"],
 "mots_cles": ["5 à 8 mots ou expressions que les gens tapent sur TikTok pour trouver ce genre de post, en minuscules"],
 "suite": "ce que doivent faire les prochains posts pour suivre ce concept logiquement, sans redire le même sujet, une phrase",
 "a_eviter": "ce qui, dans la FORME ou l'ANGLE, distingue les posts qui n'ont pas pris, une phrase"}}""", temperature=0.3, essais=6)
     c = {k: sans_tirets(d.get(k) or '') if isinstance(d.get(k), str) else d.get(k) for k in
          ('famille', 'angle', 'accroche', 'lieu', 'suite', 'a_eviter')}
     c['mots_cles'] = [sans_tirets(str(m)).lower() for m in (d.get('mots_cles') or []) if str(m).strip()][:8]
+    c['sujet'] = sans_tirets(str(d.get('sujet') or '')).strip()
+    c['noms'] = [sans_tirets(str(m)).strip() for m in (d.get('noms') or []) if len(str(m).strip()) >= 4][:6]
+    c['mot_sujet'] = normaliser(str(d.get('mot_sujet') or '').split(' ')[0])
     if not c.get('famille') or not c['mots_cles']:
         raise ValueError('analyse du concept incomplète')
     return c
@@ -166,8 +182,8 @@ def concept_du_jour():
     return neuf
 
 
-def consigne(c=None):
-    """Le paragraphe ajouté aux demandes de choix et d'écriture. Vide sans concept."""
+def consigne(c=None, suite=False):
+    """Le paragraphe ajouté aux demandes de choix et d'écriture. Vide sans concept. suite : la vidéo qui donne la suite du post."""
     c = c if c is not None else concept_du_jour()
     if not c or not c.get('concept'):
         return ''
@@ -180,9 +196,11 @@ du compte : « {c['post']['legende'][:220]} »)
 - la suite logique : {k['suite']}
 - ce qui ne prend pas : {k['a_eviter']}
 - mots clés de ce public : {', '.join(k['mots_cles'])}
-Suis ce concept : à intérêt égal, préfère le sujet le plus proche de cette famille, reprends cet angle dans l'accroche, et écris ses mots
+""" + ("""Cette vidéo est la SUITE de ce post : le MÊME SUJET, avec ce qui est NOUVEAU depuis (dans les textes). Reprends cet angle dans
+l'accroche et ses mots clés dans la légende, le titre et les hashtags ; ne redis pas ce que le post disait déjà ; jamais un fait qui n'est
+pas dans les textes.""" if suite else """Suis ce concept : à intérêt égal, préfère le sujet le plus proche de cette famille, reprends cet angle dans l'accroche, et écris ses mots
 clés dans la légende, le titre et les hashtags SEULEMENT quand ils sont vrais pour le nouveau sujet. Jamais le même sujet que ce post,
-jamais un fait qui n'est pas dans les textes."""
+jamais un fait qui n'est pas dans les textes.""")
 
 
 def proches(evenements, c=None):
@@ -197,6 +215,70 @@ def proches(evenements, c=None):
     if not any(notes):
         return evenements
     return [e for _, e in sorted(zip(notes, evenements), key=lambda x: -x[0])]  # tri stable : à égalité, l'ordre de l'app
+
+
+def suite_possible(c, maintenant):
+    """Règle pure : le succès est assez frais (moins de 3 jours) pour une vidéo de suite, et il n'en a pas encore eu."""
+    if not c or not c.get('post') or not c.get('concept') or not (c['concept'].get('sujet') or c['concept'].get('noms')):
+        return False
+    if maintenant - _date(c['post']) > datetime.timedelta(hours=SUITE_H):
+        return False
+    return not any(s.get('quoi') == 'vidéo (suite)' for s in c.get('serie') or [])
+
+
+CATEGORIES = set("""sport sports sportif sportifs sportive sportives resultat resultats direct actualite actualites culture culturel musique
+cinema film films serie series science sciences histoire match matchs competition competitions victoire victoires""".split())
+
+
+def articles_de_suite(items, c):
+    """Règle pure : les articles (collecte des flux) PARUS APRÈS le post qui parlent de son sujet, hors sujets refusés. Ne comptent que le
+    mot du sujet (« biathlon », jamais une catégorie : « résultats sportifs en direct » ramenait Futura et un film, essai du 07/12) et le
+    nom COMPLET d'une personne (deux mots au moins : un lieu seul ramène toute l'actu de la ville)."""
+    from commun import refuse
+    depuis = _date(c['post'])
+    racine, noms = _cles_de_suite(c)
+    garde = []
+    for x in items:
+        q = x.get('quand')
+        if q is None or (q if q.tzinfo else q.replace(tzinfo=datetime.timezone.utc)) <= depuis:
+            continue
+        texte = f"{x['titre']} {x.get('resume') or ''}"
+        if refuse(texte):
+            continue
+        if _parle_du_sujet(texte, racine, noms):
+            garde.append(x)
+    return garde
+
+
+def _cles_de_suite(c):
+    k = c['concept']
+    mot = normaliser(k.get('mot_sujet') or '')
+    racine = mot[:6] if len(mot) >= 5 and mot not in CATEGORIES and mot not in {normaliser(v) for v in VIDES} else None
+    return racine, {normaliser(n) for n in k.get('noms') or [] if len(n.split()) >= 2} - {''}
+
+
+def _parle_du_sujet(texte, racine, noms):
+    plat = normaliser(texte)
+    return any(n in plat for n in noms) or bool(racine and racine in {normaliser(w)[:6] for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", texte)})
+
+
+def extrait_du_sujet(texte, c):
+    """Règle pure : d'un article qui parle de plusieurs sujets (le récapitulatif sport du matin), les seules phrases du sujet suivi, chacune
+    avec la phrase qui la suit (« Elle devance… »). Le reste faisait dériver la vidéo (records de natation, essai du 07/12)."""
+    racine, noms = _cles_de_suite(c)
+    phrases = re.split(r'(?<=[.!?»])\s+(?=[A-ZÀ-Ý«])', texte or '')
+    garde = set()
+    for i, ph in enumerate(phrases):
+        if _parle_du_sujet(ph, racine, noms):
+            garde |= {i, i + 1}
+    return ' '.join(phrases[i] for i in sorted(garde) if i < len(phrases))
+
+
+def assez_de_sources(articles):
+    """Règle pure : une suite se recoupe comme les vidéos d'événement, deux sources au moins dont un média (Wikipédia donne le fond, le
+    territoire des champions, jamais la nouvelle)."""
+    sources = {a['source'] for a in articles}
+    return len(sources) >= 2 and bool(sources - {'Wikipédia'})
 
 
 def noter_suite(quoi, sujet):

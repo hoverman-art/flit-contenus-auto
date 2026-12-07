@@ -3,6 +3,9 @@ L'événement que l'app met en avant (l'événement du jour de la modale, `GET /
 (« Aussi en ce moment », `GET /v1/web/globe/evenements`), présenté en vidéo : ce que c'est, où, quand, d'où il vient.
 Sources : les articles que le serveur cite pour l'événement, et l'article Wikipédia (français, et anglais pour recouper les nombres).
 Un événement déjà présenté dans une vidéo ne revient pas (`etat/evenements_video.json`).
+Exception voulue (fondateur, 07/12/2026 : « le post biathlètes françaises a bien marché, la vidéo peut porter sur ce sujet ») : quand un
+post vient de marcher (le post phare de performance.py, de moins de 3 jours), la vidéo en donne d'abord la SUITE, une fois par succès,
+si un média au moins en raconte du neuf depuis le post (recoupé avec Wikipédia, comme les événements) ; sinon, l'événement culturel.
 Usage : python3 chaine/evenement.py   (FLIT_PUBLIER=non pour un essai)"""
 import concurrent.futures as cf, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +31,24 @@ SERIE = dict(Vd.ACTU, etiquette='EN CE MOMENT', consignes=CONSIGNES,
                       "creux (magique, superbe, incroyable, célèbre).",
              accroche="l'accroche : l'événement, où et quand, dit pour donner envie",
              jeu='et joue seul ou en soirée quiz sur la télé')  # l'app : « Jouer seul », « Soirée quiz sur la télé » (on y choisit ses sujets)
+
+
+CONSIGNES_SUITE = """Tu es le rédacteur en chef de Flit, une application de quiz de culture territoriale (les lieux, les régions, leurs
+fêtes, leurs champions et leur histoire). Un post de Flit sur ce sujet a beaucoup plu : ce soir, la vidéo en donne la SUITE, ce qui s'est
+passé DEPUIS (un résultat, une étape, une annonce), et le territoire derrière (d'où viennent ces champions, où ça se passe) quand les
+textes le disent. Le spectateur doit APPRENDRE quelque chose de neuf. Ton positif et chaleureux, jamais publicitaire.
+Style : français correct, avec tous les accents. Jamais de question à inversion qui demande un trait d'union (« connais-tu ») : écris
+« Tu connais… ? ». Aucun jugement ni superlatif que les textes ne donnent pas. Une reformulation ne change jamais le sens d'un fait."""
+
+SERIE_SUITE = dict(SERIE, consignes=CONSIGNES_SUITE, suite=True,
+                   consigne="le texte d'une vidéo verticale de 25 à 40 secondes, lue par une voix d'homme vive et chaleureuse, qui donne la "
+                            "SUITE du sujet ci dessous. Le post d'hier a DÉJÀ raconté sa nouvelle : ne la redis pas, sauf un rappel de huit mots "
+                            "au plus. Dans cet ordre : ce qui est NOUVEAU depuis (le résultat ou l'annonce des articles de presse) ; puis le "
+                            "TERRITOIRE : pour deux ou trois des personnes, sa ville ou sa région d'origine, ou son club, avec un fait de sa "
+                            "carrière (fiches Wikipédia) ; puis un chiffre. AU MOINS TROIS faits différents tirés des textes. Aucun adjectif "
+                            "creux ni jugement que les textes ne donnent pas (magique, superbe, incroyable, célèbre, parfaitement, grande forme).",
+                   accroche="l'accroche : ce qui est NOUVEAU depuis le post d'hier (un résultat, une annonce), dit pour donner envie",
+                   sujet_flit="la région ou la ville des champions ou du lieu quand les textes la donnent, sinon le sujet suivi (ex. « biathlon »)")
 
 
 def deja():
@@ -119,6 +140,56 @@ def histoire(e):
     return {'id': e['id'], 'sujet': e['titre'], 'rubrique': 'en ce moment', 'articles': articles}
 
 
+def suite_du_succes():
+    """La vidéo de suite du post qui vient de marcher, ou None (pas de succès frais, déjà fait, pas assez de neuf)."""
+    import datetime
+    c = P.concept_du_jour()
+    if not P.suite_possible(c, datetime.datetime.now(datetime.timezone.utc)):
+        return None
+    items = P.articles_de_suite(A.collecter(heures=P.SUITE_H), c)
+    k = c['concept']
+    if not items:
+        log('pas de suite ce soir pour', k.get('sujet'), ': aucun média n’en parle depuis le post')
+        return None
+    with cf.ThreadPoolExecutor(6) as ex:
+        textes = list(ex.map(lambda x: A.lire_article(x['lien']), items[:8]))
+    # chaque texte dit d'où il vient : sans cela, la relecture refusait « née à Albertville », absent de « l'article » (essai du 07/12)
+    articles = [{'source': x['source'], 'titre': x['titre'], 'texte': f"Article de {x['source']}, « {x['titre']} » : " + P.extrait_du_sujet(t, c)[:5000],
+                 'lien': x['lien']} for x, t in zip(items[:8], textes) if len(P.extrait_du_sujet(t, c)) > 200]
+    for nom in [n for n in k.get('noms') or [] if len(n.split()) >= 2][:4]:  # la fiche Wikipédia d'une personne : d'où elle vient, son territoire
+        fr, titre_fr = wikipedia({'titre': nom, 'resume': k.get('sujet') or '', 'ville': None})
+        if fr:
+            articles.append({'source': 'Wikipédia', 'titre': titre_fr, 'texte': f"Fiche Wikipédia de {titre_fr} : " + fr[:5000],
+                             'lien': 'https://fr.wikipedia.org/wiki/' + urllib.parse.quote(titre_fr.replace(' ', '_'))})
+    log('suite du succès', k.get('sujet'), ':', len(articles), 'textes', sorted({a['source'] for a in articles}))
+    if not P.assez_de_sources(articles):
+        log('pas de suite ce soir : il faut un article lisible et une seconde source')
+        return None
+    actus = A.rediger([{'id': 'suite', 'sujet': k.get('sujet') or '', 'rubrique': 'en ce moment', 'articles': articles}],
+                      garder=1, consignes=CONSIGNES_SUITE, refus=False, relire=False)
+    if not actus:
+        log('suite écartée à la rédaction')
+        return None
+    a = actus[0]
+    a['id'], a['globe'], a['titre_evenement'], a['ville'], a['suite'] = 'suite-' + P.cle_post(c['post']), None, None, None, True
+    personnes = [n for n in k.get('noms') or [] if len(n.split()) >= 2][:4]
+    if personnes:  # une photo par personne nommée, et la règle qui interdit de montrer l'une quand la voix nomme l'autre
+        a['personnes'] = personnes
+        a['images'] = personnes + [k.get('mot_sujet') or k.get('sujet') or a['sujet']]
+        a['sujet_photos'] = f"{a['phrase']} Personnes du sujet, chacune acceptée sur sa propre photo : {', '.join(personnes)}." 
+    a['sources'] = 'Sources : ' + ', '.join(dict.fromkeys(x['source'] for x in articles))
+    a['rubrique'] = 'EN CE MOMENT'
+    return actus
+
+
+def suite_ou_rien():
+    try:
+        return suite_du_succes() or []
+    except Exception as x:  # la suite est un plus : son échec ne coûte jamais la vidéo de l'événement
+        log('suite du succès impossible :', str(x)[:160])
+        return []
+
+
 def actus_du_soir():
     for e in P.proches(evenements(), P.concept_du_jour())[:5]:
         h = histoire(e)
@@ -145,13 +216,25 @@ def main():
     e = etat_lire()
     if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('vidéo déjà publiée aujourd’hui :', e['video']); return
-    actus = etape('video_evenement', actus_du_soir)
-    pub = Vd.produire(actus, SERIE)
+    pub = None
+    actus = etape('video_suite', suite_ou_rien)
+    if actus:
+        try:
+            pub = Vd.produire(actus, SERIE_SUITE)
+        except Exception as x:  # la vidéo de suite ratée laisse la place à l'événement, sans rien garder de ses photos ni de son texte
+            if etat_lire().get('video_envoi'):
+                raise  # l'envoi avait commencé : jamais une seconde vidéo le même jour
+            log('vidéo de suite ratée, place à l’événement culturel :', str(x)[:200])
+            for nom in ('video_photos', 'video_script', 'video_plans'):
+                oublier(nom)
+    if pub is None:
+        actus = etape('video_evenement', actus_du_soir)
+        pub = Vd.produire(actus, SERIE)
     if pub.get('instagram') not in (None, 'essai'):
         os.makedirs(os.path.dirname(DEJA), exist_ok=True)
         cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0].get('titre_evenement') or actus[0].get('sujet') or '')}
         json.dump(sorted(deja() | cles), open(DEJA, 'w'), ensure_ascii=False, indent=1)
-        P.noter_suite('vidéo', actus[0].get('titre_evenement') or actus[0].get('sujet') or '')
+        P.noter_suite('vidéo (suite)' if actus[0].get('suite') else 'vidéo', actus[0].get('titre_evenement') or actus[0].get('sujet') or '')
 
 
 if __name__ == '__main__':
