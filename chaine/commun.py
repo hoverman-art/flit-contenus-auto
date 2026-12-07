@@ -296,9 +296,37 @@ REFUS = re.compile(r"\b(morts?|mortes?|meurt|meurent|d[ée]c[èe]s|d[ée]c[ée]d
                    re.I)
 
 
+# Aucun sujet sensible, SANS EXCEPTION (fondateur, 07/12/2026 : « pas de sujet sensible autorisé, Glory Hole est trop explicite, c'est une
+# erreur »). Le fait insolite du 07/12 nommait le déversoir du lac Berryessa, « Glory Hole » : un nom propre vrai, que le modèle n'a pas lu
+# comme un double sens. Contrairement à REFUS, que la vidéo de suite d'un succès sportif lève (« forfait », « blessure »), cette liste
+# s'applique à TOUT, jusqu'à la dernière légende avant Post for Me. Sexe et double sens (noms de lieux anglais compris), drogue, suicide,
+# vulgarité. Les mots voisins restent permis : « au sein de », « sextant », « Essex », « nudibranche », « l'héroïne du roman », « droguerie ».
+SENSIBLE = re.compile(r"\b(glory ?holes?|sex(?:e|es|uel|uels|uelle|uelles|ualit[ée]s?|y|isme|istes?|ologues?|toys?)|sex ?toys?|porn\w*|"
+                      r"[ée]rotiques?|[ée]rotisme|obsc[èe]nes?|obsc[ée]nit[ée]s?|pr[ée]servatifs?|prostitu\w*|prox[ée]n[èe]t\w*|bordels?|"
+                      r"maisons? closes?|strip ?tease\w*|orgasm\w*|orgies?|p[ée]nis|vagin\w*|phalli\w*|testicul\w*|masturb\w*|fellation\w*|"
+                      r"sodomi\w*|viols?|violer|viol[ée]e?s?|p[ée]doph\w*|p[ée]docrimin\w*|incestes?|nudis\w*|nudit[ée]s?|seins? nus|libertin\w*|"
+                      r"kama ?sutra|aphrodisiaque\w*|godemich\w*|drogues?|drogu[ée]e?s?|cannabis|coca[ïi]ne|overdose|suicid\w*|nichons?|"
+                      r"couilles?|putes?|putain|salope\w*|encul\w*|connard\w*|merdes?|fuck\w*|dildos?|intercourse|condoms?|pussy|twat\w*|"
+                      r"shit\w*|cocks?|boobs?|nude|naked|horny|anal|anus|blowjob)\b", re.I)
+
+
+def sensible(texte):
+    """Le mot sensible que touche `texte`, ou None. Jamais levé, par aucune série."""
+    m = SENSIBLE.search(texte or '')
+    return m.group(0) if m else None
+
+
+def verifier_sensible(*textes):
+    """Arrête l'envoi si un texte touche un mot sensible."""
+    for t in textes:
+        mot = sensible(t if isinstance(t, str) else json.dumps(t, ensure_ascii=False))
+        if mot:
+            raise RuntimeError(f'sujet sensible (« {mot} ») : rien n’est envoyé')
+
+
 def refuse(texte):
-    """Le mot refusé que touche `texte`, ou None."""
-    m = REFUS.search(texte or '')
+    """Le mot refusé que touche `texte`, ou None (les sujets sensibles en font partie)."""
+    m = REFUS.search(texte or '') or SENSIBLE.search(texte or '')
     return m.group(0) if m else None
 
 
@@ -540,6 +568,7 @@ def creneau_tiktok(preferes, ecart_heures=1):
     return None, 'tout de suite (aucun créneau libre ce soir)'
 
 def pfm_publier(compte, medias, legende, conf, quand):
+    verifier_sensible(legende, conf)  # la dernière porte avant Post for Me, essai compris
     corps = {'caption': legende, 'social_accounts': [compte], 'media': medias, 'platform_configurations': conf}
     if quand:
         corps['scheduled_at'] = quand

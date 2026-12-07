@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I, performance as P
 from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
-                    log, chrome, pfm_envoyer, pfm_publier)
+                    log, chrome, pfm_envoyer, pfm_publier, verifier_sensible)
 import gabarit_carrousel as G
 
 HEURE_INSTAGRAM = (8, 30)        # comme Le Média Positif
@@ -95,6 +95,7 @@ def publier(jour, actus, habit, jpgs, heure_ig=HEURE_INSTAGRAM, creneaux_tk=TIKT
     orgs = sorted({o for a in actus[:3] for o in (a.get('organisations') or [])})
     trouves = C.trouver(orgs)
     tk, ig, orgs_ig = legendes(jour, actus, habit, trouves)
+    verifier_sensible(jour, habit)  # les textes des images, avant tout envoi (07/12)
     quand = heure_utc(*heure_ig)
     quand_tk, raison_tk = creneau_tiktok(creneaux_tk)
     log('TikTok :', raison_tk)

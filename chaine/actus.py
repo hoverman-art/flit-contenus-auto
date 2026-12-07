@@ -3,7 +3,7 @@ puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
 import performance as P
-from commun import GENERIQUES, accentuer, gemini, majuscules, noms_propres, refuse, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import GENERIQUES, accentuer, gemini, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -93,6 +93,7 @@ sport, cinéma, musique, records, découvertes), et finir de bonne humeur.
 Refuse : politique, faits divers, drame, mort, maladie annoncée comme menace, guerre, crime, procès, polémique, rivalité ou querelle entre
 pays (un patrimoine que deux pays revendiquent), publicité pour un produit,
 promotion commerciale, pur divertissement people, sujet déjà traité ces derniers jours.
+Refuse aussi tout nom ou mot qui a un sens sexuel, grivois ou vulgaire, même dans une autre langue ou en argot, même s'il est le vrai nom d'un lieu (le déversoir « Glory Hole » du lac Berryessa a été refusé le 07/12), ainsi que drogue et suicide.
 Style : français correct, avec tous les accents. Jamais de question à inversion qui demande un trait d'union (« connais-tu ») : écris
 « Tu connais… ? ». Aucun jugement ni superlatif que les articles ne donnent pas (« avec talent », « incroyable », « magnifique »).
 Une reformulation ne change jamais le sens d'un fait (un film de fiction n'est pas un film d'animation, une annonce n'est pas une sortie)."""
@@ -403,7 +404,8 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
             if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380) or verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes):
                 log('actu écartée (longueurs) :', h['sujet'], len(a['phrase']), len(a['detail']))
                 continue
-        mot = refus and refuse(f"{a['phrase']} {a['detail']}")  # l'histoire d'un événement culturel peut citer une épidémie ou une guerre
+        # l'histoire d'un événement culturel peut citer une épidémie ou une guerre (refus levé) ; un mot sensible, jamais (07/12)
+        mot = (refus and refuse(f"{a['phrase']} {a['detail']}")) or sensible(f"{h['sujet']} {a['phrase']} {a['detail']}")
         if mot:
             log('actu écartée (sujet refusé, « ' + mot + ' ») :', h['sujet'])
             continue

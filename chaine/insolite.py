@@ -9,7 +9,7 @@ import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, carrousel as K
 from commun import (ETAT, cle_jour, date_longue, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, jour_insolite, log, nombres,
-                    normaliser, noms_propres, oublier, refuse, sujets_publies)
+                    normaliser, noms_propres, oublier, refuse, sensible, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
 PAGES = ["Wikipédia:Le saviez-vous ?/Anecdotes sur l'accueil", 'Wikipédia:Le saviez-vous ?/Archives/2025', 'Wikipédia:Le saviez-vous ?/Archives/2024']
@@ -23,6 +23,7 @@ CONSIGNES = """Tu es le rédacteur en chef de Flit, un compte TikTok et Instagra
 l'esprit du compte chronosoff : une histoire VRAIE et surprenante, racontée simplement, qui fait dire « je ne savais pas ». Le lecteur doit
 APPRENDRE quelque chose (histoire, sciences, nature, animaux, art, patrimoine, sport, langue, espace) et finir de bonne humeur.
 Refuse : politique, drame, mort violente, guerre, crime, maladie, religion, sexe, sujet triste ou cruel.
+Refuse aussi tout nom ou mot qui a un sens sexuel, grivois ou vulgaire, même dans une autre langue ou en argot, même s'il est le vrai nom d'un lieu (le déversoir « Glory Hole » du lac Berryessa a été refusé le 07/12), ainsi que drogue et suicide.
 Style : français correct, avec tous les accents. Jamais de question à inversion qui demande un trait d'union (« connais-tu ») : écris
 « Tu connais… ? ». Aucun jugement ni superlatif que les textes ne donnent pas. Une reformulation ne change jamais le sens d'un fait."""
 
@@ -161,6 +162,10 @@ JSON : {{"faits": [{{"id": "id", "sujet": "nom court du fait", "rubrique": "UN O
             log('article illisible :', a['article'], type(e).__name__)
             continue
         if len(texte) < 400:
+            continue
+        mot = sensible(f"{titre} {texte}")  # le fait du 07/12 ne disait pas « Glory Hole », son article oui
+        if mot:
+            log('fait écarté (sujet sensible, « ' + mot + ' ») :', titre)
             continue
         lien = 'https://fr.wikipedia.org/wiki/' + urllib.parse.quote(titre.replace(' ', '_'))
         try:

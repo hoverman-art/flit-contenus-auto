@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL
 from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
-                    pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres)
+                    pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres, verifier_sensible)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
 
@@ -286,6 +286,7 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     # La vidéo finie est regardée avant l'envoi : un défaut mesuré (noir, voix muette) l'arrête, l'avis de Gemini va au rapport
     ecran = [x['t'] for x in titre if isinstance(x, dict)] + [plan['sous_ligne']] + [q[c] for q in plan['phrases']
              for c in ('sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte') if q.get(c)]
+    verifier_sensible(d['sujet'], *[p['dit'] for p in d['phrases']], *ecran)  # aucun sujet sensible, même dans une suite (07/12)
     controle = CV.controler_video(mp4, ecran, [p['dit'] for p in d['phrases']], d['sujet'])
     if controle['bloquants']:
         raise RuntimeError(f'vidéo arrêtée avant l’envoi : {controle["bloquants"]}')
