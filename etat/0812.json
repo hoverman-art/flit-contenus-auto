@@ -1,1 +1,363 @@
-{}
+{
+ "appels_gemini": 10,
+ "modeles": {
+  "gemini-3.1-flash-lite": 10
+ },
+ "jour": {
+  "date": "L'INFO CULTURE DU 8 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/0812/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "LE TÉLESCOPE SPATIAL ROMAN "
+    },
+    {
+     "t": "DÉVOILE SES PREMIÈRES IMAGES",
+     "h": true
+    }
+   ],
+   "aussi": "Et aussi : France féminine tête série, Michael Jordan fait don, neige industrielle en France, Stade de Reims victorieux",
+   "credit": "Nancy Grace Roman observant un télescope : NASA Hubble Space Telescope, domaine public"
+  },
+  "actus": [
+   {
+    "rubrique": "ESPACE",
+    "photo": "jour/0812/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "La Nasa dévoile les premières images capturées par le télescope spatial Roman.",
+    "detail": "Lancé en août, ce télescope à 4 milliards de dollars cartographie le cosmos depuis 1,5 million de kilomètres de la Terre. Il doit observer des milliers d'exoplanètes et des supernovas pour percer les mystères de la matière noire. Il porte le nom de Nancy Grace Roman.",
+    "sources": "Sources : franceinfo, Ouest France",
+    "credit": "Nancy Grace Roman avec un modèle satellite : NASA, domaine public"
+   },
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0812/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "L'équipe de France féminine est tête de série pour le Mondial 2027 au Brésil.",
+    "detail": "Grâce à sa place dans le top 8 du classement FIFA, la France intègre le chapeau 1 pour le tirage au sort de la phase de groupes, aux côtés de l'Espagne, de l'Angleterre et du Brésil.",
+    "sources": "Sources : Ouest France, L'Équipe",
+    "credit": "Équipe de France féminine de football : Ailura, CC BY‑SA 3.0 at"
+   },
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0812/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Michael Jordan fait un don de 20 millions de dollars pour les anciens joueurs NBA.",
+    "detail": "La légende des Chicago Bulls soutient le NBA Players Legacy Fund avec une somme de 20 millions de dollars. Ce fonds est dédié à l'aide des anciens joueurs de la ligue américaine rencontrant des difficultés financières.",
+    "sources": "Sources : Ouest France, L'Équipe",
+    "credit": "Portrait de la légende Michael Jordan : Joshua Massel . Cropped by en:User:Quadzilla99, CC BY‑SA 2.0"
+   },
+   {
+    "rubrique": "NATURE",
+    "photo": "jour/0812/actu4.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "De la neige industrielle recouvre les paysages de l'Est de la France ce lundi.",
+    "detail": "Ce phénomène survient quand la vapeur d'eau se cristallise autour de particules fines lors d'épisodes anticycloniques froids. Observée en Moselle, dans les Ardennes et à Strasbourg, cette neige polluée se distingue de la neige naturelle par sa finesse.",
+    "sources": "Sources : franceinfo, HuffPost",
+    "credit": "Paysage forestier recouvert de neige : Psy guy, CC BY‑SA 3.0"
+   },
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0812/actu5.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Le Stade de Reims s'impose 1 à 0 face à Rodez en Ligue 2.",
+    "detail": "Grâce à ce succès obtenu le 7 décembre, les joueurs entraînés par Nicolas Usaï occupent la quatrième place du classement. L'équipe rémoise se maintient dans le peloton de tête, à un point seulement du podium.",
+    "sources": "Sources : Ouest France, L'Équipe",
+    "credit": "Entraînement des joueurs du Stade de Reims : NLC 51100, CC BY‑SA 4.0"
+   }
+  ],
+  "sujet": "cosmos"
+ },
+ "actus": [
+  {
+   "histoire": 0,
+   "rubrique": "ESPACE",
+   "phrase": "La Nasa dévoile les premières images capturées par le télescope spatial Roman.",
+   "detail": "Lancé en août, ce télescope à 4 milliards de dollars cartographie le cosmos depuis 1,5 million de kilomètres de la Terre. Il doit observer des milliers d'exoplanètes et des supernovas pour percer les mystères de la matière noire. Il porte le nom de Nancy Grace Roman.",
+   "sources": "Sources : franceinfo, Ouest France",
+   "images": [
+    "Nancy Grace Roman",
+    "NASA space telescope"
+   ],
+   "organisations": [
+    "NASA"
+   ],
+   "sujet": "Télescope Roman",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "La Nasa dévoile les premières images du télescope Roman, chargé de cartographier le cosmos",
+     "lien": "https://www.franceinfo.fr/sciences/espace/la-nasa-devoile-les-premieres-images-du-telescope-roman-charge-de-cartographier-le-cosmos_8319048.html#xtor=RSS-3-%5Bsciences%5D"
+    },
+    {
+     "source": "franceinfo",
+     "titre": "La Nasa dévoile les premières images du télescope Roman, chargé de cartographier le cosmos",
+     "lien": "https://www.franceinfo.fr/sciences/espace/la-nasa-devoile-les-premieres-images-du-telescope-roman-charge-de-cartographier-le-cosmos_8319048.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "source": "Ouest France",
+     "titre": "EN IMAGES. La Nasa dévoile les premières images de son nouveau télescope spatial Roman",
+     "lien": "https://www.ouest-france.fr/sciences/espace/en-images-la-nasa-devoile-les-premieres-images-de-son-nouveau-telescope-spatial-roman-93102308-f28c-11f1-bc2f-c3f38f7e51a5?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Dr. Nancy Roman - GPN-2002-000212.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Dr._Nancy_Roman_-_GPN-2002-000212.jpg/1920px-Dr._Nancy_Roman_-_GPN-2002-000212.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Dr._Nancy_Roman_-_GPN-2002-000212.jpg",
+    "licence": "domaine public",
+    "auteur": "NASA",
+    "largeur": 2946,
+    "hauteur": 2278,
+    "description": "Nancy Grace Roman avec un modèle satellite"
+   },
+   "photo": "jour/0812/actu1.jpg",
+   "credit": "Nancy Grace Roman avec un modèle satellite : NASA, domaine public"
+  },
+  {
+   "histoire": 1,
+   "rubrique": "SPORT",
+   "phrase": "L'équipe de France féminine est tête de série pour le Mondial 2027 au Brésil.",
+   "detail": "Grâce à sa place dans le top 8 du classement FIFA, la France intègre le chapeau 1 pour le tirage au sort de la phase de groupes, aux côtés de l'Espagne, de l'Angleterre et du Brésil.",
+   "sources": "Sources : Ouest France, L'Équipe",
+   "images": [
+    "France women's national football team",
+    "FIFA World Cup trophy"
+   ],
+   "organisations": [
+    "FIFA"
+   ],
+   "sujet": "Coupe du monde féminine 2027",
+   "articles": [
+    {
+     "source": "Ouest France",
+     "titre": "Coupe du monde féminine 2027. La France et l’Angleterre dans le chapeau 1 avec le Brésil et l’Espagne",
+     "lien": "https://www.ouest-france.fr/sport/coupe-du-monde/coupe-du-monde-feminine-2027-la-france-et-langleterre-dans-le-chapeau-1-avec-le-bresil-et-lespagne-f1820f60-f28b-11f1-92a4-d1a3d49e8576?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "Les Bleues tête de série pour le tirage au sort de la phase de groupes de la Coupe du monde 2027",
+     "lien": "https://www.lequipe.fr/Football/Actualites/Les-bleues-tete-de-serie-pour-le-tirage-au-sort-de-la-phase-de-groupes-de-la-coupe-du-monde-2027/1749216#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:20170722 WEURO FRA AUT 8773.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/20170722_WEURO_FRA_AUT_8773.jpg/1920px-20170722_WEURO_FRA_AUT_8773.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20170722_WEURO_FRA_AUT_8773.jpg",
+    "licence": "CC BY-SA 3.0 at",
+    "auteur": "Ailura",
+    "largeur": 2541,
+    "hauteur": 1906,
+    "description": "Équipe de France féminine de football"
+   },
+   "photo": "jour/0812/actu2.jpg",
+   "credit": "Équipe de France féminine de football : Ailura, CC BY‑SA 3.0 at"
+  },
+  {
+   "histoire": 2,
+   "rubrique": "SPORT",
+   "phrase": "Michael Jordan fait un don de 20 millions de dollars pour les anciens joueurs NBA.",
+   "detail": "La légende des Chicago Bulls soutient le NBA Players Legacy Fund avec une somme de 20 millions de dollars. Ce fonds est dédié à l'aide des anciens joueurs de la ligue américaine rencontrant des difficultés financières.",
+   "sources": "Sources : Ouest France, L'Équipe",
+   "images": [
+    "Michael Jordan",
+    "Chicago Bulls"
+   ],
+   "organisations": [
+    "NBA",
+    "Chicago Bulls"
+   ],
+   "sujet": "Don de Michael Jordan",
+   "articles": [
+    {
+     "source": "Ouest France",
+     "titre": "Michael Jordan fait un don de plusieurs millions de dollars pour soutenir les anciens joueurs de NBA en difficulté",
+     "lien": "https://www.ouest-france.fr/sport/basket/nba/michael-jordan-fait-un-don-de-plusieurs-millions-de-dollars-pour-soutenir-les-anciens-joueurs-de-nba-en-difficulte-4471ceb8-f282-11f1-bc2f-c3f38f7e51a5?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "Michael Jordan offre vingt millions de dollars à un fonds d'aide dédié aux anciens joueurs",
+     "lien": "https://www.lequipe.fr/Basket/Actualites/Michael-jordan-offre-vingt-millions-de-dollars-a-un-fonds-d-aide-dedie-aux-anciens-joueurs/1749175#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Michael Jordan.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Michael_Jordan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Jordan.jpg",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Joshua Massel . Cropped by en:User:Quadzilla99",
+    "largeur": 1633,
+    "hauteur": 2162,
+    "description": "Portrait de la légende Michael Jordan"
+   },
+   "photo": "jour/0812/actu3.jpg",
+   "credit": "Portrait de la légende Michael Jordan : Joshua Massel . Cropped by en:User:Quadzilla99, CC BY‑SA 2.0"
+  },
+  {
+   "histoire": 3,
+   "rubrique": "NATURE",
+   "phrase": "De la neige industrielle recouvre les paysages de l'Est de la France ce lundi.",
+   "detail": "Ce phénomène survient quand la vapeur d'eau se cristallise autour de particules fines lors d'épisodes anticycloniques froids. Observée en Moselle, dans les Ardennes et à Strasbourg, cette neige polluée se distingue de la neige naturelle par sa finesse.",
+   "sources": "Sources : franceinfo, HuffPost",
+   "images": [
+    "Snow",
+    "Industrial landscape"
+   ],
+   "organisations": [],
+   "sujet": "Neige industrielle",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Dans l'Est de la France, plusieurs paysages blanchis par de la neige industrielle",
+     "lien": "https://www.franceinfo.fr/environnement/pollution/dans-l-est-de-la-france-plusieurs-paysages-blanchis-par-de-la-neige-industrielle_8318988.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "source": "HuffPost",
+     "titre": "Météo : Pourquoi il a neigé dans le Grand Est malgré l’absence de perturbation",
+     "lien": "https://www.huffingtonpost.fr/environnement/article/meteo-pourquoi-il-a-neige-dans-le-grand-est-malgre-l-absence-de-perturbation_371285.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Snow Scene at Shipka Pass 1.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Snow_Scene_at_Shipka_Pass_1.JPG/1920px-Snow_Scene_at_Shipka_Pass_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow_Scene_at_Shipka_Pass_1.JPG",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Psy guy",
+    "largeur": 2576,
+    "hauteur": 1932,
+    "description": "Paysage forestier recouvert de neige"
+   },
+   "photo": "jour/0812/actu4.jpg",
+   "credit": "Paysage forestier recouvert de neige : Psy guy, CC BY‑SA 3.0"
+  },
+  {
+   "histoire": 5,
+   "rubrique": "SPORT",
+   "phrase": "Le Stade de Reims s'impose 1 à 0 face à Rodez en Ligue 2.",
+   "detail": "Grâce à ce succès obtenu le 7 décembre, les joueurs entraînés par Nicolas Usaï occupent la quatrième place du classement. L'équipe rémoise se maintient dans le peloton de tête, à un point seulement du podium.",
+   "sources": "Sources : Ouest France, L'Équipe",
+   "images": [
+    "Stade de Reims",
+    "Football stadium"
+   ],
+   "organisations": [
+    "Stade de Reims"
+   ],
+   "sujet": "Victoire du Stade de Reims",
+   "articles": [
+    {
+     "source": "Ouest France",
+     "titre": "Ligue 2. Reims gagne à Rodez et reste dans le wagon de tête",
+     "lien": "https://www.ouest-france.fr/sport/football/ligue-1/stade-de-reims/ligue-2-reims-gagne-a-rodez-et-reste-dans-le-wagon-de-tete-07600cfa-f288-11f1-92a4-d1a3d49e8576?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "Reims s'impose sans trembler à Rodez et se replace dans la course à la montée",
+     "lien": "https://www.lequipe.fr/Football/Actualites/Reims-s-impose-sans-trembler-a-rodez-et-se-replace-dans-la-course-a-la-montee/1749223#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Entrainement Stade de Reims 9 aout 2017.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Entrainement_Stade_de_Reims_9_aout_2017.jpg/1920px-Entrainement_Stade_de_Reims_9_aout_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrainement_Stade_de_Reims_9_aout_2017.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "NLC 51100",
+    "largeur": 3648,
+    "hauteur": 2736,
+    "description": "Entraînement des joueurs du Stade de Reims"
+   },
+   "photo": "jour/0812/actu5.jpg",
+   "credit": "Entraînement des joueurs du Stade de Reims : NLC 51100, CC BY‑SA 4.0"
+  }
+ ],
+ "textes_actus": [
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Ce télescope envoyé dans l'espace en août par l'agence spatiale américaine doit permettre de lever le voile sur certains des plus grands mystères physiques. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Une image de la nébuleuse de la Carène, capturée par le télescope spatial Nancy Grace Roman de la Nasa et présentée au public le 7 décembre 2026. (NASA) L'univers en images, version XXL. La Nasa a dévoilé lundi 7 décembre les premières images prises par son nouveau télescope spatial Roman, destiné à accomplir une cartographie du cosmos . Lancé fin août dans l'espace, le télescope dernier cri de l'agence spatiale américaine ambitionne de faire entrer l'astronomie dans une nouvelle ère. Développé pendant plus d'une décennie pour un coût dépassant les 4 milliards de dollars, il doit son nom à l'astronome américaine Nancy Grace Roman, surnommée la \"mère de Hubble\", du nom d'un autre télescope phare de la Nasa. Avec son champ de vision plus de 100 fois supérieur à celui de Hubble et bien plus large que celui de James Webb , il ratisse de vastes zones du ciel depuis un point de vue privilégié, à 1,5 million de kilomètres de la Terre, qu'il a rejoint après environ 100 jours de voyage. Pensé pour travailler en tandem avec d'autres appareils tels que James Webb, Roman ambitionne de découvrir des milliers d'exoplanètes et des dizaines de milliers de supernovas, c'est-à-dire des étoiles massives en fin de vie. Un amas d'étoiles dans le Grand nuage de Magellan, une galaxie satellite de notre Voie lactée située à plus de 160 années-lumière, avec entre 10 et 15 millions d'étoiles capturées au long de près de trente heures d'observation par le télescope spatial Nancy Grace Roman. (NASA) \"Le superpouvoir de Roman, c'est de faire de vastes observations à grande échelle\" , a expliqué en conférence de presse Julie McEnery, responsable scientifique du projet. \"Nous allons observer comment les galaxies voisines de la nôtre fonctionnent et suivre l'évolution des corps qu'elles renferment. Nous pourrons ainsi voir nos voisins galactiques nous faire signe\", a abondé la responsable scientifique de la Nasa, Nicky Fox. Les observations de Roman doivent aussi permettre de mieux appréhender l'invisible, c'est-à- dire la matière et l'énergie noires , dont on ne connaît pas l'origine mais que l'on pense représenter 95% de notre univers. Article rédigé par franceinfo avec AFP France Télévisions commenter partager Copier le lien Facebook Whatsapp X Email Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? \"On a fait beaucoup d'expériences\" dans l'espace \"pour faire progresser les traitements anticancéreux\", se réjouit Sophie Adenot audio Prochaine mission spatiale, objectif Lune, Mars : Thomas Pesquet répond à des questions d'enfants audio Le \"conte de fées\" d'Allan Petre, de la Seine-Saint-Denis à la NASA : \"Il y a eu des obstacles\" vidéo La Chine teste-t-elle une nouvelle arme capable d'attaquer des satellites dans l'espace ? En Belgique, une psychiatre s’évade de prison en se faisant passer pour sa propre fille. Une mère s'évade de prison en se faisant passer pour sa fille \"Glucksmann n'est pas parfait sauf qu'à chaque fois qu'on parle de lui, il y a un «mais »\" : Michel Hazanavicius, réalisateur MH370 : douze ans après, ce que l’on sait (ou pas) sur la catastrophe Les syndicats lycéens réagissent après les annonces du gouvernement Emmanuel Macron inaugure les nouveaux vitraux de Notre-Dame de Paris Vincent Bolloré giflé au tribunal de Paris à l'ouverture de son procès pour corruption au Togo \"J'ai besoin de temps pour prendre une décision\", affirme Paul Seixas, en contact avec plusieurs équipes Raphaël Glucksmann, un premier meeetng pour relancer sa campagne Mathilde Panot : \"Raphaël Glucksmann doit arrêter de penser que détester Mélenchon est un programme\" Les handballeuses bleues à l'Euro avec un calendrier de l'Avent en forme de motivation Les incroyables remontées de Léon Marchand et Maxime Grousset, qui apportent le bronze au relais français “À cause de Parkinson, on ne peut pas compter sur moi” - Morten Harket, chanteur du groupe a-ah \"J'y serai\" : Fabien Roussel confirme qu'il maintient sa candidature Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"L’actu à 18h30\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Ce télescope envoyé dans l'espace en août par l'agence spatiale américaine doit permettre de lever le voile sur certains des plus grands mystères physiques. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Une image de la nébuleuse de la Carène, capturée par le télescope spatial Nancy Grace Roman de la Nasa et présentée au public le 7 décembre 2026. (NASA) L'univers en images, version XXL. La Nasa a dévoilé lundi 7 décembre les premières images prises par son nouveau télescope spatial Roman, destiné à accomplir une cartographie du cosmos . Lancé fin août dans l'espace, le télescope dernier cri de l'agence spatiale américaine ambitionne de faire entrer l'astronomie dans une nouvelle ère. Développé pendant plus d'une décennie pour un coût dépassant les 4 milliards de dollars, il doit son nom à l'astronome américaine Nancy Grace Roman, surnommée la \"mère de Hubble\", du nom d'un autre télescope phare de la Nasa. Avec son champ de vision plus de 100 fois supérieur à celui de Hubble et bien plus large que celui de James Webb , il ratisse de vastes zones du ciel depuis un point de vue privilégié, à 1,5 million de kilomètres de la Terre, qu'il a rejoint après environ 100 jours de voyage. Pensé pour travailler en tandem avec d'autres appareils tels que James Webb, Roman ambitionne de découvrir des milliers d'exoplanètes et des dizaines de milliers de supernovas, c'est-à-dire des étoiles massives en fin de vie. Un amas d'étoiles dans le Grand nuage de Magellan, une galaxie satellite de notre Voie lactée située à plus de 160 années-lumière, avec entre 10 et 15 millions d'étoiles capturées au long de près de trente heures d'observation par le télescope spatial Nancy Grace Roman. (NASA) \"Le superpouvoir de Roman, c'est de faire de vastes observations à grande échelle\" , a expliqué en conférence de presse Julie McEnery, responsable scientifique du projet. \"Nous allons observer comment les galaxies voisines de la nôtre fonctionnent et suivre l'évolution des corps qu'elles renferment. Nous pourrons ainsi voir nos voisins galactiques nous faire signe\", a abondé la responsable scientifique de la Nasa, Nicky Fox. Les observations de Roman doivent aussi permettre de mieux appréhender l'invisible, c'est-à- dire la matière et l'énergie noires , dont on ne connaît pas l'origine mais que l'on pense représenter 95% de notre univers. Article rédigé par franceinfo avec AFP France Télévisions commenter partager Copier le lien Facebook Whatsapp X Email Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? \"On a fait beaucoup d'expériences\" dans l'espace \"pour faire progresser les traitements anticancéreux\", se réjouit Sophie Adenot audio Prochaine mission spatiale, objectif Lune, Mars : Thomas Pesquet répond à des questions d'enfants audio Le \"conte de fées\" d'Allan Petre, de la Seine-Saint-Denis à la NASA : \"Il y a eu des obstacles\" vidéo La Chine teste-t-elle une nouvelle arme capable d'attaquer des satellites dans l'espace ? En Belgique, une psychiatre s’évade de prison en se faisant passer pour sa propre fille. Une mère s'évade de prison en se faisant passer pour sa fille \"Glucksmann n'est pas parfait sauf qu'à chaque fois qu'on parle de lui, il y a un «mais »\" : Michel Hazanavicius, réalisateur MH370 : douze ans après, ce que l’on sait (ou pas) sur la catastrophe Les syndicats lycéens réagissent après les annonces du gouvernement Emmanuel Macron inaugure les nouveaux vitraux de Notre-Dame de Paris Vincent Bolloré giflé au tribunal de Paris à l'ouverture de son procès pour corruption au Togo \"J'ai besoin de temps pour prendre une décision\", affirme Paul Seixas, en contact avec plusieurs équipes Raphaël Glucksmann, un premier meeetng pour relancer sa campagne Mathilde Panot : \"Raphaël Glucksmann doit arrêter de penser que détester Mélenchon est un programme\" Les handballeuses bleues à l'Euro avec un calendrier de l'Avent en forme de motivation Les incroyables remontées de Léon Marchand et Maxime Grousset, qui apportent le bronze au relais français “À cause de Parkinson, on ne peut pas compter sur moi” - Morten Harket, chanteur du groupe a-ah \"J'y serai\" : Fabien Roussel confirme qu'il maintient sa candidature Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"L’actu à 18h30\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "EN IMAGES. La Nasa dévoile les premières images de son nouveau télescope spatial Roman. La Nasa a dévoilé lundi 7 décembre les premières images de son nouveau télescope Roman, destiné à cartographier le cosmos et révolutionner l’astronomie. Nébuleuse de la Carène, Grand nuage de Magellan, retour en images sur ces premiers clichés à couper le souffle."
+  ],
+  [
+   "Coupe du monde féminine 2027. La France et l’Angleterre dans le chapeau 1 avec le Brésil et l’Espagne. La France a été placée dans le chapeau 1 de la Coupe du monde féminine 2027 avec notamment le Brésil, pays-hôte, l’Espagne, tenante du titre et l’Angleterre, deuxième nation mondiale mais qui a dû en passer par les barrages.",
+   "Les Bleues tête de série pour le tirage au sort de la phase de groupes de la Coupe du monde 2027. L'équipe de France a officiellement été placée dans le chapeau 1 pour le futur tirage au sort de la phase de groupes de la Coupe du monde 2027 (24 juin au 25 juillet au Brésil). Les Bleues ont bénéficié de leur place dans le top 8 du classement FIFA."
+  ],
+  [
+   "Michael Jordan fait un don de plusieurs millions de dollars pour soutenir les anciens joueurs de NBA en difficulté. Considéré comme le plus grand joueur de basket de tous les temps, Michael Jordan a fait preuve d’une grande générosité. L’ancien numéro 23 des Chicago Bulls a fait un don de 20 millions de dollars (soit 18 millions d’euros) au « NBA Players Legacy Fund », un fonds soutenant les anciens joueurs de NB",
+   "Michael Jordan offre vingt millions de dollars à un fonds d'aide dédié aux anciens joueurs. La légende des Chicago Bulls Michael Jordan a offert la somme de 20 millions de dollars au « NBA Players Legacy Fund », un fonds qui soutient les anciens joueurs de NBA en difficulté."
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. 0:59 Dans l'Est de la France, plusieurs paysages blanchis par de la neige industrielle Publié le 07/12/2026 22:36 voir dans l'app (Nouvelle fenêtre) voir plus tard Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par France 2 - V. Frédéric, @RevelateursFTV, D. Chevalier - Édité par l'agence 6Medias France Télévisions La neige industrielle a recouvert la Moselle et les Ardennes ce lundi 7 décembre. Celle-ci résulte d'un processus physique où la vapeur d'eau se cristallise autour de particules fines en suspension. Attention : cette neige est polluée et ne doit pas être manipulée. Ce texte correspond à une partie de la retranscription du reportage ci-dessus. Cliquez sur la vidéo pour la regarder en intégralité. Une fine couche de neige qui recouvre les toits et la route dans ce quartier en Moselle. Même scène sur cette voie rapide dans les Ardennes comme en pleine tempête. Dans la matinée du lundi 7 décembre, plusieurs régions se sont réveillées avec des paysages blanchis. Pourtant, il n'a pas vraiment neigé. C'est une forme de pollution. C'est ce que l'on appelle la neige industrielle. Elle est issue des particules fines en suspension dans l'air. \"En ce moment, on est dans une situation avec un anticyclone qui est comme un couvercle et qui va piéger au-dessus de nos têtes ces particules. Et du coup, comme il fait froid, autour de ces particules, l'eau va se changer de gaz en solide et ça va donner de la neige. C'est le même principe que ce qui se passe quand il fait froid l'hiver et qu'on a de la neige, sauf que là, l'origine de cette neige, elle est totalement humaine\" , précise Sébastien Thomas, journaliste au service météo climat - France Télévisions. Si cette neige industrielle donne des airs de fête de Noël comme ici à Strasbourg, elle reste polluée et il est donc déconseillé de la toucher. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? vidéo À Lyon, vif débat autour des pistes cyclables reconverties en axes routiers par la nouvelle Métropole Règle bleue, fuites, stockage... Ce que proposent les candidats à la présidentielle pour la gestion de l'eau Les voitures électriques dominent les ventes, mais sont-elles vraiment moins polluantes que les modèles thermiques ? Le navire-citerne naufragé en Méditerranée est toujours en cours de remorquage et devrait arriver mercredi à Carthagène \"Glucksmann n'est pas parfait sauf qu'à chaque fois qu'on parle de lui, il y a un «mais »\" : Michel Hazanavicius, réalisateur MH370 : douze ans après, ce que l’on sait (ou pas) sur la catastrophe Les syndicats lycéens réagissent après les annonces du gouvernement Emmanuel Macron inaugure les nouveaux vitraux de Notre-Dame de Paris Vincent Bolloré giflé au tribunal de Paris à l'ouverture de son procès pour corruption au Togo \"J'ai besoin de temps pour prendre une décision\", affirme Paul Seixas, en contact avec plusieurs équipes Raphaël Glucksmann, un premier meeetng pour relancer sa campagne Mathilde Panot : \"Raphaël Glucksmann doit arrêter de penser que détester Mélenchon est un programme\" Les handballeuses bleues à l'Euro avec un calendrier de l'Avent en forme de motivation Les incroyables remontées de Léon Marchand et Maxime Grousset, qui apportent le bronze au relais français “À cause de Parkinson, on ne peut pas compter sur moi” - Morten Harket, chanteur du groupe a-ah \"J'y serai\" : Fabien Roussel confirme qu'il maintient sa candidature Raphaël Glucksmann : \"Notre ennemi, c'est le capitalisme algorithmique\" Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Climat, biodiversité... retrouvez tous les jours à 17h, l’essentiel de l’actualité environnementale Climat, biodiversité... retrouvez tous les jours à 17h, l’essentiel de l’actualité environnementale France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Environnement\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Un joli spectacle, qui plante le décor à quelques jours de Noël. Une fine couche de neige a été observée ce lundi 7 décembre dans plusieurs villes françaises, en particulier dans le Grand-Est. Plusieurs habitants de Strasbourg et ses alentours en ont été témoin, mais le phénomène a aussi été remarqué dans la Marne et dans l’Oise. Contrairement aux apparences, cette neige n’est pas tout à fait naturelle, souligne la Chaine Météo. Il s’agit en effet de « neige industrielle », plus fine et disparate, due à une combinaison de facteurs météo et… À la pollution environnante . « Ce matin, la conjonction de températures négatives, de brouillard et de particules fines en suspension dans l’air a été favorable » à la formation de « neige industrielle » dans plusieurs secteurs, écrit le spécialiste. Sur X, plusieurs comptes spécialisés dans l’actualité Météo ont relayé des photos de cette neige d’un autre genre. On peut remarquer qu’elle est particulièrement fine. « De la neige industrielle est observée sur certains quartiers de Beauvais » , partage ainsi Météo60, accompagnant son message d’une photo de végétation blanchie. Mais alors comment se forment ces flocons ? Cela peut être difficile à imaginer, en particulier lorsqu’aucune perturbation ou averse n’est annoncée à l’horizon. En réalité, cette « neige artificielle » se forme régulièrement en France. Cela se produit lorsque le temps est « calme et froid » , et qu’un « puissant anticyclone hivernal » est présent, précise Météo France. Cette configuration provoque une inversion de température : concrètement l’anticyclone maintient de l’air froid et humide près du sol, tandis qu’une couche d’air plus douce se trouve au-dessus. Cela empêche l’humidité et les particules liées aux industries, à la circulation, aux appareils de chauffage de remonter comme habituellement. C’est alors que se produit un phénomène intéressant : la vapeur d’eau vient se fixer sur les particules . Gelées, elles prennent l’apparence de flocons. Météo France précise en outre que « ce phénomène peut s’avérer extrêmement localisé, car ailleurs, sous des conditions météorologiques identiques mais dans une atmosphère non chargée de particules fines, aucun nuage ne se forme. » Quelques astuces peuvent permettre de différencier la neige de la neige industrielle. Tout d’abord, porter attention à l’épaisseur de la couche de neige : si elle est très épaisse, il ne s’agit pas de neige industrielle. Ensuite, regarder si la neige est tombée de manière uniforme, ou localisée, et si des sites industriels sont à proximité. Enfin, la manière dont tombent les flocons : ceux de la neige industrielle tombent « souvent sous forme d’aiguilles » précise Météo France. Inscrivez-vous aux newsletters du HuffPost et recevez par email les infos les plus importantes et une sélection de nos meilleurs articles En vous inscrivant à ce service, vous acceptez que votre adresse mail soit utilisée par le Huffington Post, responsable de traitement, pour la gestion de votre inscription à la newsletter. Conformément à la loi du 06/01/1978 modifiée et au Règlement européen n°2016/679/UE du 27/04/2016, vous bénéficiez d’un droit d’accès, de modification, de portabilité, de suppression et d’opposition au traitement des informations vous concernant, que vous pouvez exercer auprès de dpo@groupelemonde.fr . Pour toute information complémentaire ou réclamation: CNIL Les données personnelles renseignées dans ce formulaire seront traitées par le Huffington Post, responsable de traitement, pour le traitement de votre signalement de correction. Conformément à la loi du 06/01/1978 modifiée et au Règlement européen n°2016/679/UE du 27/04/2016, vous bénéficiez d’un droit d’accès, de modification, de portabilité, de suppression et d’opposition au traitement des informations vous concernant, que vous pouvez exercer auprès de notre Déléguée à la protection des données . Pour toute information complémentaire ou réclamation: www.cnil.fr"
+  ],
+  [
+   "Ligue 2. Reims gagne à Rodez et reste dans le wagon de tête. Le Stade de Reims est allé décrocher une victoire à Rodez lundi 7 décembre (1-0) et reste quatrième à un point du podium après 14 journées de Ligue 2.",
+   "Reims s'impose sans trembler à Rodez et se replace dans la course à la montée. C'est une formation rémoise sûre de sa force qui n'a pas tremblé sur la pelouse de Rodez (1-0). Une victoire qui permet aux joueurs de Nicolas Usaï de rester placés dans le peloton de tête, au pied du podium."
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "LE TÉLESCOPE SPATIAL ROMAN "
+   },
+   {
+    "t": "DÉVOILE SES PREMIÈRES IMAGES",
+    "h": true
+   }
+  ],
+  "aussi": "Et aussi : France féminine tête série, Michael Jordan fait don, neige industrielle en France, Stade de Reims victorieux",
+  "sujet_flit": "cosmos",
+  "titre_tiktok": "Le télescope spatial Roman dévoile ses premières images du cosmos",
+  "legende_tiktok": "La Nasa a dévoilé les premières images capturées par le télescope spatial Roman. Lancé en août pour un budget de 4 milliards de dollars, cet instrument cartographie le cosmos depuis une distance de 1,5 million de kilomètres de la Terre. Il porte le nom de Nancy Grâce Roman et a pour mission d'observer des milliers d'exoplanètes ainsi que des supernovas afin de percer les mystères de la matière noire. L'équipe de France féminine est tête de série pour le Mondial 2027.\nMichael Jordan fait un don de 20 millions de dollars pour les anciens joueurs NBA.\nDe la neige industrielle recouvre les paysages de l'Est de la France.\nLe Stade de Reims s'impose 1 à 0 face à Rodez en Ligue 2. Envoie ça à quelqu'un qui aime l'astronomie. Tu connais le nom de ce télescope ? Réponds en commentaire 👇",
+  "legende_instagram": "🚀 La Nasa a dévoilé les premières images capturées par le télescope spatial Roman. Lancé en août pour 4 milliards de dollars, il cartographie le cosmos à 1,5 million de kilomètres de la Terre pour étudier la matière noire. ⚽️ L'équipe de France féminine est tête de série pour le Mondial 2027.\n🏀 Michael Jordan fait un don de 20 millions de dollars pour les anciens joueurs NBA.\n❄️ De la neige industrielle recouvre les paysages de l'Est de la France.\n🏟️ Le Stade de Reims s'impose 1 à 0 face à Rodez en Ligue 2. 🔖 Enregistre ce post pour ne rien manquer de l'actualité scientifique. Tu connais le nom de ce télescope ? Réponds en commentaire 👇",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#nasa",
+   "#espace",
+   "#astronomie",
+   "#science",
+   "#decouverte",
+   "#technologie"
+  ],
+  "date": "L'INFO CULTURE DU 8 DÉCEMBRE"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "tiktok": "sp_2Is135OdNl42q2NQmEq",
+  "instagram": "sp_DtBTcN742yExdwPHwVYIH",
+  "heures": {
+   "tiktok": "2026-12-08T19:49:00Z",
+   "instagram": "2026-12-08T07:30:00Z"
+  },
+  "tiktok_raison": "20 h 49",
+  "comptes": {
+   "FIFA": {
+    "instagram": "fifa"
+   },
+   "Chicago Bulls": {
+    "instagram": "chicagobulls",
+    "tiktok": "chicagobulls"
+   },
+   "NASA": {
+    "instagram": "nasa",
+    "tiktok": "nasa"
+   },
+   "NBA": {
+    "instagram": "nba",
+    "tiktok": "nba"
+   }
+  },
+  "legende_tiktok": "La Nasa a dévoilé les premières images capturées par le télescope spatial Roman. Lancé en août pour un budget de 4 milliards de dollars, cet instrument cartographie le cosmos depuis une distance de 1,5 million de kilomètres de la Terre. Il porte le nom de Nancy Grâce Roman et a pour mission d'observer des milliers d'exoplanètes ainsi que des supernovas afin de percer les mystères de la matière noire. L'équipe de France féminine est tête de série pour le Mondial 2027.\nMichael Jordan fait un don de 20 millions de dollars pour les anciens joueurs NBA.\nDe la neige industrielle recouvre les paysages de l'Est de la France.\nLe Stade de Reims s'impose 1 à 0 face à Rodez en Ligue 2. Envoie ça à quelqu'un qui aime l'astronomie. Tu connais le nom de ce télescope ? Réponds en commentaire 👇\n\nSources : franceinfo, Ouest France, L'Équipe, HuffPost\nAvec @chicagobulls, @nasa, @nba\nImages : NASA Hubble Space Telescope, domaine public ; NASA, domaine public ; Ailura, CC BY‑SA 3.0 at ; Joshua Massel . Cropped by en:User:Quadzilla99, CC BY‑SA 2.0 ; Psy guy, CC BY‑SA 3.0 ; NLC 51100, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #nasa #espace #astronomie #science #decouverte #technologie",
+  "legende_instagram": "🚀 La Nasa a dévoilé les premières images capturées par le télescope spatial Roman. Lancé en août pour 4 milliards de dollars, il cartographie le cosmos à 1,5 million de kilomètres de la Terre pour étudier la matière noire. ⚽️ L'équipe de France féminine est tête de série pour le Mondial 2027.\n🏀 Michael Jordan fait un don de 20 millions de dollars pour les anciens joueurs NBA.\n❄️ De la neige industrielle recouvre les paysages de l'Est de la France.\n🏟️ Le Stade de Reims s'impose 1 à 0 face à Rodez en Ligue 2. 🔖 Enregistre ce post pour ne rien manquer de l'actualité scientifique. Tu connais le nom de ce télescope ? Réponds en commentaire 👇\n\nEnvie de tester ta culture ? Tape « cosmos » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : franceinfo, Ouest France, L'Équipe, HuffPost\nAvec @fifa, @chicagobulls, @nasa\nImages : NASA Hubble Space Telescope, domaine public ; NASA, domaine public ; Ailura, CC BY‑SA 3.0 at ; Joshua Massel . Cropped by en:User:Quadzilla99, CC BY‑SA 2.0 ; Psy guy, CC BY‑SA 3.0 ; NLC 51100, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #nasa #espace #astronomie #science #decouverte #technologie"
+ }
+}

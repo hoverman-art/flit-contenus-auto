@@ -20,5 +20,17 @@
  "fifa": {
   "instagram": "fifa"
  },
- "socra": {}
+ "socra": {},
+ "chicagobulls": {
+  "instagram": "chicagobulls",
+  "tiktok": "chicagobulls"
+ },
+ "nasa": {
+  "instagram": "nasa",
+  "tiktok": "nasa"
+ },
+ "nba": {
+  "instagram": "nba",
+  "tiktok": "nba"
+ }
 }
