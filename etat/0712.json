@@ -1,7 +1,7 @@
 {
- "appels_gemini": 15,
+ "appels_gemini": 26,
  "modeles": {
-  "gemini-3.1-flash-lite": 11,
+  "gemini-3.1-flash-lite": 22,
   "gemma-4-31b-it": 4
  },
  "insolite": {
@@ -92,5 +92,231 @@
    "Le rugby fauteuil se joue sur un terrain de basket avec un ballon de volley."
   ],
   "rapporte": true
+ },
+ "jour": {
+  "date": "L'INFO CULTURE DU 7 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/0712/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "LES BLEUETS SE QUALIFIENT POUR LES DEMI FINALES",
+     "h": true
+    }
+   ],
+   "aussi": "Et aussi : le lion d'Arras, la maison de Ravel",
+   "credit": "Maillots officiels de l'équipe de France : Liondartois, CC BY‑SA 4.0"
+  },
+  "actus": [
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/0712/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "L'équipe de France se qualifie pour les demi finales de la Coupe du monde U17.",
+    "detail": "Les Bleuets ont arraché leur qualification en battant le Japon sur le score de 1 à 0. Le but décisif a été inscrit par Noah Loufoundou, suite à une passe décisive du joueur Loan Merrifield. Cette victoire permet aux Français de poursuivre leur parcours dans la compétition internationale après un match éprouvant.",
+    "sources": "Sources : L'Équipe",
+    "credit": "L'équipe de France de football alignée : Bryan Berlin, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "PATRIMOINE",
+    "photo": "jour/0712/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Le lion du beffroi d'Arras revient bientôt après une restauration complète.",
+    "detail": "Le lion en cuivre doré a été rénové par les ateliers de la SOCRA en Dordogne et retrouvera sa place au sommet du beffroi d'Arras pour le plus grand plaisir des habitants.",
+    "sources": "Sources : ICI Nord",
+    "credit": "Le beffroi et l'hôtel de ville : Jean Pol GRANDMONT, CC BY 4.0"
+   },
+   {
+    "rubrique": "PATRIMOINE",
+    "photo": "jour/0712/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "La ville de Montfort l'Amaury devient propriétaire de la maison de Maurice Ravel.",
+    "detail": "L'État a cédé le Belvédère, demeure du compositeur, à la commune pour 1 euro symbolique. La ville prévoit des travaux de rénovation pour préserver ce lieu qui redevient un laboratoire musical ouvert au public.",
+    "sources": "Sources : Le Figaro",
+    "credit": "Portrait du compositeur Maurice Ravel : Unknown author Unknown author The image holder, domaine public"
+   }
+  ],
+  "sujet": "Équipe de France"
+ },
+ "actus": [
+  {
+   "histoire": 0,
+   "rubrique": "SPORT",
+   "phrase": "L'équipe de France se qualifie pour les demi finales de la Coupe du monde U17.",
+   "detail": "Les Bleuets ont arraché leur qualification en battant le Japon sur le score de 1 à 0. Le but décisif a été inscrit par Noah Loufoundou, suite à une passe décisive du joueur Loan Merrifield. Cette victoire permet aux Français de poursuivre leur parcours dans la compétition internationale après un match éprouvant.",
+   "sources": "Sources : L'Équipe",
+   "images": [
+    "France national under 17 football team",
+    "FIFA World Cup trophy"
+   ],
+   "organisations": [
+    "FIFA"
+   ],
+   "sujet": "Qualification des Bleuets en demi-finale du Mondial U17",
+   "articles": [
+    {
+     "source": "RFI",
+     "titre": "Mondial U17: le Sénégal écarte le Mali et s’offre une demi-finale",
+     "lien": "https://www.rfi.fr/fr/afrique-foot/20261207-mondial-u17-le-s%C3%A9n%C3%A9gal-%C3%A9carte-le-mali-et-s-offre-une-demi-finale"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "Les Bleuets arrachent la victoire contre le Japon au terme d'un match éprouvant et se hissent en demi-finales de la Coupe du monde U17",
+     "lien": "https://www.lequipe.fr/Football/Actualites/Les-bleuets-arrachent-la-victoire-contre-le-japon-au-terme-d-un-match-eprouvant-et-se-hissent-en-demi-finales-de-la-coupe-du-monde-u17/1749107#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:France Starting XI France v Senegal 16 June 2026-308.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/France_Starting_XI_France_v_Senegal_16_June_2026-308.jpg/1920px-France_Starting_XI_France_v_Senegal_16_June_2026-308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:France_Starting_XI_France_v_Senegal_16_June_2026-308.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "largeur": 5000,
+    "hauteur": 3333,
+    "description": "L'équipe de France de football alignée"
+   },
+   "photo": "jour/0712/actu1.jpg",
+   "credit": "L'équipe de France de football alignée : Bryan Berlin, CC BY‑SA 4.0"
+  },
+  {
+   "histoire": 1,
+   "rubrique": "PATRIMOINE",
+   "phrase": "Le lion du beffroi d'Arras revient bientôt après une restauration complète.",
+   "detail": "Le lion en cuivre doré a été rénové par les ateliers de la SOCRA en Dordogne et retrouvera sa place au sommet du beffroi d'Arras pour le plus grand plaisir des habitants.",
+   "sources": "Sources : ICI Nord",
+   "images": [
+    "Beffroi d'Arras",
+    "Lion sculpture"
+   ],
+   "organisations": [
+    "SOCRA"
+   ],
+   "sujet": "Restauration des trésors de l'épave de la Lune",
+   "articles": [
+    {
+     "source": "20 Minutes",
+     "titre": "Les reliques de la « Lune », grand vaisseau de Louis XIV, exposées après une ultime campagne de fouille",
+     "lien": "https://www.20minutes.fr/arts-stars/culture/4268474-20261207-reliques-lune-grand-vaisseau-louis-xiv-exposees-apres-ultime-campagne-fouille?at_medium=display&at_campaign=149"
+    },
+    {
+     "source": "ICI",
+     "titre": "PHOTOS - Découvrez la restauration du lion du beffroi d'Arras, réalisée en ce moment dans un atelier de Dordogne",
+     "lien": "https://www.ici.fr/hauts-de-france/pas-de-calais-62/arras/photos-decouvrez-la-restauration-du-lion-du-beffroi-d-arras-realisee-en-ce-moment-dans-un-atelier-de-dordogne-4448659?at_medium=lien_RSS&at_locale=56"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:0 Arras, place des Héros - Le beffroi et l'hôtel de ville (2).JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/0_Arras%2C_place_des_H%C3%A9ros_-_Le_beffroi_et_l%27h%C3%B4tel_de_ville_%282%29.JPG/1920px-0_Arras%2C_place_des_H%C3%A9ros_-_Le_beffroi_et_l%27h%C3%B4tel_de_ville_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:0_Arras,_place_des_H%C3%A9ros_-_Le_beffroi_et_l%27h%C3%B4tel_de_ville_(2).JPG",
+    "licence": "CC BY 4.0",
+    "auteur": "Jean-Pol GRANDMONT",
+    "largeur": 3056,
+    "hauteur": 4584,
+    "description": "Le beffroi et l'hôtel de ville"
+   },
+   "photo": "jour/0712/actu2.jpg",
+   "credit": "Le beffroi et l'hôtel de ville : Jean Pol GRANDMONT, CC BY 4.0"
+  },
+  {
+   "histoire": 3,
+   "rubrique": "PATRIMOINE",
+   "phrase": "La ville de Montfort l'Amaury devient propriétaire de la maison de Maurice Ravel.",
+   "detail": "L'État a cédé le Belvédère, demeure du compositeur, à la commune pour 1 euro symbolique. La ville prévoit des travaux de rénovation pour préserver ce lieu qui redevient un laboratoire musical ouvert au public.",
+   "sources": "Sources : Le Figaro",
+   "images": [
+    "Maurice Ravel",
+    "Montfort-l'Amaury"
+   ],
+   "organisations": [
+    "Réunion des musées nationaux"
+   ],
+   "sujet": "La maison de Maurice Ravel",
+   "articles": [
+    {
+     "source": "Le Figaro",
+     "titre": "L’État cède la maison de Maurice Ravel à la ville de Montfort-l’Amaury",
+     "lien": "https://www.lefigaro.fr/musique/l-etat-cede-la-maison-de-maurice-ravel-a-la-ville-de-montfort-l-amaury-20261207"
+    },
+    {
+     "source": "actu.fr",
+     "titre": "Cette église a retrouvé ses trésors patrimoniaux après plusieurs mois de restauration",
+     "lien": "https://actu.fr/normandie/frenelles-en-vexin_27070/cette-eglise-a-retrouve-ses-tresors-patrimoniaux-apres-plusieurs-mois-de-restauration_65150152.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Maurice Ravel 1925.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Maurice_Ravel_1925.jpg/1920px-Maurice_Ravel_1925.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_1925.jpg",
+    "licence": "domaine public",
+    "auteur": "Unknown author Unknown author The image holder",
+    "largeur": 2880,
+    "hauteur": 3840,
+    "description": "Portrait du compositeur Maurice Ravel"
+   },
+   "photo": "jour/0712/actu3.jpg",
+   "credit": "Portrait du compositeur Maurice Ravel : Unknown author Unknown author The image holder, domaine public"
+  }
+ ],
+ "textes_actus": [
+  [
+   "Le Sénégal s’est imposé ce lundi 7 décembre lors du quarts de finale face au Mali après une séance de tirs au but (2-2 /5-6 TAB ). Publié le : 07/12/2026 - 18:32 Modifié le : 07/12/2026 - 18:37 L'équipe du Sénégal est en demi-finale. © Fifa Par : RFI Publicité Lire la suite Le Sénégal et le Mali s'étaient qualifiés avec deux belles victoires en huitièmes de finale. Les Sénégalais avaient battu la Grèce (1-0), grâce à un superbe but de la tête de Sega Mbodji. De son côté, le Mali avait fait preuve à la fois de qualité et de résilience pour s’imposer face au Venezuela, malgré le fait qu’il ait disputé la dernière demi-heure à dix. Le Sénégal et le Mali s’étaient déjà affrontés en quarts de finale de la Coupe d’Afrique des Nations U-17 plus tôt cette année. Le Sénégal avait alors remporté cette rencontre aux tirs au but. Lors de cette rencontre, le Mali espérait atteindre le dernier carré pour la quatrième fois dans son histoire au Mondial U17 après les épopées de 2015, 2017 et 2023 réalisées dans un format à 24. Quart de finaliste pour la première fois, le Sénégal avait l’ambition de continuer l'aventure. Djigui Koita permet aux Maliens d’ouvrir le score dès la 13e minute sur un magnifique coup franc. Le Sénégal est réduit à 10 après l’expulsion de Cheikh Dieng pour un coup de coude dans le visage d’un joueur malien. Les Aiglons font le break juste avant la pause avec Issiaka Koné qui reprend un ballon qui avait touché le poteau (40e). Sur une passe en retrait, le Sénégalais Sega Mbodji réduit le score à la 46e minute et s’offre un sixième but dans la compétition. Dans les arrêts de jeu, sur penalty, Sega Mbodji permet aux Sénégalais d’égaliser (90e+5). La victoire entre les deux nations va se jouer aux tirs au but et le Sénégal valorise sa phénoménale remontada. Newsletter Recevez toute l'actualité internationale directement dans votre boite mail Suivez toute l'actualité internationale en téléchargeant l'application RFI Page non trouvée Le contenu auquel vous tentez d'accéder n'existe pas ou n'est plus disponible.",
+   "Les Bleuets arrachent la victoire contre le Japon au terme d'un match éprouvant et se hissent en demi-finales de la Coupe du monde U17. Au terme d'un match éprouvant et d'un beau combat, l'équipe de France a arraché lundi sa qualification en demi-finales de la Coupe du monde U17 en écoeurant le Japon (1-0) sur le gong. Le prodige nantais Loan Merrifield a encore fait la différence pour servir le buteur, Noah Loufoundou."
+  ],
+  [
+   "Actualité Actualité Société Monde Economie Faits divers Santé Politique Justice Fake Off Conflit israélo-palestinien Guerre en Iran Guerre en Ukraine Locales Locales Nos villes Île-de-France Occitanie Nouvelle Aquitaine Grand Est Auvergne-Rhône-Alpes Bretagne Provence Alpes Côte d'Azur Divertissement Divertissement Culture T'as vu ? People Web Télévision Médias Cinéma Série Eurovision 2026 Céline Dion Sport Sport Football Rugby Tennis Cyclisme Formule 1 Handball Biathlon Basket Coupe du monde 2026 Ligue 1 Ligue des champions Top 14 High-Tech High-Tech Sciences Espace Réseaux sociaux Intelligence artificielle Amazon Google Méta Apple Planète Planète Environnement Énergie Animaux Écologie Météo Instant Instant Bien-être Habitat Style Explorer A table 20Minus Animaux Animaux Chien Chat NAC Animaux sauvages Protection des animaux Générateur de prénoms Gaming Gaming Jeux vidéo eSport Twitch Vie Pro Vie Pro Fiches métiers Vie de bureau Entrepreneuriat Reconversion professionnelle Conso Conso Nos comparatifs Rappel de produit Pour Elles Pour Elles Guide d'achat Guide d'achat Bons plans Comparatifs Tests produits Evènements Résultats et tirages FDJ High-Tech Loisirs Soins Jeux Jeux Jeux de lettres Jeux de chiffres Jeux Inclassables Quiz et jeux concours Services Services Annonces légales Minutes Maison Sportune Bébés et Mamans Journal des Seniors Cuisine d'Annie Mes Notices Infos trafic 20 Minutes : Actualités et infos en direct Les reliques de la « Lune » exposées après une ultime campagne de fouille Sur le site de la Lune, le robot humanoïde Ocean One se prépare à plonger depuis le Malraux - Louvre, département des arts graphiques Elle repose depuis plus trois cent cinquante ans par 90 mètres de fond au large de Toulon. L’épave de la Lune, grand vaisseau coulé en 1664 sous Louis XIV, a fait ces trente dernières années l’objet de neuf campagnes de fouilles qui ont permis d’extraire une centaine de vestiges 70 vestiges constituant un ensemble représentatif de la vie à bord. Voici désormais ces objets exposés par le musée de la Marne nationale à Toulon jusqu’au 27 juin 2027, rapporte Le Monde , qui consacre un long article à cette « archéologie de l’extrême » qu’ont nécessité ces fouilles. Celles-ci touchent toutefois à leur fin : « Nous ne pouvons pas continuer à prélever des vestiges dont il faudra financer la restauration si personne, au niveau régional ou national, ne manifeste son intérêt pour un projet muséographique d’envergure », regrette dans le quotidien du soir Olivia Hulot, du département des recherches archéologiques subaquatiques et sous-marines (Drassm) du ministère de la culture et codirectrice des recherches sur la « Lune ». La dernière campagne a permis de remonter 70 objets et vestiges parmi lesquels des pipes en kaolin marquées des initiales d'Eduard Bird, un célèbre artisan anglais, un canon en bronze de 1,7 tonne doté d’armoiries, de la jolie vaisselle pisane glaçurée au décor d’oiseau, ou encore un exceptionnel flacon à spiritueux en verre. 555 Commenter A BON PORT « Ce procès, c’est déjà une victoire »… Pourquoi Bolloré est-il jugé ? 435 Commenter Le Direct Loto Résultats Loto FDJ : tirage du lundi 7 décembre polémique Les six nouveaux vitraux controversés de la cathédrale Notre-Dame en images 02:09 Suivant Voir plus d'articles Actualité polémique Les six nouveaux vitraux controversés de la cathédrale Notre-Dame en images 02:09 Suivant Voir plus d'articles Sport quand ça ne veut pas « Ce ne sont pas des robots »… Pochettino fulmine après la blessure de Yoro hello boys Sauf catastrophe, l’Angleterre accueillera le Final 4 de Ligue des nations c’est mon choix Très courtisé, Paul Seixas reste énigmatique sur son avenir décès Décès d’un international tchadien après un arrêt cardiaque en plein match Rapt Six jeunes interpellés pour le projet d’enlèvement de Kylian Mbappé et la famille dans tout ça ? Juste après la naissance de sa fille, il prend un jet pour jouer un match L’actualité en vidéos Des supporteurs célèbrent un but de Mussolini avec un salut nazi 01:53",
+   "Le lion qui trône au sommet du beffroi depuis 1929 a été décroché en 2025 pour être restauré dans un atelier en Dordogne - Adrien Viller - AV Studio Charlotte Schuhmacher Publié le lundi 7 décembre 2026 à 20h01 Descendu par hélicoptère le 14 juillet 2025 de son beffroi, le lion d'Arras est depuis rénové dans le sud-ouest. En attendant de retrouver le Pas-de-Calais au printemps prochain, ICI Nord vous dévoile quelques clichés de sa restauration, transmis par l'atelier qui l'accueille. Composée de pièces de cuivre dorées, la sculpture n'était jamais descendue du beffroi depuis son installation il y a près d'un siècle. Le 14 juillet 2025, le lion d'Arras était hélitreuillé avant de quitter le Pas-de-Calais pour être restauré dans un atelier de Dordogne. En attendant son retour à Arras au printemps 2027 , les ateliers de la SOCRA partagent quelques photos de la restauration en cours. En Dordogne, les ateliers de la SOCRA sont chargés de restaurer le lion du beffroi d'Arras - Adrien Viller - AV Studio En Dordogne, les ateliers de la SOCRA sont chargés de restaurer le lion du beffroi d'Arras - Adrien Viller - AV Studio En Dordogne, les ateliers de la SOCRA sont chargés de restaurer le lion du beffroi d'Arras - Adrien Viller - AV Studio En Dordogne, les ateliers de la SOCRA sont chargés de restaurer le lion du beffroi d'Arras - Adrien Viller - AV Studio En Dordogne, les ateliers de la SOCRA sont chargés de restaurer le lion du beffroi d'Arras - Adrien Viller - AV Studio Le lion du beffroi d'Arras est en cours de restauration dans un atelier de Dordogne - Adrien Viller - AV Studio n Dordogne, les ateliers de la SOCRA sont chargés de restaurer le lion du beffroi d'Arras - Adrien Viller - AV Studio ICI Nord Radio France Pas-de-Calais - L’info près de chez vous Recevez chaque jour l’essentiel de l’actualité locale. Emblème de la ville, le lion du beffroi d'Arras a été décroché ce lundi 14 juillet et descendu sur la Place des Héros. Exposé toute la journée, il prendra ensuite la direction de la Dordogne pour être restauré. VIDÉO - Le lion d'or du beffroi d'Arras est arrivé en Dordogne Marsac-sur-l'Isle Le lion du beffroi d'Arras dans le Nord est arrivé dans les ateliers de la Socra, à Marsac-sur-l'Isle en Dordogne. L'entreprise périgourdine a été choisie pour expertiser la sculpture datant de 1929. Elle doit rendre ses analyses en novembre. Arras, ville d'histoire et de festivals, s'anime cet été. Découvrez les événements incontournables avec Aude Villette, adjointe à la ville, et Aurélie Villoc, guide conférencière. Clarence FABRI, notre baladeur s'est ensuite baladé sur la place à la rencontre de passants et de commerçants ! Autour de chez vous Passer la section L'ancien site de Bridgestone accueille un data center à Béthune Béthune"
+  ],
+  [
+   "Passer la publicité Passer la publicité Publicité Alerte info Le 7 décembre 2026 à 19h53 Budget : le gouvernement aurait tranché en faveur d’une réindexation totale des pensions de retraite Suivez les dernières actualités sur notre app Suivez l’actu en temps réel avec l’application Le Figaro Réservé aux abonnés L’État cède la maison de Maurice Ravel à la ville de Montfort-l’Amaury Par Léna Lutaud Google (ouvre un nouvel onglet) Google Discover (ouvre un nouvel onglet) Google News (ouvre un nouvel onglet) Sujets Maurice Ravel Montfort-l'Amaury Lire dans l’app Sauvegarder Fermer Sauvegarder un article Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Copier le lien Lien copié Mail Facebook X Linkedin Messenger WhatsApp Le Belvédère, maison chérie de Maurice Ravel, a été légué à l’État à la mort de son frère, Édouard. GFreihalter/Wikimedias Commons INFO LE FIGARO - La Réunion des musées nationaux, qui avait hérité du Belvédère dans les années 1960, vient de vendre la propriété yvelinoise pour 1 euro symbolique. Alors que le Boléro triomphe à l’Opéra Bastille, dans une chorégraphie de Shahar Binyamini, les amoureux de Ravel ont une autre raison de se réjouir. La maison de Montfort-l’Amaury, dans les Yvelines, que le compositeur a dessinée et décorée, a changé de mains. La Réunion des musées nationaux vient de céder le Belvédère à la ville pour 1 euro symbolique. Pour cela, des juristes ont cassé le bail emphytéotique de 99 ans et réaffecté le legs par testament. La ville, gérant de la maison depuis 1971, en rêvait. « Je me réjouis, tout devient cohérent, s’enthousiasme Anne Million, directrice du musée. D’ici à l’été 2028, nous allons soigner la maison, victime d’infiltrations. Nous serons prêts pour le centenaire du Boléro, l’an prochain . » Les visites se feront toujours par groupe de six. « Nous rayonnerons par la musique » , dit Anne Millon. Comme à l’époque de Ravel, le Belvédère redevient un laboratoire musical. Le 12 décembre, par exemple, Alexandra Bidi, jeune harpe solo de l’Orchestre… Cet article est réservé aux abonnés. Il vous reste 68% à découvrir. Lire dans l’app Passer les contenus recommandés La rédaction vous conseille La guerre autour du Boléro de Ravel prend un tour ubuesque Bizet, Ravel, Piaf… Déguisé en diva, Michel Fau massacre joyeusement et avec brio les grands airs L’État cède la maison de Maurice Ravel à la ville de Montfort-l’Amaury Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Mail Facebook X WhatsApp Copier le lien Lien copié Messenger 3 commentaires Plus d'options Imprimer Signaler une faute d'orthographe S'abonner Passer la publicité Passer la publicité 3 commentaires Larueduquai. Ravel, un génie de la musique...il devrait avoir son avenue partant de la place de l'Etoile à Paris comme Victor Hugo...mais dans ce pays on préfère les généraux de Napoléon..... Grandiose Maurice. Il symbolise pour moi les derniers feux de la France en terme de rayonnement, hors parenthèse gaullienne. Encore une bicoque qu'on ferait mieux de vendre à un privé. Je n'irai pas voir ce musée. Les domestiques ont ils payé les droits de succession actuels (60 %!)? Dans sa nouvelle version de l’œuvre de Verdi, programmée dès le 7 décembre, l’institution se met au diapason d’autres grandes maisons lyriques. L’initiative questionne l’un des chanteurs, la soprano Eleonora Buratto, pour qui ce maquillage n’a « aucune connotation offensante ». Sur scène et dans un podcast, l’artiste allemand Bill Kaulitz s’en est pris nommément à un employé de la municipalité, qui aurait retoqué l’usage d’engins pyrotechniques lors d’un concert. Le chanteur de 83 ans annonce une ultime série de concerts pour accompagner la relecture de ses tubes seul au piano. Un hommage national sera rendu vendredi matin aux Invalides à Paris, alors que, selon RTL, les proches du chanteur ne sont pas favorables à la tenue d'une telle cérémonie.",
+   "Actu Normandie Eure Frenelles-en-Vexin --> Cette église a retrouvé ses trésors patrimoniaux après plusieurs mois de restauration Pour marquer le retour du mobilier restauré de l'église de la Sainte Trinité, la commune de Frenelles-en-Vexin (Eure) organisait une cérémonie avec les partenaires financiers. Après plusieurs mois de restauration, le mobilier et les objets patrimoniaux ont retrouvé leur place en l’église de la Sainte-Trinité de Corny . Aline Bertou , la maire de Frenelles-en-Vexin ( Eure ), a accueilli samedi 7 novembre 2026 Yvette Petit-Decroix , déléguée départementale de la Fondation du patrimoine, France Poulain , architecte des Bâtiments de France, Chantale Le Gall , conseillère départementale, Manuel Ordonnez , vice-président du Département en charge de la ruralité et le père Ludovic Bazin , curé de la paroisse Sainte Clotilde des Andelys . « La restauration de ces objets n’aurait pas pu être menée à bien sans le soutien précieux de nos partenaires que je souhaite remercier chaleureusement. » En mai 2025, la Fondation du Patrimoine lançait avec la commune et l’ Association pour l’animation de l’église de Corny (AALEC) une souscription publique afin de collecter des dons et permettre de réaliser les travaux d’un montant de 49 543 € TTC . L’objectif de 10 000 €, qui avait alors été fixé, a été dépassé. Aline Bertou a exprimé sa gratitude à l’égard « des généreux donateurs dont la mobilisation a permis de recueillir la somme de 14 391 € ». La maire a également remercié la Direction régionale des affaires culturelles (Drac) pour sa participation financière à hauteur de 11 236 € . Elle a également témoigné sa reconnaissance aux entreprises Calandri et Giordani . « Grâce à leur intervention, ces objets ont retrouvé tout leur éclat et pourront être transmis aux générations futures dans les meilleures conditions. » Dans un second temps, Pascal Bernard , le maire délégué, a rappelé les anciennes phases de travaux menées entre 2014 et 2021 avec le soutien de la Fondation du patrimoine. Après avoir assaini et consolidé le bâti de l’église, la commune s’est penchée sur le mobilier. Catherine Garcia , la présidente de l’AALEC, a présenté les objets restaurés. À commencer par le maître autel du XVIIe siècle classé au titre des Monuments historiques. Il comporte notamment une peinture représentant l’Annonciation d’après une œuvre de Jean-Baptiste Jouvenet (1644-1717) dont l’originale est au musée des Beaux arts de Rouen. « La toile était déformée, la peinture écaillée et la couche de vernis était oxydée. Il a fallu un bel échafaudage et beaucoup de délicatesse pour la restaurer. » Le lutrin en forme d’aigle du XVIIIe siècle dont les pieds en bois étaient rongés par la vrillette, un insecte xylophage, s’est refait une beauté. La teinte a été harmonisée « car le haut avait déjà fait l’objet d’une restauration très visible ». Les fonts baptismaux faits de deux grandes pierres sculptées mises l’une sur l’autre ont bénéficié d’un traitement de dessalement et d’un nettoyage complet. La statue de Saint Louis, découverte en 1953 dans un faux-mur de l’église, près du clocher, a été descellée pour sauvegarder les restes de polychromie et supprimé les sels en surface. « Elle appartient à la série de statues du Vexin liée à l’activité de l’atelier travaillant pour Enguerrand de Marigny. » Autres objets remarquables, non classés et non inscrits, le Christ en poutre de gloire et la fresque murale qui représente la Sainte Trinité ont aussi été restaurés. De son côté, Yvette Petit-Decroix a souligné l’implication de l’association et l’attachement des donateurs au patrimoine local. « Suite au succès de la souscription, la Fondation du patrimoine prévoit d’abonder sur ses fonds propres via une subvention directe. Le montant doit encore être validé par la commission d’attribution. » Pour marquer la reconnaissance des travaux, elle a remis à Aline Bertou une plaque émaillée avec le logo actualisé de la Fondation du patrimoine. « La préservation du mobilier et de la structure permet à l’église de demeurer un lieu de culte, de mémoire et d’histoire pour le village. » Dernière à prendre la parole, France Poulain a été invitée par Aline Bertou à faire court. L’architecte des Bâtiments de France s’est félicitée de la synergie entre les partenaires financiers (État, Département, commune) dans l’Eure. « Cette collaboration est essentielle pour mener à bien des projets budgétairement lourds face aux autres priorités communales. » La quarantaine de personnes présentes ont ensuite pu admirer les objets mis en valeur par un éclairage adéquat. La présidente de l'Association pour l'animation de l'église de Corny (AALEC) a évoqué de nouveaux projets car la restauration de l'édifice n'est pas totalement terminée. Catherine Garcia a notamment ciblé les deux retables secondaires contemporains du maître-autel. \"De nombreuses parties décoratives sont tombées et sont conservées dans l'armoire de l'église. Toute la structure des deux retables est en mauvais état.\" Leur restauration ne sera pas pour tout de suite. En effet, Aline Bertou, la maire de Frenelles-en-Vexin, a d'autres priorités, en particulier l'église de Fresne-l'Archevêque qui présente des désordres structurels plus urgents à traiter. La Fondation du patrimoine pourrait donc prochainement être mise à contribution, cette fois pour l'église Saint-Martin de Fresne-l'Archevêque. Personnalisez votre actualité en ajoutant vos villes et médias en favori avec Mon Actu . Cette église a retrouvé ses trésors patrimoniaux après plusieurs mois de restauration Une remise de diplômes apaisée au lycée de Gisors, après la vague de manifestations C’est parti pour l’opération boîtes de Noël solidaires en Lyons Andelle a Réservé aux abonnés Eure : le projet de fermeture de cette école fait polémique Une balade pour comprendre les enjeux des zones humides dans l’Oise a Réservé aux abonnés Après quatre ans de chantier, cette maison de retraite a fait peau neuve Le Journal vendredi 4 décembre 2026 Lire le journal Le journal en illimité en version numérique ou en papier Abonnez-vous ou achetez votre journal pour connaître votre actu locale !"
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "LES BLEUETS SE QUALIFIENT POUR LES DEMI FINALES",
+    "h": true
+   }
+  ],
+  "aussi": "Et aussi : le lion d'Arras, la maison de Ravel",
+  "sujet_flit": "Équipe de France",
+  "titre_tiktok": "Les Bleuets en demi finales de la Coupe du monde U17 après leur victoire",
+  "legende_tiktok": "L'équipe de France U17 poursuit son parcours dans la compétition internationale. Les Bleuets ont battu le Japon sur le score de 1 à 0 grâce à un but de Noah Loufoundou sur une passe de Loan Merrifield. Une performance collective qui propulse nos joueurs dans le dernier carré du tournoi. Le lion en cuivre du beffroi d'Arras revient bientôt après une restauration en Dordogne.\nLa ville de Montfort l'Amaury devient propriétaire de la maison de Maurice Ravel pour la transformer en laboratoire musical. Envoie ça à quelqu'un qui aime le football. Tu suis le parcours des jeunes talents français ? Réponds en commentaire 👇",
+  "legende_instagram": "⚽ L'équipe de France U17 se qualifie pour les demi finales de la Coupe du monde après une victoire 1 à 0 contre le Japon.\n🦁 Le lion du beffroi d'Arras réintègre bientôt son sommet après une rénovation complète.\n🎹 La maison de Maurice Ravel à Montfort l'Amaury est désormais propriété de la commune. 🔖 Enregistre ce post pour ne rien manquer des résultats du sport français. Tu suis le parcours des jeunes talents français ? Réponds en commentaire 👇",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#equipedefrance",
+   "#football",
+   "#sportfrancais",
+   "#u17",
+   "#performance",
+   "#resultatssportifs"
+  ],
+  "date": "L'INFO CULTURE DU 7 DÉCEMBRE"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "tiktok": "sp_wFurYKffVrjEluSDpX4c",
+  "instagram": "sp_JEc5lbEz5NNE9AJuaURY7",
+  "heures": {
+   "tiktok": "2026-12-07T20:49:00Z",
+   "instagram": null
+  },
+  "tiktok_raison": "21 h 49",
+  "comptes": {
+   "FIFA": {
+    "instagram": "fifa"
+   }
+  },
+  "legende_tiktok": "L'équipe de France U17 poursuit son parcours dans la compétition internationale. Les Bleuets ont battu le Japon sur le score de 1 à 0 grâce à un but de Noah Loufoundou sur une passe de Loan Merrifield. Une performance collective qui propulse nos joueurs dans le dernier carré du tournoi. Le lion en cuivre du beffroi d'Arras revient bientôt après une restauration en Dordogne.\nLa ville de Montfort l'Amaury devient propriétaire de la maison de Maurice Ravel pour la transformer en laboratoire musical. Envoie ça à quelqu'un qui aime le football. Tu suis le parcours des jeunes talents français ? Réponds en commentaire 👇\n\nSources : L'Équipe, ICI Nord, Le Figaro\nImages : Liondartois, CC BY‑SA 4.0 ; Bryan Berlin, CC BY‑SA 4.0 ; Jean Pol GRANDMONT, CC BY 4.0 ; Unknown author Unknown author The image holder, domaine public\n\n#infodujour #bonnenouvelle #equipedefrance #football #sportfrancais #u17 #performance #resultatssportifs",
+  "legende_instagram": "⚽ L'équipe de France U17 se qualifie pour les demi finales de la Coupe du monde après une victoire 1 à 0 contre le Japon.\n🦁 Le lion du beffroi d'Arras réintègre bientôt son sommet après une rénovation complète.\n🎹 La maison de Maurice Ravel à Montfort l'Amaury est désormais propriété de la commune. 🔖 Enregistre ce post pour ne rien manquer des résultats du sport français. Tu suis le parcours des jeunes talents français ? Réponds en commentaire 👇\n\nEnvie de tester ta culture ? Tape « Équipe de France » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : L'Équipe, ICI Nord, Le Figaro\nAvec @fifa\nImages : Liondartois, CC BY‑SA 4.0 ; Bryan Berlin, CC BY‑SA 4.0 ; Jean Pol GRANDMONT, CC BY 4.0 ; Unknown author Unknown author The image holder, domaine public\n\n#infodujour #bonnenouvelle #equipedefrance #football #sportfrancais #u17 #performance #resultatssportifs"
  }
 }

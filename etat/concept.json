@@ -126,6 +126,12 @@
   ],
   "mot_sujet": "biathlon"
  },
- "serie": [],
+ "serie": [
+  {
+   "jour": "2026-12-07",
+   "quoi": "carrousel",
+   "sujet": "Qualification des Bleuets en demi-finale du Mondial U17"
+  }
+ ],
  "depuis": "2026-12-07"
 }
