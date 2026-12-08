@@ -1,29 +1,75 @@
-"""La vidéo du soir, de A à Z : une actu du carrousel du jour, le texte par Gemini (clé gratuite), recoupé en code, la voix Fenrir
-(Google Chirp 3 HD, gratuite ; JAMAIS la voix Gemini, payante), le gabarit vidéo HTML capturé image par image, le son TikTok du moment
-posé à la publication, comptes officiels identifiés. TikTok à 18 h 49, réel Instagram à 19 h 15 (heure de Paris).
+"""La vidéo montée, de A à Z, sur le modèle de la vidéo de la Lune (02/12/2026) : le jeudi l'info du jour (une découverte recoupée par
+deux médias), le dimanche l'événement culturel de Flit (evenement.py). Le texte par Gemma 3 (Cloudflare Workers AI), recoupé en code,
+la voix Fenrir (Google Chirp 3 HD, gratuite ; JAMAIS la voix Gemini, payante), le gabarit vidéo HTML (sous titres mot à mot, habillages
+sur le mot dit) capturé image par image, le son TikTok du moment posé à la publication, comptes officiels identifiés. TikTok à 18 h 49,
+réel Instagram à 19 h 15 (heure de Paris).
 Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
 import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL
-from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, gemini, heure_utc, lancer, log, morceaux_titre,
-                    pfm, pfm_envoyer, pfm_publier, sans_tirets, verifier_chiffres, verifier_sensible)
+from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
+                    pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
 
 VOIX, VITESSE = 'Fenrir', 1.05   # validées par le fondateur le 04/12/2026 (Aoede, la voix de la soirée quiz, est l'autre voix permise)
-TIKTOK_SOIR, HEURE_INSTAGRAM = [(18, 49), (19, 49), (17, 49)], (19, 15)
+# Un seul post le jour prévu, TikTok à 18 h 49 : la vidéo de la Lune (02/12, 770 vues, le meilleur post du compte) est partie à 18 h 49
+TIKTOK_SOIR, HEURE_INSTAGRAM = [(18, 49), (19, 49), (20, 49)], (19, 15)
 CASTOR = os.path.join(RACINE, 'public', 'FlitMiniCheer.png')
 
-# Une série = la vidéo d'actu du soir, ou le fait insolite (insolite.py). Seuls changent ces réglages ; le reste de la chaîne est commun.
+# Le montage, sur le modèle de la vidéo de la Lune (V13). Fondateur, 08/12/2026 : « poster des vidéos montage aussi bien que l'exemple
+# sur la Lune qui a fait 28 j'aime ». La forme est commune ; chaque série donne son arc (ACTU['arc'], evenement.SERIE['arc']).
+MONTAGE = """La vidéo est un MONTAGE rythmé, sur le modèle de notre meilleure vidéo (les tunnels sous la Lune, 770 vues et 29 j'aime) :
+UNE seule histoire racontée comme un mini reportage. Chaque phrase apporte UN fait nouveau, courte (6 à 18 mots), et des HABILLAGES
+surgissent à l'écran sur le mot qui les nomme. Le texte de la Lune, phrase par phrase, pour le ton et le rythme (pas pour le sujet) :
+« L'info du jour : sous la Lune, il y aurait des tunnels. » ; « Des vrais, plus larges qu'un kilomètre, cachés sous 100 mètres de roche. » ;
+« Deux chercheurs de l'université de l'Illinois ont repris les mesures de deux sondes de la NASA, Ebb et Flow. » ; « Elles ont
+cartographié la gravité de la Lune : là où le sol est creux, elle faiblit, à peine. » ; « Et ils ont trouvé 4 de ces creux. » ;
+« Ce seraient d'anciens tunnels de lave, et c'est une super nouvelle. » ; « À l'intérieur, de futurs astronautes seraient à l'abri des
+radiations, des météorites et des écarts de température. » ; « Pour l'instant, ce sont des candidats : il faudra un radar pour
+confirmer. » ; « L'étude vient de paraître dans la revue Icarus. »
+
+L'arc de CETTE vidéo, phrase par phrase :
+{arc}
+puis la phrase « Tape … dans Flit » et la question « Et toi… ».
+
+Les habillages ("habillages" de chaque phrase : 0 à 2, AUCUN sur la phrase 1, la phrase Flit ni la question) :
+- "geant" : un chiffre géant ; "texte" 8 caractères au plus (« +1 KM », « 100 M », « 1852 », « X3 ») et "sous" 2 à 4 mots (« de large ») ;
+- "carte" : un encadré ; "titre" 1 à 4 mots (qui, quelle étude, le principe, l'origine) et "texte" 4 à 10 mots ;
+- "pastilles" : 2 à 4 noms qui tombent l'un après l'autre (personnes, lieux, œuvres, objets que la phrase nomme) ; "items" : [{{"texte":
+  22 caractères au plus, "mot": le mot de la phrase qui le fait tomber}}] ;
+- "coches" : 2 ou 3 atouts cochés l'un après l'autre ; "items" : [{{"texte": 28 caractères au plus, "mot": ...}}] ;
+- "tampon" : 1 à 3 mots en capitales qui résument un fait (« 4 CANDIDATS », « UNE PREMIÈRE », « RECORD BATTU ») ;
+{france}"mot" : le mot EXACT de la phrase sur lequel l'habillage surgit, au moment où la voix le dit.
+Au moins 5 habillages dans la vidéo, d'au moins 3 types différents. Un habillage ne dit QUE ce que dit sa phrase (les mêmes nombres).
+La photo de fond : "photo" (numéro) ; pour couper sur une autre photo au milieu d'une phrase, sur un mot : "photo2" (numéro) et
+"photo2_mot" (deux fois au plus dans la vidéo, quand la phrase passe d'une chose à une autre)."""
+
+FRANCE_OUI = ("- \"carte_france\" : une carte de France où une épingle se plante sur le lieu, UNE fois, sur la phrase qui nomme la ville "
+              "{ville} ; \"texte\" : le nom de la ville, \"mot\" : ce nom dans la phrase ;\n")
+
+# Une série = la vidéo d'actu du jeudi, ou l'événement culturel du dimanche (evenement.py). Seuls changent ces réglages.
 ACTU = {
     'cle': 'video', 'prefixe': 'video', 'voix': VOIX, 'vitesse': VITESSE, 'etiquette': 'INFO DU JOUR', 'creneaux_tk': TIKTOK_SOIR,
     'heure_ig': HEURE_INSTAGRAM, 'consignes': None, 'tags': [],
-    'consigne': "le texte d'une vidéo verticale de 25 à 35 secondes, lue par une voix d'homme vive et chaleureuse, sur UNE des actus ci dessous :\n"
-                "choisis celle qui touchera le plus de monde (un nom ou un événement connu) et qui apprend quelque chose.",
-    'longueur': "6 à 8 phrases parlées, 420 à 620 caractères en tout", 'accroche': "l'accroche, la nouvelle elle même",
-    'bornes': (5, 9, 330, 720),
+    'consigne': "le texte d'une vidéo verticale de 35 à 50 secondes, lue par une voix d'homme vive et chaleureuse, sur UNE des actus ci "
+                "dessous : choisis la DÉCOUVERTE, le record ou l'exploit qui étonnera le plus de monde (comme les tunnels sous la Lune), "
+                "qui apprend quelque chose et qu'on peut montrer en photos.",
+    'longueur': "9 à 11 phrases parlées (la phrase Flit et la question comprises), 480 à 800 caractères en tout",
+    'accroche': "l'accroche, 14 mots au plus, qui commence par « L'info du jour : » et intrigue",
+    'arc': "1. l'accroche, 14 mots au plus, qui commence par « L'info du jour : » et intrigue (le mystère, pas encore l'explication) ;\n"
+           "2. la relance concrète, portée par un ou deux chiffres qui frappent ;\n"
+           "3. et 4. qui (chercheurs, équipe, artiste, ville) et comment (avec quoi, depuis quand) ;\n"
+           "5. le résultat, ce qu'on a trouvé ou réussi ;\n"
+           "6. pourquoi c'est une bonne nouvelle, ou ce que ça change, avec ses atouts (de quoi faire des coches) ;\n"
+           "7. la nuance honnête (ce qui reste à confirmer, une limite), si les textes en donnent une ;\n"
+           "8. la source : le média, la revue ou l'institution qui l'annonce.",
+    'bornes': (7, 12, 420, 880),
 }
+TYPES_SCENE = ('titre', 'photo', 'flit', 'fin')
+LIMITES = {'geant': {'texte': 9, 'sous': 30}, 'carte': {'titre': 32, 'texte': 72}, 'tampon': {'texte': 18}, 'carte_france': {'texte': 22}}
+LIMITES_ITEMS = {'pastilles': (2, 4, 24), 'coches': (2, 3, 30)}
 
 
 def sons_du_moment():
@@ -41,32 +87,41 @@ def sons_du_moment():
     return sortie
 
 
+def lieu_en_france(a):
+    """(lat, lon, ville) de l'actu quand son lieu tombe sur la carte de France du gabarit, sinon None."""
+    if a.get('ville') and V.point_sur_la_france(a.get('lat'), a.get('lon')):
+        return float(a['lat']), float(a['lon']), a['ville']
+    return None
+
+
 def ecrire_script(actus, sons, photos_par_actu, avec_photos=None, serie=ACTU):
-    resume = [{'numero': i, 'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'],
+    resume = [{'numero': i, 'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'], 'ville': (lieu_en_france(a) or (0, 0, None))[2],
                'photos': [p['description'] for p in photos_par_actu[i]]} for i, a in enumerate(actus)]
     articles = '\n\n'.join(f'### ACTU {i}\n' + '\n'.join(t[:2500] for t in a['textes']) for i, a in enumerate(actus))
-    return gemini(f"""{serie['consignes'] or A.CONSIGNES}
+    villes = [lieu_en_france(a)[2] for a in actus if lieu_en_france(a)]
+    france = FRANCE_OUI.format(ville='« ' + ' » ou « '.join(villes) + ' » (champ "ville" de l\'actu)') if villes else ''
+    montage = MONTAGE.format(arc=serie['arc'], france=france)
+    return ia(f"""{serie['consignes'] or A.CONSIGNES}
 
 Écris en français correct, avec tous les accents (même en capitales), {serie['consigne']}{(chr(10) + 'Choisis OBLIGATOIREMENT parmi les actus numéros ' + str(avec_photos) + ' : les autres n’ont pas assez de photos pour une vidéo.') if avec_photos else ''}
 
 Actus (avec les photos disponibles pour chacune) :
 {json.dumps(resume, ensure_ascii=False, indent=1)}
 
+{montage}
+
 Règles :
 - {serie['longueur']}, en français oral, simple, positif, jamais moralisateur ;
-- phrase 1 : {serie['accroche']} ; puis des faits concrets (où, qui, combien, depuis quand) ;
+- phrase 1 : {serie['accroche']} ;
 - avant dernière phrase EXACTEMENT : « Tape « SUJET » dans Flit. » (SUJET : 1 à 3 mots, {serie.get('sujet_flit') or "le LIEU de l'actu (ville, région, site) quand elle en a un, sinon son sujet"}) ;
 - dernière phrase : une question au spectateur, qui commence par « Et toi » ;
 - UNIQUEMENT des faits des articles ; les nombres en chiffres ; AUCUN tiret ni trait d'union ;
-- chaque phrase a une scène : "titre" pour la phrase 1 ; "chiffre" pour une phrase portée par un nombre fort (chiffre court, 12 caractères
-  au plus, et une légende de 2 à 6 mots) ; "carte" pour un fait à poser en encadré (titre 1 à 3 mots, texte 6 à 14 mots) ; "photo" sinon ;
-  "flit" pour la phrase « Tape … dans Flit. » ; "fin" pour la question finale ;
-- "photo" : le numéro d'une photo de l'actu choisie (0 = la première) ; varie les photos ; une phrase qui nomme une personne montre SA
-  photo (sa description la nomme), jamais celle d'une autre personne ;
+- "scene" : "titre" pour la phrase 1, "flit" pour la phrase « Tape … dans Flit. », "fin" pour la question, "photo" pour toutes les autres ;
+- "photo" : le numéro d'une photo de l'actu choisie (0 = la première) ; change de photo à chaque phrase quand c'est possible ; une phrase
+  qui nomme une personne montre SA photo (sa description la nomme), jamais celle d'une autre personne ;
 - "sous_titre" : EXACTEMENT les mots de "dit", avec 1 à 3 mots clés entre [[ ]] ;
-- le montage doit être vif et percutant : pour chaque phrase, "mouvement" de la photo (avance, choc, glisse, recule) et "entree" de la
-  scène (fondu, flash, balayage, secousse) ; un effet fort (choc, flash, secousse) sur l'accroche et sur les faits les plus étonnants,
-  jamais deux fois le même effet de suite.
+- "mouvement" de la photo (avance, choc, glisse, recule) et "entree" de la scène (fondu, flash, balayage, secousse) : un effet fort
+  (choc, flash, secousse) sur l'accroche et sur les faits les plus étonnants, jamais deux fois le même effet de suite.
 
 Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt instrumental ou doux) :
 {json.dumps([{'numero': i, **{k: s[k] for k in ('titre', 'artiste', 'genres')}} for i, s in enumerate(sons)], ensure_ascii=False)}
@@ -74,13 +129,81 @@ Sons TikTok du moment (choisis celui qui va le mieux sous une voix, plutôt inst
 {P.consigne(suite=serie.get('suite', False)) if serie.get('cle') == 'video' else ''}
 
 JSON : {{"actu": numéro, "titre": [{{"t": "morceau en minuscules avec tous ses accents (le code le met en capitales)", "h": false}}], "sous_ligne": "une ligne courte ou vide", "sujet": "SUJET",
-"phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|chiffre|carte|flit|fin", "photo": 0, "chiffre": "", "legende": "",
-"carte_titre": "", "carte_texte": "", "mouvement": "avance|choc|glisse|recule", "entree": "fondu|flash|balayage|secousse"}}], "son": numéro du son,
-"titre_tiktok": "40 à 80 caractères", "legende_tiktok": "la nouvelle en 2 ou 3 phrases, « Envoie ça à… », une question, « Réponds en commentaire 👇 »",
+"phrases": [{{"dit": "...", "sous_titre": "...", "scene": "titre|photo|flit|fin", "photo": 0, "photo2": null, "photo2_mot": "",
+"mouvement": "avance|choc|glisse|recule", "entree": "fondu|flash|balayage|secousse",
+"habillages": [{{"type": "geant|carte|pastilles|coches|tampon{'|carte_france' if villes else ''}", "mot": "...", "texte": "...", "sous": "", "titre": "", "items": []}}]}}],
+"son": numéro du son, "titre_tiktok": "40 à 80 caractères",
+"legende_tiktok": "la nouvelle en 2 ou 3 phrases, « Envoie ça à… », une question, « Réponds en commentaire 👇 »",
 "legende_instagram": "la même chose, une ligne par fait commençant par un emoji, puis la question", "hashtags": ["6 à 8, minuscules, sans accents"]}}
 
 Articles :
 {articles}""", temperature=0.6)
+
+
+def _texte_court(t, refs, maxi):
+    t = accentuer(sans_tirets(str(t or '')).strip(), refs)
+    return t if t and len(t) <= maxi else ''
+
+
+def habillages_propres(p, refs, france=None):
+    """Les habillages d'une phrase, remis dans le cadre du gabarit : types connus, textes courts et sans tiret, deux au plus, aucun sur
+    l'accroche, la phrase Flit ni la question. Un habillage hors cadre est retiré, jamais tronqué (un texte coupé dirait autre chose).
+    L'ancienne forme (scène « chiffre » ou « carte » d'avant le 08/12) devient un habillage."""
+    hs = list(p.get('habillages') or []) if isinstance(p.get('habillages'), list) else []
+    if p.get('chiffre'):
+        hs.insert(0, {'type': 'geant', 'texte': p['chiffre'], 'sous': p.get('legende', '')})
+    if p.get('carte_texte'):
+        hs.insert(0, {'type': 'carte', 'titre': p.get('carte_titre', ''), 'texte': p['carte_texte']})
+    for c in ('chiffre', 'legende', 'carte_titre', 'carte_texte'):
+        p.pop(c, None)
+    if p.get('scene') in ('titre', 'flit', 'fin'):
+        return []
+    sortie = []
+    for h in hs:
+        if not isinstance(h, dict) or h.get('type') not in V.HABILLAGES:
+            continue
+        t = h['type']
+        propre = {'type': t, 'mot': sans_tirets(str(h.get('mot') or '')).strip()}
+        if t in LIMITES_ITEMS:
+            mini, maxi, long = LIMITES_ITEMS[t]
+            items = []
+            for it in h.get('items') or []:
+                it = it if isinstance(it, dict) else {'texte': it}
+                texte = _texte_court(it.get('texte'), refs, long)
+                if texte:
+                    items.append({'texte': texte, 'mot': sans_tirets(str(it.get('mot') or texte)).strip()})
+            if not mini <= len(items) <= maxi:
+                continue
+            propre['items'] = items
+        else:
+            for c, maxi in LIMITES[t].items():
+                propre[c] = _texte_court(h.get(c), refs, maxi)
+            if not propre['texte']:
+                continue
+            if t == 'tampon':
+                propre['texte'] = propre['texte'].upper()
+            if t == 'carte_france':
+                if not france:
+                    continue
+                propre.update(lat=france[0], lon=france[1], texte=france[2] if len(france[2]) <= 22 else propre['texte'])
+        if any(x['type'] == t and t != 'geant' for x in sortie) or (t == 'carte_france' and any(x['type'] == 'carte' for x in sortie)):
+            continue  # deux encadrés de même nature se recouvriraient
+        sortie.append(propre)
+    return sortie[:2]
+
+
+def montage_pauvre(d):
+    """Un message si la vidéo a trop peu d'habillages pour un montage (la Lune en avait 12, de 5 types), sinon None."""
+    hs = [h for p in d['phrases'] for h in p.get('habillages') or []]
+    types = {h['type'] for h in hs}
+    if len(hs) < 4 or len(types) < 3:
+        return f'montage trop pauvre : {len(hs)} habillages, {len(types)} types'
+    return None
+
+
+def textes_des_habillages(p):
+    return [x for h in p.get('habillages') or [] for x in [h.get('texte', ''), h.get('sous', ''), h.get('titre', '')]
+            + [it['texte'] for it in h.get('items') or []] if x]
 
 
 def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
@@ -88,11 +211,15 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     if not isinstance(i, int) or not 0 <= i < len(actus):
         raise ValueError('actu inconnue')
     refs = [actus[i]['phrase'], actus[i]['detail']] + list(actus[i].get('refs_textes') or actus[i].get('textes') or [])
+    france = lieu_en_france(actus[i])
     for p in d['phrases']:
-        for c in ('dit', 'sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte'):
+        for c in ('dit', 'sous_titre'):
             p[c] = accentuer(sans_tirets(p.get(c) or ''), refs)
         if re.sub(r'\[\[|\]\]', '', p['sous_titre']) != p['dit']:
             p['sous_titre'] = p['dit']
+        if p.get('scene') not in TYPES_SCENE:
+            p['scene'] = 'photo'
+        p['photo2_mot'] = sans_tirets(str(p.get('photo2_mot') or ''))
     for c in ('titre_tiktok', 'legende_tiktok', 'legende_instagram', 'sous_ligne'):
         d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
     d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs).upper()} for m in d.get('titre') or []]
@@ -120,25 +247,67 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     if not d['phrases'] or not d['phrases'][-1]['dit'].rstrip().endswith('?'):
         d['phrases'].append({'dit': 'Et toi, tu le savais ?', 'sous_titre': 'Et toi, tu le [[savais]] ?', 'scene': 'fin'})
     d['phrases'][-1]['scene'] = 'fin'
+    d['phrases'][0]['scene'] = 'titre'
+    for p in d['phrases'][1:-1]:
+        if p['scene'] == 'titre':
+            p['scene'] = 'photo'
     d['phrases'].insert(len(d['phrases']) - 1, flit)
+    for p in d['phrases']:
+        p['habillages'] = habillages_propres(p, refs, france)
+    if france and not any(h['type'] == 'carte_france' for p in d['phrases'] for h in p['habillages']):
+        # le lieu sur la carte de France (Flit est un quiz de culture territoriale), sur la phrase qui nomme la ville, s'il y en a une
+        for p in d['phrases']:
+            if p['scene'] == 'photo' and len(p['habillages']) < 2 and not any(h['type'] == 'carte' for h in p['habillages']) \
+                    and V.norm(france[2]) and V.norm(france[2]) in V.norm(p['dit']):
+                p['habillages'].append({'type': 'carte_france', 'mot': france[2], 'texte': france[2] if len(france[2]) <= 22 else '',
+                                        'lat': france[0], 'lon': france[1]})
+                break
     dits = [p['dit'] for p in d['phrases']]
     total = sum(len(t) for t in dits)
     if not bornes[0] <= len(dits) <= bornes[1] or not bornes[2] <= total <= bornes[3]:
         raise ValueError(f'longueur hors cadre : {len(dits)} phrases, {total} caractères')
-    faits = ' '.join(dits + [f"{p.get('chiffre', '')} {p.get('legende', '')} {p.get('carte_texte', '')}" for p in d['phrases']])
+    faits = ' '.join(dits + [' '.join(textes_des_habillages(p)) for p in d['phrases']])
     return verifier_chiffres(faits, actus[i]['textes'])
 
 
+def info_du_jour():
+    """Les actus de la vidéo du jeudi : les découvertes du jour recoupées par deux médias, déjà publiées écartées (actus.choisir)."""
+    histoires = etape('video_histoires', lambda: A.enrichir(A.choisir(A.collecter(), n=6)))
+    consignes = A.CONSIGNES + ("\nCe soir, l'info du jour est une VIDÉO montée : préfère la découverte, le record, l'exploit ou la première "
+                              "qui étonne (sciences, espace, nature, patrimoine, archéologie, sport), qu'on peut montrer en photos.")
+
+    def actus():
+        a = A.rediger(histoires, garder=3, consignes=consignes, relire=False)  # le texte de la vidéo est relu contre les articles (produire)
+        if not a:
+            oublier('video_histoires')
+            raise RuntimeError('aucune actu recoupée pour la vidéo : pas de vidéo aujourd’hui')
+        return a
+    return etape('video_actus', actus)
+
+
 def main():
-    """Fondateur, 05/12/2026 : la vidéo du soir ne parle plus que des événements culturels de Flit (chaine/evenement.py)."""
-    import evenement
-    evenement.main()
+    """Le calendrier (commun.au_programme) : le jeudi, l'info du jour montée comme la vidéo de la Lune ; le dimanche, l'événement
+    culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien."""
+    if not en_service() or not prevu('video_info', 'video_evenement'):
+        return
+    if au_programme() == 'video_evenement':
+        import evenement
+        evenement.main()
+        return
+    e = etat_lire()
+    if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+        log('vidéo déjà publiée aujourd’hui :', e['video']); return
+    actus = info_du_jour()
+    pub = produire(actus, ACTU)
+    if pub.get('instagram') not in (None, 'essai'):
+        historique_ajouter([pub['actu']])
+        P.noter_suite('vidéo', pub['actu'])
 
 
 def produire(actus, serie):
     """De la liste d'actus (ou de faits) à la vidéo publiée sur TikTok et Instagram ; l'état du jour garde le résultat sous serie['cle']."""
     cle, px, bornes = cle_jour(), serie['prefixe'], serie['bornes']
-    # Les photos : celle du carrousel, plus jusqu'à 4 autres par actu (un appel Gemini pour toutes)
+    # Les photos : celle du carrousel, plus jusqu'à 4 autres par actu (un appel au modèle pour toutes)
     choix = etape(f'{px}_photos', lambda: I.choisir([a.get('sujet_photos') or a['phrase'] for a in actus],
                                                     [I.candidates(a.get('images') or [a['sujet']], n=10, par_requete=2) if a.get('personnes')
                                                      else I.candidates(a.get('images') or [a['sujet']], n=8) for a in actus], combien=5))
@@ -151,7 +320,14 @@ def produire(actus, serie):
             if avec_photos and d.get('actu') not in avec_photos and essai == 0:
                 log('actu choisie sans assez de photos : nouvel essai')
                 continue
-            controler(json.loads(json.dumps(d)), actus, bornes, serie.get('jeu'))
+            essai_d = json.loads(json.dumps(d))
+            controler(essai_d, actus, bornes, serie.get('jeu'))
+            pauvre = montage_pauvre(essai_d)
+            if pauvre and essai == 0:  # un montage sans habillages est la vidéo d'avant : on la redemande une fois
+                log(pauvre, ': nouvel essai')
+                continue
+            if pauvre:
+                log(pauvre, ': gardé quand même')
             return d
         return d
     d = etape(f'{px}_script', script_valide)
@@ -162,9 +338,9 @@ def produire(actus, serie):
 
     def sans_nombres(manque):
         log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
-        r = gemini(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources) : retire l'information entière,
-ne la remplace JAMAIS par une formule vague (« au début des années à venir »). Garde le même nombre de phrases, les mêmes
-scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
+        r = ia(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources) : retire l'information entière,
+dans "dit", "sous_titre" et les habillages (un habillage qui ne porte plus que ce nombre est retiré), ne la remplace JAMAIS par une
+formule vague (« au début des années à venir »). Garde le même nombre de phrases, les mêmes scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
 {json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2, cle_liste='phrases')
         if len(r.get('phrases', [])) == len(d['phrases']):
             d['phrases'] = r['phrases']
@@ -176,7 +352,7 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
         actu = actus[d['actu']]
         articles = '\n\n'.join(t[:4000] for t in actu['textes'])
         for tour in range(3):  # relecture des faits du texte lu et des encadrés, deux réécritures au plus
-            faits = {str(k): ' '.join(x for x in (p['dit'], p.get('chiffre', ''), p.get('legende', ''), p.get('carte_texte', '')) if x)
+            faits = {str(k): ' '.join([p['dit']] + textes_des_habillages(p))
                      for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
             problemes = A.verifier_faits(faits, articles)
             if not problemes:
@@ -193,11 +369,12 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
                 if controler(d, actus, bornes, serie.get('jeu')):
                     echec(f'chiffres non recoupés après retrait : pas de vidéo aujourd’hui')
                 break
-            r = gemini(f"""{serie['consignes'] or A.CONSIGNES}
+            r = ia(f"""{serie['consignes'] or A.CONSIGNES}
 
     Corrige ces phrases de vidéo : les passages signalés ci dessous sont absents des articles, déformés ou jugent sans source. Réécris SEULEMENT
     les phrases concernées, fidèles aux articles, même longueur, mêmes scènes, aucun tiret ; garde [[ ]] autour de 1 à 3 mots clés dans
-    "sous_titre", qui reprend exactement "dit". N'ajoute AUCUN nombre qui n'est pas déjà dans les phrases.
+    "sous_titre", qui reprend exactement "dit" ; corrige aussi leurs "habillages" (même forme), retire celui qui ne tient plus. N'ajoute
+    AUCUN nombre qui n'est pas déjà dans les phrases.
     Problèmes (par numéro de phrase) : {json.dumps(problemes, ensure_ascii=False)}
     Phrases : {json.dumps(d['phrases'], ensure_ascii=False)}
     Articles : {articles[:9000]}
@@ -224,25 +401,29 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
     except RuntimeError:
         titre = [{'t': actu['rubrique']}]
     plan = {'titre': titre, 'sous_ligne': sans_tirets(d.get('sous_ligne', '')), 'sujet': d['sujet'], 'phrases': [], 'etiquette': serie['etiquette']}
+    descriptions = [ph.get('description') or '' for ph in photos]
     for p in d['phrases']:
         k = p.get('photo') if isinstance(p.get('photo'), int) and 0 <= p.get('photo') < len(fichiers) else 0
         # jamais le visage d'une personne pendant que la voix en nomme une autre (règle en code, essai du 07/12)
-        juste = I.photo_juste(p['dit'], k, [ph.get('description') or '' for ph in photos], actu.get('personnes') or [])
+        juste = I.photo_juste(p['dit'], k, descriptions, actu.get('personnes') or [])
         if juste != k:
             log('photo changée (la phrase nomme une autre personne) :', p['dit'][:60], k, '→', juste)
-        type_ = p.get('scene') if p.get('scene') in ('titre', 'photo', 'chiffre', 'carte', 'flit', 'fin') else 'photo'
-        if type_ == 'chiffre' and not p.get('chiffre'):
-            type_ = 'photo'
-        if type_ == 'carte' and not p.get('carte_texte'):
-            type_ = 'photo'
+        k = juste
+        k2 = p.get('photo2') if isinstance(p.get('photo2'), int) and 0 <= p.get('photo2') < len(fichiers) else None
+        if k2 is not None:
+            k2 = I.photo_juste(p['dit'], k2, descriptions, actu.get('personnes') or [])
+        if k2 == k or not p.get('photo2_mot'):
+            k2 = None
+        type_ = p['scene'] if p.get('scene') in TYPES_SCENE else 'photo'
         # espace insécable avant ? ! : ; » et après « : le point d'interrogation ne tombe plus seul sur sa ligne (essai du 06/12)
         sous_titre = re.sub(r'«\s+', '«\u00a0', re.sub(r'\s+([?!:;»])', '\u00a0\\1', p['sous_titre']))
-        k = juste
+        avec_photo = type_ not in ('flit', 'fin') and k is not None
         plan['phrases'].append({'type': type_, 'sous_titre': sous_titre,
-                                'photo': 'file://' + fichiers[k] if type_ not in ('flit', 'fin') and k is not None else None,
-                                'credit': I.credit(photos[k]) if k is not None else '', 'chiffre': p.get('chiffre', ''), 'legende': p.get('legende', ''),
-                                'carte_titre': p.get('carte_titre', ''), 'carte_texte': p.get('carte_texte', ''),
-                                'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
+                                'photo': 'file://' + fichiers[k] if k is not None and type_ != 'fin' else None,
+                                'credit': I.credit(photos[k]) if avec_photo else '',
+                                'photo2': 'file://' + fichiers[k2] if avec_photo and k2 is not None else None,
+                                'photo2_mot': p.get('photo2_mot', ''), 'credit2': I.credit(photos[k2]) if avec_photo and k2 is not None else '',
+                                'habillages': p.get('habillages') or [], 'mouvement': p.get('mouvement'), 'entree': p.get('entree')})
     # Les vrais plans filmés passent AVANT les photos (fondateur, 07/12/2026 : « prioriser des vidéos réelles type reportage, de scènes
     # libres de droit ») ; une scène qu'aucun plan ne couvre garde sa photo, et sans plan la vidéo se fait comme avant
     requetes = [actu.get('titre_evenement'), actu.get('ville')] + list(actu.get('images') or [actu['sujet']])
@@ -270,8 +451,9 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             if c not in plans_utilises:
                 plans_utilises.append(c)
         log(f"scènes en plan filmé : {sum(1 for q in plan['phrases'] if q.get('clip'))} sur {len(scenes)}")
-    # les effets choisis par Gemini, visibles dans le journal (fondateur, 05/12 : « des animations plus fulgurantes »)
-    log('montage (mouvement, entrée) :', [(q['type'], q.get('mouvement'), q.get('entree')) for q in plan['phrases']])
+    # les effets choisis par le modèle, visibles dans le journal (fondateur, 05/12 : « des animations plus fulgurantes »)
+    log('montage (scène, mouvement, entrée, habillages) :', [(q['type'], q.get('mouvement'), q.get('entree'), [h['type'] for h in q['habillages']])
+                                                           for q in plan['phrases']])
     page = os.path.join(dossier, 'video.html')
     duree = V.ecrire(plan, minutage, page, 'file://' + CASTOR)
     images = os.path.join(dossier, 'images')
@@ -283,9 +465,8 @@ scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
             '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-crf', '21', '-maxrate', '4.5M', '-bufsize', '9M',
             '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-map_metadata', '-1', mp4])
     shutil.rmtree(images, ignore_errors=True)
-    # La vidéo finie est regardée avant l'envoi : un défaut mesuré (noir, voix muette) l'arrête, l'avis de Gemini va au rapport
-    ecran = [x['t'] for x in titre if isinstance(x, dict)] + [plan['sous_ligne']] + [q[c] for q in plan['phrases']
-             for c in ('sous_titre', 'chiffre', 'legende', 'carte_titre', 'carte_texte') if q.get(c)]
+    # La vidéo finie est regardée avant l'envoi : un défaut mesuré (noir, voix muette) l'arrête, l'avis du modèle va au rapport
+    ecran = V.textes_montres(plan)
     verifier_sensible(d['sujet'], *[p['dit'] for p in d['phrases']], *ecran)  # aucun sujet sensible, même dans une suite (07/12)
     controle = CV.controler_video(mp4, ecran, [p['dit'] for p in d['phrases']], d['sujet'])
     if controle['bloquants']:

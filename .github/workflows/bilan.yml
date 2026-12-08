@@ -1,13 +1,11 @@
 name: Bilan des publications
 on:
   schedule:
-    - cron: '45 7 * * *'   # 8 h 45 à Paris : le carrousel Instagram
-    - cron: '35 18 * * *'  # 19 h 35 à Paris : la vidéo TikTok et le réel
-    - cron: '20 20 * * *'  # 21 h 20 à Paris : le carrousel TikTok
-    - cron: '47 9 * * *'   # secours
-    - cron: '13 21 * * *'  # secours
-    - cron: '35 21 * * *'  # 22 h 35 à Paris : le fait insolite (22 h 19)
-    - cron: '9 22 * * *'   # secours
+    # Les seuls jours de post (fondateur, 08/12/2026) : mardi carrousel, jeudi et dimanche vidéo, samedi fait insolite (un sur deux)
+    - cron: '45 7 * * 2'       # 8 h 45 à Paris : le carrousel Instagram du mardi
+    - cron: '47 9 * * 2'       # secours
+    - cron: '35 18 * * 0,2,4,6'  # 19 h 35 à Paris : TikTok (18 h 49) et Instagram (19 h 15)
+    - cron: '13 21 * * 0,2,4,6'  # 22 h 13 à Paris : secours, et la série du concept du jour
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}

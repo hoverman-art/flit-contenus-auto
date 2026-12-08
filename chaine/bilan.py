@@ -1,16 +1,24 @@
 """Après chaque publication : lit le VRAI résultat (« processed » ne prouve rien, jeton Instagram expiré compris), republie tel quel, sans
 collaborateur ni identification, un post Instagram refusé, et écrit le rapport du jour (rapports/JJMM.md) que le fondateur valide après
-publication. Chaque publication n'est vérifiée qu'une fois son heure passée, et une seule fois. Lancé à 8 h 45, 19 h 35 et 21 h 20.
+publication. Chaque publication n'est vérifiée qu'une fois son heure passée, et une seule fois. Lancé les seuls jours de post
+(commun.au_programme, fondateur 08/12/2026 : « il ne faut pas poster tous les jours ») : à 8 h 45 le mardi (carrousel Instagram), puis
+à 19 h 35 et 22 h 13 (TikTok 18 h 49, Instagram 19 h 15). Seul le contenu prévu ce jour là est attendu.
 Un échec qui reste fait échouer le job : GitHub prévient par e-mail.
 Usage : python3 chaine/bilan.py"""
 import datetime, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import performance as P
-from commun import DEBUT, PARIS, RACINE, aujourdhui, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, jour_insolite, log, pfm
+from commun import PARIS, RACINE, au_programme, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, log, pfm
 
 ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram')]
 NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'insolite': 'Fait insolite'}
-HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'insolite': (22, 30)}  # avant ces heures, une absence n'est pas encore une absence
+HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'insolite': (19, 0)}  # avant ces heures, une absence n'est pas encore une absence
+CLES = {'carrousel': 'carrousel', 'video_info': 'video', 'video_evenement': 'video', 'insolite': 'insolite'}  # le contenu prévu → l'état
+
+
+def attendu_aujourdhui():
+    """La clé d'état du contenu prévu aujourd'hui (carrousel, video, insolite), ou None un jour sans post."""
+    return CLES.get(au_programme())
 
 
 def resultat(pid, essais=20):
@@ -41,9 +49,8 @@ def heure_passee(iso, maintenant):
 def main():
     if not en_service():
         return
-    if aujourdhui() < DEBUT:
-        log(f'la chaîne publie à partir du {DEBUT:%d/%m} : rien à vérifier'); return
     e = etat_lire()
+    prevu = attendu_aujourdhui()
     maintenant = datetime.datetime.now(datetime.timezone.utc)
     rapport = os.path.join(RACINE, 'rapports', f'{cle_jour()}.md')
     os.makedirs(os.path.dirname(rapport), exist_ok=True)
@@ -60,7 +67,7 @@ def main():
         if not pub:
             h = maintenant.astimezone(PARIS)  # un bilan lancé en retard par GitHub (3 h 31 le 05/12) ne crie pas avant l'heure
             attendu = (h.hour, h.minute) >= HEURES[quoi]
-            if quoi == 'insolite' and not jour_insolite():
+            if quoi != prevu:  # pas au programme aujourd'hui : son absence est voulue
                 continue
             if attendu and not e.get(f'{quoi}_absence_signalee'):
                 lignes.append(f'- {NOMS[quoi]} : AUCUNE publication aujourd’hui (voir sa tâche sur GitHub)')
@@ -78,9 +85,9 @@ def main():
                             + ' '.join(pub.get('texte', [])) + '\n')
                     av = (pub.get('controle') or {}).get('avis') or {}
                     if av.get('erreur'):
-                        f.write('\nAvis de Gemini avant l’envoi : indisponible (la vidéo est partie après le contrôle mesuré)\n')
+                        f.write('\nAvis du modèle avant l’envoi : indisponible (la vidéo est partie après le contrôle mesuré)\n')
                     elif av:
-                        f.write(f'\nAvis de Gemini avant l’envoi : accroche {av.get("note_accroche") or "?"}/10 ({av.get("accroche", "")})\n'
+                        f.write(f'\nAvis du modèle avant l’envoi : accroche {av.get("note_accroche") or "?"}/10 ({av.get("accroche", "")})\n'
                                 + ''.join(f'\n- à revoir à {x["instant"]} : {x["detail"]}' for x in av.get('a_revoir', []))
                                 + ''.join(f'\n- conseil : {c}' for c in av.get('conseils', [])) + '\n')
                 f.write(f'\nTikTok : {pub.get("tiktok_raison", "")}\n\nComptes identifiés : {json.dumps(pub.get("comptes", {}), ensure_ascii=False)}\n')

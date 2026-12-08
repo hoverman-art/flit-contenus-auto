@@ -33,6 +33,24 @@ def duree(f):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
 
+def morceaux_de_voix(f, d, seuil='-38dB', pause=0.12):
+    """Les morceaux de voix d'une phrase entre deux pauses (une virgule, deux points) : [(début, fin)] en secondes depuis son début.
+    Le montage cale dessus le moment où chaque mot est dit (gabarit_video.temps_des_mots)."""
+    journal = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', f'silencedetect=noise={seuil}:d={pause}', '-f', 'null', '-'],
+                             capture_output=True, text=True).stderr
+    silences = [(float(a), float(b)) for a, b in zip(re.findall(r'silence_start: ([\d.]+)', journal), re.findall(r'silence_end: ([\d.]+)', journal))]
+    if len(re.findall(r'silence_start', journal)) > len(silences):  # un silence qui court jusqu'à la fin du fichier
+        silences.append((float(re.findall(r'silence_start: ([\d.]+)', journal)[-1]), d))
+    segments, t = [], 0.0
+    for a, b in silences:
+        if a - t > 0.08:
+            segments.append((round(t, 3), round(a, 3)))
+        t = b
+    if d - t > 0.08:
+        segments.append((round(t, 3), round(d, 3)))
+    return segments
+
+
 def synthetiser(texte, sortie, voix='Fenrir', vitesse=1.05):
     lignes = ' '.join(l for l in texte.splitlines() if not l.lstrip().startswith('#'))
     return synthetiser_phrases([p.strip() for p in re.split(r'(?<=[.?!…])\s+', lignes) if p.strip()], sortie, voix, vitesse)
@@ -49,7 +67,8 @@ def synthetiser_phrases(phrases, sortie, voix='Fenrir', vitesse=1.05):
         f = os.path.join(tmp, f'p{k:03d}.wav')
         open(f, 'wb').write(dire(p, voix, vitesse, cle))
         d = duree(f)
-        minutage.append({'debut': round(t, 3), 'fin': round(t + d, 3), 'phrase': p})
+        segments = [[round(t + a, 3), round(t + b, 3)] for a, b in morceaux_de_voix(f, d)]
+        minutage.append({'debut': round(t, 3), 'fin': round(t + d, 3), 'phrase': p, 'segments': segments})
         liste += [f, silence]
         t += d + PAUSE
     with open(os.path.join(tmp, 'liste.txt'), 'w') as l:

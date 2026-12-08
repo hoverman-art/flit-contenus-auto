@@ -1,9 +1,9 @@
-"""Les actus du jour : flux gratuits (aucune clé, Brave n'est plus gratuit), choix et rédaction par Gemini (clé gratuite),
+"""Les actus du jour : flux gratuits (aucune clé, Brave n'est plus gratuit), choix et rédaction par Gemma 3 (Cloudflare Workers AI),
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
 import performance as P
-from commun import GENERIQUES, accentuer, gemini, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import GENERIQUES, accentuer, ia, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -102,7 +102,7 @@ Une reformulation ne change jamais le sens d'un fait (un film de fiction n'est p
 def verifier_faits(textes, articles):
     """Relecture par le modèle, en plus du recoupement des chiffres en code : chaque affirmation de `textes` ({clé: texte}) est comparée
     aux articles. Rend {clé: [problèmes]} pour les textes qui affirment une chose absente des articles ou qui la déforment."""
-    d = gemini(f"""Tu es correcteur et vérificateur de faits. Pour chaque texte ci dessous, compare CHAQUE affirmation aux articles fournis.
+    d = ia(f"""Tu es correcteur et vérificateur de faits. Pour chaque texte ci dessous, compare CHAQUE affirmation aux articles fournis.
 Signale SEULEMENT ce qui est FAUX : un fait absent des articles ou contredit par eux, un fait déformé ou exagéré (sens changé, chiffre,
 date, lieu, nom, « premier » abusif), un jugement de valeur que les articles ne donnent pas. Ne signale JAMAIS une omission (une date sans
 année, un détail en moins), le style, la ponctuation, une question au lecteur ni une simplification fidèle. Une formulation équivalente
@@ -139,7 +139,7 @@ def arbitrer(problemes, articles):
     finissait trop courte. Un passage n'est gardé fautif que s'il CONTREDIT les articles ou affirme un fait qu'ils ne contiennent pas."""
     liste = [{'n': k, 'cle': c, 'signalement': s} for k, (c, s) in enumerate((c, s) for c, l in problemes.items() for s in l)]
     try:
-        d = gemini(f"""Tu arbitres des signalements d'un correcteur. Pour chacun, relis les articles et réponds à UNE question : le passage
+        d = ia(f"""Tu arbitres des signalements d'un correcteur. Pour chacun, relis les articles et réponds à UNE question : le passage
 CONTREDIT il les articles, ou affirme t il un fait qui n'y est PAS du tout ? Réponds non si c'est une formulation équivalente (« du pays »
 pour « de France », un arrondi, un synonyme), une précision en moins, un résumé fidèle ou une simple question de style.
 
@@ -225,7 +225,7 @@ def choisir(items, n=8):
     log(len(groupes), 'histoires racontées par deux médias au moins (regroupées en code)')
     if len(groupes) >= 4:
         lignes = '\n'.join(f'G{k} : ' + ' ; '.join(f'[{x["id"]}] {x["source"]} : {x["titre"]}' for x in g[:5]) for k, g in enumerate(groupes[:60]))
-        d = gemini(f"""{CONSIGNES}
+        d = ia(f"""{CONSIGNES}
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
 Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
@@ -269,7 +269,7 @@ EN CAPITALES", "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='his
             return retenues
         log('trop peu d’histoires par les groupes : le modèle regroupe lui même')
     lignes = '\n'.join(f'{x["id"]} | {x["source"]} | {x["titre"]} | {x["resume"][:140]}' for x in items)
-    d = gemini(f"""{CONSIGNES}
+    d = ia(f"""{CONSIGNES}
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
 Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
@@ -364,7 +364,7 @@ sponsor, une marque commerciale, une banque ni un média"]
 }}]}}
 
 {corps}"""
-    d = gemini(consignes, temperature=0.4, cle_liste='actus')
+    d = ia(consignes, temperature=0.4, cle_liste='actus')
     actus = []
     for a in d.get('actus', []):
         i = a.get('histoire')
@@ -382,7 +382,7 @@ sponsor, une marque commerciale, une banque ni un média"]
         manque = verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes)
         if manque:
             log('chiffres non recoupés dans', h['sujet'], ':', manque, ': réécriture')
-            r = gemini(f"""Réécris cette slide SANS les nombres {manque}, qui ne sont pas confirmés par deux sources : retire l'information
+            r = ia(f"""Réécris cette slide SANS les nombres {manque}, qui ne sont pas confirmés par deux sources : retire l'information
 entière, ne la remplace JAMAIS par une formule vague (« au début des années à venir »). Garde le reste, mêmes règles
 (aucun tiret, faits des articles seulement). JSON : {{"phrase": "...", "detail": "..."}}
 Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}""", temperature=0.2)
@@ -394,7 +394,7 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
         if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380):
             log('longueurs hors cadre :', h['sujet'], len(a['phrase']), len(a['detail']), ': nouvelle écriture')
             try:  # une slide trop longue se raccourcit, elle n'est plus perdue (essais du 05/12 : 386 et 413 caractères)
-                r = gemini(f"""Ajuste cette slide : "phrase" de 60 à 95 caractères, "detail" de 220 à 330 caractères. Garde les mêmes faits
+                r = ia(f"""Ajuste cette slide : "phrase" de 60 à 95 caractères, "detail" de 220 à 330 caractères. Garde les mêmes faits
 (raccourcis en retirant un détail, jamais en le déformant), aucun nombre nouveau, aucun tiret, tous les accents.
 JSON : {{"phrase": "...", "detail": "..."}}
 Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}""", temperature=0.2)
@@ -427,7 +427,7 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
             log('actu à corriger après relecture :', a['sujet'], p)
             refs = (a.get('refs_textes') or a['textes']) + [x['titre'] for x in a['articles'] if 'anglais' not in x['source']]
             try:
-                c = gemini(f"""Corrige cette slide : retire ou rectifie les passages signalés pour qu'elle ne dise QUE ce que disent les articles.
+                c = ia(f"""Corrige cette slide : retire ou rectifie les passages signalés pour qu'elle ne dise QUE ce que disent les articles.
 Mêmes règles : aucun tiret, accents, phrase de 40 à 110 caractères, détail de 150 à 380 caractères.
 Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii=False)}
 Passages signalés : {json.dumps(p, ensure_ascii=False)}
@@ -455,7 +455,7 @@ def habiller(actus, consignes=None, date=None, tags=('#infodujour', '#bonnenouve
     """Le titre de couverture, la ligne « Et aussi », la légende, les hashtags et le sujet à taper dans Flit.
     suivre : le concept du post phare (performance.py) guide le titre, les légendes et les hashtags."""
     resume = [{'rubrique': a['rubrique'], 'phrase': a['phrase'], 'detail': a['detail'], 'sources': a['sources']} for a in actus]
-    d = gemini(f"""{consignes or CONSIGNES}
+    d = ia(f"""{consignes or CONSIGNES}
 
 Voici {quoi}, dans l'ordre (la première fait la couverture) :
 {json.dumps(resume, ensure_ascii=False, indent=1)}{P.consigne() if suivre else ''}

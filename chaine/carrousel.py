@@ -1,16 +1,19 @@
-"""Le carrousel du matin, de A à Z : actus du jour, recoupement, photos libres, gabarit A (Claude Design) en HTML, rendu, légendes,
-comptes identifiés, publication TikTok et Instagram à 8 h 30 (heure de Paris). Rien n'est publié si une étape échoue.
+"""Le carrousel du mardi, de A à Z : actus du jour, recoupement, photos libres, gabarit A (Claude Design) en HTML, rendu, légendes,
+comptes identifiés, publication Instagram à 8 h 30 et TikTok à 18 h 49 (heure de Paris). Rien n'est publié si une étape échoue.
+Depuis le 08/12/2026 (fondateur : « il ne faut pas poster tous les jours »), le carrousel ne part que le mardi (commun.au_programme).
 Usage : python3 chaine/carrousel.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I, performance as P
 from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
-                    log, chrome, pfm_envoyer, pfm_publier, verifier_sensible)
+                    log, chrome, pfm_envoyer, pfm_publier, prevu, verifier_sensible)
 import gabarit_carrousel as G
 
 HEURE_INSTAGRAM = (8, 30)        # comme Le Média Positif
-TIKTOK_SOIR = [(20, 49), (21, 19), (21, 49)]  # sur TikTok, le soir (journal du 04/12 : 10 à 75 vues le matin et le midi, 445 à 767 le soir)
+# Sur TikTok, le soir (journal du 04/12 : 10 à 75 vues le matin et le midi, 445 à 767 le soir) ; 18 h 49 depuis le 08/12, l'heure de la
+# vidéo de la Lune, le meilleur post du compte (770 vues), et le seul post du jour
+TIKTOK_SOIR = [(18, 49), (19, 49), (20, 49)]
 
 
 def preparer():
@@ -114,7 +117,7 @@ def publier(jour, actus, habit, jpgs, heure_ig=HEURE_INSTAGRAM, creneaux_tk=TIKT
 
 
 def main():
-    if not en_service():
+    if not en_service() or not prevu('carrousel'):
         return
     e = etat_lire()
     if e.get('carrousel', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':

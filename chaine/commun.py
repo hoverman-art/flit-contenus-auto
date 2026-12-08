@@ -6,7 +6,9 @@ et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en 
   - aucun tiret dans un texte montré ou publié ;
   - la voix Gemini est interdite (payante) : la voix est Google Cloud Chirp 3 HD, gratuite (google_tts.py) ;
   - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
-  - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail).
+  - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail) ;
+  - pas de post tous les jours : trois jours par semaine, un contenu par jour (au_programme) ;
+  - le modèle est Gemma 3 sur Cloudflare Workers AI, jamais la clé gratuite Gemini de l'app (ia).
 """
 import difflib
 import base64, datetime, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -15,14 +17,13 @@ from zoneinfo import ZoneInfo
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ETAT = os.path.join(RACINE, os.environ.get('FLIT_ETAT', 'etat'))  # essai_local.sh : etat_local, jamais versionné
 PARIS = ZoneInfo('Europe/Paris')
-DEBUT = datetime.date(2026, 12, 5)
 FIN = datetime.date(2026, 12, 11)
 TIKTOK = 'spc_SqKByie2TVqRd3jF32FV'      # flitquiz1
 INSTAGRAM = 'spc_xlJygSf74qcXdApCdW7UI'  # quiz_flit_app
 UA = 'FlitContenus/1.0 (https://flitnco.com)'
 MOIS = ['JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE']
 TIRETS = re.compile(r'[‐‒–—―]| - ')
-PLAFOND_GEMINI = 70  # appels par jour, sur Gemma seulement (14 400 par jour permis) : jamais sur les modèles de l'app
+PLAFOND_APPELS = 80  # appels au modèle par jour de publication : un filet, le vrai plafond est celui des Neurons (NEURONES_JOUR)
 
 
 def secret(nom):
@@ -47,10 +48,38 @@ def date_longue(d=None):
     return f'{"1ER" if d.day == 1 else d.day} {MOIS[d.month - 1]}'
 
 
-def jour_insolite(d=None):
-    """Fondateur, 05/12/2026 : « les faits insolites sont de temps en temps pour les carrousels » : un carrousel de faits insolites
-    tous les trois jours (le 07/12 puis le 10/12), à 22 h 19, en plus du carrousel du matin. Jamais en vidéo."""
-    return ((d or aujourdhui()) - DEBUT).days % 3 == 2
+# Le calendrier (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours »). Du 05/12 au 07/12, la chaîne publiait 4 à 6 posts par
+# jour : sur TikTok, les vues sont tombées de 380 à 770 par post (02/12 et 06/12, un ou deux posts ce jour là) à 210 à 280, avec 0 à 5
+# j'aime ; sur Instagram, aucun post automatique n'a passé 60 vues. Trois jours par semaine, UN contenu par jour, le même sur TikTok (le
+# soir, 18 h 49 : le créneau de la vidéo de la Lune, 770 vues et 29 j'aime) et sur Instagram. Lundi = 0.
+#   mardi    : le carrousel de l'info du jour ;
+#   jeudi    : la vidéo montage de l'info du jour, la formule de la Lune (une découverte, un record, un exploit raconté comme une histoire) ;
+#   dimanche : la vidéo montage de l'événement culturel de Flit, ou la suite du post qui vient de marcher (evenement.py) ;
+#   un samedi sur deux (depuis le 12/12/2026) : le carrousel des faits insolites (« de temps en temps », fondateur, 05/12).
+CALENDRIER = {1: 'carrousel', 3: 'video_info', 6: 'video_evenement'}
+SAMEDI_INSOLITE = datetime.date(2026, 12, 12)
+FORMATS = ('carrousel', 'video_info', 'video_evenement', 'insolite')
+
+
+def au_programme(d=None):
+    """Le contenu prévu ce jour là, ou None (jour sans post). FLIT_FORMAT force un contenu, pour un essai ou une relance à la main."""
+    force = os.environ.get('FLIT_FORMAT', '').strip()
+    if force in FORMATS:
+        return force
+    d = d or aujourdhui()
+    # un samedi sur deux, compté depuis le premier (12/12/2026) : la parité de la semaine ISO sautait au passage à 2027 (53 semaines en 2026)
+    if d.weekday() == 5 and (d - SAMEDI_INSOLITE).days // 7 % 2 == 0:
+        return 'insolite'
+    return CALENDRIER.get(d.weekday())
+
+
+def prevu(*formats):
+    """Vrai si l'un de ces contenus est au programme aujourd'hui ; sinon le dit dans le journal (le job s'arrête sans rien faire)."""
+    p = au_programme()
+    if p in formats:
+        return True
+    log(f'pas de {" ni de ".join(formats)} aujourd’hui (au programme : {p or "rien, jour sans post"})')
+    return False
 
 
 def en_service():
@@ -89,7 +118,7 @@ def etat_ecrire(e, cle=None):
 
 
 def etape(nom, faire):
-    """Résultat d'une étape du jour gardé dans sortie/JJMM/etapes : une relance ne refait (ni ne repaie en appels Gemini) que ce qui manque."""
+    """Résultat d'une étape du jour gardé dans sortie/JJMM/etapes : une relance ne refait (ni ne repaie en appels au modèle) que ce qui manque."""
     p = os.path.join(RACINE, 'sortie', cle_jour(), 'etapes', f'{nom}.json')
     if os.path.exists(p):
         log(f'étape « {nom} » reprise')
@@ -395,96 +424,173 @@ def verifier_chiffres(texte, sources):
     return sans
 
 
-# ---------- Gemini (clé gratuite) ----------
+# ---------- le modèle : Gemma 3 sur Cloudflare Workers AI ----------
 
-# La clé gratuite est celle de l'app, qui l'appelle EN TEMPS RÉEL (fondateur, 05/12/2026 : « tu ne dois pas épuiser le quota par minute,
-# l'application tourne dessus »). L'app joue sur gemini-3.5-flash-lite (critique : gemini-3.5-flash) et, à son plafond, se replie sur les
-# autres modèles de la clé (FLIT_GEMINI_FREE_TIER_REPLIS). Donc la chaîne :
-#  - n'appelle JAMAIS les modèles de l'app (gemini-3.5-flash-lite, gemini-3.5-flash, ni l'alias gemini-flash-lite-latest) ;
-#  - espace ses appels d'au moins INTERVALLE secondes (3 par minute au plus, contre 30 permis par modèle Gemma) ;
-#  - sur un 429 ou un 503, attend une minute pleine avant de rappeler, sans sauter aussitôt sur un autre modèle.
-MODELES = ['gemini-3.1-flash-lite', 'gemma-4-31b-it', 'gemma-4-26b-a4b-it']
-# gemini-3.1-flash-lite d'abord : rapide, et ce n'est pas le modèle de l'app (le quota par minute est compté PAR MODÈLE). Gemma seul
-# met deux à trois minutes par réponse : un carrousel dépassait deux heures (essai du 05/12, coupé à 110 min).
-# Le 05/12 après midi, Google a rendu 503 (« high demand ») sur tous ces modèles pendant plus de 20 minutes : la chaîne PERSÉVÈRE
-# (jusqu'à 30 essais par appel, une minute entre deux) au lieu de tomber, sans jamais dépasser 3 appels par minute.
-INTERVALLE = 20
+# Fondateur, 08/12/2026 : « utiliser le modèle Cloudflare Gemma 3 à la place de la clé free tier ». La clé gratuite Gemini sert l'app EN
+# TEMPS RÉEL (fondateur, 05/12 : « tu ne dois pas épuiser le quota par minute, l'application tourne dessus ») : la chaîne ne l'appelle
+# plus jamais, ni pour écrire, ni pour regarder une photo ou la vidéo finie. Elle appelle Gemma 3 sur Workers AI (`@cf/google/gemma-3-12b-it`),
+# puis, si Cloudflare l'a retiré de son catalogue, l'autre Gemma 3 qu'il sert (SEA-LION v4, un Gemma 3 27B ; FLIT_CF_MODELES pour changer).
+# Workers AI se paie en Neurons : 10 000 gratuits par jour et par COMPTE Cloudflare, remis à zéro à 00:00 UTC. Le serveur de Flit en
+# garde 9 000 pour ses joueurs gratuits (le troisième maillon du sujet tapé) sur SON compte : sur le même compte, la chaîne prendrait leur
+# place sans que le serveur le sache. D'où un plafond propre à la chaîne (NEURONES_JOUR), compté avec les jetons que Cloudflare rend, et
+# le conseil d'un compte Cloudflare à part pour les contenus.
+CF_API = 'https://api.cloudflare.com/client/v4/accounts'
+MODELES = [m.strip() for m in (os.environ.get('FLIT_CF_MODELES') or '@cf/google/gemma-3-12b-it,@cf/aisingapore/gemma-sea-lion-v4-27b-it').split(',')
+           if m.strip()]
+# Neurons par MILLION de jetons (entrée, sortie), page des tarifs de Workers AI relevée le 08/12/2026. Un modèle sans prix n'est pas appelé.
+PRIX = {'@cf/google/gemma-3-12b-it': (31371, 50560), '@cf/aisingapore/gemma-sea-lion-v4-27b-it': (31876, 50488)}
+NEURONES_JOUR = int(os.environ.get('FLIT_CF_NEURONES_JOUR') or 4000)
+JETONS_IMAGE = 260   # Gemma 3 lit une image en 256 jetons
+SORTIE = 4096        # Workers AI rend 256 jetons si on ne dit rien : un script de vidéo en demande 2 000 à 3 000
+INTERVALLE = 3       # secondes entre deux appels (Workers AI en permet 300 par minute)
 _dernier_appel = [0.0]
-_ecartes = set()  # modèles au quota du jour épuisé, ou qui refusent la demande : écartés jusqu'à la fin du processus
+_ecartes = set()      # modèles retirés ou refusés : écartés jusqu'à la fin du processus
+_sans_images = [False]  # le modèle a refusé les images : les choix de photos se font sur le nom des fichiers
+
+
+def neurones(modele, entree, sortie):
+    e, s = PRIX[modele]
+    return (max(0, entree) * e + max(0, sortie) * s) / 1_000_000
+
+
+def _registre():
+    return os.path.join(ETAT, 'neurones.json')
+
+
+def neurones_du_jour():
+    """Les Neurons que la chaîne a dépensés aujourd'hui (jour UTC, celui de Cloudflare)."""
+    p = _registre()
+    jour = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    return float((json.load(open(p)) if os.path.exists(p) else {}).get(jour, 0.0))
+
+
+def _compter(n, modele):
+    p = _registre()
+    jour = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    r = json.load(open(p)) if os.path.exists(p) else {}
+    r[jour] = round(r.get(jour, 0.0) + n, 2)
+    os.makedirs(ETAT, exist_ok=True)
+    json.dump(dict(sorted(r.items())[-30:]), open(p, 'w'), indent=1)
+    e = etat_lire(); e['appels_ia'] = e.get('appels_ia', 0) + 1; e.setdefault('modeles', {})
+    e['modeles'][modele] = e['modeles'].get(modele, 0) + 1; e['neurones'] = round(e.get('neurones', 0) + n, 2); etat_ecrire(e)
 
 
 def lire_json(texte):
-    """Gemma ne sait pas forcer le JSON : il l'entoure parfois de texte ou de balises ```json."""
+    """Gemma ne sait pas forcer le JSON : il l'entoure parfois de texte ou de balises ```json, ou laisse une virgule avant } ou ]."""
     t = texte.strip()
-    try:
-        return json.loads(t)
-    except json.JSONDecodeError:
-        pass
-    m = re.search(r'```(?:json)?\s*(\{.*\}|\[.*\])\s*```', t, re.S)
-    if m:
-        return json.loads(m.group(1))
-    a, b = t.find('{'), t.rfind('}')
-    if a >= 0 and b > a:
-        return json.loads(t[a:b + 1])
+    for essai in (t, re.sub(r',\s*([}\]])', r'\1', t)):
+        try:
+            return json.loads(essai)
+        except json.JSONDecodeError:
+            pass
+        m = re.search(r'```(?:json)?\s*(\{.*\}|\[.*\])\s*```', essai, re.S)
+        if m:
+            try:
+                return json.loads(m.group(1))
+            except json.JSONDecodeError:
+                pass
+        a, b = essai.find('{'), essai.rfind('}')
+        if a >= 0 and b > a:
+            try:
+                return json.loads(essai[a:b + 1])
+            except json.JSONDecodeError:
+                pass
     raise json.JSONDecodeError('aucun JSON', t, 0)
 
 
-def gemini(prompt, images=None, modele=None, temperature=0.5, essais=30, cle_liste=None, video=None):
-    n = etat_lire().get('appels_gemini', 0)
-    if n >= PLAFOND_GEMINI:
-        raise RuntimeError(f'plafond de {PLAFOND_GEMINI} appels Gemini atteint aujourd’hui')
-    ordre = ([modele] if modele and modele in MODELES else []) + [m for m in MODELES if m != modele]
-    parts = [{'text': prompt}] + [{'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(i).decode()}} for i in images or []]
-    if video:
-        # Gemma ne lit pas la vidéo : son refus (400) l'écarterait pour tous les appels suivants du processus
-        ordre = [m for m in ordre if not m.startswith('gemma')]
-        parts.append({'inline_data': {'mime_type': 'video/mp4', 'data': base64.b64encode(video).decode()}})
+def _texte_de(d):
+    """Le texte d'une réponse de Workers AI (deux formes : `response`, ou `choices` comme l'API d'OpenAI) et ses jetons comptés."""
+    res = d.get('result') if isinstance(d.get('result'), dict) else d
+    texte = res.get('response')
+    if texte is None:
+        texte = (((res.get('choices') or [{}])[0]).get('message') or {}).get('content')
+    usage = res.get('usage') or d.get('usage') or {}
+    return texte, usage
+
+
+def _demander(modele, contenu, temperature, sortie):
+    url = f"{CF_API}/{urllib.parse.quote(secret('CLOUDFLARE_ACCOUNT_ID'))}/ai/run/{modele}"
+    corps = {'messages': [{'role': 'user', 'content': contenu}], 'max_tokens': sortie, 'temperature': temperature}
+    r = urllib.request.Request(url, data=json.dumps(corps).encode(), headers={
+        'Content-Type': 'application/json', 'Authorization': f"Bearer {secret('CLOUDFLARE_AI_TOKEN')}", 'User-Agent': UA})
+    return json.loads(urllib.request.urlopen(r, timeout=300).read())
+
+
+def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SORTIE):
+    """Un objet JSON écrit par Gemma 3 (Workers AI). `images` : des JPEG (octets), lus par le modèle s'il les accepte ; sinon il juge sur
+    le texte (les consignes nomment chaque image par son fichier). Lève une erreur si le modèle ne répond pas : rien n'est publié."""
+    e = etat_lire()
+    if e.get('appels_ia', 0) >= PLAFOND_APPELS:
+        raise RuntimeError(f'plafond de {PLAFOND_APPELS} appels au modèle atteint aujourd’hui')
+    consigne = prompt + '\n\nRéponds UNIQUEMENT par l’objet JSON demandé, sans texte autour.'
     derniere = None
     for k in range(essais):
-        dispo = [m for m in ordre if m not in _ecartes]
+        dispo = [m for m in MODELES if m not in _ecartes and m in PRIX]
         if not dispo:
             break
-        m = dispo[k % len(dispo)]
+        m = dispo[0]
+        avec_images = bool(images) and not _sans_images[0]
+        texte_prompt = consigne if avec_images or not images else (
+            consigne + '\n\n(Les images ne sont pas jointes : décide d’après le nom de chaque fichier, et ne garde que ce qu’il nomme clairement.)')
+        contenu = ([{'type': 'text', 'text': texte_prompt}] + [{'type': 'image_url', 'image_url': {
+            'url': 'data:image/jpeg;base64,' + base64.b64encode(i).decode()}} for i in images]) if avec_images else texte_prompt
+        estime = neurones(m, len(texte_prompt) // 3 + (JETONS_IMAGE * len(images) if avec_images else 0), 1200)
+        if neurones_du_jour() + estime > NEURONES_JOUR:
+            raise RuntimeError(f'plafond de {NEURONES_JOUR} Neurons du jour atteint (Cloudflare) : rien de plus aujourd’hui')
         attente = _dernier_appel[0] + INTERVALLE - time.time()
         if attente > 0:
             time.sleep(attente)
         _dernier_appel[0] = time.time()
-        config = {'temperature': temperature}
-        if not m.startswith('gemma'):
-            config['responseMimeType'] = 'application/json'
-        corps = {'contents': [{'parts': parts}], 'generationConfig': config}
         try:
-            r = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=json.dumps(corps).encode(),
-                                       headers={'Content-Type': 'application/json', 'x-goog-api-key': secret('FLIT_GEMINI_FREE_TIER')})
-            d = json.loads(urllib.request.urlopen(r, timeout=300).read())
-            texte = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'] if not p.get('thought'))
-            v = lire_json(texte)
-            if isinstance(v, list) and cle_liste:  # « JSON : {"phrases": [...]} » : flash-lite rend parfois la liste seule
-                v = {cle_liste: v}
-            elif isinstance(v, list) and len(v) == 1 and isinstance(v[0], dict):
-                v = v[0]
-            if not isinstance(v, dict):  # toutes les demandes attendent un objet : une liste nue part sur un autre modèle
-                raise ValueError(f'réponse de forme inattendue ({type(v).__name__})')
-            e = etat_lire(); e['appels_gemini'] = e.get('appels_gemini', 0) + 1; e.setdefault('modeles', {})
-            e['modeles'][m] = e['modeles'].get(m, 0) + 1; etat_ecrire(e)
-            return v
+            d = _demander(m, contenu, temperature, sortie)
         except urllib.error.HTTPError as ex:
-            corps_err = ex.read()[:600]
-            derniere = f'{m} {ex.code} {corps_err[:160]!r}'
-            if (ex.code == 429 and b'PerDay' in corps_err) or ex.code in (400, 403, 404):
-                log(f'Gemini {m} écarté pour aujourd’hui ({ex.code})')
+            corps_err = ex.read()[:800].decode('utf-8', 'replace')
+            derniere = f'{m} {ex.code} {corps_err[:200]}'
+            bas = corps_err.lower()
+            if ex.code in (401, 403):
+                raise RuntimeError(f'Cloudflare refuse le jeton ({ex.code}) : vérifier CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_AI_TOKEN')
+            if ex.code == 429 and ('neuron' in bas or 'allocation' in bas or 'daily' in bas):
+                raise RuntimeError('Neurons gratuits du jour épuisés sur ce compte Cloudflare : rien de plus aujourd’hui')
+            if avec_images and ex.code in (400, 413, 422):
+                log(f'{m} refuse les images ({ex.code}) : choix sur le nom des fichiers')
+                _sans_images[0] = True
+                continue
+            if ex.code in (400, 422) and 'max_tokens' in bas and sortie > 2048:
+                sortie = 2048
+                continue
+            if ex.code == 404 or (ex.code == 400 and ('model' in bas and ('not found' in bas or 'no such' in bas or 'deprecat' in bas))):
+                log(f'{m} indisponible chez Cloudflare ({ex.code}) : modèle suivant')
                 _ecartes.add(m)
                 continue
-            if ex.code in (429, 503) and k < essais - 1:  # quota de la minute ou surcharge : on laisse la place à l'app
-                log(f'Gemini : {m} {ex.code}, pause d’une minute')
-                time.sleep(65)
+            if ex.code in (429, 500, 502, 503, 504) and k < essais - 1:
+                log(f'Cloudflare : {m} {ex.code}, pause d’une minute')
+                time.sleep(60)
                 continue
-        except (KeyError, IndexError, ValueError, urllib.error.URLError, TimeoutError, OSError) as ex:
+            if ex.code in (400, 422):
+                raise RuntimeError(f'demande refusée par Cloudflare : {derniere}')
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as ex:
             derniere = f'{m} {ex!r}'[:200]
+        else:
+            texte, usage = _texte_de(d)
+            entree = usage.get('prompt_tokens') if isinstance(usage.get('prompt_tokens'), int) else len(texte_prompt) // 3
+            sortis = usage.get('completion_tokens') if isinstance(usage.get('completion_tokens'), int) else len(str(texte or '')) // 3
+            _compter(neurones(m, entree, sortis), m)
+            try:
+                v = texte if isinstance(texte, (dict, list)) else lire_json(str(texte or ''))
+                if isinstance(v, list) and cle_liste:  # « JSON : {"phrases": [...]} » : le modèle rend parfois la liste seule
+                    v = {cle_liste: v}
+                elif isinstance(v, list) and len(v) == 1 and isinstance(v[0], dict):
+                    v = v[0]
+                if not isinstance(v, dict):
+                    raise ValueError(f'réponse de forme inattendue ({type(v).__name__})')
+                return v
+            except (ValueError, json.JSONDecodeError) as ex:
+                derniere = f'{m} JSON illisible : {str(texte)[:120]!r}'
+                temperature = max(0.1, temperature - 0.15)  # une réponse illisible se redemande plus sage
         if k < essais - 1:
-            log(f'Gemini : {derniere[:70]}, nouvel essai')
-            time.sleep(min(90, 15 * (k + 1)))
-    raise RuntimeError(f'Gemini n’a pas répondu : {derniere}')
+            log(f'modèle : {derniere[:90]}, nouvel essai')
+            time.sleep(min(60, 10 * (k + 1)))
+    raise RuntimeError(f'le modèle n’a pas répondu : {derniere}')
 
 
 # ---------- réseau ----------

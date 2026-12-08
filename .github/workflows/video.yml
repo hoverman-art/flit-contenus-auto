@@ -1,16 +1,19 @@
-name: Vidéo du soir, l'événement culturel de Flit (18 h 49 et 19 h 15)
+name: Vidéo montée du jeudi (info du jour) et du dimanche (événement de Flit), 18 h 49 et 19 h 15
 on:
   schedule:
-    - cron: '30 14 * * *'  # 15 h 30 à Paris en hiver
+    # Le jeudi et le dimanche seulement (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») ; commun.au_programme le
+    # redit en code. 13 h 30 à Paris en hiver : le montage capture ~1 500 images, il lui faut du temps avant 18 h 49.
+    - cron: '30 12 * * 0,4'
     # Horaires de secours (voir carrousel.yml) : une exécution de plus voit la vidéo déjà publiée et s'arrête
-    - cron: '7 15 * * *'
-    - cron: '43 15 * * *'
-    - cron: '19 16 * * *'
-    - cron: '53 16 * * *'
+    - cron: '7 13 * * 0,4'
+    - cron: '43 13 * * 0,4'
+    - cron: '19 14 * * 0,4'
+    - cron: '53 14 * * 0,4'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
+      format: {description: 'vide = selon le calendrier ; carrousel, video_info, video_evenement ou insolite pour forcer un essai', default: ''}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
@@ -27,11 +30,14 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
       - name: Vidéo
         run: |
-          # Gemini gratuit peut être saturé un moment : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
+          # Cloudflare peut refuser un moment (429, 5xx) : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
           for i in 1 2 3; do python3 chaine/video.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
-          FLIT_GEMINI_FREE_TIER: ${{ secrets.FLIT_GEMINI_FREE_TIER }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          FLIT_CF_NEURONES_JOUR: ${{ vars.FLIT_CF_NEURONES_JOUR }}
+          FLIT_FORMAT: ${{ inputs.format || '' }}
           APIFY_API: ${{ secrets.APIFY_API }}
           GOOGLE_TTS_CLE: ${{ secrets.GOOGLE_TTS_CLE }}
           FLIT_PUBLIER: ${{ inputs.publier || 'oui' }}

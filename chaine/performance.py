@@ -7,7 +7,7 @@ concept et le vocabulaire du post qui a plu va vers le même public. Chaque jour
   2. le post phare : parmi les posts qui font au moins DEUX FOIS l'interaction médiane de leur réseau, et au moins 5 (en dessous, c'est du
      bruit), celui qui a pris le plus VITE (interactions par heure de vie, la vie comptée jusqu'à 72 h) : le biathlon du 06/12, 20 likes
      en 13 h, passe devant les tunnels de lave, 28 likes en 5 jours (fondateur, 07/12 : « le post biathlètes françaises a bien marché ») ;
-  3. son concept, analysé UNE fois par Gemini (clé gratuite, modèles de la chaîne seulement) en le comparant aux posts qui n'ont pas pris ;
+  3. son concept, analysé UNE fois par Gemma 3 (Cloudflare) en le comparant aux posts qui n'ont pas pris ;
   4. le concept oriente les posts suivants : le choix des histoires du carrousel, l'ordre des événements de la vidéo, l'angle de
      l'accroche et les mots clés (légende, titre, voix). Jamais un fait : un mot clé ne s'écrit que s'il est vrai pour le nouveau sujet.
 La suite logique : tant qu'aucun post ne fait mieux, le concept reste et chaque post qui le suit s'ajoute à sa série ; dès qu'un post le
@@ -15,11 +15,11 @@ dépasse, c'est lui qui donne le concept. Un post plus vieux que 7 jours sort de
 La vidéo de suite (fondateur, 07/12 : « la vidéo peut porter sur ce sujet ») : tant que le succès a moins de 3 jours, la vidéo du soir peut
 en donner la SUITE, une fois par succès, si un média au moins en raconte du NEUF depuis le post, recoupé avec une seconde source
 (chaine/evenement.py).
-Sans Post for Me ou sans Gemini, la chaîne publie comme avant : le concept guide, il ne bloque jamais.
+Sans Post for Me ou sans le modèle, la chaîne publie comme avant : le concept guide, il ne bloque jamais.
 Usage (essai) : python3 chaine/performance.py"""
 import datetime, json, os, re, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from commun import ETAT, INSTAGRAM, TIKTOK, aujourdhui, gemini, log, normaliser, pfm, sans_tirets
+from commun import ETAT, INSTAGRAM, TIKTOK, aujourdhui, ia, log, normaliser, pfm, sans_tirets
 
 FICHIER = os.path.join(ETAT, 'concept.json')
 FENETRE_JOURS = 7
@@ -90,9 +90,9 @@ def cle_post(p):
 
 
 def analyser(phare, juges):
-    """Le concept du post phare, comparé aux posts qui n'ont pas pris (UN appel Gemini)."""
+    """Le concept du post phare, comparé aux posts qui n'ont pas pris (UN appel au modèle)."""
     flops = [p for p in reversed(juges) if p is not phare and cle_post(p) != cle_post(phare)][:4]
-    d = gemini(f"""Tu es le stratège des réseaux sociaux de Flit, une application mobile de quiz de culture TERRITORIALE (les lieux, les villes,
+    d = ia(f"""Tu es le stratège des réseaux sociaux de Flit, une application mobile de quiz de culture TERRITORIALE (les lieux, les villes,
 les régions, leurs fêtes, leurs champions et leur histoire), sourcée et écrite avec l'IA. Ses comptes TikTok et Instagram publient
 chaque jour un carrousel d'actus culture positives et une vidéo sur un événement culturel du moment.
 

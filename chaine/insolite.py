@@ -1,6 +1,7 @@
 """Le fait insolite du soir (fondateur, 05/12/2026 : « des variantes avec des faits insolites, #faitinsolite, comme chronosoff », pour les
-vidéos et les carrousels), publié à 22 h 19 sur TikTok ET Instagram. Puis, le même jour : « les faits insolites sont de temps en temps
-pour les carrousels » : un carrousel de faits insolites tous les trois jours (`jour_insolite`), jamais de vidéo.
+vidéos et les carrousels). Puis, le même jour : « les faits insolites sont de temps en temps pour les carrousels » : un carrousel de
+faits insolites, jamais de vidéo. Depuis le 08/12/2026 (« il ne faut pas poster tous les jours ») : un samedi sur deux
+(commun.au_programme), le seul post de ce jour, TikTok à 18 h 49 et Instagram à 19 h 15.
 Les faits viennent des anecdotes « Le saviez-vous ? » de Wikipédia : proposées, discutées et sourcées par la communauté avant de passer en
 page d'accueil. Chaque fait est relu contre l'article Wikipédia qui l'explique ; un nombre doit figurer dans deux des trois textes (l'anecdote, l'article
 français, l'article anglais, écrit par d'autres auteurs).
@@ -8,13 +9,13 @@ Usage : python3 chaine/insolite.py   (FLIT_PUBLIER=non pour un essai ; FLIT_FORM
 import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, carrousel as K
-from commun import (ETAT, cle_jour, date_longue, en_ligne, en_service, etape, etat_ecrire, etat_lire, gemini, http_json, jour_insolite, log, nombres,
+from commun import (ETAT, cle_jour, date_longue, en_ligne, en_service, etape, etat_ecrire, etat_lire, ia, http_json, log, nombres, prevu,
                     normaliser, noms_propres, oublier, refuse, sensible, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
 PAGES = ["Wikipédia:Le saviez-vous ?/Anecdotes sur l'accueil", 'Wikipédia:Le saviez-vous ?/Archives/2025', 'Wikipédia:Le saviez-vous ?/Archives/2024']
-HEURE = (22, 19)                                  # fondateur, 05/12/2026 : un fait insolite par jour à 22 h 19
-CRENEAUX_TK = [(22, 19), (22, 49), (23, 19)]
+HEURE = (19, 15)                                  # Instagram ; TikTok à 18 h 49, l'heure de la vidéo de la Lune (le meilleur post)
+CRENEAUX_TK = [(18, 49), (19, 49), (20, 49)]
 DEJA = os.path.join(ETAT, 'insolites.json')       # identifiants des anecdotes déjà publiées
 TAGS = ('#faitinsolite', '#lesaviezvous')
 REFUSES = {'23808'}  # les grands dauphins et leur sifflement : refusé par le fondateur le 05/12/2026
@@ -142,7 +143,7 @@ def choisir(n):
     libres = [a for a in tout if a['id'] not in deja | REFUSES and not refuse(a['texte']) and not (noms_propres(a['texte']) & interdits)]
     random.Random(cle_jour()).shuffle(libres)
     lot = libres[:140]
-    d = gemini(f"""{CONSIGNES}
+    d = ia(f"""{CONSIGNES}
 
 Voici des anecdotes vérifiées de Wikipédia (id | anecdote) :
 {chr(10).join(f"{a['id']} | {a['texte']}" for a in lot)}
@@ -201,8 +202,8 @@ def rediger(histoires, garder, minimum, etape_histoires):
 def main():
     if not en_service():
         return
-    if not jour_insolite() and not os.environ.get('FLIT_FORMAT'):
-        log('pas de carrousel insolite aujourd’hui (un jour sur trois)'); return
+    if not prevu('insolite'):
+        return
     e = etat_lire()
     if en_ligne(e.get('insolite', {}).get('instagram')) not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('fait insolite déjà publié aujourd’hui :', e['insolite']); return

@@ -8,10 +8,10 @@ prend jamais, même courtes. Les sources, toutes sous licence libre et crédité
   - la NASA, domaine public (sans clé), seulement quand le sujet touche l'espace.
 Pas de Pexels (fondateur, 07/12/2026 : « fait sans pexels »), ni d'Internet Archive : ses « licences libres » couvrent des génériques de
 télévision et des copies de YouTube (relevé du 07/12). Commons n'a souvent aucun plan du sujet : la scène garde alors sa photo.
-Gemini (clé gratuite) regarde une image de chaque plan et écarte un inconnu au premier plan, un logo, un texte incrusté, un autre lieu.
+Gemma 3 (Cloudflare) regarde une image de chaque plan et écarte un inconnu au premier plan, un logo, un texte incrusté, un autre lieu.
 Un plan retenu est découpé par ffmpeg en images 1080 x 1920 à 30 i/s, que la capture du gabarit fait défiler."""
 import glob, json, os, re, subprocess, time, urllib.parse
-from commun import GENERIQUES, UA, gemini, http_json, log, normaliser, sans_tirets
+from commun import GENERIQUES, UA, ia, http_json, log, normaliser, sans_tirets
 from images import LIBRES, PAS_UNE_PHOTO, _propre
 
 API = 'https://commons.wikimedia.org/w/api.php'
@@ -135,7 +135,7 @@ def candidats(requetes, texte_sujet='', n=8):
 
 
 def apercu(c, chemin):
-    """Une image du plan, prise au tiers, pour que Gemini juge ce qu'il montre."""
+    """Une image du plan, prise au tiers, pour que le modèle juge ce qu'il montre."""
     t = min(max(1.0, c['duree'] * 0.3), 30)
     for essai in range(2):
         try:
@@ -148,7 +148,7 @@ def apercu(c, chemin):
 
 
 def choisir(sujet, cands, dossier, combien=3, cles=None):
-    """Les plans qui montrent VRAIMENT le sujet (l'événement, la personne, l'objet), du meilleur au moins bon. Un appel Gemini, puis
+    """Les plans qui montrent VRAIMENT le sujet (l'événement, la personne, l'objet), du meilleur au moins bon. Un appel au modèle, puis
     la règle en code (nomme_le_sujet) : Gemini avait retenu le métro de Lyon pour la Fête des Lumières (essai du 07/12)."""
     os.makedirs(dossier, exist_ok=True)
     if cles is not None:  # un plan dont le titre ne nomme pas le sujet n'est même pas montré
@@ -162,7 +162,7 @@ def choisir(sujet, cands, dossier, combien=3, cles=None):
     if not images:
         return []
     plan = '\n'.join(f'image {k} : plan « {c["titre"][:90]} » ({c["source"]}, {c["duree"]:.0f} s)' for k, c in enumerate(gardes))
-    d = gemini(f"""Tu choisis de VRAIS plans filmés, comme ceux d'un reportage télé, pour une vidéo verticale sur ce sujet :
+    d = ia(f"""Tu choisis de VRAIS plans filmés, comme ceux d'un reportage télé, pour une vidéo verticale sur ce sujet :
 « {sujet} »
 Chaque image jointe est tirée d'un plan, dans cet ordre :
 {plan}

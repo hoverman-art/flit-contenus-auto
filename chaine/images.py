@@ -1,7 +1,7 @@
 """Les photos : Wikimedia Commons seulement, licences libres seulement (domaine public, CC0, CC BY, CC BY SA), créditées.
-Gemini (clé gratuite) regarde les vignettes et écarte une personne reconnaissable, un logo, un texte, une image hors sujet."""
+Gemma 3 (Cloudflare) regarde les vignettes et écarte une personne reconnaissable, un logo, un texte, une image hors sujet."""
 import html, json, os, re, time, urllib.parse
-from commun import gemini, http, http_json, licence_affichee, log, normaliser, sans_tirets
+from commun import ia, http, http_json, licence_affichee, log, normaliser, sans_tirets
 
 API = 'https://commons.wikimedia.org/w/api.php'
 LIBRES = re.compile(r'^(cc0|public domain|pd\b|pd-|cc by(-sa)? \d(\.\d)?( [a-z]+)?$|cc by(-sa)? \d\.\d igo$)', re.I)
@@ -90,7 +90,7 @@ def _noms(t):
 
 def choisir(sujets, listes, combien=1):
     """sujets[i] : ce que l'image doit montrer ; listes[i] : ses candidates. Rend, pour chaque sujet, jusqu'à `combien` images retenues
-    (dans l'ordre de préférence), chacune avec une courte description en français pour le crédit. Un seul appel à Gemini."""
+    (dans l'ordre de préférence), chacune avec une courte description en français pour le crédit. Un seul appel au modèle."""
     images, index = [], []
     for i, cands in enumerate(listes):
         for j, c in enumerate(cands):
@@ -101,7 +101,7 @@ def choisir(sujets, listes, combien=1):
     if not images:
         return [[] for _ in sujets]
     plan = '\n'.join(f'image {k} : pour le sujet {i} (fichier « {listes[i][j]["titre"][5:90]} »)' for k, (i, j) in enumerate(index))
-    d = gemini(f"""Tu choisis des photos pour un carrousel d'actualité culturelle positive.
+    d = ia(f"""Tu choisis des photos pour un carrousel d'actualité culturelle positive.
 Sujets : {json.dumps({i: s for i, s in enumerate(sujets)}, ensure_ascii=False)}
 Les images jointes sont dans cet ordre :
 {plan}

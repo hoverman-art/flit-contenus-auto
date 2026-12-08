@@ -1,4 +1,6 @@
-"""La vidéo du soir (fondateur, 05/12/2026) : « les vidéos ne doivent parler QUE des événements culturels liés à Flit ».
+"""La vidéo montée du dimanche (fondateur, 05/12/2026 : « les vidéos ne doivent parler QUE des événements culturels liés à Flit » ;
+le jeudi, depuis le 08/12, la vidéo est l'info du jour, voir video.py). Le montage suit le modèle de la Lune (video.MONTAGE, SERIE['arc']),
+avec la carte de France quand le globe donne le lieu.
 L'événement que l'app met en avant (l'événement du jour de la modale, `GET /v1/events/current`), sinon un événement du globe en cours
 (« Aussi en ce moment », `GET /v1/web/globe/evenements`), présenté en vidéo : ce que c'est, où, quand, d'où il vient.
 Sources : les articles que le serveur cite pour l'événement, et l'article Wikipédia (français, et anglais pour recouper les nombres).
@@ -24,12 +26,18 @@ Style : français correct, avec tous les accents. Jamais de question à inversio
 « Tu connais… ? ». Aucun jugement ni superlatif que les textes ne donnent pas. Une reformulation ne change jamais le sens d'un fait."""
 
 SERIE = dict(Vd.ACTU, etiquette='EN CE MOMENT', consignes=CONSIGNES,
-             consigne="le texte d'une vidéo verticale de 25 à 40 secondes, lue par une voix d'homme vive et chaleureuse, qui présente "
+             consigne="le texte d'une vidéo verticale de 35 à 50 secondes, lue par une voix d'homme vive et chaleureuse, qui présente "
                       "l'ÉVÉNEMENT CULTUREL ci dessous, celui que Flit met en avant en ce moment. Le spectateur doit APPRENDRE : après "
-                      "l'accroche, AU MOINS TROIS faits différents tirés des textes (son origine et sa date, un personnage ou un lieu, une "
+                      "l'accroche, AU MOINS QUATRE faits différents tirés des textes (son origine et sa date, un personnage ou un lieu, une "
                       "tradition, un chiffre, ce qu'on y découvre). Les dates de cette édition se disent UNE seule fois. Aucun adjectif "
                       "creux (magique, superbe, incroyable, célèbre).",
-             accroche="l'accroche : l'événement, où et quand, dit pour donner envie",
+             accroche="l'accroche, 14 mots au plus : l'événement et sa ville, dit pour intriguer",
+             arc="1. l'accroche, 14 mots au plus : l'événement et sa ville, dit pour intriguer (« En ce moment à Lyon, … ») ;\n"
+                 "2. le chiffre qui frappe (visiteurs, éditions, âge, nombre d'œuvres), avec les dates de cette édition ;\n"
+                 "3. et 4. d'où il vient : son origine, sa date, qui l'a lancé ou à quoi il rend hommage ;\n"
+                 "5. et 6. ce qu'on y voit ou y fait : les lieux, les œuvres, les personnages (de quoi faire tomber des pastilles) ;\n"
+                 "7. le fait étonnant de son histoire, celui qu'on a envie de répéter ;\n"
+                 "8. pourquoi y aller, ou ce qu'il dit du territoire, si les textes le disent.",
              jeu='et joue seul ou en soirée quiz sur la télé')  # l'app : « Jouer seul », « Soirée quiz sur la télé » (on y choisit ses sujets)
 
 
@@ -47,7 +55,14 @@ SERIE_SUITE = dict(SERIE, consignes=CONSIGNES_SUITE, suite=True,
                             "TERRITOIRE : pour deux ou trois des personnes, sa ville ou sa région d'origine, ou son club, avec un fait de sa "
                             "carrière (fiches Wikipédia) ; puis un chiffre. AU MOINS TROIS faits différents tirés des textes. Aucun adjectif "
                             "creux ni jugement que les textes ne donnent pas (magique, superbe, incroyable, célèbre, parfaitement, grande forme).",
-                   accroche="l'accroche : ce qui est NOUVEAU depuis le post d'hier (un résultat, une annonce), dit pour donner envie",
+                   accroche="l'accroche, 14 mots au plus : ce qui est NOUVEAU depuis le post d'hier (un résultat, une annonce)",
+                   arc="1. l'accroche, 14 mots au plus : ce qui est NOUVEAU depuis le post d'hier (un résultat, une annonce) ;\n"
+                       "2. le chiffre qui frappe (un temps, un rang, un score, un nombre de médailles) ;\n"
+                       "3. et 4. qui, et comment c'est arrivé ;\n"
+                       "5. et 6. le TERRITOIRE : pour deux ou trois des personnes, sa ville ou sa région d'origine, ou son club (de quoi "
+                       "faire tomber des pastilles) ;\n"
+                       "7. un fait de leur carrière tiré des fiches Wikipédia ;\n"
+                       "8. la suite : la prochaine étape, si les textes la donnent.",
                    sujet_flit="la région ou la ville des champions ou du lieu quand les textes la donnent, sinon le sujet suivi (ex. « biathlon »)")
 
 
@@ -82,12 +97,14 @@ def evenements():
         globe = []
     for g in globe:
         s = {'id': 'globe-' + g['id'], 'globe': g['id'], 'titre': g['titre'], 'resume': g.get('resume') or '', 'debut': _jour(g.get('debut')),
-             'fin': _jour(g.get('fin')), 'ville': g.get('ville'), 'du_jour': False,
+             'fin': _jour(g.get('fin')), 'ville': g.get('ville'), 'lat': g.get('lat'), 'lon': g.get('lon'), 'du_jour': False,
              'sources': [x if isinstance(x, dict) else {'titre': '', 'url': x} for x in g.get('sources') or []]}
         double = next((x for x in sortie if x.get('globe') == g['id']), None)
         if double:  # le double du globe de l'événement du jour : ses articles s'ajoutent à ceux de l'événement
             double['sources'] += s['sources']
             double['ville'] = double['ville'] or s['ville']
+            if double.get('lat') is None:  # le lieu du globe, pour la carte de France du montage
+                double['lat'], double['lon'] = s['lat'], s['lon']
             continue
         sortie.append(s)
     j = aujourdhui().isoformat()
@@ -202,6 +219,7 @@ def actus_du_soir():
         if actus:
             a = actus[0]
             a['id'], a['globe'], a['titre_evenement'], a['ville'] = e['id'], e.get('globe'), e['titre'], e.get('ville')
+            a['lat'], a['lon'] = e.get('lat'), e.get('lon')
             # les sources citées sont les articles lus, jamais la fiche Flit (qui n'est pas une source)
             a['sources'] = 'Sources : ' + ', '.join(dict.fromkeys(x['source'] for x in h['articles'] if x['source'] != 'Flit, En ce moment'))
             a['rubrique'] = 'EN CE MOMENT'

@@ -1,20 +1,22 @@
-name: Carrousel du matin (8 h 30)
+name: Carrousel du mardi (Instagram 8 h 30, TikTok 18 h 49)
 on:
   schedule:
-    - cron: '10 3 * * *'   # 4 h 10 à Paris en hiver : plus de quatre heures de marge avant 8 h 30
-    - cron: '40 4 * * *'
+    # Le mardi seulement (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») ; commun.au_programme le redit en code.
+    - cron: '10 3 * * 2'   # 4 h 10 à Paris en hiver : plus de quatre heures de marge avant 8 h 30
+    - cron: '40 4 * * 2'
     # Horaires de secours : le 05/12, GitHub n'a jamais lancé celui de 4 h 40 (horaires « retardés ou abandonnés » en forte charge,
     # selon sa documentation). Une exécution de plus voit le carrousel déjà publié et s'arrête.
-    - cron: '17 5 * * *'
-    - cron: '53 5 * * *'
-    - cron: '29 6 * * *'
-    - cron: '7 7 * * *'
-    - cron: '43 8 * * *'
-    - cron: '19 10 * * *'
+    - cron: '17 5 * * 2'
+    - cron: '53 5 * * 2'
+    - cron: '29 6 * * 2'
+    - cron: '7 7 * * 2'
+    - cron: '43 8 * * 2'
+    - cron: '19 10 * * 2'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
+      format: {description: 'vide = selon le calendrier ; carrousel, video_info, video_evenement ou insolite pour forcer un essai', default: ''}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
@@ -31,11 +33,14 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
       - name: Carrousel
         run: |
-          # Gemini gratuit peut être saturé un moment : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
+          # Cloudflare peut refuser un moment (429, 5xx) : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
           for i in 1 2 3; do python3 chaine/carrousel.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
-          FLIT_GEMINI_FREE_TIER: ${{ secrets.FLIT_GEMINI_FREE_TIER }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          FLIT_CF_NEURONES_JOUR: ${{ vars.FLIT_CF_NEURONES_JOUR }}
+          FLIT_FORMAT: ${{ inputs.format || '' }}
           APIFY_API: ${{ secrets.APIFY_API }}
           GOOGLE_TTS_CLE: ${{ secrets.GOOGLE_TTS_CLE }}
           FLIT_PUBLIER: ${{ inputs.publier || 'oui' }}
