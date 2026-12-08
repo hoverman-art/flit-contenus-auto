@@ -109,7 +109,8 @@ Les images jointes sont dans cet ordre :
 Pour chaque sujet, garde jusqu'à {combien} images, de la meilleure à la moins bonne, qui illustrent VRAIMENT le sujet (le lieu, l'objet,
 l'œuvre, l'animal, le phénomène, ou LA personne dont parle le sujet), belles en plein écran. Une personne reconnaissable n'est acceptée que
 si c'est la personne ou l'équipe du sujet, nommée dans le nom du fichier ; écarte tout autre visage, un logo ou un texte dominant (panneau,
-affiche, nom d'une autre personne), une carte, un schéma, une image floue ou hors sujet, une scène triste ou violente.
+affiche, nom d'une autre personne), une carte, un schéma, un dessin ou une caricature, un animal ou un objet qui n'est pas le sujet
+(une otarie pour une expédition en Patagonie), une image floue ou hors sujet, une scène triste ou violente.
 JSON : {{"choix": [{{"sujet": numéro, "images": [{{"image": numéro, "description": "ce que montre la photo, 3 à 8 mots, en français, en nommant la personne si c'est celle du sujet"}}]}}]}}""",
                images=images, temperature=0.2)
     sortie = [[] for _ in sujets]

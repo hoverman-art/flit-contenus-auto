@@ -43,6 +43,7 @@ Les habillages ("habillages" de chaque phrase : 0 à 2, AUCUN sur la phrase 1, l
 - "tampon" : 1 à 3 mots en capitales qui résument un fait (« 4 CANDIDATS », « UNE PREMIÈRE », « RECORD BATTU ») ;
 {france}"mot" : le mot EXACT de la phrase sur lequel l'habillage surgit, au moment où la voix le dit.
 Au moins 5 habillages dans la vidéo, d'au moins 3 types différents. Un habillage ne dit QUE ce que dit sa phrase (les mêmes nombres).
+Jamais de publicité : aucune phrase sur une marque, un produit, une collection ou un vêtement à vendre.
 La photo de fond : "photo" (numéro) ; pour couper sur une autre photo au milieu d'une phrase, sur un mot : "photo2" (numéro) et
 "photo2_mot" (deux fois au plus dans la vidéo, quand la phrase passe d'une chose à une autre)."""
 
@@ -192,6 +193,85 @@ def habillages_propres(p, refs, france=None):
     return sortie[:2]
 
 
+# « Et Inoxtag lance aussi sa marque de vêtements Skaine ! » (essai GitHub du 08/12) : une phrase de promotion sort de la vidéo. Le verbe
+# « marquer » (« ce tunnel marque une première ») n'est pas visé.
+PROMO = re.compile(r"\b(?:sa|son|leur|une|nouvelle) (?:propre )?marque\b|\bmarque de\b|\bvêtements?\b|\bcollection (?:de|capsule)\b|"
+                   r"\bboutiques?\b|\ben vente\b|\bprécommande|\bcode promo\b|\bpartenariat\b|\bsponsor", re.I)
+
+
+def _sans_accents(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', re.sub(r"[’'`]", ' ', str(t))).encode('ascii', 'ignore').decode().lower()  # « l’Agence » : deux mots
+    return ' ' + re.sub(r'[^a-z0-9]+', ' ', t).strip() + ' '
+
+
+def organisations_citees(orgs, textes):
+    """Les organisations que la vidéo NOMME : seules elles sont invitées en collaboratrices (essai GitHub du 08/12 : The North Face,
+    jamais citée, l'aurait été)."""
+    lu = _sans_accents(' '.join(t for t in textes if isinstance(t, str)))
+    return [o for o in orgs if isinstance(o, str) and o.strip() and _sans_accents(o) in lu]
+
+
+NOMBRE_DIT = re.compile(r"(?<![\w,.])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+(?:,\d+)?)"
+                        r"(?:\s*(%|km|kilomètres?|mètres?|millions?|milliards?|tonnes?|degrés|euros?|€)(?![\w]))?", re.I)
+UNITES_COURTES = {'%': '%', 'km': 'KM', 'kilomètre': 'KM', 'kilomètres': 'KM', 'mètre': 'M', 'mètres': 'M', '€': '€', 'euro': '€', 'euros': '€'}
+MOTS_TAMPON = (('record', 'RECORD'), ('première', 'PREMIÈRE'), ('premier', 'PREMIÈRE'), ('premiers', 'PREMIÈRE'), ('premières', 'PREMIÈRE'),
+               ('inédit', 'INÉDIT'), ('inédite', 'INÉDIT'), ('historique', 'HISTORIQUE'))
+NOM_PROPRE = re.compile(r"[A-ZÀ-Ý][\wà-ÿ’']+(?:\s+(?:de |du |des |d’|d')?[A-ZÀ-Ý][\wà-ÿ’']+)*")
+
+
+def _appoints(dit):
+    """Les habillages qu'une phrase peut porter d'après ce qu'elle DIT, sans modèle : son premier nombre (chiffre géant), un mot de
+    record (tampon), deux noms propres au moins (pastilles). Chacun respecte les limites du gabarit."""
+    sortie = []
+    m = NOMBRE_DIT.search(dit)
+    if m:
+        nombre, unite = m.group(1), (m.group(2) or '')
+        court = UNITES_COURTES.get(unite.lower())
+        texte = f'{nombre} {court}' if court else nombre
+        apres = re.split(r'[,.;:!?]', dit[m.end():], maxsplit=1)[0].split()
+        sous = ' '.join(([unite] if unite and not court else []) + apres[:3]).strip()
+        while len(sous) > LIMITES['geant']['sous'] and ' ' in sous:
+            sous = sous.rsplit(' ', 1)[0]
+        if len(texte) <= LIMITES['geant']['texte'] and len(sous) <= LIMITES['geant']['sous']:
+            sortie.append({'type': 'geant', 'texte': texte, 'sous': sous, 'mot': nombre.split()[0]})
+    for mot in re.findall(r"[\wÀ-ÿ']+", dit):
+        tampon = dict(MOTS_TAMPON).get(mot.lower())
+        if tampon:
+            sortie.append({'type': 'tampon', 'texte': tampon, 'mot': mot})
+            break
+    noms = []
+    for n in NOM_PROPRE.finditer(dit):
+        nom = n.group(0)
+        if n.start() == 0:  # la majuscule du début de phrase n'en fait pas un nom
+            nom = nom.split(' ', 1)[1] if ' ' in nom else ''
+        if nom and nom != 'Flit' and len(nom) <= LIMITES_ITEMS['pastilles'][2] and nom not in noms:
+            noms.append(nom)
+    if len(noms) >= LIMITES_ITEMS['pastilles'][0]:
+        noms = noms[:LIMITES_ITEMS['pastilles'][1]]
+        sortie.append({'type': 'pastilles', 'mot': noms[0].split()[0], 'items': [{'texte': x, 'mot': x.split()[0]} for x in noms]})
+    return sortie
+
+
+def habillages_d_appoint(d):
+    """SEA-LION pose peu d'habillages (essai GitHub du 08/12 : 3 sur 9 phrases, la Lune en avait 12) : chaque phrase de fait qui n'en a
+    aucun en reçoit un, tiré de ce qu'elle dit, du type le moins vu jusque là. Ceux du modèle ne sont jamais touchés."""
+    vus = {}
+    for p in d['phrases']:
+        for h in p.get('habillages') or []:
+            vus[h['type']] = vus.get(h['type'], 0) + 1
+    ordre = ('geant', 'tampon', 'pastilles')
+    for p in d['phrases']:
+        if p.get('habillages') or p.get('scene') != 'photo' or p['dit'].rstrip().endswith('?'):
+            continue
+        options = _appoints(p['dit'])
+        if options:
+            h = min(options, key=lambda x: (vus.get(x['type'], 0), ordre.index(x['type'])))
+            p['habillages'] = [h]
+            vus[h['type']] = vus.get(h['type'], 0) + 1
+    return d
+
+
 def montage_pauvre(d):
     """Un message si la vidéo a trop peu d'habillages pour un montage (la Lune en avait 12, de 5 types), sinon None."""
     hs = [h for p in d['phrases'] for h in p.get('habillages') or []]
@@ -246,6 +326,7 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     d['phrases'] = [p for p in d['phrases'] if not (p.get('scene') == 'flit' or 'dans Flit' in p['dit'])]  # la phrase Flit est fixe
     # Essai du 05/12 : « Millions » lu seul (un mot de scène pris pour une phrase), puis deux questions de fin
     d['phrases'] = [p for p in d['phrases'] if len(re.findall(r"[\wÀ-ÿ']+", p['dit'])) >= 3]
+    d['phrases'] = [p for p in d['phrases'] if not PROMO.search(p['dit'])]  # Flit ne fait la publicité d'aucune marque (essai du 08/12)
     for p in d['phrases']:  # la consigne de commentaire est écrite dans la légende, jamais lue
         for c in ('dit', 'sous_titre'):
             p[c] = re.sub(r'\s*R[ée]ponds?(?: moi)? en commentaires?\s*[.!]?', '', p[c]).strip()
@@ -396,6 +477,13 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     except Exception:  # un texte qui ne passe pas les contrôles n'est jamais rejoué par la relance
         oublier(f'{px}_script')
         raise
+    if montage_pauvre(d):  # le modèle a posé trop peu d'habillages : le code complète d'après ce que disent les phrases
+        avant = json.loads(json.dumps(d['phrases']))
+        log(montage_pauvre(d), ': habillages complétés en code')
+        habillages_d_appoint(d)
+        if controler(d, actus, bornes, serie.get('jeu')):
+            d['phrases'] = avant
+            controler(d, actus, bornes, serie.get('jeu'))
     photos = choix[d['actu']]
     if not photos:
         raise RuntimeError('aucune photo libre pour l’actu de la vidéo')
@@ -481,7 +569,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     if controle['bloquants']:
         raise RuntimeError(f'vidéo arrêtée avant l’envoi : {controle["bloquants"]}')
     # Légendes, comptes, publication
-    trouves = C.trouver(actu.get('organisations') or [])
+    trouves = C.trouver(organisations_citees(actu.get('organisations') or [], [p['dit'] for p in d['phrases']] + list(ecran)))
     ig_p, tk_p = C.mentions(trouves, 'instagram'), C.mentions(trouves, 'tiktok')
     sources = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in tk_p)) if tk_p else '')
     sources_ig = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in ig_p)) if ig_p else '')

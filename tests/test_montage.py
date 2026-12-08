@@ -136,6 +136,49 @@ def test_un_script_aux_champs_en_liste_reste_lisible():
     assert d['hashtags'] == ['lyon', 'fetedeslumieres']
 
 
+def test_une_phrase_de_promotion_sort_de_la_video():
+    """Essai GitHub du 08/12 : « Et Inoxtag lance aussi sa marque de vêtements Skaine ! ». Flit ne fait la publicité d'aucune marque."""
+    d = script()
+    d['phrases'].insert(3, phrase('Et la ville lance aussi sa marque de vêtements lumineux.', []))
+    d['phrases'].insert(4, phrase('Une collection en vente dans les boutiques du centre.', []))
+    assert Vd.controler(d, [ACTU], bornes=(4, 12, 100, 900)) == []
+    assert not any('marque' in p['dit'] or 'vente' in p['dit'] for p in d['phrases']), [p['dit'] for p in d['phrases']]
+    assert any('marque' in p['dit'] for p in [phrase('Ce tunnel marque une première pour la science.', [])] if not Vd.PROMO.search(p['dit']))
+
+
+def test_seules_les_organisations_citees_sont_invitees():
+    """Essai GitHub du 08/12 : The North Face, jamais nommée dans la vidéo, aurait été invitée en collaboratrice sur Instagram."""
+    textes = ['Le documentaire sera diffusé sur M6 le 18 décembre.', 'Avec l’Agence spatiale européenne.']
+    assert Vd.organisations_citees(['The North Face', 'M6', 'Agence spatiale europeenne', '', 3], textes) == ['M6', 'Agence spatiale europeenne']
+
+
+def test_un_montage_pauvre_est_complete_en_code():
+    """Essai GitHub du 08/12 : SEA-LION n'a posé que 3 habillages sur 9 phrases (la Lune en avait 12). Le code complète, à partir de ce
+    que la phrase DIT : un nombre devient un chiffre géant, un mot de record un tampon, deux noms propres des pastilles."""
+    d = script()
+    for p in d['phrases']:
+        p['habillages'] = []
+    d['phrases'].insert(4, phrase('Les Lyonnais Pauline Martin et Jacques Durand allument la première lanterne.', []))
+    assert Vd.controler(d, [ACTU], bornes=(4, 12, 100, 900)) == []
+    avant = {k: list(p['habillages']) for k, p in enumerate(d['phrases'])}
+    Vd.habillages_d_appoint(d)
+    assert Vd.controler(d, [ACTU], bornes=(4, 12, 100, 900)) == []
+    for k, p in enumerate(d['phrases']):
+        if p['scene'] in ('titre', 'flit', 'fin'):
+            assert p['habillages'] == [], p
+            continue
+        assert p['habillages'][:len(avant[k])] == avant[k]
+        for h in p['habillages']:
+            textes = [h.get('texte', '')] + [it['texte'] for it in h.get('items', [])]
+            assert all(t and V.norm(t.split()[0]) in V.norm(p['dit']) for t in textes if h['type'] != 'tampon'), (h, p['dit'])
+            assert h['mot'] and V.norm(h['mot'].split()[0]) in V.norm(p['dit']), (h, p['dit'])
+    par_dit = {p['dit']: [h['type'] for h in p['habillages']] for p in d['phrases']}
+    assert 'geant' in par_dit['Tout a commencé en 1852, avec des lumignons aux fenêtres.']
+    assert 'geant' in par_dit['Elles attirent 2 millions de visiteurs chaque année.']
+    assert set(par_dit['Les Lyonnais Pauline Martin et Jacques Durand allument la première lanterne.']) & {'pastilles', 'tampon'}
+    assert len({t for ts in par_dit.values() for t in ts}) >= 3
+
+
 def test_un_nombre_d_habillage_est_recoupe_comme_le_texte_lu():
     d = script(geant='1853')
     assert Vd.controler(d, [ACTU], bornes=(4, 12, 100, 900)) == ['1853']
