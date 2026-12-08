@@ -4,7 +4,7 @@ la voix Fenrir (Google Chirp 3 HD, gratuite ; JAMAIS la voix Gemini, payante), l
 sur le mot dit) capturé image par image, le son TikTok du moment posé à la publication, comptes officiels identifiés. TikTok à 18 h 49,
 réel Instagram à 19 h 15 (heure de Paris).
 Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
-import json, os, re, shutil, subprocess, sys
+import datetime, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL
@@ -360,18 +360,62 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     return verifier_chiffres(faits, actus[i]['textes'])
 
 
+# Fondateur, 08/12/2026 : la vidéo du jeudi raconte une DÉCOUVERTE, comme les tunnels sous la Lune ; celle du jour d'abord, sinon une des
+# trois derniers jours (une découverte reste neuve plusieurs jours) ; aucune, l'événement culturel de Flit. Le filtre est en code : le
+# 08/12, faute de découverte parmi Avengers, Star Wars et l'EPR2, le modèle avait pris l'expédition d'Inoxtag.
+FRAIS_H, DECOUVERTES_H = 40, 72
+DECOUVERTE = re.compile(r"découv(?!r(?:ez|ir|ons)\b)|scientifique|chercheu|astronom|astrophysic|télescope|\bsondes?\b|fossile|archéolog|fouilles|vestiges|"
+                        r"nouvelle espèce|galaxie|planète|comète|astéroïde|météorite|dinosaure|épave|\btrésor|\brecord|inédit|"
+                        r"première mondiale|jamais (?:vu|observé|filmé)|\bNASA\b|\bESA\b|\bCNRS\b|\bCNES\b|Inserm|Ifremer|muséum", re.I)
+
+
+def decouvertes(items):
+    """Les articles qui racontent une découverte, un record ou une première."""
+    return [x for x in items if DECOUVERTE.search(f"{x.get('titre', '')} {x.get('resume', '')}")]
+
+
+def _quand(x):
+    q = x.get('quand')
+    if isinstance(q, str):
+        try:
+            q = datetime.datetime.fromisoformat(q)
+        except ValueError:
+            return None
+    if isinstance(q, datetime.datetime) and q.tzinfo is None:
+        q = q.replace(tzinfo=datetime.timezone.utc)
+    return q if isinstance(q, datetime.datetime) else None
+
+
+def plus_fraiches_d_abord(histoires, maintenant=None):
+    """La découverte du jour (un article de moins de FRAIS_H heures) passe devant celles des jours d'avant ; l'ordre du modèle tient
+    dans chaque groupe. `frais` est gardé sur l'histoire : la vidéo ne prend une découverte d'avant que s'il n'y en a aucune du jour."""
+    maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc)
+    for h in histoires:
+        dates = [q for q in (_quand(a) for a in h.get('articles') or []) if q]
+        h['frais'] = bool(dates) and max(dates) >= maintenant - datetime.timedelta(hours=FRAIS_H)
+    return sorted(histoires, key=lambda h: not h['frais'])
+
+
 def info_du_jour():
-    """Les actus de la vidéo du jeudi : les découvertes du jour recoupées par deux médias, déjà publiées écartées (actus.choisir)."""
-    histoires = etape('video_histoires', lambda: A.enrichir(A.choisir(A.collecter(), n=6)))
+    """Les actus de la vidéo du jeudi : les découvertes recoupées par deux médias, déjà publiées écartées (actus.choisir), celles du
+    jour seules s'il y en a. Une liste vide : aucune découverte, l'événement de Flit prend la place (main)."""
+    def histoires():
+        items = decouvertes(A.collecter(heures=DECOUVERTES_H))
+        log(len(items), 'articles de découverte, de record ou de première sur', DECOUVERTES_H, 'heures')
+        return plus_fraiches_d_abord(A.enrichir(A.choisir(items, n=6))) if items else []
+    hs = etape('video_histoires', histoires)
+    if not hs:
+        return []
     consignes = A.CONSIGNES + ("\nCe soir, l'info du jour est une VIDÉO montée : préfère la découverte, le record, l'exploit ou la première "
                               "qui étonne (sciences, espace, nature, patrimoine, archéologie, sport), qu'on peut montrer en photos.")
 
     def actus():
-        a = A.rediger(histoires, garder=3, consignes=consignes, relire=False)  # le texte de la vidéo est relu contre les articles (produire)
-        if not a:
-            oublier('video_histoires')
-            raise RuntimeError('aucune actu recoupée pour la vidéo : pas de vidéo aujourd’hui')
-        return a
+        a = A.rediger(hs, garder=3, consignes=consignes, relire=False)  # le texte de la vidéo est relu contre les articles (produire)
+        frais = {h['sujet'] for h in hs if h.get('frais')}
+        du_jour = [x for x in a if x.get('sujet') in frais]
+        if a:
+            log('découvertes rédigées :', [x.get('sujet') for x in a], '; du jour :', [x.get('sujet') for x in du_jour])
+        return du_jour or a
     return etape('video_actus', actus)
 
 
@@ -388,6 +432,11 @@ def main():
     if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('vidéo déjà publiée aujourd’hui :', e['video']); return
     actus = info_du_jour()
+    if not actus:
+        log('aucune découverte recoupée ces trois derniers jours : place à l’événement culturel de Flit, comme le dimanche')
+        import evenement
+        evenement.main()
+        return
     pub = produire(actus, ACTU)
     if pub.get('instagram') not in (None, 'essai'):
         historique_ajouter([pub['actu']])
