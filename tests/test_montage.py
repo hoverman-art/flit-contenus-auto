@@ -31,6 +31,17 @@ def test_les_sous_titres_tiennent_en_six_mots_et_ne_finissent_pas_sur_de():
                 assert V.norm(mots[g[-1]][0]) not in {'de', 'la', 'le', 'les', 'des', 'du', 'un', 'une', 'et', 'a', 'l', 'd'}, [mots[i][0] for i in g]
 
 
+def test_jamais_deux_sous_titres_a_l_ecran_en_meme_temps():
+    """Essai Lune du 08/12 : le morceau suivant entrait 60 ms avant que le précédent s'efface, deux textes superposés à l'image."""
+    mots = V.mots_de("L'info du jour : sous la [[Lune]], il y aurait des [[tunnels]].")
+    temps = V.temps_des_mots([w for w, _ in mots], {'debut': 0, 'fin': 3.0, 'segments': [[0.263, 1.012], [1.245, 2.847]]})
+    html = V.sous_titres(mots, temps, 3.2)
+    fenetres = [(float(a), float(b)) for a, b in re.findall(r'animation:entre \.01s step-end ([\d.-]+)s 1 both,cache \.01s step-end ([\d.-]+)s', html)]
+    assert len(fenetres) == 3
+    for (a1, b1), (a2, b2) in zip(fenetres, fenetres[1:]):
+        assert a1 < b1 <= a2 < b2, fenetres
+
+
 def test_les_mots_se_calent_sur_les_pauses_de_la_voix():
     mots = [w for w, _ in V.mots_de("Des vrais, plus larges qu'un [[kilomètre]], cachés sous [[cent mètres]] de roche.")]
     segments = [[0.26, 0.71], [0.97, 2.07], [2.35, 3.63]]

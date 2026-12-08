@@ -404,7 +404,8 @@ def sous_titres(mots, temps, fin_phrase):
     for g, a, b in morceaux_de_sous_titres(mots, temps, fin_phrase):
         spans = ''.join(f'<span class="m" style="{anim("allumeJ" if mots[i][1] else "allume", .01, max(a, temps[i] - .03), "step-end")}">'
                         f'{E(mots[i][0])}</span>' for i in g)
-        sortie.append(f'<div class="st" style="animation:entre .01s step-end {a - .06:.3f}s 1 both,cache .01s step-end {b:.3f}s 1 forwards">'
+        # il s'efface à l'instant même où le suivant entre (60 ms avant son premier mot) : décalés, ils se superposaient (essai Lune, 08/12)
+        sortie.append(f'<div class="st" style="animation:entre .01s step-end {a - .06:.3f}s 1 both,cache .01s step-end {b - .06:.3f}s 1 forwards">'
                       f'<span class="b" style="{anim("vie", .45, a - .06, RESSORT)}">{spans}</span></div>')
     return ''.join(sortie)
 
