@@ -154,10 +154,23 @@ def historique_ajouter(sujets):
 
 # ---------- textes ----------
 
+def en_texte(v, sep=' '):
+    """Un champ texte rendu par le modèle, quelle que soit sa forme : SEA-LION rend parfois une LISTE de phrases ou de noms à la place
+    d'une chaîne (essai GitHub du 08/12 : la rédaction plantait trois fois de suite). Une liste est jointe, un nombre écrit, le reste vide."""
+    if isinstance(v, str):
+        return v
+    if isinstance(v, (list, tuple)):
+        return sep.join(en_texte(x, sep) for x in v if isinstance(x, (str, int, float))).strip()
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return str(v)
+    return ''
+
+
 def sans_tirets(t):
     """Aucun tiret montré (règle du fondateur) : les tirets longs deviennent des virgules, les traits d'union des espaces."""
     if t is None:
         return t
+    t = en_texte(t)
     # une élision écrite avec un tiret ou une espace (« jusqu au 24 décembre », essai du 06/12) reprend son apostrophe
     t = re.sub(r"\b(jusqu|lorsqu|puisqu|presqu|quelqu|qu|[ldjmnstc])(?:[-‐‒]|\s+)(?=[aeiouyhàâäéèêëîïôöûüAEIOUYHÀÂÉÈÊÎÔÛ])", r"\1'", t)
     t = re.sub(r'\s*[–—―]\s*', ', ', t)

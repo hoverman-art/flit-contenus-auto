@@ -3,7 +3,7 @@ puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non
 import concurrent.futures as cf, datetime, email.utils, html, json, re
 import xml.etree.ElementTree as ET
 import performance as P
-from commun import GENERIQUES, accentuer, ia, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, verifier_chiffres, historique, date_longue
+from commun import GENERIQUES, accentuer, ia, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, en_texte, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -375,7 +375,7 @@ sponsor, une marque commerciale, une banque ni un média"]
         francais = [x for x in h['articles'] if 'anglais' not in x['source']]  # l'orthographe se règle sur le français seulement
         refs = [x['texte'] for x in francais] + [x['titre'] for x in francais]
         for c in ('rubrique', 'phrase', 'detail', 'sources'):
-            a[c] = accentuer(sans_tirets(a.get(c, '')), refs)
+            a[c] = accentuer(sans_tirets(en_texte(a.get(c), ', ' if c == 'sources' else ' ')), refs)
         if a['sources'] and not re.match(r'sources?\s*:', a['sources'], re.I):  # le modèle oublie parfois le mot (essai du 06/12)
             a['sources'] = 'Sources : ' + a['sources']
         a['organisations'] = [accentuer(o, refs) for o in a.get('organisations') or [] if isinstance(o, str)]

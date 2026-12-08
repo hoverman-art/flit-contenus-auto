@@ -160,6 +160,33 @@ def test_une_reponse_illisible_se_redemande_plus_sage():
     assert DEMANDES[1]['corps']['temperature'] < DEMANDES[0]['corps']['temperature']
 
 
+ARTICLE = ("Ariane 6 a décollé de Kourou lundi soir avec 4 satellites Galileo. C'est le 5e vol de la fusée européenne, qui a remplacé "
+           "Ariane 5 en 2024. L'Agence spatiale européenne prévoit 8 lancements l'an prochain depuis la Guyane. ") * 3
+
+
+def test_un_champ_rendu_en_liste_reste_du_texte():
+    """Essai GitHub du 08/12 (SEA-LION) : un champ texte de la slide rendu en LISTE (« sources » : ["Le Monde", "France Info"]) faisait
+    planter la rédaction trois fois de suite, et la vidéo du jeudi ne partait pas."""
+    import actus as A
+    remise_a_zero()
+    histoires = [{'sujet': 'Ariane 6', 'rubrique': 'Espace', 'articles': [
+        {'source': 'Le Monde', 'titre': 'Ariane 6 décolle', 'texte': ARTICLE, 'lien': 'https://exemple.fr/a'},
+        {'source': 'France Info', 'titre': 'Cinquième vol pour Ariane 6', 'texte': ARTICLE, 'lien': 'https://exemple.fr/b'}]}]
+    slide = {'histoire': 0, 'rubrique': ['Espace'],
+             'phrase': 'Ariane 6 réussit son 5e vol depuis Kourou avec 4 satellites Galileo',
+             'detail': ["Ariane 6 a décollé de Kourou lundi soir avec 4 satellites Galileo.",
+                        "C'est le 5e vol de la fusée européenne, qui a remplacé Ariane 5 en 2024.",
+                        "L'Agence spatiale européenne prévoit 8 lancements l'an prochain."],
+             'sources': ['Le Monde', 'France Info'], 'images': ['Ariane 6'], 'organisations': ['Agence spatiale européenne']}
+    simuler(ok(json.dumps({'actus': [slide]}, ensure_ascii=False)))
+    a = A.rediger(histoires, garder=3, relire=False)
+    assert len(a) == 1, a
+    assert a[0]['sources'] == 'Sources : Le Monde, France Info', a[0]['sources']
+    assert a[0]['detail'].startswith('Ariane 6 a décollé de Kourou') and "C'est le 5e vol" in a[0]['detail']
+    assert a[0]['rubrique'] == 'ESPACE'
+    assert C.sans_tirets(['peut‐être', 'demain']) == 'peut être demain' and C.sans_tirets(12) == '12'
+
+
 def test_aucun_module_n_appelle_gemini():
     for dossier in ('chaine', 'gabarits'):
         for f in os.listdir(os.path.join(RACINE, dossier)):

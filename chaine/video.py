@@ -8,7 +8,7 @@ import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL
-from commun import (RACINE, oublier, accentuer, majuscules, INSTAGRAM, TIKTOK, TIRETS, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
+from commun import (RACINE, oublier, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
@@ -141,7 +141,7 @@ Articles :
 
 
 def _texte_court(t, refs, maxi):
-    t = accentuer(sans_tirets(str(t or '')).strip(), refs)
+    t = accentuer(sans_tirets(en_texte(t)).strip(), refs)
     return t if t and len(t) <= maxi else ''
 
 
@@ -163,7 +163,7 @@ def habillages_propres(p, refs, france=None):
         if not isinstance(h, dict) or h.get('type') not in V.HABILLAGES:
             continue
         t = h['type']
-        propre = {'type': t, 'mot': sans_tirets(str(h.get('mot') or '')).strip()}
+        propre = {'type': t, 'mot': sans_tirets(en_texte(h.get('mot'))).strip()}
         if t in LIMITES_ITEMS:
             mini, maxi, long = LIMITES_ITEMS[t]
             items = []
@@ -171,7 +171,7 @@ def habillages_propres(p, refs, france=None):
                 it = it if isinstance(it, dict) else {'texte': it}
                 texte = _texte_court(it.get('texte'), refs, long)
                 if texte:
-                    items.append({'texte': texte, 'mot': sans_tirets(str(it.get('mot') or texte)).strip()})
+                    items.append({'texte': texte, 'mot': sans_tirets(en_texte(it.get('mot')) or texte).strip()})
             if not mini <= len(items) <= maxi:
                 continue
             propre['items'] = items
@@ -212,6 +212,15 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
         raise ValueError('actu inconnue')
     refs = [actus[i]['phrase'], actus[i]['detail']] + list(actus[i].get('refs_textes') or actus[i].get('textes') or [])
     france = lieu_en_france(actus[i])
+    # SEA-LION rend parfois une liste là où le schéma veut un texte (essai GitHub du 08/12) : formes remises avant tout contrôle
+    d['phrases'] = [p for p in d.get('phrases') or [] if isinstance(p, dict)]
+    titre = d.get('titre')
+    titre = [titre] if isinstance(titre, (str, dict)) else (titre if isinstance(titre, list) else [])
+    d['titre'] = [m if isinstance(m, dict) else {'t': en_texte(m), 'h': False} for m in titre]
+    d['titre'] = [{**m, 't': en_texte(m.get('t'))} for m in d['titre'] if en_texte(m.get('t')).strip()]
+    tags = d.get('hashtags')
+    d['hashtags'] = [x.strip('# ') for x in (tags.replace(',', ' ').split() if isinstance(tags, str) else tags if isinstance(tags, list) else [])
+                     if isinstance(x, str) and x.strip('# ')]
     for p in d['phrases']:
         for c in ('dit', 'sous_titre'):
             p[c] = accentuer(sans_tirets(p.get(c) or ''), refs)
@@ -219,7 +228,7 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
             p['sous_titre'] = p['dit']
         if p.get('scene') not in TYPES_SCENE:
             p['scene'] = 'photo'
-        p['photo2_mot'] = sans_tirets(str(p.get('photo2_mot') or ''))
+        p['photo2_mot'] = sans_tirets(en_texte(p.get('photo2_mot')))
     for c in ('titre_tiktok', 'legende_tiktok', 'legende_instagram', 'sous_ligne'):
         d[c] = accentuer(sans_tirets(d.get(c) or ''), refs)
     d['titre'] = [{**m, 't': accentuer(m.get('t', ''), refs).upper()} for m in d.get('titre') or []]

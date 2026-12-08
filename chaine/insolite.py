@@ -9,7 +9,7 @@ Usage : python3 chaine/insolite.py   (FLIT_PUBLIER=non pour un essai ; FLIT_FORM
 import json, os, random, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, carrousel as K
-from commun import (ETAT, cle_jour, date_longue, en_ligne, en_service, etape, etat_ecrire, etat_lire, ia, http_json, log, nombres, prevu,
+from commun import (ETAT, cle_jour, date_longue, en_ligne, en_service, en_texte, etape, etat_ecrire, etat_lire, ia, http_json, log, nombres, prevu,
                     normaliser, noms_propres, oublier, refuse, sensible, sujets_publies)
 
 API = 'https://fr.wikipedia.org/w/api.php'
@@ -154,7 +154,9 @@ JSON : {{"faits": [{{"id": "id", "sujet": "nom court du fait", "rubrique": "UN O
     par_id = {a['id']: a for a in lot}
     histoires = []
     for f in d.get('faits', []):
-        a = par_id.get(str(f.get('id', '')).strip())
+        if not isinstance(f, dict):  # SEA-LION ne tient pas toujours la forme demandée (essai GitHub du 08/12)
+            continue
+        a = par_id.get(en_texte(f.get('id')).strip())
         if not a:
             continue
         try:
@@ -176,7 +178,7 @@ JSON : {{"faits": [{{"id": "id", "sujet": "nom court du fait", "rubrique": "UN O
             texte_en = titre_en = None
         en = ([{'source': 'Wikipedia (anglais)', 'titre': titre_en, 'texte': texte_en,
                 'lien': 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(titre_en.replace(' ', '_'))}] if texte_en and len(texte_en) > 300 else [])
-        histoires.append({'id': a['id'], 'sujet': f.get('sujet') or titre, 'rubrique': f.get('rubrique') or 'INSOLITE', 'fichier': a['fichier'],
+        histoires.append({'id': a['id'], 'sujet': en_texte(f.get('sujet')) or titre, 'rubrique': en_texte(f.get('rubrique')) or 'INSOLITE', 'fichier': a['fichier'],
                           'article': titre, 'articles': [
                               {'source': 'Wikipédia, Le saviez-vous ?', 'titre': a['texte'], 'texte': a['texte'], 'lien': lien},
                               {'source': 'Wikipédia', 'titre': titre, 'texte': texte, 'lien': lien}] + en})

@@ -118,6 +118,24 @@ def test_le_controle_ajoute_flit_et_plante_l_epingle_sur_la_ville():
     assert Vd.montage_pauvre(d) is None
 
 
+def test_un_script_aux_champs_en_liste_reste_lisible():
+    """Essai GitHub du 08/12 : SEA-LION rend parfois une liste là où le schéma demande un texte. Le script de la vidéo ne doit ni planter,
+    ni montrer « ['1852'] » à l'écran : une liste est jointe, une entrée qui n'est pas une phrase est retirée."""
+    d = script()
+    d['titre'] = 'Lyon s’illumine'
+    d['phrases'][1]['dit'] = ['Tout a commencé en 1852,', 'avec des lumignons aux fenêtres.']
+    d['phrases'][1]['sous_titre'] = d['phrases'][1]['dit']
+    d['phrases'][1]['habillages'] = [{'type': 'geant', 'texte': ['1852'], 'sous': ['la première'], 'mot': ['1852']}]
+    d['phrases'].insert(2, 'une phrase rendue sans sa forme')
+    d['hashtags'] = 'lyon fetedeslumieres'
+    assert Vd.controler(d, [ACTU], bornes=(4, 12, 100, 900)) == []
+    assert d['titre'] == [{'t': 'LYON S’ILLUMINE', 'h': False}]
+    assert d['phrases'][1]['dit'] == 'Tout a commencé en 1852, avec des lumignons aux fenêtres.'
+    assert d['phrases'][1]['habillages'][0] == {'type': 'geant', 'mot': '1852', 'texte': '1852', 'sous': 'la première'}
+    assert all(isinstance(p, dict) for p in d['phrases'])
+    assert d['hashtags'] == ['lyon', 'fetedeslumieres']
+
+
 def test_un_nombre_d_habillage_est_recoupe_comme_le_texte_lu():
     d = script(geant='1853')
     assert Vd.controler(d, [ACTU], bornes=(4, 12, 100, 900)) == ['1853']
