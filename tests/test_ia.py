@@ -6,6 +6,7 @@ os.environ['FLIT_ETAT'] = tempfile.mkdtemp()
 os.environ['CLOUDFLARE_ACCOUNT_ID'] = 'compte-essai'
 os.environ['CLOUDFLARE_AI_TOKEN'] = 'jeton-essai'
 os.environ.pop('FLIT_CF_MODELES', None)
+os.environ.pop('FLIT_CF_MODELES_IMAGES', None)
 os.environ.pop('FLIT_CF_NEURONES_JOUR', None)
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, 'chaine'))
@@ -51,15 +52,49 @@ def ok(texte, entree=1000, sortie=200):
     return {'success': True, 'result': {'response': texte, 'usage': {'prompt_tokens': entree, 'completion_tokens': sortie}}}
 
 
+GEMMA_3 = '@cf/aisingapore/gemma-sea-lion-v4-27b-it'   # SEA-LION v4 : un Gemma 3 27B, le seul Gemma 3 ouvert au compte le 08/12
+GEMMA_4 = '@cf/google/gemma-4-26b-a4b-it'
+
+
 def test_gemma_3_sur_workers_ai_et_neurons_comptes():
     remise_a_zero()
     simuler(ok('Voici :\n```json\n{"a": 1, "b": [2,],}\n```'))
     assert C.ia('Donne un objet.') == {'a': 1, 'b': [2]}
     d = DEMANDES[0]
-    assert d['url'] == 'https://api.cloudflare.com/client/v4/accounts/compte-essai/ai/run/@cf/google/gemma-3-12b-it'
+    assert d['url'] == 'https://api.cloudflare.com/client/v4/accounts/compte-essai/ai/run/' + GEMMA_3
     assert d['entetes']['Authorization'] == 'Bearer jeton-essai'
     assert d['corps']['max_tokens'] == 4096 and d['corps']['messages'][0]['role'] == 'user'
-    assert abs(C.neurones_du_jour() - (1000 * 31371 + 200 * 50560) / 1e6) < 0.02
+    assert abs(C.neurones_du_jour() - (1000 * 31876 + 200 * 50488) / 1e6) < 0.02
+
+
+def test_les_neurons_rendus_par_cloudflare_font_foi():
+    remise_a_zero()
+    r = ok('{"v": 1}')
+    r['result']['usage']['neurons'] = 7.285
+    simuler(r)
+    C.ia('x')
+    assert abs(C.neurones_du_jour() - 7.285) < 0.01
+
+
+def test_un_modele_ferme_au_compte_passe_au_suivant_sans_accuser_le_jeton():
+    """Essai réel du 08/12 : 403, code 5018, « This account is not allowed to access @cf/google/gemma-3-12b-it »."""
+    remise_a_zero()
+    simuler((403, '{"errors":[{"message":"AiError: Ai: This account is not allowed to access ' + GEMMA_3 + '.","code":5018}],"success":false}'),
+            ok('{"v": 5}'))
+    assert C.ia('x') == {'v': 5}
+    assert DEMANDES[1]['url'].endswith('/ai/run/' + GEMMA_4)
+
+
+def test_les_images_vont_a_un_modele_qui_les_lit_sans_sa_reflexion():
+    """Gemma 3 (SEA-LION) refuse les images sur Workers AI ; Gemma 4 les lit, et sans « enable_thinking » il répond en 2 s au lieu de
+    dépenser tous ses jetons à réfléchir (essai réel du 08/12 : contenu vide à 400 jetons)."""
+    remise_a_zero()
+    simuler(ok('{"garde": [1]}'))
+    assert C.ia('Choisis.', images=[b'\xff\xd8jpeg']) == {'garde': [1]}
+    d = DEMANDES[0]
+    assert d['url'].endswith('/ai/run/' + GEMMA_4)
+    assert d['corps']['chat_template_kwargs'] == {'enable_thinking': False}
+    assert d['corps']['messages'][0]['content'][1]['type'] == 'image_url'
 
 
 def test_la_reponse_forme_openai_est_lue_aussi():
@@ -111,11 +146,11 @@ def test_les_neurons_epuises_chez_cloudflare_arretent_tout():
         assert 'Neurons' in str(e)
 
 
-def test_un_modele_retire_passe_au_gemma_3_suivant():
+def test_un_modele_retire_passe_au_suivant():
     remise_a_zero()
     simuler((404, 'No such model'), ok('{"v": 2}'))
     assert C.ia('x') == {'v': 2}
-    assert DEMANDES[1]['url'].endswith('/ai/run/@cf/aisingapore/gemma-sea-lion-v4-27b-it')
+    assert DEMANDES[1]['url'].endswith('/ai/run/' + GEMMA_4)
 
 
 def test_une_reponse_illisible_se_redemande_plus_sage():

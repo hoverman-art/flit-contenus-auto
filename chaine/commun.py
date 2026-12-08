@@ -428,17 +428,26 @@ def verifier_chiffres(texte, sources):
 
 # Fondateur, 08/12/2026 : « utiliser le modèle Cloudflare Gemma 3 à la place de la clé free tier ». La clé gratuite Gemini sert l'app EN
 # TEMPS RÉEL (fondateur, 05/12 : « tu ne dois pas épuiser le quota par minute, l'application tourne dessus ») : la chaîne ne l'appelle
-# plus jamais, ni pour écrire, ni pour regarder une photo ou la vidéo finie. Elle appelle Gemma 3 sur Workers AI (`@cf/google/gemma-3-12b-it`),
-# puis, si Cloudflare l'a retiré de son catalogue, l'autre Gemma 3 qu'il sert (SEA-LION v4, un Gemma 3 27B ; FLIT_CF_MODELES pour changer).
+# plus jamais, ni pour écrire, ni pour regarder une photo ou la vidéo finie. Elle appelle Gemma sur Workers AI. Essai réel du 08/12 sur
+# le compte : `@cf/google/gemma-3-12b-it` est refusé (403, code 5018, « This account is not allowed to access »), retiré du catalogue ;
+# le seul Gemma 3 servi est SEA-LION v4 (`@cf/aisingapore/gemma-sea-lion-v4-27b-it`, un Gemma 3 27B d'AI Singapore) : il écrit un
+# français correct, mais n'accepte PAS d'image sur Workers AI (400). Le texte va donc à Gemma 3, et les images (choix des photos, relecture
+# de la vidéo finie) à Gemma 4 (`@cf/google/gemma-4-26b-a4b-it`), sans sa réflexion (`enable_thinking` coupé : sinon il dépense tous ses
+# jetons à réfléchir et rend un contenu vide). Gemma 4 sert aussi de dernier recours au texte. FLIT_CF_MODELES et FLIT_CF_MODELES_IMAGES
+# pour changer.
 # Workers AI se paie en Neurons : 10 000 gratuits par jour et par COMPTE Cloudflare, remis à zéro à 00:00 UTC. Le serveur de Flit en
 # garde 9 000 pour ses joueurs gratuits (le troisième maillon du sujet tapé) sur SON compte : sur le même compte, la chaîne prendrait leur
 # place sans que le serveur le sache. D'où un plafond propre à la chaîne (NEURONES_JOUR), compté avec les jetons que Cloudflare rend, et
 # le conseil d'un compte Cloudflare à part pour les contenus.
 CF_API = 'https://api.cloudflare.com/client/v4/accounts'
-MODELES = [m.strip() for m in (os.environ.get('FLIT_CF_MODELES') or '@cf/google/gemma-3-12b-it,@cf/aisingapore/gemma-sea-lion-v4-27b-it').split(',')
-           if m.strip()]
-# Neurons par MILLION de jetons (entrée, sortie), page des tarifs de Workers AI relevée le 08/12/2026. Un modèle sans prix n'est pas appelé.
-PRIX = {'@cf/google/gemma-3-12b-it': (31371, 50560), '@cf/aisingapore/gemma-sea-lion-v4-27b-it': (31876, 50488)}
+GEMMA_3, GEMMA_4 = '@cf/aisingapore/gemma-sea-lion-v4-27b-it', '@cf/google/gemma-4-26b-a4b-it'
+MODELES = [m.strip() for m in (os.environ.get('FLIT_CF_MODELES') or f'{GEMMA_3},{GEMMA_4}').split(',') if m.strip()]
+MODELES_IMAGES = [m.strip() for m in (os.environ.get('FLIT_CF_MODELES_IMAGES') or GEMMA_4).split(',') if m.strip()]
+SANS_REFLEXION = {GEMMA_4}  # modèles qui réfléchissent avant de répondre : la réflexion est coupée
+# Neurons par MILLION de jetons (entrée, sortie), page des tarifs de Workers AI relevée le 08/12/2026, recoupée par l'essai réel (SEA-LION :
+# 105 et 78 jetons = 7,29 Neurons, comme rendu par Cloudflare). Sert à l'estimation avant l'appel ; le compte retient le chiffre que
+# Cloudflare rend (`usage.neurons`). Un modèle sans prix n'est pas appelé.
+PRIX = {GEMMA_3: (31876, 50488), GEMMA_4: (9091, 27273), '@cf/google/gemma-3-12b-it': (31371, 50560)}
 NEURONES_JOUR = int(os.environ.get('FLIT_CF_NEURONES_JOUR') or 4000)
 JETONS_IMAGE = 260   # Gemma 3 lit une image en 256 jetons
 SORTIE = 4096        # Workers AI rend 256 jetons si on ne dit rien : un script de vidéo en demande 2 000 à 3 000
@@ -511,6 +520,8 @@ def _texte_de(d):
 def _demander(modele, contenu, temperature, sortie):
     url = f"{CF_API}/{urllib.parse.quote(secret('CLOUDFLARE_ACCOUNT_ID'))}/ai/run/{modele}"
     corps = {'messages': [{'role': 'user', 'content': contenu}], 'max_tokens': sortie, 'temperature': temperature}
+    if modele in SANS_REFLEXION:
+        corps['chat_template_kwargs'] = {'enable_thinking': False}
     r = urllib.request.Request(url, data=json.dumps(corps).encode(), headers={
         'Content-Type': 'application/json', 'Authorization': f"Bearer {secret('CLOUDFLARE_AI_TOKEN')}", 'User-Agent': UA})
     return json.loads(urllib.request.urlopen(r, timeout=300).read())
@@ -525,11 +536,14 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
     consigne = prompt + '\n\nRéponds UNIQUEMENT par l’objet JSON demandé, sans texte autour.'
     derniere = None
     for k in range(essais):
-        dispo = [m for m in MODELES if m not in _ecartes and m in PRIX]
+        avec_images = bool(images) and not _sans_images[0]
+        dispo = [m for m in (MODELES_IMAGES if avec_images else MODELES) if m not in _ecartes and m in PRIX]
+        if not dispo and avec_images:  # aucun modèle qui lit les images : le choix se fait sur le nom des fichiers
+            _sans_images[0], avec_images = True, False
+            dispo = [m for m in MODELES if m not in _ecartes and m in PRIX]
         if not dispo:
             break
         m = dispo[0]
-        avec_images = bool(images) and not _sans_images[0]
         texte_prompt = consigne if avec_images or not images else (
             consigne + '\n\n(Les images ne sont pas jointes : décide d’après le nom de chaque fichier, et ne garde que ce qu’il nomme clairement.)')
         contenu = ([{'type': 'text', 'text': texte_prompt}] + [{'type': 'image_url', 'image_url': {
@@ -547,13 +561,20 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
             corps_err = ex.read()[:800].decode('utf-8', 'replace')
             derniere = f'{m} {ex.code} {corps_err[:200]}'
             bas = corps_err.lower()
+            if ex.code in (401, 403) and ('not allowed to access' in bas or '5018' in bas):  # le modèle est fermé au compte, pas le jeton
+                log(f'{m} fermé à ce compte Cloudflare ({ex.code}) : modèle suivant')
+                _ecartes.add(m)
+                continue
             if ex.code in (401, 403):
                 raise RuntimeError(f'Cloudflare refuse le jeton ({ex.code}) : vérifier CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_AI_TOKEN')
             if ex.code == 429 and ('neuron' in bas or 'allocation' in bas or 'daily' in bas):
                 raise RuntimeError('Neurons gratuits du jour épuisés sur ce compte Cloudflare : rien de plus aujourd’hui')
             if avec_images and ex.code in (400, 413, 422):
-                log(f'{m} refuse les images ({ex.code}) : choix sur le nom des fichiers')
-                _sans_images[0] = True
+                log(f'{m} refuse les images ({ex.code}) : modèle suivant, sinon choix sur le nom des fichiers')
+                if len([x for x in MODELES_IMAGES if x not in _ecartes]) > 1:
+                    _ecartes.add(m)
+                else:
+                    _sans_images[0] = True
                 continue
             if ex.code in (400, 422) and 'max_tokens' in bas and sortie > 2048:
                 sortie = 2048
@@ -574,7 +595,8 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
             texte, usage = _texte_de(d)
             entree = usage.get('prompt_tokens') if isinstance(usage.get('prompt_tokens'), int) else len(texte_prompt) // 3
             sortis = usage.get('completion_tokens') if isinstance(usage.get('completion_tokens'), int) else len(str(texte or '')) // 3
-            _compter(neurones(m, entree, sortis), m)
+            n = usage.get('neurons')
+            _compter(float(n) if isinstance(n, (int, float)) else neurones(m, entree, sortis), m)
             try:
                 v = texte if isinstance(texte, (dict, list)) else lire_json(str(texte or ''))
                 if isinstance(v, list) and cle_liste:  # « JSON : {"phrases": [...]} » : le modèle rend parfois la liste seule
