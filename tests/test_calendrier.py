@@ -91,6 +91,16 @@ def test_le_bilan_suit_les_jours_de_post():
     assert jours_du_workflow('bilan.yml') == {0, 2, 4, 6}
 
 
+def test_la_chaine_continue_apres_le_11_decembre():
+    """Fondateur, 08/12/2026 : « oui prolonger la chaîne ». Prévue du 05/12 au 11/12, elle ne s'arrête plus d'elle même."""
+    for jour in ('2026-12-12', '2026-12-17', '2027-03-04'):
+        os.environ['FLIT_JOUR'] = jour
+        try:
+            assert C.en_service(), jour
+        finally:
+            os.environ.pop('FLIT_JOUR')
+
+
 def test_plus_aucune_cle_gemini_dans_les_workflows():
     for nom in os.listdir(os.path.join(RACINE, '.github', 'workflows')):
         texte = open(os.path.join(RACINE, '.github', 'workflows', nom)).read()

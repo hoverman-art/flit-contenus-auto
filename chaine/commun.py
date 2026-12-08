@@ -2,7 +2,7 @@
 
 Tourne dans GitHub Actions (dépôt privé hoverman-art/flit-contenus). Les clés viennent des secrets du dépôt, jamais d'un fichier,
 et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en code :
-  - la chaîne s'arrête d'elle même après FIN (7 jours) ;
+  - la chaîne s'arrête d'elle même après FIN, si une date y est posée (prolongée sans fin le 08/12/2026) ;
   - aucun tiret dans un texte montré ou publié ;
   - la voix Gemini est interdite (payante) : la voix est Google Cloud Chirp 3 HD, gratuite (google_tts.py) ;
   - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
@@ -17,7 +17,8 @@ from zoneinfo import ZoneInfo
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ETAT = os.path.join(RACINE, os.environ.get('FLIT_ETAT', 'etat'))  # essai_local.sh : etat_local, jamais versionné
 PARIS = ZoneInfo('Europe/Paris')
-FIN = datetime.date(2026, 12, 11)
+# Prévue pour 7 jours (du 05/12 au 11/12), PROLONGÉE sans date de fin par le fondateur le 08/12/2026. Une date ici l'arrête de nouveau.
+FIN = None
 TIKTOK = 'spc_SqKByie2TVqRd3jF32FV'      # flitquiz1
 INSTAGRAM = 'spc_xlJygSf74qcXdApCdW7UI'  # quiz_flit_app
 UA = 'FlitContenus/1.0 (https://flitnco.com)'
@@ -84,8 +85,8 @@ def prevu(*formats):
 
 def en_service():
     d = aujourdhui()
-    if d > FIN:
-        print(f'La chaîne automatique s’est arrêtée le {FIN:%d/%m/%Y} (7 jours voulus par le fondateur) : rien à faire.')
+    if FIN and d > FIN:
+        print(f'La chaîne automatique s’est arrêtée le {FIN:%d/%m/%Y} (date de fin voulue par le fondateur) : rien à faire.')
         return False
     return True
 
