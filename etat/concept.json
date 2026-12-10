@@ -1,23 +1,10 @@
 {
- "jour": "2026-12-08",
+ "jour": "2026-12-10",
  "medianes": {
-  "tiktok": 4.5,
-  "instagram": 3
+  "tiktok": 3,
+  "instagram": 2
  },
  "meilleurs": [
-  {
-   "reseau": "tiktok",
-   "date": "2026-12-02T17:49:15.000Z",
-   "likes": 29,
-   "vues": 770,
-   "partages": 2,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "score": 33,
-   "legende": "Info du jour : quatre tunnels de lave, plus larges qu'un kilomètre, se cacheraient sous la Lune. Repérés grâce aux mesures de gravité des sondes GRAIL de la NASA, ils pourraient abriter les futurs astronautes. Ce sont encore des candidats, l'étude vient de paraître dans Icarus. Tu dormirais dans un tunnel lunaire ? #lune #espace #nasa #science #lesaviezvous #culturegenerale #actu #flit",
-   "url": "https://www.tiktok.com/@flitquiz1/video/7714765176498556199?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 7.33
-  },
   {
    "reseau": "tiktok",
    "date": "2026-12-06T19:51:10.000Z",
@@ -29,20 +16,33 @@
    "score": 23,
    "legende": "Camille Bened, Océane Michelon, Justine Braisaz Bouchet et Julia Simon ont remporté le premier relais de la saison à Hochfilzen le 6 décembre 2026. L'équipe française s'est imposée devant la Norvège et la Suède grâce à une maîtrise au tir et sur les skis. Tesfaye Deriba a gagné le marathon de Valence en deux heures et trois minutes tandis qu'Emmanuel Roudolff Levisse finit neuvième. La descente de Beaver Creek est officiellement reprogrammée sur la piste de Val Gardena en Italie. Envoie ça à quelqu'un qui aime le sport. Tu suis les résultats du biathlon cette saison ? Réponds en commentaire 👇 ",
    "url": "https://www.tiktok.com/@flitquiz1/video/7716280987319045409?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 5.11
+   "rapport": 7.67
   },
   {
-   "reseau": "tiktok",
-   "date": "2026-12-02T18:49:34.000Z",
-   "likes": 16,
-   "vues": 459,
+   "reseau": "instagram",
+   "date": "2026-12-07T19:07:35+0000",
+   "likes": 5,
+   "vues": 40,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "score": 16,
-   "legende": "1'46\"98 : Léon Marchand vient d'exploser son propre record du monde du 200 m 4 nages, à Pékin, pour ses premiers Mondiaux en petit bassin. Glisse pour comprendre le 4 nages en 5 points : l'ordre des nages, le relais, la nage libre qui ne l'est pas, le petit bassin et ses repères. Dis en commentaire ta nage préférée. #natation #leonmarchand #recorddumonde #sport #lesaviezvous #culturegenerale #apprendresurtiktok #flit",
-   "url": "https://www.tiktok.com/@flitquiz1/video/7714780780710366503?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 3.56
+   "score": 5,
+   "legende": "🎨 Six nouveaux vitraux pour la renaissance de Notre Dame de Paris. 🎬 Le film L'Odyssée mène les nominations des Golden Globes 2027. 🦸 Le film Avengers Doomsday sortira au cinéma le 16 décembre 2026. 📖 Le festival de la bande dessinée d'Angoulême présente ses albums en lice. 🔖 Enregistre ce post pour te souvenir de ces actualités. Tu connais le nom de l'artiste qui a conçu ces vitraux ? Réponds en commentaire 👇 Envie de tester ta culture ? Tape « Notre Dame » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz). Sources : Connaissance des Arts, Libératio",
+   "url": "https://www.instagram.com/p/DgqJKPLFF-2/",
+   "rapport": 2.5
+  },
+  {
+   "reseau": "instagram",
+   "date": "2026-12-05T18:17:23+0000",
+   "likes": 3,
+   "vues": 236,
+   "partages": 1,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 5,
+   "legende": "✨ La célèbre Fête des Lumières illumine Lyon. 🏛️ L'origine date de 1643 suite à un vœu contre la peste. 💡 La tradition des illuminations perdure depuis 1852. 🎨 Des millions de visiteurs découvrent des œuvres artistiques. Et toi, tu as déjà vu ces décors géants en vrai ? Tape « Fête des Lumières » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz). Sources : lyon.citycrunch.fr, lyoncapitale.fr, Wikipédia, Wikipedia (anglais) Avec @villedelyon Images : AlSepPhoenix, CC BY‑SA 4.0 ; Corentin Eustacchi, CC BY‑SA 4.0 ; Kaloyan Krasimirov Stoyanov, CC BY‑SA ",
+   "url": "https://www.instagram.com/reel/Dgk5zF9QFXY/",
+   "rapport": 2.5
   }
  ],
  "moins_bons": [
@@ -50,13 +50,26 @@
    "reseau": "tiktok",
    "date": "2026-12-06T17:50:51.000Z",
    "likes": 0,
-   "vues": 211,
+   "vues": 212,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
    "score": 0,
    "legende": "Cinq sujets pour avoir toujours un truc à raconter. Tu tapes ce que tu veux dans Flit, tu choisis comment jouer, et tu ressors un fait au dîner. Enregistre la liste. #culturegenerale #quiz #apprendre #curiosite #flit",
    "url": "https://www.tiktok.com/@flitquiz1/video/7716250048303992103?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 0.0
+  },
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-08T17:51:39.000Z",
+   "likes": 0,
+   "vues": 210,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 0,
+   "legende": "Julia Simon et Océane Michelon dominent le circuit. Envoie ça à un fan de sport. Et toi, quel autre sport d'hiver suis tu de près ? Réponds en commentaire 👇 Tape « biathlon » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz). Sources : franceinfo, Wikipédia Images : Pavel Hrdlička, CC BY‑SA 4.0 ; Steffen Prößdorf, CC BY‑SA 4.0 ; Picture taken by Marcus Cyron, CC BY‑SA 4.0 ; Wikijunkie, CC BY‑SA 3.0 #biathlon #sport #france #juliasimon #victoire #ski",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7716992292472524065?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
    "rapport": 0.0
   },
   {
@@ -70,19 +83,6 @@
    "score": 1,
    "legende": "Les bonnes nouvelles culture du 4 décembre ☀️ 1. Préhistoire : près de 100 000 silex taillés par Néandertal découverts à Ruyaulcourt, dans le Pas de Calais. Un site unique au monde, selon l'Inrap. 2. Cinéma : plus de 165 millions d'entrées fin novembre, 2026 a déjà battu toute l'année 2025. Et Astérix : Le Royaume de Nubie démarre en tête du box office. 3. Histoire : la calèche de voyage de Napoléon III, restée près de 90 ans chez Madame Tussaud à Londres, entre au musée de la Voiture de Compiègne. 4. Dinosaures : un cou de titanosaure de 7 mètres sorti de terre en Catalogne. Ce pourrait être ",
    "url": "https://www.tiktok.com/@flitquiz1/video/7715410596761455911?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 0.22
-  },
-  {
-   "reseau": "instagram",
-   "date": "2026-12-04T18:17:37+0000",
-   "likes": 1,
-   "vues": 29,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "score": 1,
-   "legende": "Le Téléthon fête sa 40e édition, et ça commence ce soir à 18 h 45 sur France 2 💛 📺 Le tout premier Téléthon, c'était le 4 décembre 1987 sur Antenne 2, présenté par Jerry Lewis. Il y a 39 ans jour pour jour. 🎤 Le parrain de cette 40e édition : Patrick Fiori. 💶 L'an dernier : plus de 100 millions d'euros de dons. 🧬 Grâce à la recherche du Téléthon, une thérapie génique soigne aujourd'hui l'amyotrophie spinale, une maladie rare qui touche les bébés. 📞 Pour donner : 3637 (ou telethon.fr, compte officiel @telethon_france) 🔖 Enregistre ce post pour avoir le numéro sous la main ce soir. 💬 Et toi, tu ",
-   "url": "https://www.instagram.com/reel/DgiU_0Tzcjh/",
    "rapport": 0.33
   }
  ],
@@ -98,7 +98,7 @@
   "score": 23,
   "legende": "Camille Bened, Océane Michelon, Justine Braisaz Bouchet et Julia Simon ont remporté le premier relais de la saison à Hochfilzen le 6 décembre 2026. L'équipe française s'est imposée devant la Norvège et la Suède grâce à une maîtrise au tir et sur les skis. Tesfaye Deriba a gagné le marathon de Valence en deux heures et trois minutes tandis qu'Emmanuel Roudolff Levisse finit neuvième. La descente de Beaver Creek est officiellement reprogrammée sur la piste de Val Gardena en Italie. Envoie ça à quelqu'un qui aime le sport. Tu suis les résultats du biathlon cette saison ? Réponds en commentaire 👇 ",
   "url": "https://www.tiktok.com/@flitquiz1/video/7716280987319045409?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-  "rapport": 5.11
+  "rapport": 7.67
  },
  "concept": {
   "famille": "exploits sportifs de champions français",
@@ -141,6 +141,11 @@
    "jour": "2026-12-08",
    "quoi": "vidéo (suite)",
    "sujet": "biathlon féminin"
+  },
+  {
+   "jour": "2026-12-10",
+   "quoi": "vidéo",
+   "sujet": "Van Eyck : mensonges révélés"
   }
  ],
  "depuis": "2026-12-07"

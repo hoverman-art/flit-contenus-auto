@@ -1,0 +1,72 @@
+{
+ "appels_ia": 14,
+ "modeles": {
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 12,
+  "@cf/google/gemma-4-26b-a4b-it": 2
+ },
+ "neurones": 1983.39,
+ "video_envoi": "Van Eyck : mensonges révélés",
+ "video": {
+  "format": "video",
+  "tiktok": "sp_6Ngcd3ulFrwp21XoM6nsu",
+  "instagram": "sp_kHFOkjc7QSp8XPVEO0Dn0",
+  "heures": {
+   "tiktok": null,
+   "instagram": null
+  },
+  "tiktok_raison": "tout de suite (aucun créneau libre ce soir)",
+  "actu": "Van Eyck : mensonges révélés",
+  "duree": 32.01,
+  "son": {
+   "id": "7189760045599426562",
+   "titre": "final wish",
+   "artiste": "dreem",
+   "genres": [
+    "ALL"
+   ]
+  },
+  "comptes": {
+   "National Gallery": {
+    "instagram": "nationalgallery",
+    "tiktok": "nationalgallerylondon"
+   }
+  },
+  "texte": [
+   "L'info du jour : des secrets cachés dans les tableaux de Van Eyck.",
+   "Une Expo à Londres révèle des inscriptions énigmatiques.",
+   "Par exemple, une discontinuité du sourcil de son épouse.",
+   "Van Eyck signait ses œuvres, et y cachait des messages.",
+   "Il utilisait même une devise : « Als ich kan ».",
+   "L'exposition est à la National Gallery de Londres.",
+   "Elle présente une dizaine de ses portraits exceptionnels.",
+   "Tape « Van Eyck » dans Flit.",
+   "Et toi, quel est ton tableau préféré ?"
+  ],
+  "legende_tiktok": "L'exposition à Londres décrypte les énigmes de Van Eyck. 🧐 Ses portraits sont remplis de détails cachés ! Envoie ça à tes amis fans d'art ! 🖼️ Quel tableau te fascine le plus ? Réponds en commentaire 👇\n\nSources : Connaissance des Arts, actu.fr\nAvec @nationalgallerylondon\nImages : Jan van Eyck, domaine public\n\n#art #vaneyck #exposition #londres #peinture #renaissance #secrets #culture",
+  "legende_instagram": "🎨 Une expo à Londres dévoile les mystères de Van Eyck.\n🔍 Des inscriptions énigmatiques cachées dans ses œuvres.\n🤔 Un sourcil discontinu et une devise intrigante.\n🖼️ Une sélection de ses portraits les plus emblématiques.\n✨ Tape « Van Eyck » dans Flit pour en savoir plus ! Quel est ton tableau préféré ? Dis le nous en commentaire 👇\n\nTape « Van Eyck » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.\n\nSources : Connaissance des Arts, actu.fr\nAvec @nationalgallery\nImages : Jan van Eyck, domaine public\n\n#art #vaneyck #exposition #londres #peinture #renaissance #secrets #culture",
+  "fichier": "sortie/1012/video/flit_video_1012.mp4",
+  "controle": {
+   "bloquants": [],
+   "avis": {
+    "accroche": "L'info du jour : des secrets cachés dans les tableaux de Van Eyck. Les portraits s'affichent avec un titre fort.",
+    "note_accroche": 7,
+    "a_revoir": [
+     {
+      "instant": "00:05",
+      "detail": "Le texte 'des inscriptions énigmatiques' est sur un fond noir semi-transparent, mais les étiquettes 'Expo' et 'Londres' sur le visage du portrait créent une surcharge visuelle qui distrait de l'information principale."
+     },
+     {
+      "instant": "00:16",
+      "detail": "Le texte 'Il utilisait même une devise :' est très large et peut paraître un peu lourd visuellement sur ce portrait."
+     }
+    ],
+    "conseils": [
+     "Éviter de superposer trop de blocs de texte différents (étiquettes jaunes + texte principal + crédits en bas) sur une même image pour ne pas saturer l'œil.",
+     "Utiliser des zooms ou des mouvements de caméra (panoramiques) sur les détails des tableaux pour dynamiser la vidéo et illustrer précisément les propos (ex: zoomer sur le sourcil quand on en parle).",
+     "Placer les textes importants dans la 'safe zone' centrale pour éviter qu'ils ne soient masqués par l'interface TikTok/Instagram (boutons like, description)."
+    ]
+   }
+  },
+  "plans": []
+ }
+}
