@@ -2,16 +2,24 @@ name: Carrousel du mardi (Instagram 8 h 30, TikTok 18 h 49)
 on:
   schedule:
     # Le mardi seulement (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») ; commun.au_programme le redit en code.
-    - cron: '10 3 * * 2'   # 4 h 10 à Paris en hiver : plus de quatre heures de marge avant 8 h 30
-    - cron: '40 4 * * 2'
-    # Horaires de secours : le 05/12, GitHub n'a jamais lancé celui de 4 h 40 (horaires « retardés ou abandonnés » en forte charge,
-    # selon sa documentation). Une exécution de plus voit le carrousel déjà publié et s'arrête.
-    - cron: '17 5 * * 2'
-    - cron: '53 5 * * 2'
-    - cron: '29 6 * * 2'
-    - cron: '7 7 * * 2'
-    - cron: '43 8 * * 2'
-    - cron: '19 10 * * 2'
+    # 10/12/2026 : rien n'est parti. Sur ce dépôt, GitHub lance les horaires programmés avec 7 à 19 heures de retard et en abandonne
+    # la plupart (09/12 : le bilan de 18 h 35 UTC parti à 3 h 55 le lendemain ; 10/12 : aucun des cinq horaires de la vidéo, posés de
+    # 12 h 30 à 14 h 53 UTC). Un horaire tardif ne part donc qu'après minuit, un jour sans post. Les horaires commencent dans la nuit
+    # du jour même et reviennent toutes les heures : au moins un part le jour même. Une exécution de plus voit le contenu déjà
+    # publié et s'arrête en une minute (dépôt public : Actions ne coûte rien). Un contenu prêt avant son heure est programmé pour elle.
+    - cron: '7 0 * * 2'
+    - cron: '31 1 * * 2'
+    - cron: '13 2 * * 2'
+    - cron: '41 3 * * 2'
+    - cron: '19 4 * * 2'
+    - cron: '47 5 * * 2'
+    - cron: '23 6 * * 2'
+    - cron: '53 7 * * 2'
+    - cron: '29 8 * * 2'
+    - cron: '11 9 * * 2'
+    - cron: '37 10 * * 2'
+    - cron: '17 11 * * 2'
+    - cron: '43 12 * * 2'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
@@ -33,6 +41,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
       - name: Carrousel
         run: |
+          # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)
+          export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"
           # Cloudflare peut refuser un moment (429, 5xx) : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
           for i in 1 2 3; do python3 chaine/carrousel.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
         env:

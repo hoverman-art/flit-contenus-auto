@@ -2,13 +2,28 @@ name: Vidéo montée du jeudi (info du jour) et du dimanche (événement de Flit
 on:
   schedule:
     # Le jeudi et le dimanche seulement (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») ; commun.au_programme le
-    # redit en code. 13 h 30 à Paris en hiver : le montage capture ~1 500 images, il lui faut du temps avant 18 h 49.
-    - cron: '30 12 * * 0,4'
-    # Horaires de secours (voir carrousel.yml) : une exécution de plus voit la vidéo déjà publiée et s'arrête
-    - cron: '7 13 * * 0,4'
-    - cron: '43 13 * * 0,4'
-    - cron: '19 14 * * 0,4'
-    - cron: '53 14 * * 0,4'
+    # redit en code. Publication à 18 h 49 (TikTok) et 19 h 15 (Instagram), tout de suite si l'heure est passée.
+    # 10/12/2026 : rien n'est parti. Sur ce dépôt, GitHub lance les horaires programmés avec 7 à 19 heures de retard et en abandonne
+    # la plupart (09/12 : le bilan de 18 h 35 UTC parti à 3 h 55 le lendemain ; 10/12 : aucun des cinq horaires de la vidéo, posés de
+    # 12 h 30 à 14 h 53 UTC). Un horaire tardif ne part donc qu'après minuit, un jour sans post. Les horaires commencent dans la nuit
+    # du jour même et reviennent toutes les heures : au moins un part le jour même. Une exécution de plus voit le contenu déjà
+    # publié et s'arrête en une minute (dépôt public : Actions ne coûte rien). Un contenu prêt avant son heure est programmé pour elle.
+    - cron: '7 0 * * 0,4'
+    - cron: '31 1 * * 0,4'
+    - cron: '13 2 * * 0,4'
+    - cron: '41 3 * * 0,4'
+    - cron: '19 4 * * 0,4'
+    - cron: '47 5 * * 0,4'
+    - cron: '23 6 * * 0,4'
+    - cron: '53 7 * * 0,4'
+    - cron: '29 8 * * 0,4'
+    - cron: '11 9 * * 0,4'
+    - cron: '37 10 * * 0,4'
+    - cron: '17 11 * * 0,4'
+    - cron: '43 12 * * 0,4'
+    - cron: '23 13 * * 0,4'
+    - cron: '49 14 * * 0,4'
+    - cron: '3 15 * * 0,4'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
@@ -30,6 +45,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
       - name: Vidéo
         run: |
+          # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)
+          export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"
           # Cloudflare peut refuser un moment (429, 5xx) : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
           for i in 1 2 3; do python3 chaine/video.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
         env:

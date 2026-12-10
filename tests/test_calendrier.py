@@ -109,6 +109,31 @@ def test_plus_aucune_cle_gemini_dans_les_workflows():
             assert 'CLOUDFLARE_ACCOUNT_ID' in texte and 'CLOUDFLARE_AI_TOKEN' in texte, nom
 
 
+def heures_utc_du_workflow(nom):
+    texte = open(os.path.join(RACINE, '.github', 'workflows', nom)).read()
+    return sorted(int(c.split()[1]) + int(c.split()[0]) / 60 for c in re.findall(r"cron: '([^']+)'", texte))
+
+
+def test_les_horaires_tiennent_le_retard_de_github():
+    """10/12/2026 : rien n'est parti. Sur ce dépôt, GitHub lance les horaires programmés avec 7 à 19 heures de retard (09/12 : le
+    bilan de 18 h 35 UTC parti à 3 h 55 le lendemain ; 08/12 : le carrousel de 3 h 10 UTC parti à 21 h 57), et en abandonne la
+    plupart. Les cinq horaires de la vidéo du jeudi (12 h 30 à 14 h 53 UTC) ne pouvaient donc partir qu'après minuit, un vendredi
+    sans post. Chaque contenu a désormais des horaires dès la nuit de son jour, toutes les heures environ, pour qu'au moins un parte
+    le jour même ; une exécution de trop voit le contenu déjà publié et s'arrête."""
+    for nom in ('carrousel.yml', 'video.yml', 'insolite.yml'):
+        h = heures_utc_du_workflow(nom)
+        assert h[0] <= 3.5, (nom, 'premier horaire trop tard', h[0])
+        assert len(h) >= 10, (nom, len(h))
+        assert all(b - a <= 1.5 for a, b in zip(h, h[1:])), (nom, 'un trou de plus d’une heure et demie', h)
+
+
+def test_le_jour_est_fige_au_depart_du_job():
+    """Une exécution lancée à 23 h 40 ne change pas de jour en route : la date de Paris est lue une fois, au départ du job."""
+    for nom in ('carrousel.yml', 'video.yml', 'insolite.yml'):
+        texte = open(os.path.join(RACINE, '.github', 'workflows', nom)).read()
+        assert 'export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"' in texte, nom
+
+
 if __name__ == '__main__':
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_')]
     for n, f in tests:
