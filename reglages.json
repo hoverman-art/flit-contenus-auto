@@ -1,0 +1,6 @@
+{
+ "youtube_publier": false,
+ "youtube_note": "Éteint tant que le fondateur n'a pas vu le premier Short. Passer youtube_publier à true (un commit) allume la publication sur la chaîne YouTube : la vidéo du jeudi et du dimanche part aussi en Short, et le Short « insolite du jour » part le lundi, le mercredi et le vendredi.",
+ "short_reseaux": ["youtube"],
+ "short_note": "Le Short « insolite du jour » ne part que sur YouTube. Ajouter tiktok et instagram ici le ferait partir aussi sur ces réseaux, ces jours là : à ne faire que sur décision du fondateur (08/12/2026 : pas de post tous les jours sur TikTok et Instagram)."
+}

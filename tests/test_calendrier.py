@@ -88,7 +88,9 @@ def test_chaque_workflow_ne_part_que_les_jours_de_son_contenu():
 
 
 def test_le_bilan_suit_les_jours_de_post():
-    assert jours_du_workflow('bilan.yml') == {0, 2, 4, 6}
+    # les jours de post de TikTok et d'Instagram, plus ceux du Short YouTube (lundi, mercredi, vendredi ; fondateur, 11/12/2026)
+    assert jours_du_workflow('bilan.yml') == {0, 2, 4, 6} | {1, 3, 5}
+    assert jours_du_workflow('short.yml') == {1, 3, 5}
 
 
 def test_la_chaine_continue_apres_le_11_decembre():

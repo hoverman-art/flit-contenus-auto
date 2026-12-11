@@ -10,9 +10,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import performance as P
 from commun import PARIS, RACINE, au_programme, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, log, pfm
 
-ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram')]
-NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'insolite': 'Fait insolite'}
-HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'insolite': (19, 0)}  # avant ces heures, une absence n'est pas encore une absence
+ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram'),
+            ('video', 'youtube'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026
+NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'insolite': 'Fait insolite', 'short': 'Short insolite du jour'}
+HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'insolite': (19, 0), 'short': (19, 40)}  # avant ces heures, une absence n'est pas encore une absence
 CLES = {'carrousel': 'carrousel', 'video_info': 'video', 'video_evenement': 'video', 'insolite': 'insolite'}  # le contenu prévu → l'état
 
 
@@ -62,7 +63,7 @@ def main():
         if t:
             open(rapport, 'a').write(t)
             e['concept_rapporte'] = True
-    for quoi in ('carrousel', 'video', 'insolite'):
+    for quoi in ('carrousel', 'video', 'insolite', 'short'):
         pub = e.get(quoi)
         if not pub:
             h = maintenant.astimezone(PARIS)  # un bilan lancé en retard par GitHub (3 h 31 le 05/12) ne crie pas avant l'heure
@@ -91,12 +92,15 @@ def main():
                                 + ''.join(f'\n- à revoir à {x["instant"]} : {x["detail"]}' for x in av.get('a_revoir', []))
                                 + ''.join(f'\n- conseil : {c}' for c in av.get('conseils', [])) + '\n')
                 f.write(f'\nTikTok : {pub.get("tiktok_raison", "")}\n\nComptes identifiés : {json.dumps(pub.get("comptes", {}), ensure_ascii=False)}\n')
+                if pub.get('youtube_titre'):
+                    etat_yt = {'eteint': 'éteint (reglages.json), rien n’est parti', 'essai': 'essai'}.get(pub.get('youtube'), 'envoyé')
+                    f.write(f'\nYouTube ({etat_yt}) : {pub["youtube_titre"]}\n\n```\n' + pub.get('youtube_description', '') + '\n```\n')
                 f.write('\nLégende TikTok :\n\n```\n' + pub.get('legende_tiktok', '') + '\n```\n\nLégende Instagram :\n\n```\n' + pub.get('legende_instagram', '') + '\n```\n')
             pub['rapporte'] = True
     for quoi, reseau in ATTENDUS:
         pub = e.get(quoi) or {}
         pid = en_ligne(pub.get(reseau))  # un post retiré à la main n'est plus cherché (07/12)
-        if not pid or pid == 'essai' or f'{reseau}_ok' in pub or not heure_passee((pub.get('heures') or {}).get(reseau), maintenant):
+        if not pid or pid in ('essai', 'eteint') or f'{reseau}_ok' in pub or not heure_passee((pub.get('heures') or {}).get(reseau), maintenant):
             continue
         r = resultat(pid)
         ok = bool(r and r.get('success'))

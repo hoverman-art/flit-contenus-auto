@@ -7,7 +7,7 @@ Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publ
 import datetime, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL
+import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL, youtube as Y
 from commun import (RACINE, oublier, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible)
 from google_tts import synthetiser_phrases
@@ -630,6 +630,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     ig = f"{sans_tirets(d['legende_instagram'])}\n\n{appel}\n\n{sources_ig}\n{credits}\n\n{tags}"
     if serie.get('jeu'):
         tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{appel}\n\n{sources}\n{credits}\n\n{tags}"
+    appel_yt = f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis."
     if TIRETS.search(tk) or TIRETS.search(ig):
         raise RuntimeError('tiret dans une légende')
     son = sons[d['son']] if isinstance(d.get('son'), int) and 0 <= d['son'] < len(sons) else (sons[0] if sons else None)
@@ -638,27 +639,44 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         e0 = etat_lire()
         e0[serie['cle'] + '_envoi'] = actu['sujet']
         etat_ecrire(e0)
+    # Les réseaux de la série : TikTok et Instagram par défaut ; le Short « insolite du jour » (short.py) ne part que sur YouTube
+    # une liste VIDE veut dire « ni TikTok ni Instagram » : seule l'absence du réglage rend les deux réseaux d'avant
+    reseaux = tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram')
+    # YouTube (fondateur, 11/12/2026) : la même vidéo en Short, si reglages.json l'allume ; éteint, on ne téléverse rien pour lui
+    yt_titre = Y.titre(d['titre_tiktok'])
+    yt_tags = Y.mots_cles(d.get('hashtags') or [], d['sujet'])
+    yt_description = Y.description(d['legende_tiktok'], appel_yt, actu['sources'], credits, [t for t in tags.split() if t])
+    vers_youtube = Y.allume() and not essai
+    if not essai and not (vers_youtube or 'tiktok' in reseaux or 'instagram' in reseaux):
+        raise RuntimeError('aucun réseau allumé pour cette vidéo : rien à publier')
     media = mp4 if essai else pfm_envoyer(mp4)
     conf_tk = {'title': sans_tirets(d['titre_tiktok'])[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True,
                'disclose_your_brand': True, 'disclose_branded_content': False}
     if son:
         conf_tk['music_sound_info'] = {'music_sound_id': son['id'], 'music_sound_volume': 14, 'video_original_sound_volume': 100}
-    quand_tk, raison_tk = creneau_tiktok(serie['creneaux_tk'])
-    log('TikTok :', raison_tk)
-    id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk)
-    media_ig = {'url': media}
-    if ig_p:
-        media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
-    conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
-    quand_ig = heure_utc(*serie['heure_ig'])
-    id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
+    id_tk, quand_tk, raison_tk, id_ig, quand_ig = None, None, 'pas sur TikTok pour cette série', None, None
+    if 'tiktok' in reseaux:
+        quand_tk, raison_tk = creneau_tiktok(serie['creneaux_tk'])
+        log('TikTok :', raison_tk)
+        id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk)
+    if 'instagram' in reseaux:
+        media_ig = {'url': media}
+        if ig_p:
+            media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
+        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
+        quand_ig = heure_utc(*serie['heure_ig'])
+        id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
+    quand_yt = Y.heure()
+    id_yt = Y.publier(media, yt_titre, yt_description, yt_tags, quand_yt)
     e = etat_lire()
-    e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig},
+    e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt,
+                  'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig, 'youtube': quand_yt},
+                  'youtube_titre': yt_titre, 'youtube_description': yt_description, 'youtube_mots_cles': yt_tags,
                   'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
                   'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE),
                   'controle': controle, 'plans': [{k: c[k] for k in ('source', 'titre', 'page', 'licence', 'auteur')} for c in plans_utilises]}
     etat_ecrire(e)
-    log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'actu', 'duree')}, ensure_ascii=False))
+    log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'youtube', 'actu', 'duree')}, ensure_ascii=False))
     return e[serie['cle']]
 
 

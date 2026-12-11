@@ -211,7 +211,9 @@ comment pourquoi quel quelle quels quelles voici voila voilà bien plus moins tr
 place grand grande petit petite nouveau nouvelle premier première dernier dernière annee année jour jours fete fête fetes fêtes
 marche marché marches marchés musee musée'''.split())
 _DEBUTS_NOM = {'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'au', 'aux', 'ce', 'cet', 'cette', 'ces', 'pour', 'en', 'il', 'elle',
-               'sa', 'son', 'ses', 'leur', 'et', 'mais', 'avec', 'dans', 'sur', 'apres', 'après', 'avant', 'depuis', 'grâce', 'grace'}
+               'sa', 'son', 'ses', 'leur', 'et', 'mais', 'avec', 'dans', 'sur', 'apres', 'après', 'avant', 'depuis', 'grâce', 'grace',
+               # un titre d'article (« Pourquoi Mercure a un champ magnétique ») n'est pas un nom propre (essai du Short, 11/12/2026)
+               'pourquoi', 'comment', 'quand', 'voici', 'voilà', 'quel', 'quelle', 'quels', 'quelles'}
 
 
 def majuscules(texte, refs):

@@ -337,8 +337,10 @@ def enrichir(histoires):
     return [h for h in histoires if len({a['source'] for a in h['articles'] if len(a['texte']) > 150}) >= 2]
 
 
-def rediger(histoires, garder=5, consignes=None, refus=True, relire=True):
-    """Écrit les slides de chaque histoire, puis vérifie chaque nombre sur deux sources ; une actu fautive est réécrite une fois, puis écartée."""
+def rediger(histoires, garder=5, consignes=None, refus=True, relire=True, phrase_max=110):
+    """Écrit les slides de chaque histoire, puis vérifie chaque nombre sur deux sources ; une actu fautive est réécrite une fois, puis écartée.
+    `phrase_max` : 110 caractères pour une slide de carrousel ; une vidéo, qui ne montre pas cette phrase, en accepte davantage (essai du
+    11/12/2026 : quatre actus écartées pour 113 à 121 caractères)."""
     def bloc(i, h):
         arts = '\n\n'.join(f'[{a["source"]}] {a["titre"]}\n{a["texte"][:3500]}' for a in h['articles'])
         return f'### HISTOIRE {i} : {h["sujet"]} (rubrique {h["rubrique"]})\n{arts}'
@@ -391,7 +393,7 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
             if manque:
                 log('actu écartée, chiffres toujours non recoupés :', h['sujet'], manque)
                 continue
-        if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380):
+        if not (40 <= len(a['phrase']) <= phrase_max and 150 <= len(a['detail']) <= 380):
             log('longueurs hors cadre :', h['sujet'], len(a['phrase']), len(a['detail']), ': nouvelle écriture')
             try:  # une slide trop longue se raccourcit, elle n'est plus perdue (essais du 05/12 : 386 et 413 caractères)
                 r = ia(f"""Ajuste cette slide : "phrase" de 60 à 95 caractères, "detail" de 220 à 330 caractères. Garde les mêmes faits
@@ -401,7 +403,7 @@ Slide : {json.dumps({'phrase': a['phrase'], 'detail': a['detail']}, ensure_ascii
                 a['phrase'], a['detail'] = accentuer(sans_tirets(r.get('phrase', '')), refs), accentuer(sans_tirets(r.get('detail', '')), refs)
             except Exception as e:
                 log('ajustement impossible :', type(e).__name__)
-            if not (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380) or verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes):
+            if not (40 <= len(a['phrase']) <= phrase_max and 150 <= len(a['detail']) <= 380) or verifier_chiffres(a['phrase'] + ' ' + a['detail'], textes):
                 log('actu écartée (longueurs) :', h['sujet'], len(a['phrase']), len(a['detail']))
                 continue
         # l'histoire d'un événement culturel peut citer une épidémie ou une guerre (refus levé) ; un mot sensible, jamais (07/12)
@@ -437,7 +439,7 @@ JSON : {{"phrase": "...", "detail": "..."}}""", temperature=0.2)
                 a['phrase'], a['detail'] = accentuer(sans_tirets(c.get('phrase', '')), refs), accentuer(sans_tirets(c.get('detail', '')), refs)
             except Exception as e:
                 log('correction impossible :', type(e).__name__)
-            ok = (40 <= len(a['phrase']) <= 110 and 150 <= len(a['detail']) <= 380 and not verifier_chiffres(a['phrase'] + ' ' + a['detail'], a['textes']))
+            ok = (40 <= len(a['phrase']) <= phrase_max and 150 <= len(a['detail']) <= 380 and not verifier_chiffres(a['phrase'] + ' ' + a['detail'], a['textes']))
             fautives.append((int(k), ok))
         if fautives:
             a_relire = [actus[k] for k, ok in fautives if ok]
