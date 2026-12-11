@@ -264,6 +264,37 @@ def dico():
     return _DICO
 
 
+ELISIONS = {'l', 'd', 'j', 'm', 'n', 's', 't', 'c', 'qu', 'jusqu', 'lorsqu', 'puisqu', 'presqu', 'quelqu', 'aujourd', 'hui'}
+MOTS_PERMIS = {'flit', 'quiz', 'shorts', 'short', 'streaming', 'podcast', 'podcasts', 'blockbuster', 'blockbusters', 'spin', 'biopic', 'biopics',
+               'remake', 'remakes', 'reboot', 'thriller', 'thrillers', 'western', 'westerns', 'sitcom', 'showrunner', 'casting', 'box', 'office'}
+
+
+def mots_inconnus(textes, references):
+    """Les mots d'un texte LU que rien ne connaît : ni le dictionnaire français, ni les articles (11/12/2026 : « une sonde s'approché de
+    Mercure », lu par la voix du premier Short). Sans dictionnaire, `accentuer` devine les accents d'après les seuls articles, et c'est
+    ainsi que la faute est née sur le Mac : cette vérification EXIGE donc le dictionnaire (paquet wfrench des jobs GitHub, ou FLIT_DICO)
+    et lève une erreur s'il manque, au lieu de laisser passer. Un mot à majuscule hors début de phrase est un nom propre : pas jugé.
+    Un mot accentué par erreur à la place d'un mot courant (« approché » pour « approche ») existe dans le dictionnaire : il est attrapé
+    par l'autre règle, un participe passé juste après un pronom réfléchi sans auxiliaire (« s'approché », « se séparé »)."""
+    d = dico()
+    if not d:
+        raise RuntimeError('dictionnaire français absent (paquet wfrench, ou FLIT_DICO) : le texte lu ne peut pas être vérifié')
+    connus = {w.lower() for t in references for w in re.findall(r"[A-Za-zÀ-ÿŒœ]+", t or '')}
+    fautes = []
+    for texte in textes:
+        for m in re.finditer(r"[A-Za-zÀ-ÿŒœ]+", texte or ''):
+            w = m.group(0)
+            debut = not texte[:m.start()].strip(' «"\'’(') or texte[:m.start()].rstrip(' «"(')[-1:] in '.!?:'
+            if len(w) < 4 or w.lower() in ELISIONS or w.lower() in MOTS_PERMIS or (w[0].isupper() and not debut):
+                continue
+            if w.lower() not in d and w.lower() not in connus and w.lower().rstrip('s') not in d:
+                fautes.append(w)
+        # « s'approché de », « se séparé » : un participe passé en é collé à un pronom réfléchi, sans « est » ni « a » entre les deux
+        for m in re.finditer(r"\b(?:s['’]|se |me |m['’]|te |t['’])([a-zà-ÿ]+é)\b(?! par)", texte or ''):
+            fautes.append(m.group(0))
+    return list(dict.fromkeys(fautes))
+
+
 def orthographe(texte, references):
     """Répare un mot écorché par le modèle (« Prénjugés ») : un mot de 5 lettres ou plus, absent du dictionnaire ET des articles, est
     remplacé par le mot des articles le plus proche s'il l'est vraiment. Sans dictionnaire (Mac), rien ne change."""

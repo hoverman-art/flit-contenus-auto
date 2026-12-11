@@ -152,6 +152,116 @@ def test_le_workflow_du_short():
     assert 'chaine/short.py' in w and 'group: flit-contenus' in w and 'chaine/video.py' not in w
 
 
+# ---------- retour du fondateur sur le premier Short (11/12/2026) : 60 à 90 s, cinéma et séries, catalogue, orthographe, hashtags
+
+import semaine as SE, video as Vd
+DICO = os.environ.get('FLIT_DICO_TEST') or os.path.join(RACINE, 'etat_local', 'french')
+
+
+def avec_dico(mots):
+    vrai = C._DICO
+    C._DICO = set(mots)
+    return vrai
+
+
+def test_le_short_dure_60_a_90_secondes():
+    assert S.SERIE['duree'] == (60, 90) and S.SERIE['bornes'][0] >= 10 and S.SERIE['bornes'][2] >= 850
+    assert S.SERIE['orthographe'] is True and S.SERIE['voix'] == 'Fenrir' and S.SERIE['vitesse'] == 1.05
+    assert '60 à 90 secondes' in S.SERIE['consigne']
+
+
+def test_la_niche_cinema_et_series():
+    oui = ['« Hunger Games » : la bande annonce du nouveau film', 'Netflix annonce la saison 3 de sa série', 'Le tournage de Dune a commencé',
+           'Golden Globes : neuf nominations pour « l’Odyssée »']
+    non = ['BepiColombo arrive près de Mercure', 'Le biathlon français gagne à Hochfilzen', 'Une exposition Van Eyck à Londres']
+    for t in oui:
+        assert S.d_ecran({'titre': t, 'resume': ''}), t
+    for t in non:
+        assert not S.d_ecran({'titre': t, 'resume': ''}), t
+
+
+def test_sans_dictionnaire_le_texte_lu_est_refuse():
+    vrai = avec_dico([])
+    try:
+        C.mots_inconnus(['Une phrase lue.'], [])
+    except RuntimeError as x:
+        assert 'dictionnaire' in str(x)
+    else:
+        raise AssertionError('sans dictionnaire, le texte lu est passé sans vérification')
+    finally:
+        C._DICO = vrai
+
+
+def test_la_faute_du_premier_short_est_attrapee():
+    mots = 'insolite jour une sonde approche approché mercure après ans mission vise comprendre pourquoi champ magnétique unique séparée module'.split()
+    vrai = avec_dico(mots)
+    try:
+        assert C.mots_inconnus(["L'insolite du jour : une sonde s'approché de Mercure après 8 ans !"], ['La sonde BepiColombo']) == ["s'approché"]
+        assert C.mots_inconnus(["L'insolite du jour : une sonde s'approche de Mercure après 8 ans !"], ['La sonde BepiColombo']) == []
+        assert C.mots_inconnus(["Une sonde s'est séparée de son module."], []) == []
+        assert C.mots_inconnus(['La mission vise à comprendre le chammp magnétique.'], []) == ['chammp']
+        assert C.mots_inconnus(['BepiColombo approche Mercure.'], ['La sonde BepiColombo']) == [], 'un nom des articles est connu'
+    finally:
+        C._DICO = vrai
+
+
+def test_le_vrai_dictionnaire_accepte_un_texte_juste():
+    if not os.path.exists(DICO):
+        print('   (dictionnaire wfrench absent ici : test du vrai dictionnaire sauté)')
+        return
+    vrai = avec_dico(l.strip().lower() for l in open(DICO, encoding='utf-8'))
+    try:
+        justes = ["L'insolite du jour : une sonde s'est séparée de son module après 8 ans !",
+                  'La sonde BepiColombo, lancée en 2018, a séparé ses modules le 9 décembre 2026.',
+                  "Aujourd'hui, le réalisateur tourne la suite de sa saga, et les acteurs reviennent en salles.",
+                  'Tape « Cinéma » dans Flit, et abonne toi pour le prochain fait insolite.', "Et toi, tu savais qu'elle avait été tournée là ?"]
+        assert C.mots_inconnus(justes, ['La sonde BepiColombo']) == [], C.mots_inconnus(justes, ['La sonde BepiColombo'])
+        assert C.mots_inconnus(["Une sonde s'approché de Mercure."], []) == ["s'approché"]
+    finally:
+        C._DICO = vrai
+
+
+def test_les_hashtags_nomment_le_sujet():
+    dits = ['La sonde BepiColombo approche de Mercure.', "C'est une mission de l'ESA et de la JAXA."]
+    assert Vd.hashtags_du_sujet(['espace', 'mercure', 'science', 'astronomie', 'nasa', 'esa', 'jaxa'], dits, S.HASHTAGS) == ['mercure', 'jaxa']
+    dits = ['Le nouveau film Hunger Games sort en salles.']
+    assert Vd.hashtags_du_sujet(['#HungerGames', 'cinema', 'film', 'netflix', 'hungergames'], dits, S.HASHTAGS) == ['hungergames', 'cinema', 'film']
+
+
+def test_tape_x_ne_nomme_qu_un_sujet_de_flit():
+    catalogue = [{'titre': 'Hunger Games', 'categorie': 'actualite', 'theme': 'ecrans-stars'}, {'titre': 'Paris', 'categorie': 'classique', 'theme': 'histoire-monde'},
+                 {'titre': 'Les méchants cultes', 'categorie': 'cine', 'theme': 'ecrans-stars'}]
+    assert SE.sujet_sur('La saga', 'Le nouveau film Hunger Games sort à Paris', catalogue, []) == 'Hunger Games'
+    assert SE.sujet_sur('Dune', 'Dune 3 se tourne à Paris', catalogue, []) == 'Cinéma', 'un sujet inconnu de Flit retombe sur le thème permanent'
+    assert SE.sujet_sur('paris', 'Dune 3 se tourne dans le désert', catalogue, []) == 'Paris', 'une carte du catalogue proposée par le modèle'
+    assert SE.sujet_sur('Napoléon', 'Le film Napoléon', [], ['Napoléon', 'Sciences']) == 'Napoléon', 'un sujet connu du site'
+    assert SE.sujet_sur('', 'rien', [], []) == 'Cinéma'
+
+
+def test_un_catalogue_d_une_autre_semaine_ne_compte_pas():
+    vrai = SE.FICHIER
+    SE.FICHIER = os.path.join(tempfile.mkdtemp(), 's.json')
+    os.environ.pop('FLIT_API_KEY', None)
+    try:
+        json.dump({'semaine': '2020-W01', 'sujets': [{'titre': 'Vieux'}]}, open(SE.FICHIER, 'w'))
+        assert SE.sujets() == []
+        json.dump({'semaine': SE.semaine_iso(), 'sujets': [{'titre': 'Neuf'}]}, open(SE.FICHIER, 'w'))
+        assert SE.sujets() == [{'titre': 'Neuf'}]
+    finally:
+        SE.FICHIER = vrai
+
+
+def test_aucune_cle_dans_le_module_du_catalogue():
+    source = open(os.path.join(RACINE, 'chaine', 'semaine.py')).read()
+    assert "os.environ.get('FLIT_API_KEY'" in source and not re.search(r"X-API-Key': '[^']", source)
+
+
+def test_aucun_extrait_sans_licence_libre():
+    source = open(os.path.join(RACINE, 'chaine', 'plans.py')).read()
+    assert 'AUCUN extrait sans licence libre, même cité' in source and 'Content ID' in source
+    assert "if not LIBRES.match(lic or '')" in source, 'le filtre des licences reste en place'
+
+
 if __name__ == '__main__':
     for nom, f in sorted(globals().items()):
         if nom.startswith('test_') and callable(f):

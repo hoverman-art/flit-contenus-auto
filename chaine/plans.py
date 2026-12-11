@@ -68,6 +68,11 @@ def commons(requete, n=6):
         lic = _propre((meta.get('LicenseShortName') or {}).get('value'))
         titre = re.sub(r'[_\-.]', ' ', p['title'])
         l, h, duree = vi.get('width') or 0, vi.get('height') or 0, float(vi.get('duration') or 0)
+        # AUCUN extrait sans licence libre, même cité (fondateur, 11/12/2026 : « tu peux prendre des extraits vidéo en citant les sources »).
+        # Citer la source ne donne aucun droit : un extrait de film, de série, de bande annonce ou de télévision reste protégé, Content ID
+        # de YouTube le réclame ou le bloque, et trois avertissements ferment la chaîne. Ne passent donc que les plans dont la LICENCE
+        # lue sur la fiche est libre (domaine public, CC0, CC BY, CC BY SA), crédités dans la description. Un média « officiel » n'entre
+        # ici que si sa licence autorise noir sur blanc la réutilisation, et que quelqu'un l'a lue. Ne pas élargir ce filtre.
         if not LIBRES.match(lic or '') or PAS_UNE_PHOTO.search(titre) or PAS_UN_PLAN.search(titre):
             continue
         if min(l, h) < 720 or not 4 <= duree <= 3600:

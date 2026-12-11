@@ -1,0 +1,120 @@
+{
+ "semaine": "2026-W50",
+ "sujets": [
+  {
+   "titre": "Le Quai des brumes",
+   "categorie": "actualite",
+   "theme": null
+  },
+  {
+   "titre": "Chinatown",
+   "categorie": "actualite",
+   "theme": "ecrans-stars"
+  },
+  {
+   "titre": "Londres",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Hunger Games",
+   "categorie": "actualite",
+   "theme": "ecrans-stars"
+  },
+  {
+   "titre": "La Rochelle",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Le Louvre",
+   "categorie": "classique",
+   "theme": "arts-lettres"
+  },
+  {
+   "titre": "Paris",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Les Alpes",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Le mont Blanc",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Toulouse",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "La Normandie",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Le mont Saint-Michel",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Le Machu Picchu",
+   "categorie": "classique",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Les répliques cultes",
+   "categorie": "cine",
+   "theme": "ecrans-stars"
+  },
+  {
+   "titre": "Les animaux les plus rapides",
+   "categorie": "sciences",
+   "theme": "sciences-tech"
+  },
+  {
+   "titre": "Les tubes des années 80",
+   "categorie": "musique",
+   "theme": "arts-lettres"
+  },
+  {
+   "titre": "Les monuments les plus visités",
+   "categorie": "geo",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Qui a inventé quoi ?",
+   "categorie": "histoire",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Les légendes olympiques",
+   "categorie": "sport",
+   "theme": "sport-actu"
+  },
+  {
+   "titre": "Les méchants cultes",
+   "categorie": "cine",
+   "theme": "ecrans-stars"
+  },
+  {
+   "titre": "Les 7 merveilles du monde",
+   "categorie": "histoire",
+   "theme": "histoire-monde"
+  },
+  {
+   "titre": "Les plus grands dinosaures",
+   "categorie": "sciences",
+   "theme": "sciences-tech"
+  },
+  {
+   "titre": "Les refrains cultes",
+   "categorie": "musique",
+   "theme": "arts-lettres"
+  }
+ ]
+}

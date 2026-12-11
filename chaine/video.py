@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL, youtube as Y
 from commun import (RACINE, oublier, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
-                    pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible)
+                    pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible, mots_inconnus)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
 
@@ -443,6 +443,19 @@ def main():
         P.noter_suite('vidéo', pub['actu'])
 
 
+def hashtags_du_sujet(hashtags, textes, permis=()):
+    """Les hashtags qui nomment quelque chose que la vidéo DIT (« #mercure », « #hungergames ») ou qui sont ceux de la série (`permis`).
+    Un hashtag voisin du thème mais absent du texte (« #nasa » pour une sonde de l'ESA) est retiré."""
+    dit = A.normaliser(' '.join(textes))
+    permis = {A.normaliser(x) for x in permis}
+    garde = []
+    for h in hashtags or []:
+        n = A.normaliser(h)
+        if n and n not in garde and (n in permis or (len(n) >= 4 and (n in dit or n.rstrip('s') in dit))):
+            garde.append(n)
+    return garde
+
+
 def produire(actus, serie):
     """De la liste d'actus (ou de faits) à la vidéo publiée sur TikTok et Instagram ; l'état du jour garde le résultat sous serie['cle']."""
     cle, px, bornes = cle_jour(), serie['prefixe'], serie['bornes']
@@ -470,6 +483,8 @@ def produire(actus, serie):
             return d
         return d
     d = etape(f'{px}_script', script_valide)
+    if serie.get('sujet_sur'):  # « Tape « X » dans Flit » ne nomme qu'un sujet qui existe dans Flit (short.py)
+        d['sujet'] = serie['sujet_sur'](d, actus)
 
     def echec(message):  # le texte gardé en réserve est fautif : la relance suivante en écrit un autre au lieu de le rejouer
         oublier(f'{px}_script')
@@ -533,6 +548,11 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         if controler(d, actus, bornes, serie.get('jeu')):
             d['phrases'] = avant
             controler(d, actus, bornes, serie.get('jeu'))
+    if serie.get('orthographe'):  # le texte LU passe le dictionnaire, qui ne dépend pas de la machine (11/12/2026 : « s'approché »)
+        fautes = mots_inconnus([p['dit'] for p in d['phrases']] + [d.get('titre_tiktok', ''), d.get('legende_tiktok', '')],
+                               [actu['phrase'], actu['detail']] + list(actu['textes']))
+        if fautes:
+            echec(f'mots inconnus du dictionnaire et des articles dans le texte lu : {fautes} : pas de vidéo, le texte sera réécrit')
     photos = choix[d['actu']]
     if not photos:
         raise RuntimeError('aucune photo libre pour l’actu de la vidéo')
@@ -542,6 +562,10 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     # La voix, phrase par phrase : le minutage exact cale les scènes et les sous titres
     voix = os.path.join(dossier, 'voix.wav')
     minutage = synthetiser_phrases([p['dit'] for p in d['phrases']], voix, serie['voix'], serie['vitesse'])
+    if serie.get('duree'):  # la durée voulue pour cette série (le Short : 60 à 90 s), mesurée sur la voix avant tout rendu
+        total_s = minutage[-1]['fin'] + V.FIN
+        if not serie['duree'][0] <= total_s <= serie['duree'][1]:
+            echec(f"durée hors cadre : {total_s:.1f} s pour {serie['duree'][0]} à {serie['duree'][1]} s : le texte sera réécrit")
     try:
         titre = morceaux_titre(d.get('titre'), maxi=60)
     except RuntimeError:
@@ -623,7 +647,11 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     sources = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in tk_p)) if tk_p else '')
     sources_ig = actu['sources'] + (('\nAvec ' + ', '.join('@' + x for x in ig_p)) if ig_p else '')
     credits = 'Images : ' + ' ; '.join(dict.fromkeys(re.sub(r'^.*? : ', '', I.credit(p)) for p in plans_utilises + photos))
-    tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in d.get('hashtags', []) if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:9])
+    mots_cles_modele = d.get('hashtags', [])
+    if serie.get('hashtags_permis') is not None:  # seuls les hashtags du sujet TRAITÉ (11/12/2026 : #nasa sur une mission de l'ESA)
+        mots_cles_modele = hashtags_du_sujet(mots_cles_modele, [d['sujet'], actu['sujet']] + [p['dit'] for p in d['phrases']], serie['hashtags_permis'])
+        d['hashtags'] = mots_cles_modele
+    tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in mots_cles_modele if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:9])
     tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
     appel = (f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz)."
              if serie.get('jeu') else f"Tape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.")

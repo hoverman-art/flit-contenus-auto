@@ -9,4 +9,7 @@ lire() { [ -f "$1" ] && cat "$1" || true; }
 export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(lire ~/flit-cloudflare-compte.txt)}" CLOUDFLARE_AI_TOKEN="${CLOUDFLARE_AI_TOKEN:-$(lire ~/flit-cloudflare-jeton.txt)}"
 export FLIT_ETAT="${FLIT_ETAT:-etat_local}"
 export GOOGLE_TTS_CLE="$(cat ~/flit-google-tts-cle.txt)" FLIT_PUBLIER="${FLIT_PUBLIER:-non}"
+# Le dictionnaire français des jobs GitHub (paquet Debian wfrench), copié une fois dans etat_local/french : sans lui, le Mac devine les
+# accents d'après les seuls articles (« s'approché », 11/12/2026) et le Short refuse de se faire (commun.mots_inconnus).
+[ -f "$(dirname "$0")/etat_local/french" ] && export FLIT_DICO="$(cd "$(dirname "$0")" && pwd)/etat_local/french"
 cd "$(dirname "$0")" && python3 -I "$@"
