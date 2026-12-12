@@ -1,1 +1,78 @@
-{}
+{
+ "appels_ia": 8,
+ "modeles": {
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 7,
+  "@cf/google/gemma-4-26b-a4b-it": 1
+ },
+ "neurones": 1025.64,
+ "insolite": {
+  "format": "carrousel",
+  "tiktok": "sp_E7DnOKileyR7aV1iBTPd",
+  "instagram": "sp_cbDCvcOqkkT5xWS33ncXy",
+  "heures": {
+   "tiktok": "2026-12-12T17:49:00Z",
+   "instagram": "2026-12-12T18:15:00Z"
+  },
+  "tiktok_raison": "18 h 49",
+  "comptes": {},
+  "legende_tiktok": "Saviez vous qu'au Canada, on sert un cocktail… avec un orteil humain ? 😱 Le Sourtoe Cocktail du Downtown Hôtel à Dawson, au Yukon, existe depuis 1973 ! La légende raconte qu'un trappeur l’a amputé en 1920. En France, une route est uniquement connectée au réseau suisse ! 🇫🇷 Elle longe l'autoroute près de Bâle. Au Japon, le daisugi permet de récolter du bois sans abattre l’arbre. 🌱 Des troncs repoussent sur le tronc principal, qui continue de vivre. Envoie ça à quelqu'un qui n'a jamais goûté un cocktail aussi… original ! 😉 Réponds en commentaire 👇\n\nSources : Wikipédia\nImages : Adam Jones, Ph.D., CC BY‑SA 3.0 ; TravelingOtter, CC BY‑SA 2.0 ; Socoa, CC BY‑SA 3.0 ; Indiana jo, CC BY‑SA 4.0\n\n#faitinsolite #lesaviezvous #yukon #cocktail #japon #sylviculture #insolite #decouverte",
+  "legende_instagram": "🦶 Un cocktail avec un orteil ? C'est au Yukon, Canada, que ça se passe ! Le Sourtoe Cocktail est une légende. 🇫🇷 Une route française reliée uniquement à la Suisse ? Oui, ça existe près de Bâle ! 🌳 Le daisugi : une technique japonaise incroyable pour récolter du bois sans abattre les arbres. 🔖 Enregistre ce post pour épater tes amis avec ces faits insolites ! Quel est le fait qui t'a le plus surpris ? Réponds en commentaire 👇\n\nEnvie de tester ta culture ? Tape « Yukon » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : Wikipédia\nImages : Adam Jones, Ph.D., CC BY‑SA 3.0 ; TravelingOtter, CC BY‑SA 2.0 ; Socoa, CC BY‑SA 3.0 ; Indiana jo, CC BY‑SA 4.0\n\n#faitinsolite #lesaviezvous #yukon #cocktail #japon #sylviculture #insolite #decouverte",
+  "jour": {
+   "date": "LES FAITS INSOLITES DU 12 DÉCEMBRE",
+   "couverture": {
+    "photo": "jour/1212/insolite_couverture.jpg",
+    "zoom": 1,
+    "pos": "50% 45%",
+    "titre": [
+     {
+      "t": "UN ORTEIL DANS VOTRE COCKTAIL ? OSER GOÛTER ?",
+      "h": true
+     }
+    ],
+    "aussi": "Et aussi : route française en Suisse, daisugi : bois sans abattre, Yukon : Cocktail orteil",
+    "credit": "Façade du Downtown Hotel rouge : Adam Jones, Ph.D., CC BY‑SA 3.0"
+   },
+   "actus": [
+    {
+     "rubrique": "CUISINE",
+     "photo": "jour/1212/insolite_actu1.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Osez goûter le Sourtoe Cocktail : une boisson canadienne avec un ingrédient surprenant… un orteil !",
+     "detail": "Le Downtown Hôtel à Dawson, au Yukon, sert le Sourtoe Cocktail depuis 1973. Il contient un orteil humain momifié. La légende raconte qu’un trappeur l’a amputé en 1920.",
+     "sources": "Source : Wikipédia",
+     "credit": "Le Downtown Hotel rouge à Dawson City : TravelingOtter, CC BY‑SA 2.0"
+    },
+    {
+     "rubrique": "GÉOGRAPHIE",
+     "photo": "jour/1212/insolite_actu2.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Cette route française est uniquement connectée au réseau routier suisse… elle est en France !",
+     "detail": "La route douanière de l'aéroport de Bâle, située en France, est uniquement reliée au réseau routier suisse. Cette particularité est due à une convention franco suisse. Elle longe l'autoroute.",
+     "sources": "Source : Wikipédia",
+     "credit": "Route douanière entre la France et la Suisse : Socoa, CC BY‑SA 3.0"
+    },
+    {
+     "rubrique": "NATURE",
+     "photo": "jour/1212/insolite_actu3.jpg",
+     "pos": "50% 50%",
+     "zoom": 1,
+     "ty": -300,
+     "phrase": "Le daisugi : une technique japonaise pour récolter du bois sans abattre l’arbre !",
+     "detail": "Le daisugi est une technique japonaise de sylviculture permettant de prélever du bois sur un cèdre sans l’abattre. Des troncs repoussent sur le tronc principal, qui continue de vivre. Cette méthode est utilisée depuis le XIVe siècle.",
+     "sources": "Source : Wikipédia",
+     "credit": "Arbres taillés selon la technique Dai Sugi : Indiana jo, CC BY‑SA 4.0"
+    }
+   ],
+   "sujet": "Yukon"
+  },
+  "faits": [
+   "Osez goûter le Sourtoe Cocktail : une boisson canadienne avec un ingrédient surprenant… un orteil !",
+   "Cette route française est uniquement connectée au réseau routier suisse… elle est en France !",
+   "Le daisugi : une technique japonaise pour récolter du bois sans abattre l’arbre !"
+  ]
+ }
+}
