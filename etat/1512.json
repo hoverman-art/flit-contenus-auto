@@ -1,8 +1,356 @@
 {
- "appels_ia": 14,
+ "appels_ia": 32,
  "modeles": {
-  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 12,
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 30,
   "@cf/google/gemma-4-26b-a4b-it": 2
  },
- "neurones": 1617.73
+ "neurones": 3533.88,
+ "jour": {
+  "date": "L'INFO CULTURE DU 15 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/1512/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "MOÏSE KOUAMÉ ET CLARA BUREL",
+     "h": true
+    },
+    {
+     "t": " INVITÉS À L'OPEN D'AUSTRALIE 2027"
+    }
+   ],
+   "aussi": "Et aussi : Sylvain Prudhomme gagne un prix, Timothée Chalamet et Batman, la Cène de Vinci à 25€, le bonheur est social",
+   "credit": "Moïse Kouamé en action sur court de tennis : Hameltion, CC BY‑SA 4.0"
+  },
+  "actus": [
+   {
+    "rubrique": "SPORT/ART",
+    "photo": "jour/1512/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Moïse Kouamé et Clara Burel, deux espoirs français, invités à l'Open d'Australie 2027 !",
+    "detail": "La Fédération française de tennis a invité Moïse Kouamé et Clara Burel à l'Open d'Australie 2027, dans le cadre d'un accord de réciprocité avec Tennis Australia. Kouamé avait atteint le troisième tour à Roland Garros en 2026. Burel participera à son sixième Open d'Australie, confirmant son statut de joueuse régulière.",
+    "sources": "Sources : franceinfo, Beaux Arts",
+    "credit": "Moïse Kouamé jouant au tennis, Orange Bowl : ZooTennis.com, CC BY 4.0"
+   },
+   {
+    "rubrique": "LITTÉRATURE",
+    "photo": "jour/1512/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Sylvain Prudhomme remporte le prix Goncourt des détenus avec son roman \"De l'autre côté du lac\" !",
+    "detail": "Le roman \"De l'autre côté du lac\" de Sylvain Prudhomme a été choisi par plus de 600 détenus issus de 45 établissements pénitentiaires. Prudhomme avait déjà reçu le prix Femina en 2019 pour \"Par les routes\". Le jury était composé de personnes placées sous main de justice.",
+    "sources": "Sources : franceinfo, HuffPost",
+    "credit": "Sylvain Prudhomme et Sébastien Martel en lecture : Seb35, CC0"
+   },
+   {
+    "rubrique": "CINÉMA",
+    "photo": "jour/1512/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" de Christopher Nolan !",
+    "detail": "Timothée Chalamet a surpris ses collègues de \"Dune : Troisième Partie\" en révélant que son film Batman préféré est \"The Dark Knight\" avec Christian Bale et Heath Ledger.",
+    "sources": "Sources : AlloCiné, ICI",
+    "credit": "Timothée Chalamet à la Berlinale 2017 : Maximilian Bühn, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "PATRIMOINE",
+    "photo": "jour/1512/actu4.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros !",
+    "detail": "Le prix d'entrée pour admirer \"La Cène\" de Léonard de Vinci à Milan augmente à 25 euros à partir du 1er janvier 2027. Des travaux de modernisation ont été réalisés sur le site.",
+    "sources": "Sources : franceinfo, La Dépêche",
+    "credit": "La Cène de Léonard de Vinci, Milan : Pietro Perugino, CC BY 2.5"
+   },
+   {
+    "rubrique": "PSYCHOLOGIE/ART",
+    "photo": "jour/1512/actu5.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Le bonheur : les liens humains sont essentiels, selon les premiers travaux scientifiques sur le sujet.",
+    "detail": "Des études en science du bonheur confirment que la qualité des relations sociales est un facteur déterminant pour l'épanouissement personnel. Ces recherches, menées sur le long terme et à travers diverses populations, démontrent l'impact positif des connexions humaines sur le bien être général.",
+    "sources": "Sources : Futura, Le Figaro",
+    "credit": "Rosa Bonheur, Le Marché aux Chevaux : Rosa Bonheur, domaine public"
+   }
+  ],
+  "sujet": "Open d'Australie"
+ },
+ "actus": [
+  {
+   "histoire": 0,
+   "rubrique": "SPORT/ART",
+   "phrase": "Moïse Kouamé et Clara Burel, deux espoirs français, invités à l'Open d'Australie 2027 !",
+   "detail": "La Fédération française de tennis a invité Moïse Kouamé et Clara Burel à l'Open d'Australie 2027, dans le cadre d'un accord de réciprocité avec Tennis Australia. Kouamé avait atteint le troisième tour à Roland Garros en 2026. Burel participera à son sixième Open d'Australie, confirmant son statut de joueuse régulière.",
+   "sources": "Sources : franceinfo, Beaux Arts",
+   "images": [
+    "Moïse Kouamé",
+    "Open d'Australie",
+    "Clara Burel"
+   ],
+   "organisations": [
+    "Fédération française de tennis",
+    "Tennis Australia"
+   ],
+   "sujet": "Tennis et Photographie",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Moïse Kouamé et Clara Burel invités dans le tableau principal de l'Open d'Australie par la Fédération française de tennis",
+     "lien": "https://www.franceinfo.fr/sports/tennis/moise-kouame-et-clara-burel-invites-dans-le-tableau-principal-de-l-open-d-australie-par-la-federation-francaise-de-tennis_8328702.html#xtor=RSS-3-%5Bsports%5D"
+    },
+    {
+     "source": "Beaux Arts",
+     "titre": "À la BnF, les nuits suspendues de Lucie Belarbi, prix Camera Clara 2026",
+     "lien": "https://www.beauxarts.com/expos/a-la-bnf-les-nuits-suspendues-de-lucie-belarbi-prix-camera-clara-2026/"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Moise Kouame Orange Bowl ITF J500 final 2024.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Moise_Kouame_Orange_Bowl_ITF_J500_final_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Moise_Kouame_Orange_Bowl_ITF_J500_final_2024.png",
+    "licence": "CC BY 4.0",
+    "auteur": "ZooTennis.com",
+    "largeur": 1920,
+    "hauteur": 1080,
+    "description": "Moïse Kouamé jouant au tennis, Orange Bowl"
+   },
+   "photo": "jour/1512/actu1.jpg",
+   "credit": "Moïse Kouamé jouant au tennis, Orange Bowl : ZooTennis.com, CC BY 4.0"
+  },
+  {
+   "histoire": 1,
+   "rubrique": "LITTÉRATURE",
+   "phrase": "Sylvain Prudhomme remporte le prix Goncourt des détenus avec son roman \"De l'autre côté du lac\" !",
+   "detail": "Le roman \"De l'autre côté du lac\" de Sylvain Prudhomme a été choisi par plus de 600 détenus issus de 45 établissements pénitentiaires. Prudhomme avait déjà reçu le prix Femina en 2019 pour \"Par les routes\". Le jury était composé de personnes placées sous main de justice.",
+   "sources": "Sources : franceinfo, HuffPost",
+   "images": [
+    "Sylvain Prudhomme",
+    "Prix Goncourt",
+    "De l'autre côté du lac"
+   ],
+   "organisations": [
+    "Centre national du livre",
+    "Académie Goncourt"
+   ],
+   "sujet": "Prix Goncourt des détenus",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Le prix Goncourt des détenus est décerné à Sylvain Prudhomme pour \"De l'autre côté du lac\"",
+     "lien": "https://www.franceinfo.fr/culture/livres/prix-litteraires/le-prix-goncourt-des-detenus-est-decerne-a-sylvain-prudhomme-pour-de-l-autre-cote-du-lac_8330184.html#xtor=RSS-3-%5Bculture%5D"
+    },
+    {
+     "source": "HuffPost",
+     "titre": "Sylvain Prudhomme obtient le Goncourt des détenus 2026 pour son roman « De l’autre côté du lac »",
+     "lien": "https://www.huffingtonpost.fr/culture/article/sylvain-prudhomme-obtient-le-goncourt-des-detenus-2026-pour-son-roman-de-l-autre-cote-du-lac_374734.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Sylvain Prudhomme et Sébastien Martel lors de la lecture musicale de Coyote.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Sylvain_Prudhomme_et_S%C3%A9bastien_Martel_lors_de_la_lecture_musicale_de_Coyote.jpg/1920px-Sylvain_Prudhomme_et_S%C3%A9bastien_Martel_lors_de_la_lecture_musicale_de_Coyote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sylvain_Prudhomme_et_S%C3%A9bastien_Martel_lors_de_la_lecture_musicale_de_Coyote.jpg",
+    "licence": "CC0",
+    "auteur": "Seb35",
+    "largeur": 4608,
+    "hauteur": 3072,
+    "description": "Sylvain Prudhomme et Sébastien Martel en lecture"
+   },
+   "photo": "jour/1512/actu2.jpg",
+   "credit": "Sylvain Prudhomme et Sébastien Martel en lecture : Seb35, CC0"
+  },
+  {
+   "histoire": 2,
+   "rubrique": "CINÉMA",
+   "phrase": "Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" de Christopher Nolan !",
+   "detail": "Timothée Chalamet a surpris ses collègues de \"Dune : Troisième Partie\" en révélant que son film Batman préféré est \"The Dark Knight\" avec Christian Bale et Heath Ledger.",
+   "sources": "Sources : AlloCiné, ICI",
+   "images": [
+    "Timothée Chalamet",
+    "The Dark Knight",
+    "Saint-Agrève"
+   ],
+   "organisations": [],
+   "sujet": "Timothée Chalamet",
+   "articles": [
+    {
+     "source": "AlloCiné",
+     "titre": "\"Waouh, je suis sidéré\" : noté 4,5 sur 5, c'est le film Batman préféré de Timothée Chalamet !",
+     "lien": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000237257.html"
+    },
+    {
+     "source": "ICI",
+     "titre": "\"Un joli clin d'œil\" : l'acteur Timothée Chalamet révèle avoir été entraîneur de foot à Saint-Agrève en Ardèche",
+     "lien": "https://www.ici.fr/auvergne-rhone-alpes/ardeche-07/saint-agreve/un-joli-clin-d-oeil-l-acteur-timothee-chalamet-revele-avoir-ete-entraineur-de-foot-a-saint-agreve-en-ardeche-9445385?at_medium=lien_RSS&at_locale=56"
+    }
+   ],
+   "photo_info": {
+    "titre": "Openverse : Timothée Chalamet 2017 Berlinale",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Timoth%C3%A9e_Chalamet_2017_Berlinale.jpg",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=111512288",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Maximilian Bühn",
+    "largeur": 1750,
+    "hauteur": 2550,
+    "description": "Timothée Chalamet à la Berlinale 2017"
+   },
+   "photo": "jour/1512/actu3.jpg",
+   "credit": "Timothée Chalamet à la Berlinale 2017 : Maximilian Bühn, CC BY‑SA 4.0"
+  },
+  {
+   "histoire": 4,
+   "rubrique": "PATRIMOINE",
+   "phrase": "La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros !",
+   "detail": "Le prix d'entrée pour admirer \"La Cène\" de Léonard de Vinci à Milan augmente à 25 euros à partir du 1er janvier 2027. Des travaux de modernisation ont été réalisés sur le site.",
+   "sources": "Sources : franceinfo, La Dépêche",
+   "images": [
+    "La Cène",
+    "Léonard de Vinci",
+    "Milan"
+   ],
+   "organisations": [],
+   "sujet": "La Cène de Léonard de Vinci",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Vingt-cinq euros pour 15 minutes : \"La Cène\" de Léonard de Vinci fait grimper ses tarifs à Milan après modernisation",
+     "lien": "https://www.franceinfo.fr/culture/patrimoine/25-euros-pour-15-minutes-la-cene-de-leonard-de-vinci-fait-grimper-ses-tarifs-a-milan-apres-modernisation_8329935.html#xtor=RSS-3-%5Bculture%5D"
+    },
+    {
+     "source": "La Dépêche",
+     "titre": "Péages : +821€ pour Pamiers, +424€ pour Montauban... Les tarifs \"fous\" au départ de Toulouse si la hausse demandée par Vinci était appliquée",
+     "lien": "https://www.ladepeche.fr/2026/12/14/821eur-de-peage-pour-pamiers-424eur-pour-montauban-des-tarifs-fous-au-depart-de-toulouse-si-la-hausse-demandee-par-vinci-etait-appliquee-13702605.php"
+    }
+   ],
+   "photo_info": {
+    "titre": "Openverse : Last Supper label QS:Lit,'Ultima cena' label QS:Lja,'最後の晩餐' label QS:Lfr,'La Cène' label QS:Lnl,'Last Supper' label QS:Lde,'Abendmahl' label QS:Lpt,'A Última Ceia (Perugino)' label QS:Len,'Last Supper' label QS:Lzh,'最后的晚餐' label QS:Ltr,'Son Akşam Yemeği'",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cenacolo_di_Fuligno%2C_pietro_perugino.JPG",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=871446",
+    "licence": "CC BY 2.5",
+    "auteur": "Pietro Perugino",
+    "largeur": 1600,
+    "hauteur": 1200,
+    "description": "La Cène de Léonard de Vinci, Milan"
+   },
+   "photo": "jour/1512/actu4.jpg",
+   "credit": "La Cène de Léonard de Vinci, Milan : Pietro Perugino, CC BY 2.5"
+  },
+  {
+   "histoire": 5,
+   "rubrique": "PSYCHOLOGIE/ART",
+   "phrase": "Le bonheur : les liens humains sont essentiels, selon les premiers travaux scientifiques sur le sujet.",
+   "detail": "Des études en science du bonheur confirment que la qualité des relations sociales est un facteur déterminant pour l'épanouissement personnel. Ces recherches, menées sur le long terme et à travers diverses populations, démontrent l'impact positif des connexions humaines sur le bien être général.",
+   "sources": "Sources : Futura, Le Figaro",
+   "images": [
+    "Bonheur",
+    "Théâtre",
+    "Relations sociales"
+   ],
+   "organisations": [],
+   "sujet": "Bonheur et Théâtre",
+   "articles": [
+    {
+     "source": "Le Figaro",
+     "titre": "Être ou ne pas être mère : Déni, un spectacle sensible",
+     "lien": "https://www.lefigaro.fr/theatre/etre-ou-ne-pas-etre-mere-deni-un-spectacle-sensible-20261215"
+    },
+    {
+     "source": "Futura",
+     "titre": "Être vraiment heureux : ces pionniers de la science du bonheur expliquent enfin ce qui compte vraiment pour être heureux",
+     "lien": "https://www.futura-sciences.com/sciences/actualites/bonheur-etre-vraiment-heureux-ces-pionniers-science-bonheur-expliquent-enfin-ce-compte-vraiment-etre-heureux-k8p9-140127/#xtor%3DRSS-8"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Rosa Bonheur, The Horse Fair, 1852–55.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/1920px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Rosa_Bonheur,_The_Horse_Fair,_1852%E2%80%9355.jpg",
+    "licence": "domaine public",
+    "auteur": "Rosa Bonheur",
+    "largeur": 6324,
+    "hauteur": 2995,
+    "description": "Rosa Bonheur, Le Marché aux Chevaux"
+   },
+   "photo": "jour/1512/actu5.jpg",
+   "credit": "Rosa Bonheur, Le Marché aux Chevaux : Rosa Bonheur, domaine public"
+  }
+ ],
+ "textes_actus": [
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Les deux Français ont été choisis, lundi, dans le cadre de l'accord de réciprocité entre le Grand Chelem australien et la FFT. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par Théo Gicquel France Télévisions - Rédaction Sport Publié le 14/12/2026 13:02 Temps de lecture : 1min Moïse Kouamé lors du Rolex Paris Masters, le 3 novembre 2026. (MAXPPP) Moïse Kouamé va découvrir un nouveau Grand Chelem. Le Français de 17 ans, révélation du tennis mondial en 2026, a été invité, tout comme Clara Burel, par la Fédération française de tennis (FFT) dans le tableau principal de l'Open d'Australie 2027, qui débutera le 10 janvier prochain. Ces derniers bénéficient d’une invitation \"dans le cadre de l'accord de réciprocité qui lie la FFT et Tennis Australia et prévoit un échange de wild-cards entre Roland-Garros et l’Open d'Australie\" , précise la FFT. L'an passé, la FFT avait délivré ces invitations à Sarah Rakotomanga et Kyrian Jacquet. Moïse Kouame et Clara Burel seront les wild-cards FFT pour l'Open d'Australie 2027 🇦🇺 #AusOpen https://t.co/IRKpdenFvV A 17 ans, Moïse Kouamé va donc découvrir un nouveau Majeur, après avoir déjà bénéficié d'une wild-card en 2026 à Roland-Garros, où il avait fait sensation en atteignant le troisième tour dès sa première participation. Alors qu'il avait entamé la saison 2026 à la 876e place mondiale, le Français est désormais aux portes du Top 100 (135e mondial), grâce notamment à ses titres au Challenger de Brest ainsi que les tournois M25 (World Tennis) de Hazebrouck, Bressuire et Santa Margherita di Pula (Italie). Il a disputé en décembre l'ATP Next Gen Finals, le Masters des espoirs du tennis, où il s'est arrêté lors de la phases de groupes (une victoire, deux défaites). De son côté, Clara Burel disputera le tableau final de l'Open d'Australie pour la sixième fois de sa carrière. Elle y a obtenu son meilleur résultat en 2024 en atteignant le troisième tour. La native de Rennes, actuelle 124e au classement WTA, a fait son retour sur le circuit fin avril, après une longue absence due notamment à une grave blessure au genou droit. Un retour très positif puisqu'elle s'est adjugée trois titres WTA 125 : Valence, Lisbonne et Angers. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? L'édition 2026 de Roland-Garros a permis d'injecter 411 millions d'euros dans l'économie francilienne L'Italie domine l'Espagne de Carlos Alcaraz et remporte la Coupe Davis pour la quatrième année d'affilée Arthur Rinderknech accusé d'avoir refusé un contrôle antidopage, le tennisman français se dit \"convaincu\" d'être \"innocenté\" Jannik Sinner a été opéré du genou droit et devrait manquer plusieurs mois de compétition \"Oui, je reviens en 2027 à la compétition\", annonce le joueur de tennis français Lucas Pouille, ancien membre du top 10 mondial Bactéries, polluants chimiques : la face cachée des salles de sport Le triathlon, trait d'union entre Valentin et son frère Théophile, polyhandicapé Le Français Alexandre Texier, chouchou de la franchise de hockey des Canadiens de Montréal Yann Schrub champion d'Europe de cross-country après un sprint fou \"15h de voyage pour un match de rugby...\" Antoine Dupont et le Stade toulousain débutent bien la Coupe des champions Leçon de fléchettes avec le numéro 1 français : Thibault Tricole Avant les championnats d'Europe de cross-country, ils racontent leur premier cross à l'école \"Ce qui m'angoisse, c'est de potentiellement passer un mois avec des criminels russes\" : il a passé 51 jours en prison en Russie La Boucle des braves, la course où les moins bons coureurs sont célébrés et les meilleurs hués Pour la Coupe du monde de biathlon au Grand-Bornand, la neige arrive par camion Saluts fascistes, \"Mussolini\" : nouveau dérapage des ultras de la Lazio \"Viser un titre de champion du monde l'année prochaine\" : les ambitions élevées de Paul Seixas \"J'ai besoin de temps pour prendre une décision\", affirme Paul Seixas, en contact avec plusieurs équipes Les handballeuses bleues à l'Euro avec un calendrier de l'Avent en forme de motivation Les incroyables remontées de Léon Marchand et Maxime Grousset, qui apportent le bronze au relais français L'insatiable Léon Marchand titré sur 400 m 4 nages avec un nouveau record du monde à la clé \"Pour moi, la critique, c'est 20% de ce que j'ai vécu\", confie Edgar Grospiron, trois mois après son départ du Cojop Alpes 2030 L'incroyable nouveau record du monde de Léon Marchand à Pékin L'équipe de France, lancée par Léon Marchand, remporte l'argent sur le 4x200 m nage libre Antoine Dupont : \"On a prouvé qu'on pouvait gagner une grande compétition\" \"En forme au bon moment\", se réjouit Léon Marchand après son titre sur 200 m papillon Un mois après son abandon sur la Route du Rhum, Jérémie Beyou raconte ses deux KO : \"J'étais à deux doigts de m'évanouir\" L'extraordinaire dernière longueur de Léon Marchand, pour un nouveau record du monde et un nouveau titre \"Je suis en dedans\", regrette Léon Marchand qui a pourtant battu un record de France vieux de 24 ans Quand la NCAA attire les jeunes joueuses françaises prometteuses \"C'est l'empereur de Chine\" : Alexandre Boyon et Camille Lacourt ont vibré devant Léon Marchand à Pékin Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Sport\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "You are using an outdated browser. Please upgrade your browser to improve your experience. 🎁 OFFRE SPÉCIALE FÊTES 🎁 Recevez 2 hors-séries offerts avec votre abonnement Beaux Arts Magazine ! Menu Beaux Arts 0 NOËL Agenda Vidéos Expos Insolite À la loupe Reportages Lifestyle L’Encyclo Conférences Le Magazine La Boutique 0 Dans la boutique Sur l’ensemble du site PHOTOGRAPHIE En partenariat avec Camera Clara voir toutes les images Lucie Belarbi, Défaire le voir , 2024-2025 « Paysage nuit ». Ce n’est pas un hasard si le titre de la série pour laquelle Lucie Belarbi (née en 1984) a reçu le prix Camera Clara évoque le cinéma et l’intitulé de chaque scène d’un scénario, situant ici l’action en « extérieur nuit » . Telle une cinéaste, la photographe pose son sujet, choisit ses cadrages et ses points de vue pour nourrir une narration dramatique tout en restant énigmatique : une femme est allongée à terre devant un palais de justice (un féminicide ?) ou étendue sur l’herbe à la manière de l’ Ophélie de Millais (tenant le livre de littérature politique de Sandra Lucbert, Défaire voir ). Ailleurs, juste un prénom est écrit sur un mur : « Renée ». Un hommage ? « La série ‘Paysages nuit’ transfigure avec force le monde urbain nocturne avec une approche poétique. » Telle une cinéaste également, elle prête une grande attention à la lumière , électrique le plus souvent – théâtralisant cette femme posant nue sur un socle telle une sculpture antique –, ou nocturne , que l’on perçoit à peine et se révélant grâce aux carrosseries de voitures ou aux pales d’éoliennes. Circuler dans l’espace public n’est jamais anodin lorsqu’on est une femme, un propos qu’elle renforce par le pouvoir expressif du silence de la nuit et par la technique à la chambre photographique qui nécessite des temps de pose plus long . On entendrait presque la respiration des modèles… « Le choix de Lucie Belarbi comme lauréate du prix Camera Clara 2026 s’est imposé comme une évidence pour l’ensemble du jury, précise Guillaume Piens. Sa série ‘Paysages nuit’ transfigure avec force le monde urbain nocturne avec une approche poétique qui questionne la place des femmes dans notre société et met en lumière le monde périurbain , épicentre de la crise sociale actuelle. » Créé en 2012 par Joséphine de Bodinat-Moreno et soutenu par la fondation Grésigny, fondation familiale abritée par la Fondation de France, ce prix récompense un travail photographique à la chambre inédit d’un artiste contemporain. En plus d’un montant de 8 000 euros, l’artiste bénéficie d’une exposition à la BnF-François Mitterrand dans le cadre de la « Photographie à tout prix ». Une belle visibilité avec un prix désormais de stature internationale. Du 15 décembre 2026 au 28 mars 2027 à la BnF-François Mitterrand Ouvert tous les jours sauf le lundi de 10 h à 19 h et le dimanche de 13 h à 19 h Carnets d’exposition, hors-série, catalogues, albums, encyclopédies, anthologies, monographies d’artistes, beaux livres... Remember me — Collection Pinault. Chefs-d’œuvre de la photographie Qui est Simeon Barclay, lauréat inattendu du Turner Prize 2026 ? Le regard de la photographe Randa Mirza sur le Liban récompensé par le Prix Camera Clara et exposé à la BnF « Nobel des arts » : Marina Abramović et Peter Doig récompensés par le prix Praemium Imperiale La newsletter 3 fois par semaine les meilleurs articles de la rédaction directement dans votre boîte mail ! Beaux Arts Magazine Le Quotidien de l'Art Geste/s --> Geste/s Nos services Point Parole Connectez-vous"
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Plus de 600 détenus, membres du jury, ont salué le roman de Sylvain Prudhomme, révèle le Centre national du livre mardi. L'auteur avait déjà été récompensé du prix Femina en 2019. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par franceinfo Radio France Publié le 15/12/2026 12:25 Temps de lecture : 1min Sylvain Prudhomme avait déjà reçu le prix Femina en 2019 pour son roman \"Par les routes\" (JULIEN DE ROSA / EPA) Le prix Goncourt des détenus est décerné à Sylvain Prudhomme pour \"De l'autre côté du lac\" (Les Editions de Minuit), indique mardi 15 décembre France Inter d'après un communiqué du Centre national du livre (CNL). Des détenus ont fait ce choix \"après plus de trois mois de lectures assidues des 15 livres en lice pour le prix\" et \"à la suite d'une soixantaine de rencontres avec les auteurs ayant eu lieu dans les centres pénitentiaires partenaires\". Plus de 600 \"personnes placées sous main de justice\" ont participé. Cette année, le jury national \"était issu de 45 établissements pénitentiaires\" de France hexagonale et d'Outre-mer, précise le communiqué du CNL. Dans son roman \"De l'autre côté du lac\", Sylvain Prudhomme \"approfondit plusieurs thèmes qui lui sont chers\", explique le CNL, dont \"le désir d'intensité, l'appel du sauvage, le rêve d'une vraie vie\". Il est l'auteur d'une dizaine de livres parmi lesquels \"Par les routes\" (Prix Femina 2019) , \"Les Grands\" et \"Les Orages\" (L'Arbalète). Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? audio Sylvain Tesson, à l'assaut des piliers des stacks : \"C'est en sectionnant votre ambition que vous finissez par y arriver\" audio HBO veut l'argent de J.K. Rowling et l'amour des fans qu'elle a fait fuir : Info franceinfo Aura, hantavirus, racisé... Le Petit Robert dévoile les dix mots qui ont marqué l'année 2026 sur son dictionnaire en ligne vidéo \"Je ne pense pas que l'IA va tuer l'écriture, mais il y a une règle éthique à poser\", explique Hervé Le Tellier audio Jacques Ravenne et Éric Giacometti livrent une fiction teintée de réalité : \"Plus on s'intéresse à l'Histoire, plus la réalité dépasse la fiction\" \"Je ne pense pas que l'IA va tuer l'écriture, mais il y a une règle éthique à poser\", explique Hervé Le Tellier Cantine scolaire : les coulisses d'une cuisine centrale en Seine-Saint-Denis \"Ça nous fait du bien\" : des distributions de cadeaux pour les familles les plus pauvres Une développeuse transforme les corvées de son copain en missions GTA La \"robe de la vengeance\" de Lady Diana vendue 7,2 millions de dollars Pour la première fois, la Scala de Milan présente l'opéra Otello sans \"blackface\" Emmanuel Macron inaugure les nouveaux vitraux de Notre-Dame de Paris Jean-Jacques Goldman fait une apparition surprise au Téléthon 2026 On vous explique la trend du “jumeau musical” lancée par Spotify L’Algérie fait inscrire l’art du zellige au patrimoine immatériel de l’Unesco Dans cette résidence pour séniors, les résidents jouent au jeu-vidéo phénomène du moment GTA 6 \"Astérix - Le Royaume de Nubie\" : une histoire inédite et féministe La cuisine chinoise fait son entrée au patrimoine immatériel de l'Unesco Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Musique, cinéma, arts & expos, littérature & BD, mode… Tous les jours, le meilleur de l’actualité culturelle Musique, cinéma, arts & expos, littérature & BD, mode… Tous les jours, le meilleur de l’actualité culturelle France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Culture\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Souvent nommé, mais cette fois-ci récompensé. L’écrivain Sylvain Prudhomme a remporté ce mardi 15 décembre le prix Goncourt des détenus avec De l’autre côté du lac (Minuit), un roman choisi par près de 600 jurés au sein de 45 établissements pénitentiaires de toute la France, a annoncé le Centre national du livre (CNL). Cette récompense est le premier prix d’envergure pour De l’autre côté du lac , qui avait figuré dans plusieurs sélections des prix de l’automne, dont celle du Goncourt, où il avait finalement dû s’incliner à 3 voix contre 6 contre Philippe Jaenada et son roman L’inconnue du quai de Javel . L’ouvrage de Sylvain Prudhomme avait également été nommé au Goncourt des lycéens et au Grand Prix du roman de l’Académie française. Sorti en août, De l’autre côté du lac retrace l’enquête menée par un homme après la disparition d’une mystérieuse photographe dans une réserve de haute montagne interdite d’accès. « Avec ce roman tout en tension, Sylvain Prudhomme approfondit plusieurs thèmes qui lui sont chers : le désir d’intensité, l’appel du sauvage, le rêve d’une vie vraie » , souligne le CNL. Créé en 2022, le Goncourt des détenus « souhaite rendre les personnes détenues actrices d’un prix littéraire en valorisant leur capacité critique, tout en leur faisant découvrir des œuvres littéraires contemporaines » , explique le Centre, qui organise le prix avec les ministères de la Culture et de la Justice, sous le patronage de l’Académie Goncourt. Après une soixantaine de rencontres avec les auteurs des 15 livres en lice pour le prix, le processus s’est achevé par une délibération finale de dix détenus, hommes et femmes, réunis à huis clos au CNL. En 2025, le prix avait récompensé « La collision » , le premier roman du journaliste Paul Gasnier . De son côté, Sylvain Prudhomme avait déjà été récompensé du prix Femina en 2019 pour son roman Par les routes. Il est l’auteur d’une dizaine de livres tels que Légende, Les Grands ou Les Orages , aux éditions L’Arbalète. « Il aime puiser dans le réel, partir d’une matière vécue, ouverte sur le monde, à la croisée du documentaire et de la fiction. L’Afrique contemporaine - où il a longtemps vécu et travaillé - est l’une des sources d’inspiration majeure de ses livres » , peut-on lire à propos de Sylvain Prudhomme, âgé de 47 ans, sur le site du Centre national du livre . Inscrivez-vous aux newsletters du HuffPost et recevez par email les infos les plus importantes et une sélection de nos meilleurs articles En vous inscrivant à ce service, vous acceptez que votre adresse mail soit utilisée par le Huffington Post, responsable de traitement, pour la gestion de votre inscription à la newsletter. Conformément à la loi du 06/01/1978 modifiée et au Règlement européen n°2016/679/UE du 27/04/2016, vous bénéficiez d’un droit d’accès, de modification, de portabilité, de suppression et d’opposition au traitement des informations vous concernant, que vous pouvez exercer auprès de dpo@groupelemonde.fr . Pour toute information complémentaire ou réclamation: CNIL Les données personnelles renseignées dans ce formulaire seront traitées par le Huffington Post, responsable de traitement, pour le traitement de votre signalement de correction. Conformément à la loi du 06/01/1978 modifiée et au Règlement européen n°2016/679/UE du 27/04/2016, vous bénéficiez d’un droit d’accès, de modification, de portabilité, de suppression et d’opposition au traitement des informations vous concernant, que vous pouvez exercer auprès de notre Déléguée à la protection des données . Pour toute information complémentaire ou réclamation: www.cnil.fr Recevez jusqu'à 10 % d'avantage sur votre premier panier d'achat Panier dès 129 € : 36% de remise via ce code promo Marionnaud Bénéficiez de 20 % de rabais sur les nouveautés avec ce Code Reduction iRun Inscription newsletter : vos frais de port offerts à partir de 30 € Première commande : 5 % de rabais avec ce Code Reduction Dell"
+  ],
+  [
+   "Quel film Batman laisse Timothée Chalamet sans voix ? Une chose est sûre, les autres acteurs de \"Dune : Troisième Partie\" ne sont pas d'accord avec ce choix ! À quelques heures de la sortie au cinéma de Dune : Troisième Partie , Timothée Chalamet s'est prêté à un exercice délicat : dévoiler son Batman préféré. Et le moins que l'on puisse dire, c'est que Robert Pattinson , qui prête ses traits à Scytale dans le final de la saga de Denis Villeneuve et qui a lui-même incarné le milliardaire Bruce Wayne dans The Batman , s'est trompé sur la réponse de son camarade (et il n'est pas le seul) ! Dans une interview accordée aux journalistes de Vanity Fair , ce lundi 14 décembre 2026, la star de la trilogie de science-fiction a lancé un petit débat entre ses partenaires, parmi lesquels Robert Pattinson, Zendaya , Florence Pugh , Anya Taylor-Joy et Jason Momoa : quel est, selon eux, son meilleur film Batman de tous les temps ? Robert Pattinson a alors répondu sans hésitation The Batman de Matt Reeves , sorti en 2022 et noté 4,1 sur 5 par les spectateurs AlloCiné. Mais Timothée Chalamet a beau avoir apprécié la performance de Pattinson dans la peau du Chevalier noir, ce n'est pas celle qu'il a préférée. Et le moins que l'on puisse dire, c'est que les autres acteurs ont également fait fausse route ! Dans ce même entretien sans filtre, la bande de Dune : Troisième Partie a cité à l'unanimité Batman Begins (2005) ainsi que The Dark Knight Rises (2012), laissant Timothée Chalamet sans voix, comme il l'a confié : \" Waouh, je suis sidéré ! \" En réalité, le Batman favori de l'acteur n'est aucun des trois films cités ci-dessus, mais bel et bien The Dark Knight (2008) de Christopher Nolan , porté à l'écran par Christian Bale et le regretté Heath Ledger dans la peau du Joker. C'est d'ailleurs celui que beaucoup de spectateurs préfèrent, notamment ceux d'AlloCiné, qui lui ont attribué l'excellente moyenne de 4,5 sur 5 (sur un total de 114 334 notes et 5 674 critiques). Côté presse, le film obtient quatre belles étoiles. Timothée Chalamet n'a jamais caché son admiration pour Christopher Nolan. D'ailleurs, les deux artistes ont collaboré ensemble sur Interstellar , le classique de science-fiction noté 4,5 sur 5. Il y incarnait Tom jeune, le fils aîné de Cooper ( Matthew McConaughey ) et le frère de Murph. Ce personnage plus âgé était ensuite interprété par Casey Affleck . Mais l'attachement de Timothée Chalamet pour le cinéaste ne s'arrête pas à cette collaboration : il s'intéresse aussi de près à sa manière de diriger les acteurs et de les accompagner dans leur interprétation. En février dernier, lors d'un entretien avec Christopher Nolan, la star de Dune lui avait demandé s'il laissait davantage de marge de manœuvre à ses acteurs pour leur permettre d'enrichir leurs personnages. Christopher Nolan lui avait répondu avec une pointe d'humour, en écartant l'idée de laisser ses acteurs improviser sans limites : \" C’est logique, mais non, je ne tolère pas les gens comme toi qui font des trucs de dingue \", a-t-il lancé à Timothée Chalamet, avant d'ajouter : \" Je connais la question sous-jacente .\" Voilà qui était dit !",
+   "Timothée Chalamet révèle avoir été bénévole au club de foot de Saint-Agrève en Ardèche © Maxppp - RYAN SUN Clément Arnal Publié le mardi 15 décembre 2026 à 13h37 Timothée Chalamet sur la touche du stade de Saint-Agrève. Incroyable, mais vrai ! En pleine tournée promotionnelle de son dernier film Dune 3, l'acteur franco-américain a révélé avoir été bénévole à Saint-Agrève pendant sa jeunesse. Une véritable surprise dans le village ardéchois. On savait qu'il adorait le maillot des Verts de Saint-Étienne, mais pas qu'il avait aussi porté la tunique de Saint-Agrève. L'acteur franco-américain Timothée Chalamet a révélé avoir été bénévole au sein du petit club ardéchois. Une anecdote racontée dans l'émission Small Talk , alors que l'acteur est en pleine tournée pour son dernier film, Dune 3, qui sort ce mercredi 16 décembre. Alors, on aimerait bien vous dire qu'à Saint-Agrève, tout le monde se souvient du petit Timothée Chalamet, mais pas du tout. \"Je pense qu'il n'y a pas grand monde qui a de souvenirs, il avait 15 ans à l'époque et n'était pas connu\" , avoue Gilles Anterion, président du SASA foot. La surprise est donc totale : \"On est content qu'il ait pu fouler le stade de Saint-Agrève, notre modeste petit stade. C'est vraiment sympa pour nous, ça nous fait un bon petit coup de pub, on est fiers.\" Timothée Chalamet a été bénévole à Saint-Agrève en 2011. Le petit club d'une centaine de licenciés n'avait pas de site internet à l'époque, difficile de retrouver des traces. Cette anecdote met aussi en lumière l'engagement bénévole absolument indispensable dans le quotidien des petits clubs : \"On est tous des bénévoles, on n'a pas de salariés, donc on a des jeunes qui viennent et qui passent par notre club, explique le président. C'est vraiment un joli clin d'œil pour nous d'avoir une personne comme ça qui est passée chez nous.\" Le SASA Foot fête ses 100 ans en 2028 et invite Timothée Chalamet à son anniversaire , sait-on jamais ! Ardèche - L’info près de chez vous Recevez chaque jour l’essentiel de l’actualité locale. Daphné Michelas nous raconte l’histoire de la source de Saint-Agrève, une fontaine d'Ardèche réputée pour ses vertus miraculeuses. Située près de la chapelle du même nom, elle est au cœur d’une légende fascinante liée à un évêque décapité et aux pouvoirs guérisseurs de l’eau. Conclave : \"fumée blanche\" à Notre-Dame des Neiges en Ardèche, le clin d'œil des sœurs avant l'annonce du nouveau pape Saint-Laurent-les-Bains-Laval-d'Aurelle En rallumant leur chaudière cette semaine, les sœurs de l'abbaye du Sud-Ardèche en ont profité pour envoyer \"un clin d'œil de communion\" à leurs cardinaux réunis en conclave à Rome pour élire un nouveau pape à partir de ce mercredi. Un piéton de 42 ans décède renversé par une voiture à Die Die Un homme de 42 ans est mort, ce dimanche 29 novembre à Die. Il a été percuté par une voiture, alors qu'il déambulait de nuit au milieu de la route. Courgettes : quand et comment les semer pour une récolte rapide Drôme Jean-Yves Meignen partage ses conseils pour semer les courgettes. Il insiste sur la préparation du sol, le choix des variétés et l’arrosage maîtrisé pour obtenir rapidement de beaux légumes, dès les premières chaleurs du printemps. Autour de chez vous Passer la section VIDÉO - Marie-Ange, coiffeuse barbière itinérante en Ardèche Saint-Vincent-de-Barrès"
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Il était jusqu'ici difficile d'obtenir un billet sans réserver plusieurs mois à l'avance pour admirer l'œuvre murale réalisée à la fin du XVe siècle par Léonard de Vinci, conservée dans le réfectoire du couvent Santa Maria delle Grazie, à Milan. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par franceinfo Culture avec AFP France Télévisions - Rédaction Culture Publié le 15/12/2026 09:53 Temps de lecture : 2min Des visiteurs photographient \"La Cène\" (\"Il Cenacolo\" ou \"L'Ultima Cena\"), au réfectoire du couvent Santa Maria delle Grazie à Milan, le 8 mai 2019. (MIGUEL MEDINA / AFP) L'ancien réfectoire où Léonard de Vinci a peint La Cène à Milan a été modernisé et la visite coûtera désormais 25 euros pour 15 minutes, a annoncé lundi 14 décembre l'institution qui gère l'œuvre. À partir du 1er janvier 2027, le tarif normal passera de 15 à 25 euros pour entrer dans l'ancien réfectoire du couvent de Santa Maria delle Grazie, où Léonard de Vinci a peint, entre 1494 et 1498, le dernier repas de Jésus avec ses apôtres. Cela en fait l'un des monuments les plus chers d'Europe, avec un tarif comparable à ceux de l'Acropole d'Athènes, de la tour Eiffel ou de la Sagrada Família de Barcelone, pour une visite cependant bien plus courte. \"Il s'agit d'aligner ce point d'intérêt majeur sur d'autres\", a expliqué Angelo Crespi, directeur de la Grande Brera, qui comprend notamment la Pinacothèque de Brera et La Cène , lors d'une conférence de presse devant l'œuvre. Les visiteurs payants, des étrangers en majorité, \"paient aussi les visites gratuites des Milanais\" , a souligné le directeur, qui dit avoir pour mission de rendre le musée \"éthiquement et économiquement durable\". L'entrée est gratuite pour les mineurs et coûte 2 euros pour les moins de 26 ans. Au total, grâce notamment à la gratuité le premier dimanche de chaque mois, 20% des quelque 500 000 visiteurs annuels ne paient pas leur entrée. Un billet combiné avec la Pinacothèque de Brera, qui abrite d'autres chefs-d'œuvre, du Caravage à Piero della Francesca, est à l'étude, a précisé Angelo Crespi. Comme à Pompéi et dans d'autres sites majeurs, 30% des recettes du musée sont par ailleurs reversées à un fonds de soutien destiné à des sites moins fréquentés. La Cène a fait l'objet d'un dépoussiérage minutieux et bénéficie d'une nouvelle mise en valeur, notamment grâce à un dispositif d'éclairage composé de 116 projecteurs. Des interventions sont également prévues pour protéger l'œuvre des effets du changement climatique et améliorer l'information des visiteurs à la sortie du réfectoire. Cette modernisation a été financée à hauteur d'un million d'euros par le plan de relance européen, ainsi que par un don de 800 000 euros d'une riche famille milanaise. En raison de la fragilité de la peinture murale et des contraintes liées à sa conservation, les visites sont limitées à 15 minutes et il était jusqu'ici difficile d'obtenir un billet sans réserver plusieurs mois à l'avance. Le musée portera désormais à 45 le nombre de visiteurs admis par créneau, contre 40 jusqu'ici, pour une capacité totale de 1 950 visiteurs par jour. Une partie des billets sera mise en vente une semaine à l'avance, ainsi que le jour même. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? Casse du Louvre en 2025 : près de 200 lieux culturels travaillent au renforcement de leur sécurité \"Tire-bouchon\", \"mitraillette\" ou \"coup de cul\" : les pas du french cancan devraient entrer au patrimoine culturel national vidéo Nérac, la cité du Lot-et-Garonne encore habitée par l'âme d'Henri IV \"Je ne pense pas que l'IA va tuer l'écriture, mais il y a une règle éthique à poser\", explique Hervé Le Tellier Cantine scolaire : les coulisses d'une cuisine centrale en Seine-Saint-Denis \"Ça nous fait du bien\" : des distributions de cadeaux pour les familles les plus pauvres Une développeuse transforme les corvées de son copain en missions GTA La \"robe de la vengeance\" de Lady Diana vendue 7,2 millions de dollars Pour la première fois, la Scala de Milan présente l'opéra Otello sans \"blackface\" Emmanuel Macron inaugure les nouveaux vitraux de Notre-Dame de Paris Jean-Jacques Goldman fait une apparition surprise au Téléthon 2026 On vous explique la trend du “jumeau musical” lancée par Spotify L’Algérie fait inscrire l’art du zellige au patrimoine immatériel de l’Unesco Dans cette résidence pour séniors, les résidents jouent au jeu-vidéo phénomène du moment GTA 6 \"Astérix - Le Royaume de Nubie\" : une histoire inédite et féministe La cuisine chinoise fait son entrée au patrimoine immatériel de l'Unesco Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Musique, cinéma, arts & expos, littérature & BD, mode… Tous les jours, le meilleur de l’actualité culturelle Musique, cinéma, arts & expos, littérature & BD, mode… Tous les jours, le meilleur de l’actualité culturelle France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Culture\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "L'augmentation demandée par Vinci Autoroutes se place dans le cadre d'un bras de fer entre Vinci et l'Etat au sujet de la taxation des trajets autoroutiers. XAVIER DE FENOYL Ajouter aux sources préférées sur Google Autoroutes , Circulation - Déplacements , Toulouse Publié le 14/12/2026 à 12:00 , mis à jour à 14:20 Article rédigé par Cyril Doumergue l'essentiel Vinci Autoroutes aurait réclamé une hausse de 30,1 % des péages sur son réseau ASF en 2027, contre 2,38 % envisagés par l’État. Si cette envolée paraît désormais écartée, son application aurait fortement alourdi la facture sur les autoroutes autour de Toulouse. De L’Union à Pamiers, en passant par Montauban, Carcassonne ou Bordeaux, nous avons calculé les deux scénarios. La facture aurait pu grimper brutalement dès le 1er février 2027. Selon les informations publiées ce week-end , Vinci Autoroutes aurait proposé à l’État une augmentation de 30,1 % des péages sur le réseau ASF, qui comprend les principales autoroutes autour de Toulouse. Une hausse spectaculaire, très éloignée des 2,38 % actuellement envisagés par le gouvernement pour cette concession. Cette demande s’inscrit dans un bras de fer fiscal. Le projet de budget prévoit de relever fortement la taxe pesant sur les exploitants des grandes infrastructures de transport. Vinci estime que cette mesure bouleverserait l’équilibre de ses contrats. Le groupe a toutefois calmé le jeu lundi, assurant qu’il appliquerait les tarifs fixés par l’État, tout en se réservant la possibilité de saisir la justice . L’application uniforme d’une hausse de 30,1 % aurait eu des conséquences très concrètes. Pour une voiture, un Toulouse-Carcassonne serait passé de 9,90 € à environ 12,88 €. L’aller-retour aurait coûté 25,76 €, soit 5,96 € de plus qu’aujourd’hui. Vers Narbonne, le péage aurait atteint 21,73 € au lieu de 16,70 €, représentant un surcoût de 10,06 € sur l’aller-retour. À lire aussi : Tarifs des péages : Vinci Autoroutes prêt à aller en justice contre l'État pour faire appliquer ses hausses de prix exorbitantes, \"nous appliquerons intégralement le contrat\" Pour Bordeaux, le tarif aurait grimpé de 22,20 € à 28,88 €, soit 13,36 € supplémentaires pour un voyage aller-retour. Toulouse-Montpellier serait passé de 28,20 € à 36,69 € dans chaque sens. La différence aurait atteint 16,98 € sur le voyage complet. Pour Marseille, la facture aurait dépassé 105 € aller-retour, contre 81,20 € actuellement, soit 24,44 € de plus. Le scénario gouvernemental est sans commune mesure. Avec une augmentation moyenne de 2,38 %, Toulouse-Carcassonne atteindrait théoriquement 10,14 € (contre 9,90€ aujourd'hui), Bordeaux 22,73 € (contre 22,20€) et Montpellier 28,87 € (28,20€). Les grilles définitives seront toutefois arrondies et établies liaison par liaison. La hausse réclamée par Vinci aurait surtout pesé sur les déplacements domicile-travail. Le péage Toulouse-Montauban, actuellement à 3,20 €, serait monté autour de 4,16 €. Pour 220 allers-retours annuels, la dépense aurait progressé de 1 408 € à près de 1 832 €, soit 424 € supplémentaires. À lire aussi : Tarifs des péages : Vinci Autoroutes demande à l'État une hausse de 30,1 % sur les autoroutes du Sud de la France ! Bras de fer en vue avant la revalorisation des prix le 1er février Entre Pamiers et Toulouse, le passage de 6,20 € à environ 8,07 € aurait porté la facture annuelle de 2 728 € à près de 3 550 € : plus de 821 € d’écart. À Villefranche-de-Lauragais, le surcoût aurait approché 318 € par an. Même le très contesté péage de L’Union aurait été concerné puisqu’il appartient à ASF. Son tarif de 0,50 € aurait théoriquement atteint 0,65 €, avant arrondi, soit près de 66 € supplémentaires par an pour un automobiliste l’empruntant matin et soir. À la barrière de Toulouse-Est, sur l’A68, les 1,70 € actuels seraient devenus environ 2,21 €. À lire aussi : \"C'est l'un des péages les plus chers de France\", près de Toulouse, un péage de l'A68 au cœur d'une action collective pour contester les tarifs autoroutiers Ces montants constituent cependant un scénario maximal qui ne sera vraisemblablement pas homologué. Le gouvernement a prévenu qu’il fixerait lui-même les tarifs si les propositions des concessionnaires dépassaient le cadre prévu. Pour les automobilistes toulousains, la hausse devrait donc rester proche de 2,38 %, même si les prix exacts ne seront connus qu’avec la publication de la grille applicable au 1er février 2027. Chambre meublée en colocation - Chambre meublée en colocation - Avenue de C[...] Sept Deniers - Sept Deniers - Sept Deniers : Joli T3 semi meublé comprenant[...] Chambre meublée en colocation - Chambre meublée en colocation - Avenue de C[...] Souhaitez-vous recevoir une notification lors de la réponse d’un(e) internaute à votre commentaire ? Ces sociétés savent bien qu'après mai 2027, la fête sera finie. Alors ils tentent un dernier coup. Et Macron va céder, bien sûr. Et on sait pourquoi. \"Péages : +821EUR pour Pamiers, +424EUR pour Montauban...\" En gros titre depuis plus de 6 heures et toujours personne pour rectifier....."
+  ],
+  [
+   "Passer la publicité Passer la publicité Publicité Suivez l’actu en temps réel avec l’application Le Figaro Réservé aux abonnés Être ou ne pas être mère : Déni , un spectacle sensible Par Nathalie Simon Google (ouvre un nouvel onglet) Google Discover (ouvre un nouvel onglet) Google News (ouvre un nouvel onglet) Sujets Théâtre de Paris Molières Lire dans l’app Sauvegarder Fermer Sauvegarder un article Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Copier le lien Lien copié Mail Facebook X Linkedin Messenger WhatsApp Salomé Villiers et Thomas Gendronneau, un tête-à-tête romantique qu’une nouvelle imprévue va bouleverser. Cédric Vasnier CRITIQUE - Sans doute pour la première fois, ce sujet tabou est abordé au théâtre. Une pièce brillante non dénuée d’humour, interprété au cordeau par une troupe de choc. Côté cour, devant le rideau du plateau de la salle Réjane du théâtre de Paris, Alix, la brune Salomé Villiers s’adresse au public. Libre et heureuse, elle parle de la notion de choix, de ceux qu’elle a faits. Puis confie qu’à un moment de son existence, elle s’est retrouvée impuissante dans une situation qu’elle n’avait pas choisie. Retour en arrière. Alix tombe amoureuse de Romain (Thomas Gendronneau). Il a l’air d’être quelqu’un de bien peut-être un poil égoïste. Leur rencontre est romantique, sa priorité est d’être heureux. À 34 ans, Alix est bien dans ses baskets, elle habite avec son grand-père maternel (touchant Michel Papineschi) et est indépendante financièrement. Romain a décidé de ne pas avoir d’enfants. Sa fiancée est d’accord. Il vient d’obtenir un poste dans un important cabinet d’avocats à New York, il y a une place pour elle. Soudain, Alix a des crampes. Son amoureux l’accompagne à l’hôpital avant de se rendre à l’anniversaire de sa sœur… Cet article est réservé aux abonnés. Il vous reste 66% à découvrir. Lire dans l’app Passer les contenus recommandés La rédaction vous conseille Notre critique de J’espère que nos enfants iront mieux que nous : dur dur d’être un bébé ! Notre critique de Personne , déclaration d’amour à un père Être ou ne pas être mère : Déni, un spectacle sensible Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Mail Facebook X WhatsApp Copier le lien Lien copié Messenger Commentez Plus d'options Imprimer Signaler une faute d'orthographe S'abonner Passer la publicité Passer la publicité Aucun commentaire Il n'y a actuellement aucun commentaire concernant cet article. Soyez le premier à donner votre avis ! CRITIQUE - Sébastien Bizeau signe une pièce politique et romantique brillante portée par une troupe talentueuse. À voir au Théâtre Lepic, à Paris. Fort d’un succès qui ne se dément pas depuis 2022, Les Chiens de Navarre redonnent leur pépite déjantée au Théâtre de l’Atelier, jusqu’au 3 janvier. Par cette décision, le petit-fils du romancier souhaite protéger les troupes de théâtre professionnelles de la concurrence. Des associations lui demandent de revenir sur son choix, qui ne favoriserait pas la « mémoire » de l’écrivain. TRIBUNE - Interpellée durant la cérémonie des Molières par deux comédiennes sur scène concernant la réforme des retraites, la ministre de la Culture, Rima Abdul Malak, s’est levée et a répondu vivement. L’écrivain* et critique littéraire se réjouit de cette réaction et dénonce les postures et l’indignation factice de certains artistes. DÉCRYPTAGE - Interpellée par deux comédiennes militantes CGTistes lors de la 34 e cérémonie des Molières - «Nous ne sommes pas des chiens! Et vive les casserolades» -, Rima Abdul Malak a choisi de riposter, et non pas de sourire. EN PARTENARIAT AVEC TICKETAC - Jean-Pierre Darroussin, Blanche Gardin, Joël Pommerat... la prestigieuse cérémonie des Molières a récompensé, lundi soir, les artistes et pièces qui ont marqué la saison théâtrale. L'équipe du Figaroscope et Ticketac, la billetterie spectacles, vous indiquent où trouver, sur les planches, les lauréats de cette 30e édition. La cérémonie des Molières, animée par Zabou Breitman, s'est déroulée lundi soir à la salle Pleyel. Pour la 30e édition, un grand gagnant s'impose : la pièce de Jean-Philippe Daguerre a remporté quatre trophées, dont le Molière du théâtre privé. La grande célébration des théâtres public et privé se déroulera lundi soir salle Pleyel et sera animée par Zabou Breitman. Outre l'omniprésence de Molière, Florian Zeller et une pièce sur un juif sous Vichy partent favoris avec chacun six citations. Certains voient ce proche de Macron accéder au poste de ministre de la Culture. Lui-même en rêve. En attendant, le soir du 28 mai, à la 30e cérémonie des Molières, on l'appellera « président ». NOUS Y ÉTIONS - Cinq Molières pour Edmond , un Molière d'Honneur pour la grande comédienne, quatre pour la Comédie-Française, dont trois pour Les Damnés , et une apparition furtive de Fanny Ardant, résument cette 29e édition animée, ce lundi soir aux Folies-Bergère, par Nicolas Bedos. Les organisateurs de la 28e cérémonie qui récompense le théâtre français ont annoncé, aujourd'hui mercredi 30 mars, la première liste des prétendants. On y retrouve quelques-uns des plus grands noms de la scène française. REVUE DE TWEETS - La cérémonie de récompenses théâtrales, qui s'est déroulée lundi soir aux Folies Bergère à Paris, a fait réagir les internautes sur le réseau social. De nombreux commentaires amusés ou gênés ont notamment accompagné la prestation de l'auteur et comédien de la pièce Deux hommes tout nus .",
+   "Quelque 600 ans de recherche combinés, des pionniers de la science du bonheur réunis pour partager leurs conclusions et une réponse qui, finalement, ne surprend personne : le bonheur, c'est d'abord une question de liens humains. Mais savoir quelque chose et vraiment le mettre en pratique, c'est une tout autre histoire. [EN VIDÉO] Avoir une bonne santé mentale est essentiel pour se sentir bien dans sa peau. Voici quelques conseils donnés par une chargée de projet de la Cité des Sciences, dans le cadre d’une exposition sur les troubles psychiques. Fin octobre 2026, la revue Journal of Happiness Studies publiait les conclusions d'une réunion remarquable : des figures majeures de la recherche sur le bien-être, parmi lesquelles Richard Layard, Sonja Lyubomirsky et Martin Seligman, avaient mis en commun des décennies de travaux pour identifier les véritables ressorts d'une vie épanouie . Leurs priorités couvraient les besoins fondamentaux, le travail porteur de sens, l'alignement avec ses propres valeurs... Mais un thème est revenu systématiquement, dans chaque partie de la discussion : la qualité de nos relations sociales. Ce n'est pas un hasard si 90 % des pays membres de l'OCDE mesurent désormais la satisfaction de vie de leurs citoyens. Les chercheurs ont démontré, contexte culturel après contexte culturel, que « avoir quelqu'un sur qui compter » prédit le bonheur individuel, peu importe la latitude . Les relations amplifient les moments positifs, amortissent les coups durs et répondent à un besoin psychologique fondamental. Dossier La quête du bonheur : comment vivre heureux ? Qu'est-ce que le bonheur ? Comment peut-on y accéder ? La notion de bonheur varie selon les cultures, l'humeur, et il est bien difficile de la définir. Dans ce dossier, nous verrons comment le bonheur influence notre vie ; nous parlerons mariage, argent, travail, amitié…... Lire la suite Ce qui a surpris les chercheurs réunis, c'est moins le résultat que son omniprésence. Qu'ils parlent de technologie, de longévité, de compétition ou de culture, les liens interpersonnels revenaient sans cesse comme variable centrale. Plusieurs participants ont d'ailleurs adapté leur propre vie en conséquence : l'un a réorganisé son agenda pour accorder plus de place à ses amitiés proches, un autre a commencé à écrire davantage de messages de gratitude et à approfondir ses échanges plutôt qu'à les multiplier. L'une des observations de ces études est que l'humain survit et prospère aussi, et peut-être surtout, grâce à la coopération, à l'apprentissage mutuel et à l'entraide. © Jacob Wackerhausen, iStock L'idée forte qu'ils partagent : la connexion sociale n'est pas un talent inné réservé aux extravertis. C'est une compétence qui se développe, régulièrement, à partir de gestes simples : Le bonheur a un prix, et la science l’a enfin calculé : voici le montant exact à gagner chaque mois pour être (vraiment) heureux 5 800 euros nets mensuels : voilà le montant précis déterminé par la recherche scientifique comme seuil optimal du bien-être financier. Au-delà de cette somme, paradoxalement, le niveau de satisfaction diminue. Une découverte qui bouleverse nos idées reçues sur richesse et épanouissement personnel.... Lire la suite La Harvard Study of Adult Development , l'une des études longitudinales les plus longues jamais menées sur le sujet, confirme ce lien : des relations proches et solides sont associées à un vieillissement plus sain et plus heureux. Quelques pionniers réunis, actifs jusqu'à leurs 80 et 90 ans, en sont eux-mêmes une illustration vivante. Les chercheurs ne se sont pas arrêtés à l'individu. Ils ont élargi la réflexion aux dynamiques collectives, et ce qu'ils ont observé les inquiète : le bien-être des jeunes générations décline. Leur diagnostic pointe vers des cultures de plus en plus compétitives, où les écoles classent les élèves les uns contre les autres, où les universités transforment les pairs en rivaux, et où la comparaison matérielle donne l'impression que la réussite des autres diminue la sienne. Pour ces chercheurs, ce cadre est non seulement épuisant : il est faux. La compétition peut stimuler l'innovation dans certains cas, personne ne le nie. Mais l'humain survit et prospère aussi, et peut-être surtout, grâce à la coopération, à l'apprentissage mutuel et à l'entraide. Les communautés qui cultivent un sentiment de « nous » s'en sortent mieux que celles enfermées dans le « nous contre eux ». Après 60 ans, les personnes les plus heureuses ont souvent adopté ces 5 habitudes sans même y penser Le bonheur après 60 ans ne tient pas à la chance. Il repose sur des habitudes concrètes, accessibles dès aujourd'hui. Cet article revient sur ce que la psychologie nous apprend des seniors épanouis. Et franchement, leurs secrets méritent d'être adoptés bien avant la retraite.... Lire la suite La conclusion est limpide : votre bonheur ne se construit pas sur le malheur d'autrui. Il peut même se nourrir du bonheur des autres, et vice versa. Après 600 ans de recherches cumulées, le message le plus puissant que ces pionniers nous transmettent tient en cinq mots : investissez dans les gens qui vous entourent. Pas demain. Aujourd'hui, avec le premier message que vous enverrez."
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "MOÏSE KOUAMÉ ET CLARA BUREL",
+    "h": true
+   },
+   {
+    "t": " INVITÉS À L'OPEN D'AUSTRALIE 2027"
+   }
+  ],
+  "aussi": "Et aussi : Sylvain Prudhomme gagne un prix, Timothée Chalamet et Batman, la Cène de Vinci à 25€, le bonheur est social",
+  "sujet_flit": "Open d'Australie",
+  "titre_tiktok": "🎾 Deux espoirs français à l'Open d'Australie 2027 !",
+  "legende_tiktok": "Moïse Kouamé et Clara Burel seront au rendez vous de l'Open d'Australie 2027 ! 🤩 Kouamé avait atteint le troisième tour à Roland Garros en 2026, tandis que Burel participera à son sixième Open d'Australie. 📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec \"De l'autre côté du lac\".\n🎬 Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" !\n🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros.\n😊 Le bonheur : les liens humains sont essentiels, selon la science. Envoie ça à quelqu'un qui a besoin d'un peu de positif dans sa journée ! 😉 Quel est ton film Batman préféré ? Réponds en commentaire 👇",
+  "legende_instagram": "🎾 Moïse Kouamé et Clara Burel invités à l'Open d'Australie 2027 ! 🎉\n📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec son roman \"De l'autre côté du lac\".\n🎬 Timothée Chalamet révèle que \"The Dark Knight\" est son Batman préféré.\n🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros à partir de 2027. 💰\n😊 Des études confirment l'importance des liens humains pour le bonheur. 🫂\n🔖 Enregistre ce post pour ne pas oublier ces bonnes nouvelles ! Quel est le plus beau tableau que tu aies vu ? 🎨",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#tennis",
+   "#culture",
+   "#bienetre"
+  ],
+  "date": "L'INFO CULTURE DU 15 DÉCEMBRE"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "tiktok": "sp_OqeEop495TRXnIJc6soGB",
+  "instagram": "sp_7fERQcfNqDAnFEiXg7P6",
+  "youtube": "sp_6kHNV6jbq8j09mGOXbOg1",
+  "linkedin": "sp_jOVYqctLhSofMiud3ZEdY",
+  "heures": {
+   "tiktok": "2026-12-15T17:49:00Z",
+   "instagram": null,
+   "youtube": "2026-12-15T18:30:00Z",
+   "linkedin": null
+  },
+  "tiktok_raison": "18 h 49",
+  "comptes": {
+   "Fédération française de tennis": {
+    "instagram": "fftennis",
+    "tiktok": "fftennis"
+   },
+   "Tennis Australia": {
+    "instagram": "tennisaustralia"
+   }
+  },
+  "legende_tiktok": "Moïse Kouamé et Clara Burel seront au rendez vous de l'Open d'Australie 2027 ! 🤩 Kouamé avait atteint le troisième tour à Roland Garros en 2026, tandis que Burel participera à son sixième Open d'Australie. 📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec \"De l'autre côté du lac\".\n🎬 Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" !\n🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros.\n😊 Le bonheur : les liens humains sont essentiels, selon la science. Envoie ça à quelqu'un qui a besoin d'un peu de positif dans sa journée ! 😉 Quel est ton film Batman préféré ? Réponds en commentaire 👇\n\nSources : franceinfo, Beaux Arts, HuffPost, AlloCiné, ICI, La Dépêche, Futura, Le Figaro\nAvec @fftennis\nImages : Hameltion, CC BY‑SA 4.0 ; ZooTennis.com, CC BY 4.0 ; Seb35, CC0 ; Maximilian Bühn, CC BY‑SA 4.0 ; Pietro Perugino, CC BY 2.5 ; Rosa Bonheur, domaine public\n\n#infodujour #bonnenouvelle #tennis #culture #bienetre",
+  "legende_instagram": "🎾 Moïse Kouamé et Clara Burel invités à l'Open d'Australie 2027 ! 🎉\n📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec son roman \"De l'autre côté du lac\".\n🎬 Timothée Chalamet révèle que \"The Dark Knight\" est son Batman préféré.\n🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros à partir de 2027. 💰\n😊 Des études confirment l'importance des liens humains pour le bonheur. 🫂\n🔖 Enregistre ce post pour ne pas oublier ces bonnes nouvelles ! Quel est le plus beau tableau que tu aies vu ? 🎨\n\nEnvie de tester ta culture ? Tape « Open d'Australie » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : franceinfo, Beaux Arts, HuffPost, AlloCiné, ICI, La Dépêche, Futura, Le Figaro\nAvec @fftennis, @tennisaustralia\nImages : Hameltion, CC BY‑SA 4.0 ; ZooTennis.com, CC BY 4.0 ; Seb35, CC0 ; Maximilian Bühn, CC BY‑SA 4.0 ; Pietro Perugino, CC BY 2.5 ; Rosa Bonheur, domaine public\n\n#infodujour #bonnenouvelle #tennis #culture #bienetre",
+  "legende_linkedin": "🎾 Deux espoirs français à l'Open d'Australie 2027 !\n\nL'actu culture du jour en 5 points :\n1. Moïse Kouamé et Clara Burel, deux espoirs français, invités à l'Open d'Australie 2027 !\n2. Sylvain Prudhomme remporte le prix Goncourt des détenus avec son roman \"De l'autre côté du lac\" !\n3. Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" de Christopher Nolan !\n4. La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros !\n5. Le bonheur : les liens humains sont essentiels, selon les premiers travaux scientifiques sur le sujet.\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Open d'Australie » dans Flit.\n\nSources : franceinfo, Beaux Arts, HuffPost, AlloCiné, ICI, La Dépêche, Futura, Le Figaro\n\n#culture #actualité #soireequiz",
+  "erreurs": {}
+ }
 }
