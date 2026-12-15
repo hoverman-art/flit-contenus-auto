@@ -15,9 +15,12 @@ import commun as C, youtube as Y, short as S, bilan as B
 J = datetime.date
 
 
-def test_le_depot_laisse_youtube_eteint():
+def test_youtube_est_allume_pour_les_posts_et_le_short_cine_reste_eteint():
+    """Fondateur, 15/12/2026 : « il faut publier à chaque fois sur les 4 réseaux ». YouTube reçoit chaque post ; le Short actu ciné du
+    lundi et du mercredi reste éteint (ne pas doubler YouTube)."""
     r = json.load(open(os.path.join(RACINE, 'reglages.json')))
-    assert r['youtube_publier'] is False, 'la publication YouTube ne s’allume qu’après l’accord du fondateur'
+    assert r['youtube_publier'] is True
+    assert r['short_publier'] is False, 'le Short actu ciné ne s’allume que sur décision du fondateur'
     assert r['short_reseaux'] == ['youtube'], 'le Short ne double rien sur TikTok ni Instagram'
 
 
@@ -102,7 +105,7 @@ def test_un_sujet_sensible_ne_part_pas():
 
 
 def test_le_short_les_jours_sans_post():
-    semaine = {J(2026, 12, 14): True, J(2026, 12, 15): False, J(2026, 12, 16): True, J(2026, 12, 17): False, J(2026, 12, 18): True,
+    semaine = {J(2026, 12, 14): True, J(2026, 12, 15): False, J(2026, 12, 16): True, J(2026, 12, 17): False, J(2026, 12, 18): False,
                J(2026, 12, 19): False, J(2026, 12, 20): False}
     for d, attendu in semaine.items():
         assert S.au_programme_short(d) == attendu, d
@@ -119,10 +122,10 @@ def test_le_short_eteint_ne_produit_rien():
     S.Vd.produire = lambda *a, **k: appels.append('produire') or {}
     os.environ['FLIT_FORMAT'] = 'short'
     try:
-        Y.reglages = lambda: {'youtube_publier': False, 'short_reseaux': ['youtube']}
+        Y.reglages = lambda: {'youtube_publier': True, 'short_publier': False, 'short_reseaux': ['youtube']}  # YouTube allumé pour les posts, pas pour le Short
         S.main()
         assert appels == [], 'éteint : aucun appel au modèle'
-        Y.reglages = lambda: {'youtube_publier': True, 'short_reseaux': ['youtube']}
+        Y.reglages = lambda: {'youtube_publier': True, 'short_publier': True, 'short_reseaux': ['youtube']}
         S.actus_du_jour = lambda: appels.append('actus') or [{'sujet': 'x'}]
         series = []
         S.Vd.produire = lambda actus, serie: series.append(serie) or {'youtube': 'sp_y', 'actu': 'x'}
@@ -136,7 +139,7 @@ def test_le_short_eteint_ne_produit_rien():
 
 def test_une_liste_vide_ne_rend_pas_tiktok_ni_instagram():
     source = open(os.path.join(RACINE, 'chaine', 'video.py')).read()
-    assert "tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram')" in source
+    assert "tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram', 'linkedin')" in source
     assert "serie.get('reseaux') or" not in source, 'une liste vide retomberait sur TikTok et Instagram'
 
 
@@ -148,7 +151,7 @@ def test_le_bilan_suit_youtube_et_ignore_eteint():
 def test_le_workflow_du_short():
     w = open(os.path.join(RACINE, '.github', 'workflows', 'short.yml')).read()
     crons = re.findall(r"cron: '([^']+)'", w)
-    assert crons and all(c.endswith('* * 1,3,5') for c in crons), crons
+    assert crons and all(c.endswith('* * 1,3') for c in crons), crons
     assert 'chaine/short.py' in w and 'group: flit-contenus' in w and 'chaine/video.py' not in w
 
 

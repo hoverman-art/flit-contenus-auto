@@ -11,10 +11,10 @@ import performance as P
 from commun import PARIS, RACINE, au_programme, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, log, pfm
 
 ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'),
-            ('video', 'youtube'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026
+            ('carrousel', 'youtube'), ('carrousel', 'linkedin'), ('video', 'youtube'), ('video', 'linkedin'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026
 NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'short': 'Short actu cinéma et séries'}
 HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'short': (19, 40)}  # avant ces heures, une absence n'est pas encore une absence
-CLES = {'carrousel': 'carrousel', 'video_info': 'video', 'video_evenement': 'video'}  # le contenu prévu → l'état
+CLES = {'carrousel': 'carrousel', 'carrousel_vendredi': 'carrousel', 'video_info': 'video', 'video_evenement': 'video'}  # le contenu prévu → l'état
 
 
 def attendu_aujourdhui():
@@ -95,6 +95,8 @@ def main():
                 if pub.get('youtube_titre'):
                     etat_yt = {'eteint': 'éteint (reglages.json), rien n’est parti', 'essai': 'essai'}.get(pub.get('youtube'), 'envoyé')
                     f.write(f'\nYouTube ({etat_yt}) : {pub["youtube_titre"]}\n\n```\n' + pub.get('youtube_description', '') + '\n```\n')
+                if pub.get('erreurs'):
+                    f.write('\nRéseaux REFUSÉS (les autres sont partis) : ' + json.dumps(pub['erreurs'], ensure_ascii=False) + '\n')
                 f.write('\nLégende TikTok :\n\n```\n' + pub.get('legende_tiktok', '') + '\n```\n\nLégende Instagram :\n\n```\n' + pub.get('legende_instagram', '') + '\n```\n')
             pub['rapporte'] = True
     for quoi, reseau in ATTENDUS:

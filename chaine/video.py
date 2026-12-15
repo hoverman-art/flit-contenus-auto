@@ -7,8 +7,8 @@ Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publ
 import datetime, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, controle as CV, images as I, performance as P, plans as PL, youtube as Y
-from commun import (RACINE, oublier, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
+import actus as A, comptes as C, controle as CV, images as I, linkedin as L, performance as P, plans as PL, youtube as Y
+from commun import (RACINE, oublier, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, tenter, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible, mots_inconnus)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
@@ -699,7 +699,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         etat_ecrire(e0)
     # Les réseaux de la série : TikTok et Instagram par défaut ; le Short actu ciné (short.py) ne part que sur YouTube
     # une liste VIDE veut dire « ni TikTok ni Instagram » : seule l'absence du réglage rend les deux réseaux d'avant
-    reseaux = tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram')
+    reseaux = tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram', 'linkedin')
     # YouTube (fondateur, 11/12/2026) : la même vidéo en Short, si reglages.json l'allume ; éteint, on ne téléverse rien pour lui
     yt_titre = Y.titre(d['titre_tiktok'])
     yt_tags = Y.mots_cles(d.get('hashtags') or [], d['sujet'])
@@ -724,17 +724,25 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
         quand_ig = heure_utc(*serie['heure_ig'])
         id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
+    # YouTube et LinkedIn (fondateur, 15/12/2026 : chaque post part sur les 4 réseaux) : un refus de l'un ne bloque ni l'autre ni TikTok et
+    # Instagram, déjà programmés ; l'erreur va au journal et au rapport
+    erreurs = {}
     quand_yt = Y.heure()
-    id_yt = Y.publier(media, yt_titre, yt_description, yt_tags, quand_yt)
+    id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, yt_titre, yt_description, yt_tags, quand_yt))
+    id_li, quand_li, legende_li = None, None, None
+    if 'linkedin' in reseaux:
+        quand_li = heure_utc(*L.HEURE_VIDEO)
+        legende_li = L.legende_video(d, d['sujet'], actu['sources'])
+        id_li = tenter(erreurs, 'linkedin', lambda: L.publier([{'url': media}], legende_li, quand_li))
     e = etat_lire()
-    e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt,
-                  'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig, 'youtube': quand_yt},
+    e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt, 'linkedin': id_li, 'erreurs': erreurs, 'legende_linkedin': legende_li,
+                  'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig, 'youtube': quand_yt, 'linkedin': quand_li},
                   'youtube_titre': yt_titre, 'youtube_description': yt_description, 'youtube_mots_cles': yt_tags,
                   'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
                   'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE),
                   'controle': controle, 'plans': [{k: c[k] for k in ('source', 'titre', 'page', 'licence', 'auteur')} for c in plans_utilises]}
     etat_ecrire(e)
-    log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'youtube', 'actu', 'duree')}, ensure_ascii=False))
+    log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'youtube', 'linkedin', 'actu', 'duree', 'erreurs')}, ensure_ascii=False))
     return e[serie['cle']]
 
 

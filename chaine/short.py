@@ -8,8 +8,8 @@ secondes ; de préférence liée à un sujet du catalogue « Cette semaine » de
 sujet qui existe dans Flit. Tout le reste est la vidéo montée (video.produire) : mêmes refus, mêmes recoupements des chiffres, même
 relecture des faits, même voix Fenrir, mêmes photos et plans LIBRES crédités (jamais un extrait de film, de série ou de bande annonce,
 même cité : plans.py), même contrôle avant l'envoi, plus le dictionnaire sur le texte lu.
-Le lundi, le mercredi et le vendredi : les jours SANS post sur TikTok et Instagram (commun.au_programme), pour ne rien doubler. Il ne
-part que sur YouTube (reglages.json, short_reseaux), et seulement si la publication YouTube est allumée (youtube_publier).
+Le lundi et le mercredi : les jours SANS post sur TikTok et Instagram (commun.au_programme), pour ne rien doubler. Il ne
+part que sur YouTube (reglages.json, short_reseaux), et seulement si short_publier est allumé (reglages.json) : YouTube allumé pour les posts ne le rallume pas.
 Usage : python3 chaine/short.py        (FLIT_PUBLIER=non pour un essai sans publication ; FLIT_FORMAT=short pour forcer le jour)"""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import actus as A, semaine as S, video as Vd, youtube as Y
 from commun import aujourdhui, au_programme, en_service, etape, etat_lire, historique_ajouter, log
 
-JOURS = (0, 2, 4)  # lundi, mercredi, vendredi
+JOURS = (0, 2)  # lundi, mercredi (le vendredi est un jour de carrousel depuis le 15/12/2026)
 HEURES = 96        # une sortie ou une série reste « du moment » plusieurs jours
 # La niche : le cinéma et les séries (films, sorties, tournages, plateformes, prix)
 ECRANS = re.compile(r"\b(films?|cin[ée]mas?|cin[ée]astes?|s[ée]ries?|saison \d|[ée]pisodes?|bandes? annonces?|r[ée]alisat(?:eur|rice)s?|acteurs?|actrices?|"
@@ -50,7 +50,7 @@ SERIE = dict(Vd.ACTU, cle='short', prefixe='short', etiquette='ACTU CINÉ DU JOU
 
 
 def au_programme_short(d=None):
-    """Vrai le lundi, le mercredi et le vendredi, quand rien d'autre n'est prévu ce jour là ; FLIT_FORMAT=short force un essai."""
+    """Vrai le lundi et le mercredi, quand rien d'autre n'est prévu ce jour là ; FLIT_FORMAT=short force un essai."""
     if os.environ.get('FLIT_FORMAT', '').strip() == 'short':
         return True
     d = d or aujourdhui()
@@ -102,12 +102,12 @@ def main():
     if not en_service():
         return
     if not au_programme_short():
-        log('pas de Short aujourd’hui (lundi, mercredi et vendredi seulement)')
+        log('pas de Short aujourd’hui (lundi et mercredi seulement)')
         return
     essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
     reseaux = [r for r in (Y.reglages().get('short_reseaux') or ['youtube']) if r in ('youtube', 'tiktok', 'instagram')]
-    if not essai and not Y.allume() and not ({'tiktok', 'instagram'} & set(reseaux)):
-        log('Short : la publication YouTube est éteinte (reglages.json) : rien n’est produit, aucun appel au modèle')
+    if not essai and not Y.short_allume() and not ({'tiktok', 'instagram'} & set(reseaux)):
+        log('Short : la publication du Short est éteinte (reglages.json, short_publier) : rien n’est produit, aucun appel au modèle')
         return
     deja = etat_lire().get('short') or {}
     if not essai and any(deja.get(r) not in (None, 'essai', 'eteint') for r in ('youtube', 'tiktok', 'instagram')):

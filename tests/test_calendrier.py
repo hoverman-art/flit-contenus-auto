@@ -2,6 +2,7 @@
 carrousel, jeudi vidéo montée de l'info du jour, dimanche vidéo montée de l'événement de Flit). Fondateur, 15/12/2026 : le carrousel de
 faits insolites du samedi est retiré (« il était sur des faits insolites, pas sur l'actu du moment »). Le calendrier vit en code
 (commun.au_programme), et chaque workflow ne se lance que les jours de son contenu.
+Fondateur, 15/12/2026 : un 4e jour de post à l'essai, le vendredi, le carrousel « 4 bonnes nouvelles culture » de l'actu du jour.
 Lancer : python3 -I tests/test_calendrier.py"""
 import datetime, os, re, sys, tempfile
 os.environ['FLIT_ETAT'] = tempfile.mkdtemp()
@@ -15,7 +16,7 @@ J = datetime.date
 
 def test_la_semaine_du_8_decembre():
     attendu = {J(2026, 12, 7): None, J(2026, 12, 8): 'carrousel', J(2026, 12, 9): None, J(2026, 12, 10): 'video_info',
-               J(2026, 12, 11): None, J(2026, 12, 12): None, J(2026, 12, 13): 'video_evenement'}
+               J(2026, 12, 11): 'carrousel_vendredi', J(2026, 12, 12): None, J(2026, 12, 13): 'video_evenement'}
     for d, p in attendu.items():
         assert C.au_programme(d) == p, (d, C.au_programme(d), p)
 
@@ -48,14 +49,15 @@ def test_aucun_chemin_ne_publie_un_fait_insolite():
 
 
 def test_jamais_tous_les_jours():
-    """Sur un an : au plus trois jours de post par semaine, jamais deux jours de post d'affilée."""
+    """Sur un an : au plus quatre jours de post par semaine, jamais deux jours de post d'affilée sauf jeudi puis vendredi (essai du 15/12/2026)."""
     d0 = J(2026, 12, 7)
     jours = [d0 + datetime.timedelta(days=k) for k in range(364)]
     for s in range(52):
         semaine = jours[s * 7:(s + 1) * 7]
-        assert sum(1 for d in semaine if C.au_programme(d)) <= 3
+        assert sum(1 for d in semaine if C.au_programme(d)) <= 4
     for a, b in zip(jours, jours[1:]):
-        assert not (C.au_programme(a) and C.au_programme(b)), (a, b)
+        if C.au_programme(a) and C.au_programme(b):
+            assert (a.weekday(), b.weekday()) == (3, 4), (a, b)
 
 
 def test_un_essai_force_le_contenu():
@@ -74,7 +76,7 @@ def test_un_essai_force_le_contenu():
 
 
 def test_le_bilan_n_attend_que_le_contenu_du_jour():
-    for jour, cle in (('2026-12-08', 'carrousel'), ('2026-12-10', 'video'), ('2026-12-13', 'video'), ('2026-12-12', None), ('2026-12-09', None)):
+    for jour, cle in (('2026-12-08', 'carrousel'), ('2026-12-10', 'video'), ('2026-12-13', 'video'), ('2026-12-12', None), ('2026-12-18', 'carrousel'), ('2026-12-09', None)):
         os.environ['FLIT_JOUR'] = jour
         try:
             assert B.attendu_aujourdhui() == cle, (jour, B.attendu_aujourdhui())
@@ -95,7 +97,7 @@ def jours_du_workflow(nom):
 def test_chaque_workflow_ne_part_que_les_jours_de_son_contenu():
     # cron : 0 = dimanche ; Python : 6 = dimanche
     cron_vers_python = lambda j: (j - 1) % 7
-    prevus = {'carrousel.yml': {'carrousel'}, 'video.yml': {'video_info', 'video_evenement'}}
+    prevus = {'carrousel.yml': {'carrousel', 'carrousel_vendredi'}, 'video.yml': {'video_info', 'video_evenement'}}
     lundi = J(2026, 12, 7)
     for nom, formats in prevus.items():
         jours = jours_du_workflow(nom)
@@ -109,9 +111,9 @@ def test_chaque_workflow_ne_part_que_les_jours_de_son_contenu():
 
 
 def test_le_bilan_suit_les_jours_de_post():
-    # les jours de post de TikTok et d'Instagram, plus ceux du Short YouTube (lundi, mercredi, vendredi ; fondateur, 11/12/2026)
-    assert jours_du_workflow('bilan.yml') == {0, 2, 4} | {1, 3, 5}
-    assert jours_du_workflow('short.yml') == {1, 3, 5}
+    # les jours de post de TikTok et d'Instagram, plus ceux du Short YouTube (lundi, mercredi ; fondateur, 11/12/2026, le vendredi est repris par le carrousel le 15/12)
+    assert jours_du_workflow('bilan.yml') == {0, 2, 4, 5} | {1, 3}
+    assert jours_du_workflow('short.yml') == {1, 3}  # le vendredi est un jour de carrousel depuis le 15/12/2026
 
 
 def test_la_chaine_continue_apres_le_11_decembre():

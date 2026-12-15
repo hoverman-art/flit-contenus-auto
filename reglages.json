@@ -1,6 +1,7 @@
 {
- "youtube_publier": false,
- "youtube_note": "Éteint tant que le fondateur n'a pas vu le premier Short. Passer youtube_publier à true (un commit) allume la publication sur la chaîne YouTube : la vidéo du jeudi et du dimanche part aussi en Short, et le Short « actu ciné du jour » part le lundi, le mercredi et le vendredi.",
+ "youtube_publier": true,
+ "youtube_note": "Fondateur, 15/12/2026 : « il faut publier à chaque fois sur les 4 réseaux » : chaque post (carrousel en Short diaporama avec la voix Fenrir, vidéo en Short) part aussi sur YouTube, et sur LinkedIn (page Flitnco). Remettre false éteint YouTube pour les posts.",
+ "short_publier": false,
  "short_reseaux": ["youtube"],
- "short_note": "Le Short « actu ciné du jour » ne part que sur YouTube. Ajouter tiktok et instagram ici le ferait partir aussi sur ces réseaux, ces jours là : à ne faire que sur décision du fondateur (08/12/2026 : pas de post tous les jours sur TikTok et Instagram)."
+ "short_note": "Le Short « actu ciné du jour » (lundi et mercredi) reste ÉTEINT (fondateur, 15/12/2026 : ne pas doubler YouTube). Passer short_publier à true le rallume, sur YouTube seulement ; ajouter tiktok et instagram à short_reseaux le ferait partir aussi sur ces réseaux, à ne faire que sur décision du fondateur."
 }

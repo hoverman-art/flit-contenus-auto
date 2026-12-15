@@ -1,7 +1,8 @@
-name: Carrousel du mardi (Instagram 8 h 30, TikTok 18 h 49)
+name: Carrousel du mardi et du vendredi (Instagram 8 h 30, TikTok 18 h 49)
 on:
   schedule:
-    # Le mardi seulement (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») ; commun.au_programme le redit en code.
+    # Le mardi (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») et, à l'essai depuis le 15/12/2026, le vendredi (« 4 bonnes
+    # nouvelles culture ») ; commun.au_programme le redit en code.
     # 10/12/2026 : rien n'est parti. Sur ce dépôt, GitHub lance les horaires programmés avec 7 à 19 heures de retard et en abandonne
     # la plupart (09/12 : le bilan de 18 h 35 UTC parti à 3 h 55 le lendemain ; 10/12 : aucun des cinq horaires de la vidéo, posés de
     # 12 h 30 à 14 h 53 UTC). Un horaire tardif ne part donc qu'après minuit, un jour sans post. Les horaires commencent dans la nuit
@@ -9,28 +10,28 @@ on:
     # publié et s'arrête en une minute (dépôt public : Actions ne coûte rien). Un contenu prêt avant son heure est programmé pour elle.
     # 15/12/2026 : aucun des treize horaires du mardi (0 h 07 à 12 h 43 UTC) n'était parti à 12 h 22 UTC ; les horaires de l'après midi
     # (13 h 23 à 16 h 21 UTC) sont ajoutés, comme ceux de la vidéo.
-    - cron: '7 0 * * 2'
-    - cron: '31 1 * * 2'
-    - cron: '13 2 * * 2'
-    - cron: '41 3 * * 2'
-    - cron: '19 4 * * 2'
-    - cron: '47 5 * * 2'
-    - cron: '23 6 * * 2'
-    - cron: '53 7 * * 2'
-    - cron: '29 8 * * 2'
-    - cron: '11 9 * * 2'
-    - cron: '37 10 * * 2'
-    - cron: '17 11 * * 2'
-    - cron: '43 12 * * 2'
-    - cron: '23 13 * * 2'
-    - cron: '49 14 * * 2'
-    - cron: '3 15 * * 2'
-    - cron: '21 16 * * 2'
+    - cron: '7 0 * * 2,5'
+    - cron: '31 1 * * 2,5'
+    - cron: '13 2 * * 2,5'
+    - cron: '41 3 * * 2,5'
+    - cron: '19 4 * * 2,5'
+    - cron: '47 5 * * 2,5'
+    - cron: '23 6 * * 2,5'
+    - cron: '53 7 * * 2,5'
+    - cron: '29 8 * * 2,5'
+    - cron: '11 9 * * 2,5'
+    - cron: '37 10 * * 2,5'
+    - cron: '17 11 * * 2,5'
+    - cron: '43 12 * * 2,5'
+    - cron: '23 13 * * 2,5'
+    - cron: '49 14 * * 2,5'
+    - cron: '3 15 * * 2,5'
+    - cron: '21 16 * * 2,5'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
-      format: {description: 'vide = selon le calendrier ; carrousel, video_info ou video_evenement pour forcer un essai', default: ''}
+      format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, video_info ou video_evenement pour forcer un essai', default: ''}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:

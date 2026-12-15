@@ -7,7 +7,7 @@ et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en 
   - la voix Gemini est interdite (payante) : la voix est Google Cloud Chirp 3 HD, gratuite (google_tts.py) ;
   - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
   - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail) ;
-  - pas de post tous les jours : trois jours par semaine, un contenu par jour, toujours l'actualité du moment (au_programme) ;
+  - pas de post tous les jours : quatre jours par semaine au plus, un contenu par jour, toujours l'actualité du moment (au_programme) ;
   - le modèle est Gemma 3 sur Cloudflare Workers AI, jamais la clé gratuite Gemini de l'app (ia).
 """
 import difflib
@@ -21,6 +21,7 @@ PARIS = ZoneInfo('Europe/Paris')
 FIN = None
 TIKTOK = 'spc_SqKByie2TVqRd3jF32FV'      # flitquiz1
 INSTAGRAM = 'spc_xlJygSf74qcXdApCdW7UI'  # quiz_flit_app
+LINKEDIN = 'spc_cvUL4E3YDBoxp3ys5dE'     # page Flitnco (connectée dans Post for Me ; l'autre compte LinkedIn est un profil personnel : jamais)
 UA = 'FlitContenus/1.0 (https://flitnco.com)'
 MOIS = ['JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE']
 TIRETS = re.compile(r'[‐‒–—―]| - ')
@@ -58,8 +59,9 @@ def date_longue(d=None):
 #   dimanche : la vidéo montage de l'événement culturel de Flit, ou la suite du post qui vient de marcher (evenement.py).
 # Fondateur, 15/12/2026 : le carrousel de faits insolites du samedi est retiré (« il était sur des faits insolites, pas sur l'actu du
 # moment », post supprimé). Plus AUCUN post qui n'est pas l'actualité du moment ou un événement en cours de Flit : le samedi n'a pas de post.
-CALENDRIER = {1: 'carrousel', 3: 'video_info', 6: 'video_evenement'}
-FORMATS = ('carrousel', 'video_info', 'video_evenement')
+#   vendredi : le carrousel « 4 bonnes nouvelles culture » de l'actu du jour, à l'essai (fondateur, 15/12/2026 : 4e jour de post ; mêmes règles).
+CALENDRIER = {1: 'carrousel', 3: 'video_info', 4: 'carrousel_vendredi', 6: 'video_evenement'}
+FORMATS = ('carrousel', 'carrousel_vendredi', 'video_info', 'video_evenement')
 
 
 def au_programme(d=None):
@@ -745,6 +747,17 @@ def creneau_tiktok(preferes, ecart_heures=1):
             return q.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), f'{q:%H h %M} (créneaux préférés pris)'
         q += datetime.timedelta(minutes=15)
     return None, 'tout de suite (aucun créneau libre ce soir)'
+
+def tenter(erreurs, reseau, faire):
+    """Un réseau qui refuse ne bloque pas les autres (fondateur, 15/12/2026 : chaque post part sur Instagram, TikTok, YouTube ET LinkedIn).
+    Rend le résultat de `faire()`, ou None après avoir noté l'erreur dans `erreurs[reseau]` (journal puis rapport du bilan)."""
+    try:
+        return faire()
+    except Exception as x:
+        erreurs[reseau] = str(x)[:300]
+        log(f'{reseau} : REFUSÉ, les autres réseaux continuent :', erreurs[reseau])
+        return None
+
 
 def pfm_publier(compte, medias, legende, conf, quand):
     verifier_sensible(legende, conf)  # la dernière porte avant Post for Me, essai compris

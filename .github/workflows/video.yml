@@ -29,7 +29,7 @@ on:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
-      format: {description: 'vide = selon le calendrier ; carrousel, video_info ou video_evenement pour forcer un essai', default: ''}
+      format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, video_info ou video_evenement pour forcer un essai', default: ''}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:

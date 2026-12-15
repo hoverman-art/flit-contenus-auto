@@ -32,6 +32,11 @@ def allume():
     return reglages().get('youtube_publier') is True
 
 
+def short_allume():
+    """Le Short « actu ciné du jour » (short.py) a son propre réglage : YouTube allumé pour les posts ne le rallume pas (15/12/2026)."""
+    return reglages().get('short_publier') is True
+
+
 def titre(t):
     """Le titre du Short : 100 caractères au plus pour YouTube, #Shorts compris, sans tiret ni chevron (YouTube refuse < et >)."""
     t = re.sub(r'[<>]', '', sans_tirets(t or '')).strip()

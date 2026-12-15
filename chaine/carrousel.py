@@ -1,12 +1,13 @@
 """Le carrousel du mardi, de A à Z : actus du jour, recoupement, photos libres, gabarit A (Claude Design) en HTML, rendu, légendes,
 comptes identifiés, publication Instagram à 8 h 30 et TikTok à 18 h 49 (heure de Paris). Rien n'est publié si une étape échoue.
-Depuis le 08/12/2026 (fondateur : « il ne faut pas poster tous les jours »), le carrousel ne part que le mardi (commun.au_programme).
+Depuis le 08/12/2026 (fondateur : « il ne faut pas poster tous les jours »), le carrousel ne part que le mardi, puis aussi le vendredi à
+l'essai depuis le 15/12/2026 (« 4 bonnes nouvelles culture », quatre actus) (commun.au_programme).
 Usage : python3 chaine/carrousel.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, images as I, performance as P
-from commun import (RACINE, INSTAGRAM, TIKTOK, TIRETS, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
+import actus as A, comptes as C, diaporama as D, images as I, linkedin as L, performance as P, youtube as Y
+from commun import (RACINE, INSTAGRAM, LINKEDIN, TIKTOK, TIRETS, tenter, au_programme, cle_jour, creneau_tiktok, date_longue, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
                     log, chrome, pfm_envoyer, pfm_publier, prevu, verifier_sensible)
 import gabarit_carrousel as G
 
@@ -18,27 +19,31 @@ TIKTOK_SOIR = [(18, 49), (19, 49), (20, 49)]
 
 def preparer():
     cle = cle_jour()
+    vendredi = au_programme() == 'carrousel_vendredi'  # « 4 bonnes nouvelles culture » (fondateur, 15/12/2026) : quatre actus, quatre photos
     os.makedirs(os.path.join(RACINE, 'sortie', cle), exist_ok=True)
     histoires = etape('histoires', lambda: A.enrichir(A.choisir(A.collecter(), n=10)))
 
-    def trois_actus():  # moins de trois : rien n'est gardé, et la relance choisit d'autres histoires
+    def actus_recoupees():  # moins que le minimum : rien n'est gardé, et la relance choisit d'autres histoires
         actus = A.rediger(histoires)
-        if len(actus) < 3:
+        if len(actus) < (4 if vendredi else 3):
             oublier('histoires')
-            raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel aujourd’hui')
-        return actus
-    actus = etape('actus', trois_actus)
+            raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel {"de 4 bonnes nouvelles " if vendredi else ""}aujourd’hui')
+        return actus[:4] if vendredi else actus
+    actus = etape('actus', actus_recoupees)
+    if vendredi:
+        habiller = lambda a: A.habiller(a, date=f'LES 4 BONNES NOUVELLES CULTURE DU {date_longue()}', quoi="les 4 bonnes nouvelles culture du carrousel du vendredi")
+        return illustrer(cle, actus, habiller, mini=4, maxi=4)
     return illustrer(cle, actus, lambda a: A.habiller(a))
 
 
-def illustrer(cle, actus, habiller, px=''):
+def illustrer(cle, actus, habiller, px='', mini=3, maxi=5):
     """Photos, habillage et rendu d'un carrousel (actus du jour ; `px` préfixe les étapes et les fichiers)."""
     # Photos : une par actu, deux pour la première (la couverture en prend une autre)
     choix = etape(f'{px}photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']]) for a in actus], combien=2))
     gardees = [(a, c) for a, c in zip(actus, choix) if c]
-    if len(gardees) < 3:
+    if len(gardees) < mini:
         raise RuntimeError('pas assez de photos libres et sûres : pas de carrousel aujourd’hui')
-    gardees = gardees[:5]
+    gardees = gardees[:maxi]
     dossier_img = os.path.join(RACINE, 'public', 'jour', cle)
     for k, (a, c) in enumerate(gardees):
         a['photo_info'] = c[0]
@@ -69,16 +74,20 @@ def rendre(cle, jour, nom='carrousel'):
     return jpgs
 
 
+def noms_sources(actus):
+    noms = []
+    for a in actus:
+        for s in re.sub(r'^Sources?\s*:\s*', '', a['sources']).split(','):
+            s = s.strip()
+            if s and s not in noms:
+                noms.append(s)
+    return noms
+
+
 def legendes(jour, actus, habit, trouves):
     orgs_ig, orgs_tk = C.mentions(trouves, 'instagram'), C.mentions(trouves, 'tiktok')
     def ligne_sources(reseau):
-        noms = []
-        for a in actus:
-            for s in re.sub(r'^Sources?\s*:\s*', '', a['sources']).split(','):
-                s = s.strip()
-                if s and s not in noms:
-                    noms.append(s)
-        txt = 'Sources : ' + ', '.join(noms)
+        txt = 'Sources : ' + ', '.join(noms_sources(actus))
         pseudos = orgs_ig if reseau == 'instagram' else orgs_tk
         if pseudos:
             txt += '\nAvec ' + ', '.join('@' + p for p in pseudos)
@@ -112,12 +121,33 @@ def publier(jour, actus, habit, jpgs, heure_ig=HEURE_INSTAGRAM, creneaux_tk=TIKT
         medias_ig[0]['tags'] = [{'id': p, 'type': 'user', 'platform': 'instagram', 'x': 0.5, 'y': 0.5} for p in orgs_ig]
     conf_ig = {'instagram': {'placement': 'timeline', **({'collaborators': orgs_ig} if orgs_ig else {})}}
     id_ig = pfm_publier(INSTAGRAM, medias_ig, ig, conf_ig, quand)
-    return {'format': 'carrousel', 'tiktok': id_tk, 'instagram': id_ig, 'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand},
-            'tiktok_raison': raison_tk, 'comptes': trouves, 'legende_tiktok': tk, 'legende_instagram': ig}
+    # YouTube et LinkedIn (fondateur, 15/12/2026) : un refus de l'un ne bloque ni l'autre ni Instagram et TikTok, déjà partis ou programmés
+    erreurs = {}
+    sources = 'Sources : ' + ', '.join(noms_sources(actus))
+    quand_yt, quand_li = Y.heure(), heure_utc(*L.HEURE_CARROUSEL)
+    id_yt = tenter(erreurs, 'youtube', lambda: publier_short(jour, actus, habit, jpgs, sources, quand_yt, essai))
+    id_li = tenter(erreurs, 'linkedin', lambda: L.publier(medias, L.legende_carrousel(actus, habit, sources), quand_li))
+    return {'format': 'carrousel', 'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt, 'linkedin': id_li,
+            'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand, 'youtube': quand_yt, 'linkedin': quand_li},
+            'tiktok_raison': raison_tk, 'comptes': trouves, 'legende_tiktok': tk, 'legende_instagram': ig,
+            'legende_linkedin': L.legende_carrousel(actus, habit, sources), 'erreurs': erreurs}
+
+
+def publier_short(jour, actus, habit, jpgs, sources, quand, essai):
+    """Le Short YouTube du carrousel : les slides en vidéo verticale avec la voix Fenrir. Éteint (reglages.json) : rien n'est construit ni envoyé."""
+    if not Y.allume():
+        return Y.publier(None, habit['titre_tiktok'], '', [], quand)
+    mp4 = D.construire(jour, habit, jpgs, os.path.join(RACINE, 'sortie', cle_jour(), 'short_carrousel'))
+    credits = 'Images : ' + ' ; '.join(re.sub(r'^.*? : ', '', a['credit']) for a in [jour['couverture']] + jour['actus'])
+    appel = f"Tape « {habit['sujet_flit']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis."
+    tags = [h for h in habit['hashtags'] if h]
+    description = Y.description(habit['legende_tiktok'], appel, sources, credits, tags)
+    media = mp4 if essai else pfm_envoyer(mp4)
+    return Y.publier(media, Y.titre(habit['titre_tiktok']), description, Y.mots_cles(tags, habit['sujet_flit']), quand)
 
 
 def main():
-    if not en_service() or not prevu('carrousel'):
+    if not en_service() or not prevu('carrousel', 'carrousel_vendredi'):
         return
     e = etat_lire()
     if e.get('carrousel', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
@@ -134,7 +164,7 @@ def main():
     if pub['instagram'] != 'essai':
         historique_ajouter([a['sujet'] for a in actus])
         P.noter_suite('carrousel', actus[0]['sujet'])
-    log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'heures', 'tiktok_raison', 'comptes')}, ensure_ascii=False))
+    log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'youtube', 'linkedin', 'heures', 'tiktok_raison', 'comptes', 'erreurs')}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
