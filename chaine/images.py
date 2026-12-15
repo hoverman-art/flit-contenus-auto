@@ -1,4 +1,5 @@
-"""Les photos : Wikimedia Commons seulement, licences libres seulement (domaine public, CC0, CC BY, CC BY SA), créditées.
+"""Les photos : Wikimedia Commons, puis Openverse quand Commons n'en donne pas assez (15/12/2026), licences libres seulement (domaine public,
+CC0, CC BY, CC BY SA), créditées. Jamais Pexels (règle du fondateur), jamais une image de télévision ni une capture d'écran.
 Gemma 3 (Cloudflare) regarde les vignettes et écarte une personne reconnaissable, un logo, un texte, une image hors sujet."""
 import html, json, os, re, time, urllib.parse
 from commun import ia, http, http_json, licence_affichee, log, normaliser, sans_tirets
@@ -47,6 +48,42 @@ def chercher(requete, n=8):
     return sortie
 
 
+OPENVERSE = 'https://api.openverse.org/v1/images/'
+OPENVERSE_LICENCES = {'cc0': 'CC0', 'pdm': 'domaine public', 'by': 'CC BY', 'by-sa': 'CC BY-SA'}  # ni NC ni ND : une photo qu'on recadre et qu'on montre
+SOURCES_REFUSEES = {'pexels'}   # règle du fondateur : jamais Pexels, même par Openverse
+
+
+def chercher_openverse(requete, n=8):
+    """Les photos d'Openverse (moteur de la fondation WordPress, sans clé) : licence libre créditable (CC0, domaine public, CC BY, CC BY SA),
+    mêmes filtres de taille et de nature que Commons. Une panne rend une liste vide : Commons reste la source principale."""
+    params = {'q': requete, 'license': ','.join(OPENVERSE_LICENCES), 'mature': 'false', 'page_size': 20}
+    try:
+        d = http_json(OPENVERSE + '?' + urllib.parse.urlencode(params), delai=40)
+    except Exception as e:
+        log('Openverse indisponible :', type(e).__name__)
+        return []
+    sortie = []
+    for r in d.get('results') or []:
+        lic = OPENVERSE_LICENCES.get(r.get('license'))
+        titre = _propre(r.get('title')) or requete
+        if not lic or r.get('mature') or r.get('filetype') not in ('jpg', 'jpeg', 'png') or not r.get('url'):
+            continue
+        if {str(r.get('provider', '')).lower(), str(r.get('source', '')).lower()} & SOURCES_REFUSEES or 'pexels' in r['url'].lower():
+            continue
+        if PAS_UNE_PHOTO.search(re.sub(r'[_\-.]', ' ', titre)) or re.search(r'\b(journal t[ée]l[ée]vis[ée]|t[ée]l[ée]vision|tv)\b', titre, re.I):
+            continue
+        if (r.get('width') or 0) < 1100 or (r.get('height') or 0) < 1000:
+            continue
+        auteur = re.sub(r'\s*\(.*?\)', '', _propre(r.get('creator')))[:48].strip(' ,;') or 'auteur inconnu'
+        version = r.get('license_version') or ''
+        licence = lic if lic in ('CC0', 'domaine public') else f'{lic} {version}'.strip()
+        sortie.append({'titre': f'Openverse : {titre}', 'url': r['url'], 'page': r.get('foreign_landing_url'), 'licence': licence, 'auteur': auteur,
+                       'largeur': r.get('width'), 'hauteur': r.get('height')})
+        if len(sortie) == n:
+            break
+    return sortie
+
+
 def vignette(url, largeur=500):  # Wikimedia ne sert que des largeurs standard (480 : refus 400)
     petite = re.sub(r'/(\d+)px-', f'/{largeur}px-', url) if '/thumb/' in url else url
     try:
@@ -64,13 +101,19 @@ def personne_dans(requete, titre):
     return any(len(m) >= 3 and normaliser(m) in normaliser(titre) for m in mots[1:])
 
 
+def trouver(q):
+    """Les photos libres d'une requête : Commons, et Openverse seulement quand Commons en donne moins de trois."""
+    c = chercher(q)
+    return c if len(c) >= 3 else c + chercher_openverse(q)
+
+
 def candidates(requetes, n=6, par_requete=None):
     """par_requete : au plus ce nombre de photos par requête, toutes les requêtes parcourues (une photo par personne nommée) ; sans lui,
     les trois premières requêtes jusqu'à n photos."""
     vus, sortie = set(), []
     for q in (requetes if par_requete else requetes[:3]):
         pris = 0
-        for c in chercher(q):
+        for c in trouver(q):
             if par_requete and pris >= par_requete:
                 break
             if c['titre'] not in vus and (not par_requete or personne_dans(q, c['titre'])):
@@ -100,7 +143,7 @@ def choisir(sujets, listes, combien=1):
                 time.sleep(1.2)
     if not images:
         return [[] for _ in sujets]
-    plan = '\n'.join(f'image {k} : pour le sujet {i} (fichier « {listes[i][j]["titre"][5:90]} »)' for k, (i, j) in enumerate(index))
+    plan = '\n'.join(f'image {k} : pour le sujet {i} (fichier « {re.sub(r"^(File|Fichier|Openverse) ?: ?", "", listes[i][j]["titre"])[:85]} »)' for k, (i, j) in enumerate(index))
     d = ia(f"""Tu choisis des photos pour un carrousel d'actualité culturelle positive.
 Sujets : {json.dumps({i: s for i, s in enumerate(sujets)}, ensure_ascii=False)}
 Les images jointes sont dans cet ordre :

@@ -44,10 +44,10 @@ def jour(date, f):
 
 def test_le_vendredi_est_un_carrousel_de_quatre_bonnes_nouvelles():
     def f():
-        for rediges in (4, 5):  # cinq actus recoupées : les quatre premières ; quatre : toutes
+        for rediges in (4, 6):  # les actus recoupées sont toutes proposées à illustrer (les suivantes remplacent une actu sans photo)
             d = brancher(rediges)
             K.preparer()
-            assert ('illustrer', 4, 4, 4) in d.appels, d.appels  # quatre photos au moins : le titre promet quatre nouvelles
+            assert ('illustrer', rediges, 4, 4) in d.appels, d.appels  # quatre photos au moins : le titre promet quatre nouvelles
             assert d.habit['date'] == 'LES 4 BONNES NOUVELLES CULTURE DU 18 DÉCEMBRE', d.habit
             K.oublier('histoires', 'actus')
     jour('2026-12-18', f)

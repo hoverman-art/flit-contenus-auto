@@ -24,11 +24,11 @@ def preparer():
     histoires = etape('histoires', lambda: A.enrichir(A.choisir(A.collecter(), n=10)))
 
     def actus_recoupees():  # moins que le minimum : rien n'est gardé, et la relance choisit d'autres histoires
-        actus = A.rediger(histoires)
+        actus = A.rediger(histoires, garder=8)  # jusqu'à huit : les suivantes remplacent une actu sans photo libre (illustrer)
         if len(actus) < (4 if vendredi else 3):
             oublier('histoires')
             raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel {"de 4 bonnes nouvelles " if vendredi else ""}aujourd’hui')
-        return actus[:4] if vendredi else actus
+        return actus
     actus = etape('actus', actus_recoupees)
     if vendredi:
         habiller = lambda a: A.habiller(a, date=f'LES 4 BONNES NOUVELLES CULTURE DU {date_longue()}', quoi="les 4 bonnes nouvelles culture du carrousel du vendredi")
@@ -36,13 +36,28 @@ def preparer():
     return illustrer(cle, actus, lambda a: A.habiller(a))
 
 
+def photos_des(actus, nom):
+    """Le choix des photos libres (un seul appel au modèle) pour ces actus, gardé comme étape du jour."""
+    def choisir():
+        listes = [I.candidates(a.get('images') or [a['sujet']]) for a in actus]
+        log('photos libres trouvées par actu :', {a['sujet']: len(c) for a, c in zip(actus, listes)})
+        return I.choisir([a['phrase'] for a in actus], listes, combien=2)
+    return etape(nom, choisir)
+
+
 def illustrer(cle, actus, habiller, px='', mini=3, maxi=5):
-    """Photos, habillage et rendu d'un carrousel (actus du jour ; `px` préfixe les étapes et les fichiers)."""
+    """Photos, habillage et rendu d'un carrousel (actus du jour ; `px` préfixe les étapes et les fichiers).
+    `actus` peut compter plus d'actus que le carrousel n'en montre (15/12/2026 : les suivantes prennent la place d'une actu sans photo libre)."""
     # Photos : une par actu, deux pour la première (la couverture en prend une autre)
-    choix = etape(f'{px}photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']]) for a in actus], combien=2))
-    gardees = [(a, c) for a, c in zip(actus, choix) if c]
+    premieres, suivantes = actus[:maxi], actus[maxi:]
+    choix = photos_des(premieres, f'{px}photos')
+    gardees = [(a, c) for a, c in zip(premieres, choix) if c]
+    if len(gardees) < mini and suivantes:
+        log(f'{len(gardees)} actu(s) avec photo libre sur {len(premieres)} : on cherche pour les {len(suivantes)} suivante(s)')
+        gardees += [(a, c) for a, c in zip(suivantes, photos_des(suivantes, f'{px}photos_suite')) if c]
     if len(gardees) < mini:
-        raise RuntimeError('pas assez de photos libres et sûres : pas de carrousel aujourd’hui')
+        oublier(f'{px}photos', f'{px}photos_suite')  # 15/12/2026 : le choix raté restait gardé, les deux relances rejouaient le même résultat vide
+        raise RuntimeError(f'pas assez de photos libres et sûres ({len(gardees)} actu(s) sur {len(actus)}, {mini} au moins) : pas de carrousel aujourd’hui')
     gardees = gardees[:maxi]
     dossier_img = os.path.join(RACINE, 'public', 'jour', cle)
     for k, (a, c) in enumerate(gardees):
