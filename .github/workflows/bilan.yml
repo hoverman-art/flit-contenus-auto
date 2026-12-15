@@ -1,17 +1,17 @@
 name: Bilan des publications
 on:
   schedule:
-    # Les seuls jours de post (fondateur, 08/12/2026) : mardi carrousel, jeudi et dimanche vidéo, samedi fait insolite (un sur deux)
+    # Les seuls jours de post (fondateur, 08/12/2026) : mardi carrousel, jeudi et dimanche vidéo (plus de fait insolite le samedi, 15/12/2026)
     - cron: '45 7 * * 2'       # 8 h 45 à Paris : le carrousel Instagram du mardi
     - cron: '47 9 * * 2'       # secours
-    - cron: '35 18 * * 0,2,4,6'  # 19 h 35 à Paris : TikTok (18 h 49) et Instagram (19 h 15)
-    - cron: '13 21 * * 0,2,4,6'  # 22 h 13 à Paris : secours, et la série du concept du jour
+    - cron: '35 18 * * 0,2,4'  # 19 h 35 à Paris : TikTok (18 h 49) et Instagram (19 h 15)
+    - cron: '13 21 * * 0,2,4'  # 22 h 13 à Paris : secours, et la série du concept du jour
     # GitHub lance les horaires de ce dépôt avec des heures de retard (10/12/2026, voir video.yml) : plus de chances le jour même
-    - cron: '41 16 * * 0,2,4,6'
-    - cron: '19 17 * * 0,2,4,6'
-    - cron: '53 19 * * 0,2,4,6'
-    - cron: '29 20 * * 0,2,4,6'
-    - cron: '47 21 * * 0,2,4,6'
+    - cron: '41 16 * * 0,2,4'
+    - cron: '19 17 * * 0,2,4'
+    - cron: '53 19 * * 0,2,4'
+    - cron: '29 20 * * 0,2,4'
+    - cron: '47 21 * * 0,2,4'
     # Le Short YouTube du lundi, du mercredi et du vendredi (19 h 30 à Paris ; fondateur, 11/12/2026)
     - cron: '55 18 * * 1,3,5'
     - cron: '21 20 * * 1,3,5'

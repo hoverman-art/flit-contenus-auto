@@ -1,7 +1,8 @@
-"""Le Short « insolite du jour » (fondateur, 11/12/2026 : « créer des Shorts et du contenu automatique sur l'actu du moment, que le LLM
+"""Le Short « actu ciné du jour » (fondateur, 11/12/2026 : « créer des Shorts et du contenu automatique sur l'actu du moment, que le LLM
 Flit peut traiter comme fait insolite, pour viser un plus grand public »). Son retour sur le premier essai, le même jour : « le short est
 trop court […] prends une niche sur le cinéma en parlant des nouvelles séries, ou les quiz en lien avec le catalogue "cette semaine",
-pour rester dans l'actu des faits insolites, et la vidéo peut durer jusqu'à 1:30 ».
+pour rester dans l'actu, et la vidéo peut durer jusqu'à 1:30 ». Le 15/12/2026 le fondateur retire tout « fait insolite » : le Short ne
+parle que de l'actu du moment (cinéma et séries) et ne se dit plus « insolite ».
 Donc : UNE actu de cinéma ou de série du moment, recoupée par deux médias, racontée par ses détails les plus étonnants, en 60 à 90
 secondes ; de préférence liée à un sujet du catalogue « Cette semaine » de Flit (semaine.py), et « Tape « X » dans Flit » ne nomme qu'un
 sujet qui existe dans Flit. Tout le reste est la vidéo montée (video.produire) : mêmes refus, mêmes recoupements des chiffres, même
@@ -27,16 +28,16 @@ CONSIGNES = A.CONSIGNES + ("\nCe Short parle de CINÉMA ou de SÉRIES, pour le G
                            "monde connaît, et dont des détails VRAIS surprennent (un chiffre inattendu, une première, un record, une "
                            "coïncidence, une origine méconnue, un secret de tournage). Chaque détail vient des articles, jamais de toi. "
                            "Jamais une critique ni un avis sur le film, jamais un potin sur la vie privée d'une personne.")
-HASHTAGS = ('cinema', 'film', 'films', 'serie', 'series', 'culture', 'lesaviezvous', 'insolite', 'faitinsolite', 'quiz', 'anecdote')
-SERIE = dict(Vd.ACTU, cle='short', prefixe='short', etiquette='INSOLITE DU JOUR', consignes=CONSIGNES, tags=['#shorts', '#faitinsolite'],
+HASHTAGS = ('cinema', 'film', 'films', 'serie', 'series', 'culture', 'actu', 'quiz')  # 15/12/2026 : plus de #faitinsolite ni #lesaviezvous
+SERIE = dict(Vd.ACTU, cle='short', prefixe='short', etiquette='ACTU CINÉ DU JOUR', consignes=CONSIGNES, tags=['#shorts', '#actu'],
              consigne="le texte d'un Short vertical de 60 à 90 secondes, lu par une voix d'homme vive et chaleureuse, sur UNE des actus "
                       "de cinéma ou de série ci dessous : choisis celle dont les détails vrais étonneront le plus de monde, et raconte la "
-                      "PAR ces détails, comme une suite de faits insolites qu'on a envie de répéter. Le spectateur comprend en trois "
+                      "PAR ces détails, comme une suite de faits d'actu qu'on a envie de répéter. Le spectateur comprend en trois "
                       "secondes de quoi on parle, et apprend un fait nouveau à chaque phrase. Aucun adjectif creux (culte, incroyable, "
                       "magique, génial) que les articles ne donnent pas.",
              longueur="11 à 13 phrases parlées (la phrase Flit et la question comprises), 950 à 1 200 caractères en tout",
-             accroche="l'accroche, 14 mots au plus, qui commence par « L'insolite du jour : » et donne envie de connaître la suite",
-             arc="1. l'accroche, 14 mots au plus, qui commence par « L'insolite du jour : » (le détail qui surprend, pas encore l'explication) ;\n"
+             accroche="l'accroche, 14 mots au plus, qui commence par « L'actu du jour : » et donne envie de connaître la suite",
+             arc="1. l'accroche, 14 mots au plus, qui commence par « L'actu du jour : » (le détail qui surprend, pas encore l'explication) ;\n"
                  "2. le fait d'actu en clair : quel film ou quelle série, qui, quand, avec le chiffre qui frappe ;\n"
                  "3. et 4. l'explication du détail étonnant (d'où il vient, comment c'est possible) ;\n"
                  "5. et 6. qui est derrière : le réalisateur, les acteurs, le lieu de tournage (de quoi faire tomber des pastilles) ;\n"
@@ -45,7 +46,7 @@ SERIE = dict(Vd.ACTU, cle='short', prefixe='short', etiquette='INSOLITE DU JOUR'
                  "10. la source : le média ou l'institution qui l'annonce.",
              sujet_flit="le film, la série ou la saga quand c'est un sujet du catalogue de Flit donné plus haut, sinon « Cinéma »",
              bornes=(10, 15, 880, 1300), duree=(60, 90), orthographe=True, hashtags_permis=HASHTAGS,
-             jeu='et abonne toi pour le prochain fait insolite')
+             jeu='et abonne toi pour la prochaine actu')
 
 
 def au_programme_short(d=None):

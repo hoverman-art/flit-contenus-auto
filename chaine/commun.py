@@ -7,7 +7,7 @@ et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en 
   - la voix Gemini est interdite (payante) : la voix est Google Cloud Chirp 3 HD, gratuite (google_tts.py) ;
   - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
   - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail) ;
-  - pas de post tous les jours : trois jours par semaine, un contenu par jour (au_programme) ;
+  - pas de post tous les jours : trois jours par semaine, un contenu par jour, toujours l'actualité du moment (au_programme) ;
   - le modèle est Gemma 3 sur Cloudflare Workers AI, jamais la clé gratuite Gemini de l'app (ia).
 """
 import difflib
@@ -55,11 +55,11 @@ def date_longue(d=None):
 # soir, 18 h 49 : le créneau de la vidéo de la Lune, 770 vues et 29 j'aime) et sur Instagram. Lundi = 0.
 #   mardi    : le carrousel de l'info du jour ;
 #   jeudi    : la vidéo montage de l'info du jour, la formule de la Lune (une découverte, un record, un exploit raconté comme une histoire) ;
-#   dimanche : la vidéo montage de l'événement culturel de Flit, ou la suite du post qui vient de marcher (evenement.py) ;
-#   un samedi sur deux (depuis le 12/12/2026) : le carrousel des faits insolites (« de temps en temps », fondateur, 05/12).
+#   dimanche : la vidéo montage de l'événement culturel de Flit, ou la suite du post qui vient de marcher (evenement.py).
+# Fondateur, 15/12/2026 : le carrousel de faits insolites du samedi est retiré (« il était sur des faits insolites, pas sur l'actu du
+# moment », post supprimé). Plus AUCUN post qui n'est pas l'actualité du moment ou un événement en cours de Flit : le samedi n'a pas de post.
 CALENDRIER = {1: 'carrousel', 3: 'video_info', 6: 'video_evenement'}
-SAMEDI_INSOLITE = datetime.date(2026, 12, 12)
-FORMATS = ('carrousel', 'video_info', 'video_evenement', 'insolite')
+FORMATS = ('carrousel', 'video_info', 'video_evenement')
 
 
 def au_programme(d=None):
@@ -68,9 +68,6 @@ def au_programme(d=None):
     if force in FORMATS:
         return force
     d = d or aujourdhui()
-    # un samedi sur deux, compté depuis le premier (12/12/2026) : la parité de la semaine ISO sautait au passage à 2027 (53 semaines en 2026)
-    if d.weekday() == 5 and (d - SAMEDI_INSOLITE).days // 7 % 2 == 0:
-        return 'insolite'
     return CALENDRIER.get(d.weekday())
 
 

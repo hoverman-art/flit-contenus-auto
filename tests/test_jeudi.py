@@ -1,6 +1,8 @@
 """Fondateur, 08/12/2026 : la vidéo du jeudi raconte une DÉCOUVERTE, comme les tunnels sous la Lune. Celle du jour d'abord, sinon une
 des trois derniers jours (une découverte reste neuve plusieurs jours) ; s'il n'y en a aucune, l'événement culturel de Flit, comme le
 dimanche. Essai GitHub du 08/12 : sans ce filtre, la vidéo a pris Inoxtag, faute de découverte parmi Avengers, Star Wars et l'EPR2.
+Fondateur, 15/12/2026 : le dimanche 13/12 la vidéo n'est jamais partie (le globe de Flit n'avait plus d'événement neuf, sept essais ratés) : sans
+événement, la vidéo du dimanche prend la découverte du jour, sinon l'actu culturelle du jour, jamais un jour sans post ni un fait insolite.
 Aucun appel au modèle ni au réseau. Lancer : python3 -I tests/test_jeudi.py"""
 import datetime, os, sys, tempfile
 os.environ['FLIT_ETAT'] = tempfile.mkdtemp()
@@ -14,6 +16,7 @@ import video as Vd
 import evenement as E
 
 MAINTENANT = datetime.datetime.now(datetime.timezone.utc)
+MAIN_REEL = E.main  # brancher() le remplace par une doublure : le dimanche teste le vrai
 
 
 def article(k, titre, heures, source):
@@ -107,6 +110,58 @@ def test_aucune_decouverte_recoupee_prend_l_evenement():
         Vd.main()
         assert d.appels[-1] == ('evenement',), d.appels
     jeudi(f)
+
+
+def dimanche_sans_evenement(items, actus_rediges):
+    d = brancher(items, actus_rediges)
+    E.main = MAIN_REEL
+    E.evenements = lambda: []        # le globe n'a plus d'événement neuf (13/12/2026)
+    E.suite_ou_rien = lambda: []
+    E.P.concept_du_jour = lambda: None  # la mesure du post phare appelle Post for Me : pas de réseau ici
+    E.P.proches = lambda evenements, concept: evenements
+    E.P.noter_suite = lambda *a: None
+    Vd.produire = lambda actus, serie: (d.appels.append(('produire', [a['sujet'] for a in actus], serie is Vd.ACTU)),
+                                        {'instagram': 'sp_essai_1', 'actu': actus[0]['sujet']})[1]
+    return d
+
+
+def dimanche(f):
+    os.environ['FLIT_JOUR'] = '2026-12-13'
+    try:
+        f()
+    finally:
+        os.environ.pop('FLIT_JOUR')
+
+
+def test_un_dimanche_sans_evenement_prend_la_decouverte_du_jour():
+    def f():
+        d = dimanche_sans_evenement(DU_JOUR + DECOUVERTES, [{'sujet': 'h3'}, {'sujet': 'h5'}])
+        E.main()
+        assert d.appels[-1] == ('produire', ['h5'], True), d.appels
+    dimanche(f)
+
+
+def test_un_dimanche_sans_evenement_ni_decouverte_prend_l_actu_culturelle():
+    def f():
+        d = dimanche_sans_evenement(DU_JOUR, [{'sujet': 'h0'}, {'sujet': 'h2'}])
+        E.main()
+        assert d.appels[-1] == ('produire', ['h0', 'h2'], True), d.appels
+        assert 'h0' in [x['sujet'] for x in C.historique()], C.historique()  # l'actu ne revient pas la semaine suivante
+        assert not os.path.exists(E.DEJA), 'une actu de repli ne se range pas parmi les événements de Flit déjà présentés'
+    dimanche(f)
+
+
+def test_un_dimanche_sans_aucune_actu_echoue_au_lieu_de_publier_un_fait_hors_sujet():
+    def f():
+        d = dimanche_sans_evenement([], [])
+        try:
+            E.main()
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError('aucune actu : la vidéo ne doit pas partir')
+        assert not any(a[0] == 'produire' for a in d.appels), d.appels
+    dimanche(f)
 
 
 if __name__ == '__main__':

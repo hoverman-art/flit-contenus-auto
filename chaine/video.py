@@ -419,6 +419,36 @@ def info_du_jour():
     return etape('video_actus', actus)
 
 
+def actu_culturelle():
+    """Dernier repli (fondateur, 15/12/2026 : « chaque post = l'actualité du moment ») : l'actu culturelle grand public du jour, les mêmes
+    histoires que le carrousel du mardi (recoupées par deux médias, déjà publiées écartées), quand ni événement de Flit ni découverte
+    n'est présentable. Une liste vide : aucune actu recoupée, pas de vidéo ce jour là."""
+    def histoires():
+        items = A.collecter(heures=DECOUVERTES_H)
+        log(len(items), 'articles de l’actu culturelle sur', DECOUVERTES_H, 'heures')
+        return plus_fraiches_d_abord(A.enrichir(A.choisir(items, n=6))) if items else []
+    hs = etape('video_histoires_culture', histoires)
+    if not hs:
+        return []
+    consignes = A.CONSIGNES + ("\nCe soir, l'actu du jour est une VIDÉO montée : préfère l'actu culturelle que tout le monde comprend (cinéma, musique, "
+                              "patrimoine, sport, sciences, nature), qu'on peut montrer en photos.")
+
+    def actus():
+        a = A.rediger(hs, garder=3, consignes=consignes, relire=False)
+        frais = {h['sujet'] for h in hs if h.get('frais')}
+        du_jour = [x for x in a if x.get('sujet') in frais]
+        if a:
+            log('actus culturelles rédigées :', [x.get('sujet') for x in a], '; du jour :', [x.get('sujet') for x in du_jour])
+        return du_jour or a
+    return etape('video_actus_culture', actus)
+
+
+def actus_de_repli():
+    """Les actus d'une vidéo du dimanche sans événement de Flit (13/12/2026 : le globe n'en avait plus de neuf, sept essais ratés, aucun
+    post) : la découverte du jour ou des trois derniers jours, sinon l'actu culturelle du jour. Jamais un fait sans lien avec l'actualité."""
+    return info_du_jour() or actu_culturelle()
+
+
 def main():
     """Le calendrier (commun.au_programme) : le jeudi, l'info du jour montée comme la vidéo de la Lune ; le dimanche, l'événement
     culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien."""
@@ -651,7 +681,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     if serie.get('hashtags_permis') is not None:  # seuls les hashtags du sujet TRAITÉ (11/12/2026 : #nasa sur une mission de l'ESA)
         mots_cles_modele = hashtags_du_sujet(mots_cles_modele, [d['sujet'], actu['sujet']] + [p['dit'] for p in d['phrases']], serie['hashtags_permis'])
         d['hashtags'] = mots_cles_modele
-    tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in mots_cles_modele if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:9])
+    tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in mots_cles_modele if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:5])  # 5 au plus (15/12/2026 : le Média Positif en met 5, geccoapp 4 à 5)
     tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
     appel = (f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz)."
              if serie.get('jeu') else f"Tape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.")
@@ -667,7 +697,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         e0 = etat_lire()
         e0[serie['cle'] + '_envoi'] = actu['sujet']
         etat_ecrire(e0)
-    # Les réseaux de la série : TikTok et Instagram par défaut ; le Short « insolite du jour » (short.py) ne part que sur YouTube
+    # Les réseaux de la série : TikTok et Instagram par défaut ; le Short actu ciné (short.py) ne part que sur YouTube
     # une liste VIDE veut dire « ni TikTok ni Instagram » : seule l'absence du réglage rend les deux réseaux d'avant
     reseaux = tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram')
     # YouTube (fondateur, 11/12/2026) : la même vidéo en Short, si reglages.json l'allume ; éteint, on ne téléverse rien pour lui

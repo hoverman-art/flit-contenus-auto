@@ -473,7 +473,7 @@ d'union, avec seulement des faits présents ci dessus :
 - "legende_tiktok" : l'actu 1 racontée en 2 ou 3 phrases, puis une ligne par autre actu, puis « Envoie ça à quelqu'un qui… », puis une
   question au lecteur et « Réponds en commentaire 👇 » ; 600 à 1100 caractères ; les emojis sont permis, jamais d'icône étoile ;
 - "legende_instagram" : la même chose, une ligne par actu commençant par un emoji, puis « 🔖 Enregistre ce post… », puis la question ;
-- "hashtags" : 6 à 8 hashtags du jour (seuls les hashtags s'écrivent sans accents), en minuscules, dont {' et '.join(tags)}.
+- "hashtags" : 4 à 5 hashtags du jour (seuls les hashtags s'écrivent sans accents), en minuscules, dont {' et '.join(tags)}.
 
 JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
@@ -497,6 +497,6 @@ JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": ".
     d['aussi'] = majuscules(corps, refs_aussi)
     if d['aussi'] and not d['aussi'].lower().startswith('et aussi'):
         d['aussi'] = 'Et aussi : ' + d['aussi']
-    d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h) and normaliser(h) not in HORS_LIGNE]))[:8]
+    d['hashtags'] = list(dict.fromkeys(list(tags) + ['#' + normaliser(h) for h in d.get('hashtags', []) if normaliser(h) and normaliser(h) not in HORS_LIGNE]))[:5]  # 15/12/2026 : 5 au plus (Le Média Positif : 5)
     d['date'] = date or f"L'INFO CULTURE DU {date_longue()}"
     return d

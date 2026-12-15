@@ -11,9 +11,9 @@ HEURE = (19, 30)        # après TikTok (18 h 49) et Instagram (19 h 15), heure 
 CATEGORIE = '27'        # Éducation (videoCategories de YouTube) : un fait sourcé qu'on apprend
 APP_STORE = 'https://apps.apple.com/app/id6765675381'
 SITE, SOIREE = 'https://flitnco.com', 'https://flitnco.com/soiree-quiz'
-MOTS_CLES = ['Flit', 'quiz', 'culture', 'fait insolite', 'le saviez vous', 'actu du jour', 'soirée quiz', 'Shorts']
+MOTS_CLES = ['Flit', 'quiz', 'culture', 'actu du jour', 'cinéma', 'séries', 'soirée quiz', 'Shorts']
 # Ce que l'app fait aujourd'hui, rien de plus (pas de visite ni de récit d'un lieu : retirés de l'app le 04/12/2026)
-ABONNEMENT = ("Abonne toi pour un fait étonnant et sourcé à chaque Short.\n"
+ABONNEMENT = ("Abonne toi pour l'actu culture du moment, sourcée, à chaque Short.\n"
               "TikTok : https://www.tiktok.com/@flitquiz1\n"
               "Instagram : https://www.instagram.com/quiz_flit_app")
 APP = (f"Flit Quiz, le quiz de culture territoriale sourcé, sur l'App Store : {APP_STORE}\n"

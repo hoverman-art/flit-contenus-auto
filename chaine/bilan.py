@@ -10,15 +10,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import performance as P
 from commun import PARIS, RACINE, au_programme, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, log, pfm
 
-ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'), ('insolite', 'tiktok'), ('insolite', 'instagram'),
+ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'),
             ('video', 'youtube'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026
-NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'insolite': 'Fait insolite', 'short': 'Short insolite du jour'}
-HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'insolite': (19, 0), 'short': (19, 40)}  # avant ces heures, une absence n'est pas encore une absence
-CLES = {'carrousel': 'carrousel', 'video_info': 'video', 'video_evenement': 'video', 'insolite': 'insolite'}  # le contenu prévu → l'état
+NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'short': 'Short actu cinéma et séries'}
+HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'short': (19, 40)}  # avant ces heures, une absence n'est pas encore une absence
+CLES = {'carrousel': 'carrousel', 'video_info': 'video', 'video_evenement': 'video'}  # le contenu prévu → l'état
 
 
 def attendu_aujourdhui():
-    """La clé d'état du contenu prévu aujourd'hui (carrousel, video, insolite), ou None un jour sans post."""
+    """La clé d'état du contenu prévu aujourd'hui (carrousel, video), ou None un jour sans post."""
     return CLES.get(au_programme())
 
 
@@ -63,7 +63,7 @@ def main():
         if t:
             open(rapport, 'a').write(t)
             e['concept_rapporte'] = True
-    for quoi in ('carrousel', 'video', 'insolite', 'short'):
+    for quoi in ('carrousel', 'video', 'short'):
         pub = e.get(quoi)
         if not pub:
             h = maintenant.astimezone(PARIS)  # un bilan lancé en retard par GitHub (3 h 31 le 05/12) ne crie pas avant l'heure
@@ -77,7 +77,7 @@ def main():
             continue
         if not pub.get('rapporte'):
             with open(rapport, 'a') as f:
-                f.write(f'\n## {NOMS[quoi]}{" (" + pub["format"] + ")" if quoi == "insolite" and pub.get("format") else ""}\n\n')
+                f.write(f'\n## {NOMS[quoi]}\n\n')
                 if quoi == 'carrousel' or pub.get('format') == 'carrousel':
                     j = pub.get('jour') or e.get('jour', {})
                     f.write('Slides : ' + ' | '.join(a['phrase'] for a in j.get('actus', [])) + '\n')

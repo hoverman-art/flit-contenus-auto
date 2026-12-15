@@ -11,8 +11,8 @@ si un média au moins en raconte du neuf depuis le post (recoupé avec Wikipédi
 Usage : python3 chaine/evenement.py   (FLIT_PUBLIER=non pour un essai)"""
 import concurrent.futures as cf, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import actus as A, insolite as N, performance as P, video as Vd
-from commun import ETAT, aujourdhui, en_service, etape, etat_lire, http_json, log, normaliser, oublier
+import actus as A, performance as P, video as Vd, wikipedia as N
+from commun import ETAT, aujourdhui, en_service, etape, etat_lire, historique_ajouter, http_json, log, normaliser, oublier
 
 SITE = 'https://flitnco.com/api'
 DEJA = os.path.join(ETAT, 'evenements_video.json')
@@ -245,14 +245,28 @@ def main():
             log('vidéo de suite ratée, place à l’événement culturel :', str(x)[:200])
             for nom in ('video_photos', 'video_script', 'video_plans'):
                 oublier(nom)
+    repli = False
     if pub is None:
-        actus = etape('video_evenement', actus_du_soir)
-        pub = Vd.produire(actus, SERIE)
-    if pub.get('instagram') not in (None, 'essai'):
-        os.makedirs(os.path.dirname(DEJA), exist_ok=True)
-        cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0].get('titre_evenement') or actus[0].get('sujet') or '')}
-        json.dump(sorted(deja() | cles), open(DEJA, 'w'), ensure_ascii=False, indent=1)
-        P.noter_suite('vidéo (suite)' if actus[0].get('suite') else 'vidéo', actus[0].get('titre_evenement') or actus[0].get('sujet') or '')
+        try:
+            actus = etape('video_evenement', actus_du_soir)
+            serie = SERIE
+        except RuntimeError as x:  # le globe n'a plus d'événement neuf (13/12/2026) : l'actu du moment prend la place, jamais un jour sans post
+            log('pas d’événement de Flit :', str(x)[:120], ': place à l’actu du moment')
+            actus = Vd.actus_de_repli()
+            if not actus:
+                raise
+            serie, repli = Vd.ACTU, True
+        pub = Vd.produire(actus, serie)
+    if pub.get('instagram') in (None, 'essai'):
+        return
+    if repli:
+        historique_ajouter([pub['actu']])
+        P.noter_suite('vidéo', pub['actu'])
+        return
+    os.makedirs(os.path.dirname(DEJA), exist_ok=True)
+    cles = {x for x in (actus[0].get('id'), actus[0].get('globe')) if x} | {'titre:' + normaliser(actus[0].get('titre_evenement') or actus[0].get('sujet') or '')}
+    json.dump(sorted(deja() | cles), open(DEJA, 'w'), ensure_ascii=False, indent=1)
+    P.noter_suite('vidéo (suite)' if actus[0].get('suite') else 'vidéo', actus[0].get('titre_evenement') or actus[0].get('sujet') or '')
 
 
 if __name__ == '__main__':

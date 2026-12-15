@@ -1,7 +1,7 @@
-name: Short « insolite du jour » sur YouTube, lundi, mercredi et vendredi (19 h 30)
+name: Short actu cinéma et séries sur YouTube, lundi, mercredi et vendredi (19 h 30)
 on:
   schedule:
-    # Fondateur, 11/12/2026 : des Shorts sur l'actu du moment, traitée comme un fait insolite. Les jours SANS post sur TikTok et Instagram
+    # Fondateur, 11/12/2026 : des Shorts sur l'actu du moment (le 15/12/2026 : plus aucun fait insolite, l'actu seulement). Les jours SANS post sur TikTok et Instagram
     # (lundi, mercredi, vendredi ; short.au_programme_short le redit en code), sur YouTube seulement (reglages.json, short_reseaux).
     # Tant que youtube_publier vaut false dans reglages.json, une exécution s'arrête en une minute sans appeler le modèle.
     # Horaires nombreux : GitHub lance ceux de ce dépôt avec des heures de retard et en abandonne la plupart (voir video.yml).

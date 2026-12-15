@@ -32,7 +32,7 @@ def preparer():
 
 
 def illustrer(cle, actus, habiller, px=''):
-    """Photos, habillage et rendu d'un carrousel (actus du jour, ou faits insolites avec px='insolite_')."""
+    """Photos, habillage et rendu d'un carrousel (actus du jour ; `px` préfixe les étapes et les fichiers)."""
     # Photos : une par actu, deux pour la première (la couverture en prend une autre)
     choix = etape(f'{px}photos', lambda: I.choisir([a['phrase'] for a in actus], [I.candidates(a.get('images') or [a['sujet']]) for a in actus], combien=2))
     gardees = [(a, c) for a, c in zip(actus, choix) if c]
