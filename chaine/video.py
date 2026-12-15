@@ -8,7 +8,7 @@ import datetime, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, controle as CV, images as I, linkedin as L, performance as P, plans as PL, youtube as Y
-from commun import (RACINE, oublier, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, tenter, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
+from commun import (RACINE, oublier, parti, reseau_voulu, reseaux_voulus, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, tenter, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible, mots_inconnus)
 from google_tts import synthetiser_phrases
 import gabarit_video as V
@@ -459,7 +459,7 @@ def main():
         evenement.main()
         return
     e = etat_lire()
-    if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if parti(e.get('video')) and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('vidéo déjà publiée aujourd’hui :', e['video']); return
     actus = info_du_jour()
     if not actus:
@@ -468,7 +468,7 @@ def main():
         evenement.main()
         return
     pub = produire(actus, ACTU)
-    if pub.get('instagram') not in (None, 'essai'):
+    if parti(pub):
         historique_ajouter([pub['actu']])
         P.noter_suite('vidéo', pub['actu'])
 
@@ -484,6 +484,46 @@ def hashtags_du_sujet(hashtags, textes, permis=()):
         if n and n not in garde and (n in permis or (len(n) >= 4 and (n in dit or n.rstrip('s') in dit))):
             garde.append(n)
     return garde
+
+
+def reseaux_de(serie):
+    """Les réseaux de la série parmi TikTok, Instagram et LinkedIn (tous les trois si la série n'en dit rien ; `reseaux=()` : aucun des trois,
+    le Short actu ciné ne part que sur YouTube), limités par le lancement à la main (FLIT_RESEAUX, commun.reseaux_voulus)."""
+    voulus = tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram', 'linkedin')
+    return tuple(r for r in voulus if reseau_voulu(r))
+
+
+def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
+    """Envoie la vidéo déjà téléversée (`media`) aux réseaux de la série, chacun à son heure. `yt` : (titre, description, mots clés) du Short.
+    Fondateur, 15/12/2026 : YouTube reçoit LE montage vidéo (la même vidéo que TikTok et le réel), jamais le diaporama d'un carrousel. Un
+    lancement limité à des réseaux (FLIT_RESEAUX) est un lancement à la main : YouTube et LinkedIn partent alors tout de suite.
+    TikTok et Instagram, qui refusent, arrêtent l'envoi ; YouTube et LinkedIn, qui refusent, ne bloquent personne (`erreurs`)."""
+    reseaux = reseaux_de(serie)
+    a_la_main = bool(reseaux_voulus())
+    id_tk, quand_tk, raison_tk, id_ig, quand_ig = None, None, 'pas sur TikTok pour cette série', None, None
+    if not reseau_voulu('tiktok'):
+        raison_tk = 'pas sur TikTok pour ce lancement'
+    if 'tiktok' in reseaux:
+        quand_tk, raison_tk = creneau_tiktok(serie['creneaux_tk'])
+        log('TikTok :', raison_tk)
+        id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk)
+    if 'instagram' in reseaux:
+        media_ig = {'url': media}
+        if ig_p:
+            media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
+        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
+        quand_ig = heure_utc(*serie['heure_ig'])
+        id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
+    erreurs = {}
+    quand_yt, id_yt = (None if a_la_main else Y.heure()), None
+    if reseau_voulu('youtube'):
+        id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt))
+    id_li, quand_li = None, None
+    if 'linkedin' in reseaux:
+        quand_li = None if a_la_main else heure_utc(*L.HEURE_VIDEO)
+        id_li = tenter(erreurs, 'linkedin', lambda: L.publier([{'url': media}], legende_li, quand_li))
+    return {'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt, 'linkedin': id_li, 'erreurs': erreurs, 'tiktok_raison': raison_tk,
+            'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig, 'youtube': quand_yt, 'linkedin': quand_li}}
 
 
 def produire(actus, serie):
@@ -697,46 +737,27 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         e0 = etat_lire()
         e0[serie['cle'] + '_envoi'] = actu['sujet']
         etat_ecrire(e0)
-    # Les réseaux de la série : TikTok et Instagram par défaut ; le Short actu ciné (short.py) ne part que sur YouTube
-    # une liste VIDE veut dire « ni TikTok ni Instagram » : seule l'absence du réglage rend les deux réseaux d'avant
-    reseaux = tuple(serie['reseaux']) if 'reseaux' in serie else ('tiktok', 'instagram', 'linkedin')
+    # Les réseaux de la série (reseaux_de) : TikTok, Instagram et LinkedIn par défaut ; le Short actu ciné (short.py) ne part que sur YouTube
+    reseaux = reseaux_de(serie)
     # YouTube (fondateur, 11/12/2026) : la même vidéo en Short, si reglages.json l'allume ; éteint, on ne téléverse rien pour lui
-    yt_titre = Y.titre(d['titre_tiktok'])
-    yt_tags = Y.mots_cles(d.get('hashtags') or [], d['sujet'])
-    yt_description = Y.description(d['legende_tiktok'], appel_yt, actu['sources'], credits, [t for t in tags.split() if t])
-    vers_youtube = Y.allume() and not essai
-    if not essai and not (vers_youtube or 'tiktok' in reseaux or 'instagram' in reseaux):
+    yt = (Y.titre(d['titre_tiktok']), Y.description(d['legende_tiktok'], appel_yt, actu['sources'], credits, [t for t in tags.split() if t]),
+          Y.mots_cles(d.get('hashtags') or [], d['sujet']))
+    vers_youtube = Y.allume() and not essai and reseau_voulu('youtube')
+    if not essai and not (vers_youtube or {'tiktok', 'instagram', 'linkedin'} & set(reseaux)):
         raise RuntimeError('aucun réseau allumé pour cette vidéo : rien à publier')
     media = mp4 if essai else pfm_envoyer(mp4)
     conf_tk = {'title': sans_tirets(d['titre_tiktok'])[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True,
                'disclose_your_brand': True, 'disclose_branded_content': False}
     if son:
         conf_tk['music_sound_info'] = {'music_sound_id': son['id'], 'music_sound_volume': 14, 'video_original_sound_volume': 100}
-    id_tk, quand_tk, raison_tk, id_ig, quand_ig = None, None, 'pas sur TikTok pour cette série', None, None
-    if 'tiktok' in reseaux:
-        quand_tk, raison_tk = creneau_tiktok(serie['creneaux_tk'])
-        log('TikTok :', raison_tk)
-        id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk)
-    if 'instagram' in reseaux:
-        media_ig = {'url': media}
-        if ig_p:
-            media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
-        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
-        quand_ig = heure_utc(*serie['heure_ig'])
-        id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
-    # YouTube et LinkedIn (fondateur, 15/12/2026 : chaque post part sur les 4 réseaux) : un refus de l'un ne bloque ni l'autre ni TikTok et
-    # Instagram, déjà programmés ; l'erreur va au journal et au rapport
-    erreurs = {}
-    quand_yt = Y.heure()
-    id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, yt_titre, yt_description, yt_tags, quand_yt))
-    id_li, quand_li, legende_li = None, None, None
-    if 'linkedin' in reseaux:
-        quand_li = heure_utc(*L.HEURE_VIDEO)
-        legende_li = L.legende_video(d, d['sujet'], actu['sources'])
-        id_li = tenter(erreurs, 'linkedin', lambda: L.publier([{'url': media}], legende_li, quand_li))
+    legende_li = L.legende_video(d, d['sujet'], actu['sources']) if 'linkedin' in reseaux else None
+    envoi = diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li)
+    id_tk, id_ig, id_yt, id_li, erreurs = envoi['tiktok'], envoi['instagram'], envoi['youtube'], envoi['linkedin'], envoi['erreurs']
+    yt_titre, yt_description, yt_tags = yt
+    raison_tk = envoi['tiktok_raison']
     e = etat_lire()
     e[serie['cle']] = {'format': 'video', 'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt, 'linkedin': id_li, 'erreurs': erreurs, 'legende_linkedin': legende_li,
-                  'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig, 'youtube': quand_yt, 'linkedin': quand_li},
+                  'heures': envoi['heures'],
                   'youtube_titre': yt_titre, 'youtube_description': yt_description, 'youtube_mots_cles': yt_tags,
                   'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
                   'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE),

@@ -11,7 +11,7 @@ import performance as P
 from commun import PARIS, RACINE, au_programme, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, log, pfm
 
 ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagram'), ('carrousel', 'tiktok'),
-            ('carrousel', 'youtube'), ('carrousel', 'linkedin'), ('video', 'youtube'), ('video', 'linkedin'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026
+            ('carrousel', 'linkedin'), ('video', 'youtube'), ('video', 'linkedin'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026 ; seulement la vidéo montée, jamais le carrousel (15/12/2026)
 NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'short': 'Short actu cinéma et séries'}
 HEURES = {'carrousel': (8, 40), 'video': (19, 0), 'short': (19, 40)}  # avant ces heures, une absence n'est pas encore une absence
 CLES = {'carrousel': 'carrousel', 'carrousel_vendredi': 'carrousel', 'video_info': 'video', 'video_evenement': 'video'}  # le contenu prévu → l'état

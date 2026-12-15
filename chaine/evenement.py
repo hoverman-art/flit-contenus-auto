@@ -12,7 +12,7 @@ Usage : python3 chaine/evenement.py   (FLIT_PUBLIER=non pour un essai)"""
 import concurrent.futures as cf, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, performance as P, video as Vd, wikipedia as N
-from commun import ETAT, aujourdhui, en_service, etape, etat_lire, historique_ajouter, http_json, log, normaliser, oublier
+from commun import ETAT, aujourdhui, en_service, etape, etat_lire, historique_ajouter, http_json, log, normaliser, oublier, parti
 
 SITE = 'https://flitnco.com/api'
 DEJA = os.path.join(ETAT, 'evenements_video.json')
@@ -232,7 +232,7 @@ def main():
     if not en_service():
         return
     e = etat_lire()
-    if e.get('video', {}).get('instagram') not in (None, 'essai') and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
+    if parti(e.get('video')) and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
         log('vidéo déjà publiée aujourd’hui :', e['video']); return
     pub = None
     actus = etape('video_suite', suite_ou_rien)
@@ -257,7 +257,7 @@ def main():
                 raise
             serie, repli = Vd.ACTU, True
         pub = Vd.produire(actus, serie)
-    if pub.get('instagram') in (None, 'essai'):
+    if not parti(pub):
         return
     if repli:
         historique_ajouter([pub['actu']])

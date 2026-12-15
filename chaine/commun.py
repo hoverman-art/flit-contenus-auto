@@ -759,6 +759,23 @@ def tenter(erreurs, reseau, faire):
         return None
 
 
+def reseaux_voulus():
+    """Les réseaux d'un lancement À LA MAIN limité à certains d'entre eux (FLIT_RESEAUX, « youtube » ou « youtube,linkedin ») ; vide : aucune
+    limite. Fondateur, 15/12/2026 : le premier montage vidéo part sur YouTube SEUL le jour où le carrousel est déjà sur les trois autres."""
+    return {r.strip().lower() for r in os.environ.get('FLIT_RESEAUX', '').split(',') if r.strip()}
+
+
+def reseau_voulu(nom):
+    voulus = reseaux_voulus()
+    return not voulus or nom in voulus
+
+
+def parti(pub):
+    """Vrai si ce contenu est VRAIMENT parti (ou programmé) sur un réseau : ni un essai, ni un réseau éteint, ni rien. Un lancement limité à
+    des réseaux ne regarde que ceux-là : une vidéo partie sur YouTube seul est publiée (« un sujet déjà publié ne repasse pas »)."""
+    return any((pub or {}).get(r) not in (None, 'essai', 'eteint') for r in ('tiktok', 'instagram', 'youtube', 'linkedin') if reseau_voulu(r))
+
+
 def pfm_publier(compte, medias, legende, conf, quand):
     verifier_sensible(legende, conf)  # la dernière porte avant Post for Me, essai compris
     corps = {'caption': legende, 'social_accounts': [compte], 'media': medias, 'platform_configurations': conf}

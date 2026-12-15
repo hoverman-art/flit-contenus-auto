@@ -2,7 +2,9 @@
 connecté dans Post for Me (« Flit Quiz - Culture & Fait insolite ») : une vidéo verticale de moins de 3 minutes y devient un Short.
 Ce module écrit le titre, la description (abonnement aux trois comptes, liens de l'app et du site, sources, crédits), les mots clés,
 et envoie le Short par Post for Me. Rien ne part tant que `youtube_publier` vaut false dans reglages.json (le fondateur voit le premier
-Short avant). Aucune clé ici : celle de Post for Me vient du secret POST_FORME, comme pour TikTok et Instagram."""
+Short avant). Aucune clé ici : celle de Post for Me vient du secret POST_FORME, comme pour TikTok et Instagram.
+Fondateur, 15/12/2026 au soir : YouTube ne reçoit QUE le montage vidéo de la chaîne (video.py : voix Fenrir, sous titres mot à mot, habillages),
+jamais le diaporama des slides d'un carrousel (« on a publié un short du carrousel, pas un montage TTS viral »)."""
 import json, os, re
 from commun import RACINE, TIRETS, heure_utc, log, pfm_publier, sans_tirets, verifier_sensible
 

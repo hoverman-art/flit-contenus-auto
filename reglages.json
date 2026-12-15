@@ -1,6 +1,6 @@
 {
  "youtube_publier": true,
- "youtube_note": "Fondateur, 15/12/2026 : « il faut publier à chaque fois sur les 4 réseaux » : chaque post (carrousel en Short diaporama avec la voix Fenrir, vidéo en Short) part aussi sur YouTube, et sur LinkedIn (page Flitnco). Remettre false éteint YouTube pour les posts.",
+ "youtube_note": "Fondateur, 15/12/2026 : YouTube Shorts reçoit le MONTAGE vidéo de la chaîne (voix Fenrir, sous titres mot à mot, habillages), la même vidéo que TikTok et le réel du jeudi et du dimanche. Jamais le diaporama d'un carrousel : le carrousel du mardi et du vendredi part sur Instagram, TikTok et LinkedIn, et ces jours là YouTube ne publie rien. Remettre false éteint YouTube pour les vidéos.",
  "short_publier": false,
  "short_reseaux": ["youtube"],
  "short_note": "Le Short « actu ciné du jour » (lundi et mercredi) reste ÉTEINT (fondateur, 15/12/2026 : ne pas doubler YouTube). Passer short_publier à true le rallume, sur YouTube seulement ; ajouter tiktok et instagram à short_reseaux le ferait partir aussi sur ces réseaux, à ne faire que sur décision du fondateur."

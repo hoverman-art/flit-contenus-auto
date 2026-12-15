@@ -1,12 +1,12 @@
 """Le carrousel du mardi, de A à Z : actus du jour, recoupement, photos libres, gabarit A (Claude Design) en HTML, rendu, légendes,
-comptes identifiés, publication Instagram à 8 h 30 et TikTok à 18 h 49 (heure de Paris). Rien n'est publié si une étape échoue.
+comptes identifiés, publication Instagram à 8 h 30, TikTok à 18 h 49 (heure de Paris) et LinkedIn (images). Jamais sur YouTube. Rien n'est publié si une étape échoue.
 Depuis le 08/12/2026 (fondateur : « il ne faut pas poster tous les jours »), le carrousel ne part que le mardi, puis aussi le vendredi à
 l'essai depuis le 15/12/2026 (« 4 bonnes nouvelles culture », quatre actus) (commun.au_programme).
 Usage : python3 chaine/carrousel.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, diaporama as D, images as I, linkedin as L, performance as P, youtube as Y
+import actus as A, comptes as C, images as I, linkedin as L, performance as P
 from commun import (RACINE, INSTAGRAM, LINKEDIN, TIKTOK, TIRETS, tenter, au_programme, cle_jour, creneau_tiktok, date_longue, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
                     log, chrome, pfm_envoyer, pfm_publier, prevu, verifier_sensible)
 import gabarit_carrousel as G
@@ -136,29 +136,18 @@ def publier(jour, actus, habit, jpgs, heure_ig=HEURE_INSTAGRAM, creneaux_tk=TIKT
         medias_ig[0]['tags'] = [{'id': p, 'type': 'user', 'platform': 'instagram', 'x': 0.5, 'y': 0.5} for p in orgs_ig]
     conf_ig = {'instagram': {'placement': 'timeline', **({'collaborators': orgs_ig} if orgs_ig else {})}}
     id_ig = pfm_publier(INSTAGRAM, medias_ig, ig, conf_ig, quand)
-    # YouTube et LinkedIn (fondateur, 15/12/2026) : un refus de l'un ne bloque ni l'autre ni Instagram et TikTok, déjà partis ou programmés
+    # LinkedIn (fondateur, 15/12/2026) : son refus ne bloque ni Instagram ni TikTok, déjà partis ou programmés. YouTube ne reçoit JAMAIS le
+    # carrousel (fondateur, 15/12/2026 au soir : « on a publié un short du carrousel, pas un montage TTS viral ») : il ne reçoit que les vidéos
+    # montées du jeudi et du dimanche (video.py), la même que TikTok et le réel.
     erreurs = {}
     sources = 'Sources : ' + ', '.join(noms_sources(actus))
-    quand_yt, quand_li = Y.heure(), heure_utc(*L.HEURE_CARROUSEL)
-    id_yt = tenter(erreurs, 'youtube', lambda: publier_short(jour, actus, habit, jpgs, sources, quand_yt, essai))
-    id_li = tenter(erreurs, 'linkedin', lambda: L.publier(medias, L.legende_carrousel(actus, habit, sources), quand_li))
-    return {'format': 'carrousel', 'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt, 'linkedin': id_li,
-            'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand, 'youtube': quand_yt, 'linkedin': quand_li},
+    quand_li = heure_utc(*L.HEURE_CARROUSEL)
+    legende_li = tenter(erreurs, 'linkedin', lambda: L.legende_carrousel(actus, habit, sources))
+    id_li = tenter(erreurs, 'linkedin', lambda: L.publier(medias, legende_li, quand_li)) if legende_li else None
+    return {'format': 'carrousel', 'tiktok': id_tk, 'instagram': id_ig, 'linkedin': id_li,
+            'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand, 'linkedin': quand_li},
             'tiktok_raison': raison_tk, 'comptes': trouves, 'legende_tiktok': tk, 'legende_instagram': ig,
-            'legende_linkedin': L.legende_carrousel(actus, habit, sources), 'erreurs': erreurs}
-
-
-def publier_short(jour, actus, habit, jpgs, sources, quand, essai):
-    """Le Short YouTube du carrousel : les slides en vidéo verticale avec la voix Fenrir. Éteint (reglages.json) : rien n'est construit ni envoyé."""
-    if not Y.allume():
-        return Y.publier(None, habit['titre_tiktok'], '', [], quand)
-    mp4 = D.construire(jour, habit, jpgs, os.path.join(RACINE, 'sortie', cle_jour(), 'short_carrousel'))
-    credits = 'Images : ' + ' ; '.join(re.sub(r'^.*? : ', '', a['credit']) for a in [jour['couverture']] + jour['actus'])
-    appel = f"Tape « {habit['sujet_flit']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis."
-    tags = [h for h in habit['hashtags'] if h]
-    description = Y.description(habit['legende_tiktok'], appel, sources, credits, tags)
-    media = mp4 if essai else pfm_envoyer(mp4)
-    return Y.publier(media, Y.titre(habit['titre_tiktok']), description, Y.mots_cles(tags, habit['sujet_flit']), quand)
+            'legende_linkedin': legende_li, 'erreurs': erreurs}
 
 
 def main():
@@ -179,7 +168,7 @@ def main():
     if pub['instagram'] != 'essai':
         historique_ajouter([a['sujet'] for a in actus])
         P.noter_suite('carrousel', actus[0]['sujet'])
-    log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'youtube', 'linkedin', 'heures', 'tiktok_raison', 'comptes', 'erreurs')}, ensure_ascii=False))
+    log('CARROUSEL', json.dumps({k: pub[k] for k in ('tiktok', 'instagram', 'linkedin', 'heures', 'tiktok_raison', 'comptes', 'erreurs')}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
