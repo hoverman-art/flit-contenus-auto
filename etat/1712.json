@@ -4,5 +4,7 @@
   "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 33,
   "@cf/google/gemma-4-26b-a4b-it": 2
  },
- "neurones": 3849.87
+ "neurones": 3849.87,
+ "concept_rapporte": true,
+ "video_absence_signalee": true
 }
