@@ -1,1 +1,288 @@
-{}
+{
+ "appels_ia": 22,
+ "modeles": {
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 22
+ },
+ "neurones": 1731.87,
+ "jour": {
+  "date": "LES 4 BONNES NOUVELLES CULTURE DU 18 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/1812/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "PROUST : 900 MANUSCRITS ACQUIS PAR LA BNF",
+     "h": true
+    }
+   ],
+   "aussi": "Et aussi : Hirschhorn et de Chaillé à Bordeaux, Ellsworth Kelly à Paris, Dune 3 : affiche DIY",
+   "credit": "Chambre reconstituée de Marcel Proust : Adoc, CC BY‑SA 4.0"
+  },
+  "actus": [
+   {
+    "rubrique": "LITTÉRATURE",
+    "photo": "jour/1812/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "La BNF acquiert 900 manuscrits de Proust pour 7,7M€, un trésor pour chercheurs et lecteurs.",
+    "detail": "La Bibliothèque nationale de France a acquis 900 manuscrits et documents de Marcel Proust pour 7,7 millions d’euros, grâce à une souscription publique et des mécènes. Ce fonds inclut des brouillons inédits, des lettres et des travaux préparatoires à La Recherche. Le manuscrit du Temps retrouvé sera exposé.",
+    "sources": "Sources : Le Monde, 20 Minutes",
+    "credit": "Portrait de Marcel Proust en 1895 : Otto Wegener, domaine public"
+   },
+   {
+    "rubrique": "ART",
+    "photo": "jour/1812/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en espace d'échange et de création.",
+    "detail": "Thomas Hirschhorn et Fanny de Chaillé ont transformé le Musée d’art contemporain de Bordeaux en un lieu ouvert au public, proposant des cours de théâtre et des performances. L'objectif est d'inviter les visiteurs à participer activement à des activités artistiques et à l'expérimentation créative.",
+    "sources": "Sources : Le Monde, L'Équipe",
+    "credit": "Sculpture de Thomas Hirschhorn à Bienne : MArkus Schweizer, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "ART",
+    "photo": "jour/1812/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Ellsworth Kelly à Paris : redécouverte d'œuvres influencées par Mondrian et Taeuber Arp.",
+    "detail": "La galerie Peter Freeman à Paris présente une exposition inédite sur les années parisiennes d'Ellsworth Kelly. L'événement met en lumière des œuvres méconnues, dont La Combe IV, et révèle l'importance de l'influence de Mondrian et de Sophie Taeuber Arp sur son travail.",
+    "sources": "Sources : Sciences et Avenir, Connaissance des Arts",
+    "credit": "Œuvre d'Ellsworth Kelly (cropped) : Jeremiah Garcia, CC BY 2.0"
+   },
+   {
+    "rubrique": "CINÉMA",
+    "photo": "jour/1812/actu4.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Un cinéma vendéen crée sa propre affiche pour Dune 3 faute de recevoir le matériel promotionnel officiel.",
+    "detail": "Le Cinéma Grand Écran à Montaigu Vendée a créé sa propre affiche pour Dune 3, car il n'a pas reçu le matériel promotionnel. L'affiche, dessinée par un employé, a été partagée sur les réseaux sociaux et a suscité l'enthousiasme.",
+    "sources": "Sources : Le Figaro, AlloCiné",
+    "credit": "Façade du cinéma Grand Ecran Bergerac : Philippe fri, CC BY‑SA 4.0"
+   }
+  ],
+  "sujet": "Bnf"
+ },
+ "actus": [
+  {
+   "histoire": 1,
+   "rubrique": "LITTÉRATURE",
+   "phrase": "La BNF acquiert 900 manuscrits de Proust pour 7,7M€, un trésor pour chercheurs et lecteurs.",
+   "detail": "La Bibliothèque nationale de France a acquis 900 manuscrits et documents de Marcel Proust pour 7,7 millions d’euros, grâce à une souscription publique et des mécènes. Ce fonds inclut des brouillons inédits, des lettres et des travaux préparatoires à La Recherche. Le manuscrit du Temps retrouvé sera exposé.",
+   "sources": "Sources : Le Monde, 20 Minutes",
+   "images": [
+    "Marcel Proust",
+    "Bibliothèque nationale de France",
+    "Manuscrit Proust"
+   ],
+   "organisations": [
+    "Bibliothèque nationale de France",
+    "LVMH",
+    "Axa"
+   ],
+   "sujet": "Manuscrit Proust",
+   "articles": [
+    {
+     "source": "Le Monde",
+     "titre": "La Bibliothèque nationale de France acquiert 900 manuscrits et documents de l’écrivain Marcel Proust",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/16/la-bibliotheque-nationale-de-france-acquiert-900-manuscrits-et-documents-de-l-ecrivain-marcel-proust_6822221_3246.html"
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "L’État trouve une solution pour acheter 900 manuscrits de Proust au prix de 7,7 millions d’euros",
+     "lien": "https://www.20minutes.fr/arts-stars/culture/4270543-20261216-etat-trouve-solution-acheter-900-manuscrits-proust-prix-7-7-millions-euros?at_medium=display&at_campaign=149"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Marcel Proust 1895.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Marcel_Proust_1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Marcel_Proust_1895.jpg",
+    "licence": "domaine public",
+    "auteur": "Otto Wegener",
+    "largeur": 1207,
+    "hauteur": 1600,
+    "description": "Portrait de Marcel Proust en 1895"
+   },
+   "photo": "jour/1812/actu1.jpg",
+   "credit": "Portrait de Marcel Proust en 1895 : Otto Wegener, domaine public"
+  },
+  {
+   "histoire": 3,
+   "rubrique": "ART",
+   "phrase": "À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en espace d'échange et de création.",
+   "detail": "Thomas Hirschhorn et Fanny de Chaillé ont transformé le Musée d’art contemporain de Bordeaux en un lieu ouvert au public, proposant des cours de théâtre et des performances. L'objectif est d'inviter les visiteurs à participer activement à des activités artistiques et à l'expérimentation créative.",
+   "sources": "Sources : Le Monde, L'Équipe",
+   "images": [
+    "Thomas Hirschhorn",
+    "Fanny de Chaillé",
+    "Musée d'art contemporain de Bordeaux"
+   ],
+   "organisations": [
+    "Musée d’art contemporain de Bordeaux"
+   ],
+   "sujet": "Exposition Bordeaux",
+   "articles": [
+    {
+     "source": "Le Monde",
+     "titre": "Les artistes Thomas Hirschhorn et Fanny de Chaillé transforment le Musée d’art contemporain de Bordeaux en une agora joyeuse, ouverte à tous",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/16/les-artistes-thomas-hirschhorn-et-fanny-de-chaille-transforment-le-musee-d-art-contemporain-de-bordeaux-en-une-agora-joyeuse-ouverte-a-tous_6822225_3246.html"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "De retour cette saison à Bordeaux-Bègles, le troisième-ligne centre anglais Tom Willis analyse sa progression : « La mentalité des Saracens m'a contaminé »",
+     "lien": "https://www.lequipe.fr/Rugby/Article/De-retour-cette-saison-a-bordeaux-begles-le-troisieme-ligne-centre-anglais-tom-willis-analyse-sa-progression-la-mentalite-des-saracens-m-a-contamine/1751542#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "Openverse : Thomas Hirschhorn 2019 Bienne Biel Robert Walser-Sculpture",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Thomas_Hirschhorn_2019_Bienne_Biel_Robert_Walser-Sculpture.jpg",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=104947789",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "MArkus Schweizer",
+    "largeur": 3553,
+    "hauteur": 5332,
+    "description": "Sculpture de Thomas Hirschhorn à Bienne"
+   },
+   "photo": "jour/1812/actu2.jpg",
+   "credit": "Sculpture de Thomas Hirschhorn à Bienne : MArkus Schweizer, CC BY‑SA 4.0"
+  },
+  {
+   "histoire": 4,
+   "rubrique": "ART",
+   "phrase": "Ellsworth Kelly à Paris : redécouverte d'œuvres influencées par Mondrian et Taeuber Arp.",
+   "detail": "La galerie Peter Freeman à Paris présente une exposition inédite sur les années parisiennes d'Ellsworth Kelly. L'événement met en lumière des œuvres méconnues, dont La Combe IV, et révèle l'importance de l'influence de Mondrian et de Sophie Taeuber Arp sur son travail.",
+   "sources": "Sources : Sciences et Avenir, Connaissance des Arts",
+   "images": [
+    "Ellsworth Kelly",
+    "Sophie Taeuber-Arp",
+    "Galerie Peter Freeman"
+   ],
+   "organisations": [
+    "Galerie Peter Freeman"
+   ],
+   "sujet": "Ellsworth Kelly à Paris",
+   "articles": [
+    {
+     "source": "Sciences et Avenir",
+     "titre": "Face aux mutations du secteur spatial, Sophie Adenot appelle l'Europe à prendre son envol",
+     "lien": "https://www.sciencesetavenir.fr/espace/exploration/sophie-adenot-une-marche-historique-pour-l-europe-de-se-lancer-dans-le-vol-habite_196864?xtor=RSS-9"
+    },
+    {
+     "source": "Connaissance des Arts",
+     "titre": "À Paris, une exposition gratuite révèle les années parisiennes méconnues d’Ellsworth Kelly, entre Mondrian et Sophie Taeuber-Arp",
+     "lien": "https://www.connaissancedesarts.com/marche-art/galeries/a-paris-une-exposition-gratuite-revele-les-annees-parisiennes-meconnues-dellsworth-kelly-entre-mondrian-et-sophie-taeuber-arp-11219631/"
+    }
+   ],
+   "photo_info": {
+    "titre": "Openverse : Ellsworth Kelly (cropped)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Ellsworth_Kelly_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=45932441",
+    "licence": "CC BY 2.0",
+    "auteur": "Jeremiah Garcia",
+    "largeur": 1350,
+    "hauteur": 1682,
+    "description": "Œuvre d'Ellsworth Kelly (cropped)"
+   },
+   "photo": "jour/1812/actu3.jpg",
+   "credit": "Œuvre d'Ellsworth Kelly (cropped) : Jeremiah Garcia, CC BY 2.0"
+  },
+  {
+   "histoire": 5,
+   "rubrique": "CINÉMA",
+   "phrase": "Un cinéma vendéen crée sa propre affiche pour Dune 3 faute de recevoir le matériel promotionnel officiel.",
+   "detail": "Le Cinéma Grand Écran à Montaigu Vendée a créé sa propre affiche pour Dune 3, car il n'a pas reçu le matériel promotionnel. L'affiche, dessinée par un employé, a été partagée sur les réseaux sociaux et a suscité l'enthousiasme.",
+   "sources": "Sources : Le Figaro, AlloCiné",
+   "images": [
+    "Dune 3",
+    "Cinéma Grand Écran",
+    "Affiche créée"
+   ],
+   "organisations": [],
+   "sujet": "Affiche Dune 3",
+   "articles": [
+    {
+     "source": "Le Figaro",
+     "titre": "Faute d’affiche officielle pour Dune 3, un cinéma vendéen crée la sienne",
+     "lien": "https://www.lefigaro.fr/cinema/faute-d-affiche-officielle-pour-dune-3-un-cinema-vendeen-cree-la-sienne-20261217"
+    },
+    {
+     "source": "AlloCiné",
+     "titre": "Dune 3 est-il un bon film ? Que pensent les spectateurs du dernier volet de la trilogie de Denis Villeneuve ?",
+     "lien": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000237588.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Cinéma Grand Ecran Bergerac.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Cin%C3%A9ma_Grand_Ecran_Bergerac.jpg/1920px-Cin%C3%A9ma_Grand_Ecran_Bergerac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9ma_Grand_Ecran_Bergerac.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Philippe fri",
+    "largeur": 2048,
+    "hauteur": 1536,
+    "description": "Façade du cinéma Grand Ecran Bergerac"
+   },
+   "photo": "jour/1812/actu4.jpg",
+   "credit": "Façade du cinéma Grand Ecran Bergerac : Philippe fri, CC BY‑SA 4.0"
+  }
+ ],
+ "textes_actus": [
+  [
+   "La Bibliothèque nationale de France acquiert 900 manuscrits et documents de l’écrivain Marcel Proust. La BNF a pris possession de ce fonds, qui était en mains privées, pour un montant de 7,7 millions d’euros, récoltés à la fois auprès des souscripteurs, de mécènes et de l’Etat.",
+   "Actualité Actualité Société Monde Economie Faits divers Santé Politique Justice Fake Off Conflit israélo-palestinien Guerre en Iran Guerre en Ukraine Locales Locales Nos villes Île-de-France Occitanie Nouvelle Aquitaine Grand Est Auvergne-Rhône-Alpes Bretagne Provence Alpes Côte d'Azur Divertissement Divertissement Culture T'as vu ? People Web Télévision Médias Cinéma Série Eurovision 2026 Céline Dion Sport Sport Football Rugby Tennis Cyclisme Basket Handball Biathlon Paris sportifs Coupe du monde 2026 Ligue 1 Ligue des champions Top 14 High-Tech High-Tech Sciences Espace Réseaux sociaux Intelligence artificielle Amazon Google Méta Apple Planète Planète Environnement Énergie Animaux Écologie Météo Instant Instant Bien-être Habitat Style Explorer A table 20Minus Animaux Animaux Chien Chat NAC Animaux sauvages Protection des animaux Générateur de prénoms Gaming Gaming Jeux vidéo eSport Twitch Vie Pro Vie Pro Fiches métiers Vie de bureau Entrepreneuriat Reconversion professionnelle Conso Conso Nos comparatifs Rappel de produit Guide d'achat Guide d'achat Bons plans Comparatifs Tests produits Evènements Résultats et tirages FDJ High-Tech Loisirs Soins Jeux Jeux Jeux de lettres Jeux de chiffres Jeux Inclassables Quiz et jeux concours Services Services Annonces légales Minutes Maison Sportune Bébés et Mamans Journal des Seniors Cuisine d'Annie Mes Notices Infos trafic 20 Minutes : Actualités et infos en direct L’État achète 900 manuscrits de Proust au prix de 7,7 millions d’euros Un membre du personnel présente une collection de manuscrits inédits de Marcel Proust, lors d'un événement organisé par la Bibliothèque nationale de France à Paris, le 17 septembre 2025. - G. Van der Hasselt / AFP Ils sont sauvés ! Près de 900 manuscrits et documents de l’écrivain Marcel Proust ont été acquis par la Bibliothèque nationale de France (BnF) grâce à une souscription publique. La BnF a réussi à prendre possession de ce fonds, qui était en mains privées, pour un montant de 7,7 millions d’euros, récoltés à la fois auprès des souscripteurs, de mécènes, dont LVMH et Axa, et de l’État. L’appel aux dons lancé en septembre 2025 a mobilisé 3.145 donateurs individuels âgés de 17 à 104 ans, pour un montant de 546.946 euros, un record pour la BnF . « Par son ampleur, sa diversité et sa richesse, ce fonds offre une vision inédite de la genèse proustienne », souligne la BnF. Mis en vente par les héritiers d’une nièce de l’écrivain, cet ensemble est composé de brouillons inédits, lettres autographes, travaux de jeunesse, dessins, essais, poèmes, articles et feuillets manuscrits de La Recherche . Parmi les pièces, figurent des documents révélant le processus d’écriture de l’épisode de la madeleine, l’une des pages les plus célèbres de l’œuvre de Marcel Proust . La BnF indique que le manuscrit du Temps retrouvé , septième et dernier tome de La Recherche , sera exposé dans son musée à Paris courant 2027, à l’occasion du centenaire de sa parution. Grâce à des souscriptions, la BnF a déjà pu faire entrer dans ses collections des manuscrits de Casanova et d’ Albert Camus . 149 Commenter bras de fer Crèche jugée illégale à Vierzon, le maire dit non au tribunal 117 Commenter Le Direct LIVE live EN DIRECT Guerre en Ukraine : Kiev s’apprête à franchir une nouvelle étape du processus d’adhésion à l’UE… 01:47 Suivant Voir plus d'articles Actualité LIVE live EN DIRECT Guerre en Ukraine : Kiev s’apprête à franchir une nouvelle étape du processus d’adhésion à l’UE… 01:47 Suivant Voir plus d'articles Divertissement Case 18 Calendrier de l’Avent 2026 : Un robot de piscine Mammotion à gagner 01:10 Suivant Voir plus d'articles Sport UNE équipe au top Monaco explose 6-0 le Lincoln FC et file en 8es de la Ligue Conférence sanction La DNCG enlève 1 point à l’OM mais lève l’encadrement de sa masse salariale 11:42"
+  ],
+  [
+   "Les artistes Thomas Hirschhorn et Fanny de Chaillé transforment le Musée d’art contemporain de Bordeaux en une agora joyeuse, ouverte à tous. Le plasticien et la chorégraphe ont convié des étudiants en théâtre à suivre leurs cours sur place, invitant les visiteurs à se joindre à eux pour danser, clamer, chanter, revendiquer.",
+   "De retour cette saison à Bordeaux-Bègles, le troisième-ligne centre anglais Tom Willis analyse sa progression : « La mentalité des Saracens m'a contaminé ». Impressionnant avec Bordeaux-Bègles depuis septembre, Tom Willis a retrouvé les Girondins comme s'il ne les avait jamais quittés. Et apprécie leur ambition de nouveaux titres."
+  ],
+  [
+   "Face aux mutations du secteur spatial, Sophie Adenot appelle l'Europe à prendre son envol. Deux mois après son retour de mission à bord de l'ISS, l'astronaute française Sophie Adenot défend l'ambition d'une Europe autonome dans le vol habité. Elle revient sur les enjeux de cette nouvelle étape spatiale dans un entretien.",
+   "Accueil > Marché de l'Art > Galeries d'art Article réservé à nos abonnés Analyse d’œuvre À Paris, une exposition gratuite révèle les années parisiennes méconnues d’Ellsworth Kelly, entre Mondrian et Sophie Taeuber-Arp Ellsworth Kelly, La Combe IV - Collaboration with a 12-year-old girl, 1951. huile sur bois, 100.3 x 153.4 cm. Estate of Ellsworth Kelly, New York. Jusqu’au 23 janvier, la galerie Peter Freeman, à Paris, présente une œuvre unique d’Ellsworth Kelly, inspiré par son séjour parisien au début des années 1950. Aérienne, vibrante et mobile, La Combe IV est une rareté dans l’œuvre d’Ellsworth Kelly. Provenant de son estate new-yorkais, cette huile sur bois de 1951 est présentée dans l’exposition « Paris – Amsterdam 1950-1954 » à la galerie Peter Freeman, sous le commissariat d’Éric de Chassey. Elle figure dans un ensemble de peintures rarement montrées, réalisées à Paris en 1950 et 1951, avec en contrepoint un groupe de collages inédits marqués par l’héritage de Mondrian. On perçoit également l’empreinte de l’abstraction européenne dans la composition La Combe IV , ode au talent de Sophie Taeuber-Arp , et en particulier à son œuvre de 1938, Six espaces à plans et bandes angulaires . La série La Combe trouve sa genèse en Europe, et même en France. Ces tableaux sont inspirés des ombres projetées en oblique par une rampe d’escalier. Une photographie prise par Ellsworth Kelly témoigne de l’impact visuel de ces ombres sur les marches d’un escalier situé à l’arrière de la Villa La Combe à Meschers (d’où le titre de la série), près de Royan, où il séjournait en 1950 chez la mère de l’actrice Delphine Seyrig. La Combe IV – Collaboration with a 12-year-old girl, 1951. huile sur bois, 100.3 x 153.4 cm. Estate of Ellsworth Kelly, New York. Mais la véritable singularité de ce tableau repose sur sa mise en œuvre. En effet, il est le fruit d’une collaboration avec une élève de 12 ans, dont il était l’enseignant à l’école américaine de Boulogne-sur-Seine. L’exercice proposé était de s’inspirer de la série La Combe , pour initier les enfants à l’élaboration d’un tableau. Parmi les nombreuses propositions, Kelly choisit l’aquarelle vive et rythmée de la jeune Elizabeth Huffer, qu’il agrandit à l’identique pour réaliser le tableau La Combe IV . Peinte sur un fond blanc Ripolin à séchage rapide, l’œuvre a eu dans la foulée les honneurs des cimaises du 6e Salon des Réalités nouvelles, en 1951… Ce contenu est réservé aux abonnés Continuez votre lecture et consultez tous nos articles pour 2€/mois J'en profite Déjà abonné ? Connectez-vous La sélection expo Chaque semaine découvrez nos expositions coup de cœur, nos décryptages exclusifs et toutes les infos pratiques. Après une sélection de beaux livres à offrir ou se faire offrir pour Noël, ce numéro de décembre se penche sur le cas des femmes surréalistes, injustement écartées de l’histoire officielle du mouvement, comme le souligne une exposition du musée d’arts de Nantes. Il dévoile ensuite la fabuleuse collection d’un couple d’esthètes qui a réuni pendant un demi-siècle des tableaux modernes, des meubles Art Déco et des bijoux, prochainement mis en vente par Sotheby’s. Il nous emmène visiter l’Alhambra de Grenade et son dédale de cours intérieures, à l’occasion de la grande exposition que lui consacre l’Institut du Monde Arabe à Paris. Et propose une enquête sur les artistes collectionneurs, d’hier à aujourd’hui : pourquoi, comment, ont-ils collectionné les œuvres de leurs maîtres ou de leurs contemporains ? Bonnard, Cranach, Canaletto : en 2027, 180 chefs-d’œuvre jamais vus à Paris vont envahir le Grand Palais le 17.12.2026 Abonnés Enquête - « Plus rock’n’roll que les Sex Pistols » : de Claire Tabouret à JR, pourquoi l’Église séduit tant les artistes contemporains le 17.12.2026 À Paris, la gigantesque Tour Triangle dévoilera cet été une expérience artistique immersive inédite le 16.12.2026 Abonnés Critique - Exposition « Girls » au Grand Palais : longtemps méprisée par l’histoire de l’art, la jeunesse au féminin prend enfin sa revanche le 16.12.2026 Abonnés Entretien - « Je n’arrive plus à m’arrêter » : perle après perle, Mika Ninagawa fait scintiller le Grand Palais le 15.12.2026 Abonnés Polémique à l’Assemblée nationale : Pourquoi l’entrée de la Marianne de Seth provoque la colère de l’extrême droite ? le 15.12.2026 sur le thème Galeries d'art Abonnés Sélection Expos - Paris : 9 expositions gratuites à courir voir dans les galeries en décembre le 02.12.2026 Abonnés « Il a compris les Nabis avant beaucoup d’autres » : Vuillard, Bonnard, Vallotton… 500 trésors presque tous inédits aux enchères chez Christie’s à Paris le 26.11.2026 Abonnés Enquête - De 400 euros à 3,6 millions d’euros : enquête sur le marché à deux vitesses de la sculpture animalière, de Barye à Pompon le 20.11.2026 Abonnés Portrait - Os de vache, corde, goudron… les matériaux insolites de Thomas Noui, archéologue du design le 17.11.2026 The Gallerist au cinéma : dans leur prochain film, Natalie Portman et Jenna Ortega tentent de vendre un cadavre à Art Basel Miami le 16.11.2026 Abonnés Enquête - Fin du choc des générations ? Ces trentenaires qui font tomber les cloisons du marché de l’art le 10.11.2026 newsletters Retrouvez toute la dans vos mails Connaissance des Arts Afficher la recherche Connexion S'abonner En plus Artistes Arts et Expositions Marché de l'Art Monuments et Patrimoine Musées Métiers d'art Dépêches de l'Art Magazines"
+  ],
+  [
+   "Passer la publicité Passer la publicité Publicité Suivez l’actu en temps réel avec l’application Le Figaro Faute d’affiche officielle pour Dune 3 , un cinéma vendéen crée la sienne Par Maureen Fournier Google (ouvre un nouvel onglet) Google Discover (ouvre un nouvel onglet) Google News (ouvre un nouvel onglet) Sujets Timothée chalamet Dune Vendée Denis Villeneuve Lire dans l’app Sauvegarder Fermer Sauvegarder un article Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Copier le lien Lien copié Mail Facebook X Linkedin Messenger WhatsApp Erwan Richart, un employé du cinéma Grand Ecran à Montaigu-Vendée a revisité l’affiche promotionnelle de Dune 3 (à gauche), à défaut d’avoir reçu l’originale (à droite). Cinéma Grand Ecran de Montaigu-Vendée / Dune : Troisième partie N’ayant pas reçu le matériel promotionnel du film de Denis Villeneuve, le cinéma Grand Écran à Montaigu-Vendée propose une version revisitée à ses spectateurs. Poursuivez cet article en version audio sur l’application du Figaro Faute d’affiche officielle pour promouvoir la sortie Dune : troisième partie , le Cinéma Grand Écran à Montaigu-Vendée a dû faire preuve d’ingéniosité, en créant la sienne. Une initiative appréciée par les spectateurs… et les internautes. Exposée devant la caisse du Cinéma Grand Écran, l’affiche ne peut échapper au regard du public. Sobre, elle met en scène deux personnages dessinés au stylo noir, dont un Timothée Chalamet représenté avec de larges joues et un menton proéminent. Elle est accompagnée de la mention : « Désolé, on a pas reçu l’affiche » . « Ça n’a rien à voir, mais on reconnaît quand même que c’est Dune » , explique la directrice du cinéma Ludivine Riellant à ICI Média. Cette représentation originale, le Cinéma Grand Écran la doit à Erwan Richart, un employé du cinéma à la créativité débordante. « J’ai mis 10 minutes à la faire » , raconte le jeune artiste de Montaigu-Vendée qui revendique un « un dessin humoristique». Partagée sur les réseaux sociaux, l’affiche de substitution a suscité un immense engouement. « Meilleure que l’originale » , « Génial !! Gardez celle-ci, elle est légendaire » , « Mieux que l’ IA » , commentent les internautes sous la photo de l’illustration publiée sur les réseaux sociaux du cinéma. « Nous non plus on ne l’a pas reçu. On adore la vôtre ! Il y a moyen de nous en envoyer une faites par votre équipe artistique pour notre hall d’entrée ? » , interroge avec humour un autre cinéma français sans affiche pour promouvoir Dune 3 . À lire aussi Dune 3 sera le dernier film de l’adaptation de Denis Villeneuve « On avait vraiment fait ce dessin pour nous, pour la blague, mais aussi pour les spectateurs. On est quand même à Montaigu, ça reste une ville qui est assez petite, où on se connaît. Maintenant, les spectateurs, ce sont des habitués, on les connaît bien ( …) » , s’est étonné Erwan Richart au micro d’ICI Média. Avec un budget estimé à 270 millions de dollars, le film de Denis Villeneuve serait l’un des films les plus chers de l’année après Avengers, sorti le même jour, le 16 décembre. Les critiques semblent plus mitigées que pour les deux précédents films également réalisés par le cinéaste québécois. Quoi qu’il en soit, pour sa première journée d’exploitation dans les salles françaises, ce troisième volet a engrangé près de 226 000 entrées, parmi lesquelles plus de 95 000 avant-premières. Lire dans l’app Passer les contenus recommandés La rédaction vous conseille Avengers contre Dune : l’affrontement de cette fin d’année au cinéma Un « Titanic gay » avec La bola negra : Los Javis, le duo qui a réveillé le cinéma espagnol Faute d’affiche officielle pour Dune 3, un cinéma vendéen crée la sienne Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Mail Facebook X WhatsApp Copier le lien Lien copié Messenger 2 commentaires Plus d'options Imprimer Signaler une faute d'orthographe S'abonner Passer la publicité Passer la publicité 2 commentaires VONNAS Génial, un bon gros sourire en lisant cet article, j'espère que l'équipe du film saura remercier ce cinéma et cet artiste ! Les amateurs de science-fiction et de super-héros se précipiteront en salle découvrir le nouveau Marvel et le dernier volet de la trilogie de Denis Villeneuve. Ils auraient tort de bouder la fresque baroque qui fait un tabac en Espagne. CRITIQUE - Progression dramatique nulle, montage aléatoire et décorum numérique… Avant de s’attaquer à James Bond, le réalisateur canadien boucle son adaptation des romans de Frank Herbert avec une conclusion laborieuse, enfouie sous des tonnes de sable. ENQUÊTE - Après plusieurs années d’échecs au box-office, le studio, filiale de Disney, mise gros sur le retour de Robert Downey Jr., Chris Evans et Chris Hemsworth, visages de la franchise, sous la direction des frères Russo. Certains échos classent le film de Denis Villeneuve parmi « les plus grandes productions de science-fiction jamais réalisées ». D’autres se montrent beaucoup plus réservés et déplorent des personnages inaboutis et un scénario qui tire à la ligne. Riche en scènes d’action et en intrigues, ce montage dévoile un chiasme au sein du couple formé par Timothée Chalamet et Zendaya, et laisse entrevoir un sinistre Robert Pattinson. CRITIQUE - Une folle virée dans le Los Angeles de 2025, en proie aux flammes. Les stars organisent des « parties », les pilleurs s’en donnent à cœur joie et tout le monde perd la tête. Jubilatoire. Ce coupe-vent en nylon typique des années 1980 a fait son come-back grâce à Timothée Chalamet durant la promotion de « Marty Supreme ». Depuis, les femmes et les marques se l’arrachent. L’acteur le plus en vue du moment prend une participation dans la maison indépendante Urban Jürgensen, récemment relancée par une riche famille américaine. VIDÉO - Timothée Chalamet et Zendaya vont devoir livrer bataille, selon les images relayées par Warner Bros. Sortie prévue le 16 décembre. Ce week-end, elle s’exhibait sur les visages de presque tous les nominés. Plus qu’une coquetterie, cette pilosité maîtrisée a fait et défait les carrières dans les studios de cinéma américain, de l’avant-guerre au Nouvel Hollywood dans les années 1970. Le réalisateur américain a répondu aux récents commentaires du jeune acteur, estimant que ces deux arts méritent de « durer éternellement ». EN IMAGES - La satire politique de Paul Thomas Anderson cumule six trophées, dont celui de meilleur réalisateur. La fable vampirique se contente de quatre prix mais couronne sa star Michael B. Jordan. DÉCRYPTAGE - Après une campagne de promotion peu orthodoxe, l’acteur de 30 ans n’apparaît plus comme le candidat idéal, dimanche soir. À moins que les votants ne cèdent à ce mélange de témérité et de talent ?",
+   "Après deux volets acclamés, \"Dune : Troisième partie\" vient conclure la saga de science-fiction signée Denis Villeneuve. C'est l'un des films les plus attendus de l'année : découvrez les premiers retours des spectateurs. C'est le phénomène de cette fin d'année cinématographique : le « Dunesday », contraction de Dune et Doomsday, qui désigne le face-à-face en salles de ces deux blockbusters. Après deux premiers volets, sortis en 2021 et 2024, Dune : Troisième partie de Denis Villeneuve , conclut la saga de science-fiction, adaptée du roman \"Le Messie de Dune\", publié en 1969. L'histoire fait un bond dans le temps et retrouve les personnages vingt ans après le précédent volet. Beaucoup plus sombre que les épisodes précédents, ce nouvel opus est d'ores et déjà présenté comme un thriller politique. Le casting réunit notamment Timothée Chalamet et Zendaya , rejoints par Jason Momoa , Florence Pugh , Rebecca Ferguson , Javier Bardem , Anya Taylor-Joy et Robert Pattinson . Près de vingt ans après avoir pris le contrôle de l’Empire, Paul Atréides règne désormais en empereur impitoyable. Alors que d’anciens alliés refont surface, que de nouvelles menaces émergent et que la trahison rôde à chaque instant, Paul doit affronter les conséquences de la brutalité de son règne. Hanté par des visions annonçant la chute de l’Empire et le retour de celle qu’il croyait perdue à jamais, Paul se retrouve entraîné dans une vaste et mystérieuse conspiration dont Chani pourrait détenir la clé. Tandis que la rébellion gagne du terrain et que ses adversaires resserrent leur étau, Paul comprend que le pouvoir a un prix. Mais pourra-t-il sauver les êtres qui lui sont le plus chers ? Que pensent les spectateurs de cette conclusion de la trilogie, portée par Timothée Chalamet et Zendaya ? Sur AlloCiné, le film obtient actuellement une moyenne de 4,2 sur 5, basée sur 789 notes et 193 critiques. Les spectateurs saluent unanimement la conclusion de la trilogie, jugée plus sombre, plus dynamique et plus émouvante que les précédents volets. La mise en scène, le son et la bataille d'ouverture font l'objet des éloges les plus appuyés, tout comme la musique de Hans Zimmer et le jeu de Timothée Chalamet et d'Anya Taylor-Joy. Eldarkstone (5/5) : \" Denis Villeneuve, nouveau Maître du Cinéma moderne, nous offre un final à son triptyque Dune des plus magistraux, maîtrisé… Sûrement l'épisode le plus sombre et épique ! Avec un casting 5 étoiles, un scénario qui nous tient en haleine pendant 2h30 ! Masterclass, j'ai envie de dire ! \" Alexis C. (5/5) : \" Denis Villeneuve conclut sa trilogie de façon explosive, épique et terriblement sombre. La mise en scène est magistrale, la direction artistique est exceptionnelle, les acteurs sont géniaux, la musique est sublime… bref, Dune 3 est à mon goût le plus réussi de la saga, car il reprend le meilleur des précédents opus tout en gommant ce qui fonctionnait moins bien, tout en lui injectant un dynamisme rarement vu dans le cinéma de Villeneuve. Pour autant, l'histoire n'est pas négligée et, quand on arrive au générique de fin, on est forcément ému face à cette histoire d'amants maudits, séparés par le pouvoir, la guerre, la politique et la religion. Du grand cinéma, merci Denis Villeneuve ! \" AR e (5/5) : \" Un final en apothéose pour cette adaptation libre du deuxième tome. Si les grandes lignes littéraires sont bien là, la trame chronologique est réagencée, un objectif est ajouté et les personnages sont plus ou moins remaniés (Chani voit son rôle fortement étendu) pour nous offrir un mélange de thriller et de spectacle d'ampleur parfait pour le grand écran. Hans Zimmer signe ici son meilleur score, Chalamet et Taylor-Joy sont parfaits dans leurs interprétations respectives. Et que dire de la bataille d'introduction : absolument hallucinante, elle mérite à elle seule le visionnage. Et que d'émotions lorsque le générique de fin défile ! Merci Denis pour cette formidable épopée en trois volets .\" Matt (4,5/5) : \" Mon Dieu, mon Dieu, mon Dieu… À quoi vient-on d'assister ? Je pense qu'on ne se rend pas encore compte de la qualité de la réalisation et des effets visuels du film. C'est IMPRESSIONNANT. Le son est foudroyant, maîtrisé à la perfection. Qui peut encore nous surprendre comme ça en 2026, à part Denis Villeneuve ? Merci pour le cinéma, MERCI .\" Bart Sampson (4/5) : \" Crépusculaire, poussant à son paroxysme son aspect de tragédie grecque, Dune élève son esthétisme à une série de plans jouant sur les nuances de sable et de clairs-obscurs. C'est évidemment intense, long, et on en sort un peu lessivé, mais avec le sentiment que cette trilogie va compter dans l'histoire du cinéma. Pour moi, pas de duel entre les deux films sortis le même jour, tant l'image et les plans sont superbes, là où les effets spéciaux et les fonds verts rendaient Doomsday peu intéressant dès la bande-annonce .\" Les spectateurs déçus reprochent surtout au film d'avoir sacrifié le mystère et les ellipses des deux premiers volets au profit d'explications constantes. Les critiques pointent aussi des longueurs, des incohérences et une surenchère d'action, jugées moins réussies que dans les deux premiers films. Casting, visuels et bande-son restent, eux, salués, même par les plus sévères. Martial Bonkoungou (3,5/5) : \" Une vraie déception ! Tout ce que j'avais adoré dans les deux premiers opus a disparu. L'épique, le poids du religieux et le politique ; les ellipses et le mystère. Ici, le réalisateur nous prend comme des enfants et nous explique tout. Ça se limite à un semblant de tragédie grecque sans subtilité .\" Bru. (2/5) : \" Fan inconditionnel des deux premiers opus, j'espérais me laisser à nouveau happer par l'univers de Dune. Mais entre les longueurs, les incohérences et la surenchère, la magie n'a pas opéré. Visuellement séduisant, certes, mais à force d'en faire trop, ce troisième volet a fini par me perdre. Dommage… \" Franck Dissard (1/5) : \" Ce film est une profonde déception et un gâchis de potentiel monumental. Le film passe son temps à dire au spectateur ce qu'il se passe, enchaîne les dialogues de qualité médiocre, et transforme un livre qui est une intrigue de cour en huis clos en un blockbuster rempli de scènes d'action incohérentes et visuellement brouillonnes. Malgré un casting toujours aussi exceptionnel, des visuels grandioses et une belle bande-son, le cœur du film, à savoir le scénario et les dialogues, est complètement raté .\" Certains spectateurs regrettent que le film sacrifie le mystère et les ellipses des deux premiers volets à des explications constantes. Ils pointent aussi des longueurs, des incohérences et une surenchère d'action. Mais la majorité salue une conclusion sombre et émouvante, avec une mise en scène, une bande-son et une bataille d'ouverture impressionnantes. La musique de Hans Zimmer et le casting font l'unanimité, y compris chez les plus sévères."
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "PROUST : 900 MANUSCRITS ACQUIS PAR LA BNF",
+    "h": true
+   }
+  ],
+  "aussi": "Et aussi : Hirschhorn et de Chaillé à Bordeaux, Ellsworth Kelly à Paris, Dune 3 : affiche DIY",
+  "sujet_flit": "Bnf",
+  "titre_tiktok": "Proust : un trésor littéraire découvert ! 📚",
+  "legende_tiktok": "La Bibliothèque nationale de France a acquis 900 manuscrits de Marcel Proust pour 7,7 millions d’euros, un fonds incluant des brouillons inédits et des lettres. Le manuscrit du Temps retrouvé sera exposé. ✨ À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en un espace d'échange et de création. À Paris, redécouverte d'œuvres d'Ellsworth Kelly influencées par Mondrian et Taeuber Arp. Un cinéma vendéen crée sa propre affiche pour Dune 3 par initiative ! 🎬 Envoie ça à quelqu'un qui aime la culture ! Quel est ton musée préféré ? Réponds en commentaire 👇",
+  "legende_instagram": "📚 La BNF acquiert 900 manuscrits de Proust pour 7,7M€, un trésor ! 🎨 À Bordeaux, Hirschhorn et de Chaillé créent un espace d'échange au musée.\n🖼️ À Paris, redécouverte des œuvres de Kelly influencées par Mondrian et Taeuber Arp.\n🎬 Un cinéma vendéen crée sa propre affiche pour Dune 3 !\n🔖 Enregistre ce post… Quel est ton artiste préféré ? Dis le nous en commentaire !",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#proust",
+   "#culture",
+   "#bnf"
+  ],
+  "date": "LES 4 BONNES NOUVELLES CULTURE DU 18 DÉCEMBRE"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "tiktok": "sp_bwpx8D6yNlICU4hPVZqIM",
+  "instagram": "sp_J5t6XH6c6N47EBCkCVbD0",
+  "linkedin": "sp_cFEdswLhW48jhUHZ6VNS",
+  "heures": {
+   "tiktok": "2026-12-18T17:49:00Z",
+   "instagram": "2026-12-18T07:30:00Z",
+   "linkedin": "2026-12-18T11:15:00Z"
+  },
+  "tiktok_raison": "18 h 49",
+  "comptes": {},
+  "legende_tiktok": "La Bibliothèque nationale de France a acquis 900 manuscrits de Marcel Proust pour 7,7 millions d’euros, un fonds incluant des brouillons inédits et des lettres. Le manuscrit du Temps retrouvé sera exposé. ✨ À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en un espace d'échange et de création. À Paris, redécouverte d'œuvres d'Ellsworth Kelly influencées par Mondrian et Taeuber Arp. Un cinéma vendéen crée sa propre affiche pour Dune 3 par initiative ! 🎬 Envoie ça à quelqu'un qui aime la culture ! Quel est ton musée préféré ? Réponds en commentaire 👇\n\nSources : Le Monde, 20 Minutes, L'Équipe, Sciences et Avenir, Connaissance des Arts, Le Figaro, AlloCiné\nImages : Adoc, CC BY‑SA 4.0 ; Otto Wegener, domaine public ; MArkus Schweizer, CC BY‑SA 4.0 ; Jeremiah Garcia, CC BY 2.0 ; Philippe fri, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #proust #culture #bnf",
+  "legende_instagram": "📚 La BNF acquiert 900 manuscrits de Proust pour 7,7M€, un trésor ! 🎨 À Bordeaux, Hirschhorn et de Chaillé créent un espace d'échange au musée.\n🖼️ À Paris, redécouverte des œuvres de Kelly influencées par Mondrian et Taeuber Arp.\n🎬 Un cinéma vendéen crée sa propre affiche pour Dune 3 !\n🔖 Enregistre ce post… Quel est ton artiste préféré ? Dis le nous en commentaire !\n\nEnvie de tester ta culture ? Tape « Bnf » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : Le Monde, 20 Minutes, L'Équipe, Sciences et Avenir, Connaissance des Arts, Le Figaro, AlloCiné\nImages : Adoc, CC BY‑SA 4.0 ; Otto Wegener, domaine public ; MArkus Schweizer, CC BY‑SA 4.0 ; Jeremiah Garcia, CC BY 2.0 ; Philippe fri, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #proust #culture #bnf",
+  "legende_linkedin": "Proust : un trésor littéraire découvert ! 📚\n\nL'actu culture du jour en 4 points :\n1. La BNF acquiert 900 manuscrits de Proust pour 7,7M€, un trésor pour chercheurs et lecteurs.\n2. À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en espace d'échange et de création.\n3. Ellsworth Kelly à Paris : redécouverte d'œuvres influencées par Mondrian et Taeuber Arp.\n4. Un cinéma vendéen crée sa propre affiche pour Dune 3 faute de recevoir le matériel promotionnel officiel.\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Bnf » dans Flit.\n\nSources : Le Monde, 20 Minutes, L'Équipe, Sciences et Avenir, Connaissance des Arts, Le Figaro, AlloCiné\n\n#culture #actualité #soireequiz",
+  "erreurs": {}
+ }
+}
