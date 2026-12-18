@@ -1,9 +1,10 @@
 {
- "appels_ia": 22,
+ "appels_ia": 41,
  "modeles": {
-  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 22
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 39,
+  "@cf/google/gemma-4-26b-a4b-it": 2
  },
- "neurones": 1731.87,
+ "neurones": 3520.93,
  "jour": {
   "date": "LES 4 BONNES NOUVELLES CULTURE DU 18 DÉCEMBRE",
   "couverture": {
@@ -289,5 +290,87 @@
   "instagram_ok": true,
   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539649920996179968",
   "linkedin_ok": true
+ },
+ "video_envoi": "George Lucas Museum",
+ "video": {
+  "format": "video",
+  "tiktok": "sp_AUzhshl2nrK7jX4NNrq",
+  "instagram": "sp_2B0pbwftBKRy5cMKlnHhF",
+  "youtube": "sp_lVH1wIbFKjTII5cJYhAlT",
+  "linkedin": "sp_R7qPmb6NUWbntvk3P0i5",
+  "erreurs": {},
+  "legende_linkedin": "Un musée Star Wars ? On y va !\n\nL'info du jour : à Los Angeles, un musée Star Wars ouvre ses portes. Inauguré en Californie, il a coûté un milliard de dollars. Il présente des objets des films, dont des maquettes et costumes originaux. Le bâtiment a été conçu avec des références à l'univers Star Wars.\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Los Angeles » dans Flit.\n\nSources : franceinfo, AlloCiné\n\n#culture #actualité #soireequiz",
+  "heures": {
+   "tiktok": "2026-12-18T18:49:00Z",
+   "instagram": "2026-12-18T18:15:00Z",
+   "youtube": "2026-12-18T18:30:00Z",
+   "linkedin": null
+  },
+  "youtube_titre": "Un musée Star Wars ? On y va ! #Shorts",
+  "youtube_description": "Le musée George Lucas a ouvert ses portes à Los Angeles ! 🤩 100 000 objets de cinéma t'attendent. Envoie ça à un fan de Star Wars ! 🚀 Réponds en commentaire 👇\n\nTape « Los Angeles » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis.\n\nAbonne toi pour l'actu culture du moment, sourcée, à chaque Short.\nTikTok : https://www.tiktok.com/@flitquiz1\nInstagram : https://www.instagram.com/quiz_flit_app\n\nFlit Quiz, le quiz de culture territoriale sourcé, sur l'App Store : https://apps.apple.com/app/id6765675381\nSoirée quiz sur la télé avec tes amis : https://flitnco.com/soiree-quiz\nLe site : https://flitnco.com\n\nSources : franceinfo, AlloCiné\nImages : Star Wars/Kristen DelValle, CC BY 2.0 ; Gage Skidmore, CC BY‑SA 3.0 ; Jarc12030, CC BY‑SA 4.0 ; Kevin Payravi, CC BY‑SA 4.0 ; Brussels Airport, CC BY‑SA 2.0\n\n#Shorts #starwars #musee #cinema #georgelucas #californie",
+  "youtube_mots_cles": [
+   "Los Angeles",
+   "starwars",
+   "musee",
+   "cinema",
+   "georgelucas",
+   "californie",
+   "usa",
+   "culture",
+   "Flit",
+   "quiz",
+   "actu du jour",
+   "cinéma",
+   "séries",
+   "soirée quiz",
+   "Shorts"
+  ],
+  "tiktok_raison": "19 h 49",
+  "actu": "George Lucas Museum",
+  "duree": 26.9,
+  "son": {
+   "id": "7711300610381596678",
+   "titre": "Afternoon Jazz",
+   "artiste": "Ember",
+   "genres": [
+    "JAZZ"
+   ]
+  },
+  "comptes": {},
+  "texte": [
+   "L'info du jour : à Los Angeles, un musée Star Wars ouvre ses portes.",
+   "Inauguré en Californie, il a coûté un milliard de dollars.",
+   "Il présente des objets des films, dont des maquettes et costumes originaux.",
+   "Le bâtiment a été conçu avec des références à l'univers Star Wars.",
+   "C'est un lieu unique pour les fans de toute la galaxie.",
+   "Tape « Los Angeles » dans Flit.",
+   "Et toi, tu connais ce musée ?"
+  ],
+  "legende_tiktok": "Le musée George Lucas a ouvert ses portes à Los Angeles ! 🤩 100 000 objets de cinéma t'attendent. Envoie ça à un fan de Star Wars ! 🚀 Réponds en commentaire 👇\n\nSources : franceinfo, AlloCiné\nImages : Star Wars/Kristen DelValle, CC BY 2.0 ; Gage Skidmore, CC BY‑SA 3.0 ; Jarc12030, CC BY‑SA 4.0 ; Kevin Payravi, CC BY‑SA 4.0 ; Brussels Airport, CC BY‑SA 2.0\n\n#starwars #musee #cinema #georgelucas #californie",
+  "legende_instagram": "✨ Un musée Star Wars à Los Angeles ! ✨\n🌌 100 000 objets de cinéma à découvrir.\n🚀 Envoie ça à un fan de Star Wars ! Et toi, connais tu ce musée ?\n\nTape « Los Angeles » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.\n\nSources : franceinfo, AlloCiné\nImages : Star Wars/Kristen DelValle, CC BY 2.0 ; Gage Skidmore, CC BY‑SA 3.0 ; Jarc12030, CC BY‑SA 4.0 ; Kevin Payravi, CC BY‑SA 4.0 ; Brussels Airport, CC BY‑SA 2.0\n\n#starwars #musee #cinema #georgelucas #californie",
+  "fichier": "sortie/1812/video/flit_video_1812.mp4",
+  "controle": {
+   "bloquants": [],
+   "avis": {
+    "accroche": "Un gros plan sur R2-D2 avec le texte 'INFO DU JOUR : STAR WARS' et la voix qui annonce l'ouverture d'un musée à Los Angeles.",
+    "note_accroche": 8,
+    "a_revoir": [
+     {
+      "instant": "00:04",
+      "detail": "Le texte 'ses portes.' est coupé en plein milieu d'une phrase, ce qui est frustrant pour la lecture."
+     },
+     {
+      "instant": "00:09",
+      "detail": "L'abréviation '+1 MD$' est peu intuitive pour un public francophone, '1 milliard' serait plus clair."
+     }
+    ],
+    "conseils": [
+     "Éviter de couper les phrases de manière abrupte entre deux plans pour maintenir la fluidité de lecture.",
+     "Utiliser des termes complets plutôt que des abréviations cryptiques (ex: 'milliards' au lieu de 'MD$') pour une compréhension immédiate.",
+     "S'assurer que le texte ne chevauche pas des éléments visuels importants du visage ou des objets pour ne pas nuire à la lisibilité."
+    ]
+   }
+  },
+  "plans": []
  }
 }
