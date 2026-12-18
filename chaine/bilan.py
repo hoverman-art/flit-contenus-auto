@@ -5,7 +5,7 @@ publication. Chaque publication n'est vérifiée qu'une fois son heure passée, 
 à 19 h 35 et 22 h 13 (TikTok 18 h 49, Instagram 19 h 15). Seul le contenu prévu ce jour là est attendu.
 Un échec qui reste fait échouer le job : GitHub prévient par e-mail.
 Usage : python3 chaine/bilan.py"""
-import datetime, json, os, sys, time
+import datetime, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import performance as P
 from commun import PARIS, RACINE, au_programme, cle_jour, en_ligne, en_service, etat_ecrire, etat_lire, log, pfm
@@ -41,6 +41,17 @@ def reparer_instagram(pid):
     neuf = pfm('POST', '/v1/social-posts', {'caption': p['caption'], 'social_accounts': [s['id'] if isinstance(s, dict) else s for s in p['social_accounts']],
                                              'media': medias, 'platform_configurations': conf})
     return neuf.get('id')
+
+
+def lien(platform_data):
+    """L'adresse du post publié. Pour TikTok, Post for Me rend celle du PROFIL : l'identifiant (« p_pub_url~v2.N » pour des photos,
+    « v_pub_url~v2.N » pour une vidéo) donne celle du post (18/12/2026)."""
+    p = platform_data or {}
+    url, pid = p.get('url') or '', str(p.get('id') or '')
+    m = re.fullmatch(r'([pv])_pub_url~v2\.(\d{12,})', pid)
+    if m and re.fullmatch(r'https://www\.tiktok\.com/@[\w.]+/?', url):
+        return f"{url.rstrip('/')}/{'photo' if m.group(1) == 'p' else 'video'}/{m.group(2)}"
+    return url
 
 
 def heure_passee(iso, maintenant):
@@ -112,7 +123,7 @@ def main():
             pub['instagram_reparation'] = nid
             r = resultat(nid)
             ok = bool(r and r.get('success'))
-        url = ((r or {}).get('platform_data') or {}).get('url') or ''
+        url = lien((r or {}).get('platform_data'))
         pub[f'{reseau}_url'], pub[f'{reseau}_ok'] = url, ok
         echecs += not ok
         repare = ' (republié sans collaborateur)' if ok and pub.get('instagram_reparation') and reseau == 'instagram' else ''
