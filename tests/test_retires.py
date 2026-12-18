@@ -21,6 +21,15 @@ def test_les_autres_posts_restent():
     assert C.en_ligne(None) is None
 
 
+def test_un_contenu_dont_tous_les_posts_sont_retires_peut_etre_refait():
+    """18/12/2026 : les posts de la vidéo du musée Lucas (une actu de septembre) retirés, la vidéo du jour doit pouvoir repartir ;
+    `parti` ne lisait pas retires.json et la tenait pour publiée."""
+    os.environ.pop('FLIT_RESEAUX', None)
+    retire = {'tiktok': 'sp_qokP6m0eH5F1KyLMoq6j', 'instagram': 'sp_qLG2EHJ4UDexO6DdXTNTp', 'youtube': None, 'linkedin': None}
+    assert not C.parti(retire)
+    assert C.parti(dict(retire, linkedin='sp_oWPsHtyPuHRD9EsQBcfVN'))
+
+
 if __name__ == '__main__':
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_')]
     for n, f in tests:

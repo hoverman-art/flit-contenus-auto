@@ -773,7 +773,7 @@ def reseau_voulu(nom):
 def parti(pub):
     """Vrai si ce contenu est VRAIMENT parti (ou programmé) sur un réseau : ni un essai, ni un réseau éteint, ni rien. Un lancement limité à
     des réseaux ne regarde que ceux-là : une vidéo partie sur YouTube seul est publiée (« un sujet déjà publié ne repasse pas »)."""
-    return any((pub or {}).get(r) not in (None, 'essai', 'eteint') for r in ('tiktok', 'instagram', 'youtube', 'linkedin') if reseau_voulu(r))
+    return any(en_ligne((pub or {}).get(r)) not in (None, 'essai', 'eteint') for r in ('tiktok', 'instagram', 'youtube', 'linkedin') if reseau_voulu(r))
 
 
 def pfm_publier(compte, medias, legende, conf, quand):

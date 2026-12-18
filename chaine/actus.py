@@ -76,11 +76,28 @@ def collecter(heures=40):
     return items
 
 
+DATE_PAGE = re.compile(r'(?:article:published_time"\s+content|itemprop="datePublished"\s+content)="([^"]+)"|"datePublished"\s*:\s*"([^"]+)"', re.I)
+VIEUX_JOURS = 7     # un article publié il y a plus de 7 jours n'est pas l'info du jour, même revenu dans un flux (18/12/2026)
+DATES_PAGES = {}    # lien → date de publication lue sur la page (None si la page n'en dit rien)
+
+
+def date_de_page(brut):
+    """La date de publication écrite dans la page (balise article:published_time, ou datePublished du JSON LD), sinon None."""
+    for m in DATE_PAGE.finditer(brut or ''):
+        try:
+            q = datetime.datetime.fromisoformat((m.group(1) or m.group(2)).strip().replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        return q if q.tzinfo else q.replace(tzinfo=datetime.timezone.utc)
+    return None
+
+
 def lire_article(url):
     try:
         brut = http(url, delai=25).decode('utf-8', 'ignore')
     except Exception:
         return ''
+    DATES_PAGES[url] = date_de_page(brut)
     brut = re.sub(r'(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>', ' ', brut)
     paras = [_texte(p) for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', brut)]
     paras = [p for p in paras if len(p) > 60 and 'cookie' not in p.lower()]
@@ -330,10 +347,17 @@ def enrichir(histoires):
     with cf.ThreadPoolExecutor(8) as ex:
         textes = list(ex.map(lambda a: lire_article(a['lien']), [a for h in histoires for a in h['articles']]))
     k = 0
+    limite = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=VIEUX_JOURS)
     for h in histoires:
         for a in h['articles']:
             t = textes[k]; k += 1
             a['texte'] = t if len(t) > 400 else (a['titre'] + '. ' + a['resume'])
+        # la date de la PAGE fait foi, pas celle du flux : l'article de franceinfo sur l'ouverture du musée Lucas (20/09/2026) est revenu
+        # dans un flux le 18/12 et a fait « l'info du jour » d'une vidéo
+        vieux = [a for a in h['articles'] if DATES_PAGES.get(a['lien']) and DATES_PAGES[a['lien']] < limite]
+        for a in vieux:
+            log('article écarté (publié le', f"{DATES_PAGES[a['lien']]:%d/%m/%Y}) :", a['source'], a['titre'][:70])
+        h['articles'] = [a for a in h['articles'] if a not in vieux]
     return [h for h in histoires if len({a['source'] for a in h['articles'] if len(a['texte']) > 150}) >= 2]
 
 

@@ -154,6 +154,22 @@ def test_les_etapes_du_jour_survivent_d_un_passage_a_l_autre():
     assert 'actions/cache/restore' in yml and 'actions/cache/save' in yml and 'sortie/*/etapes' in yml
 
 
+def test_une_legende_ne_porte_aucun_chiffre_que_la_voix_n_a_pas_le_droit_de_dire():
+    """18/12, vidéo du musée George Lucas : « 100 000 » a été RETIRÉ du texte lu (une seule source), mais la légende TikTok et Instagram
+    le gardaient (« 100 000 objets de cinéma t'attendent »). Les légendes passent le même recoupement que la voix."""
+    textes = ["Le musée George Lucas ouvre à Los Angeles. Il a coûté un milliard de dollars. Il compte 100 000 objets.",
+              "À Los Angeles, le musée de George Lucas ouvre ses portes après un chantier d'un milliard de dollars."]
+    d = {'titre_tiktok': 'Un musée Star Wars ? On y va !',
+         'legende_tiktok': "Le musée George Lucas a ouvert ses portes à Los Angeles ! 🤩 100 000 objets de cinéma t'attendent. Envoie ça à un fan de Star Wars ! 🚀 Réponds en commentaire 👇",
+         'legende_instagram': "✨ Un musée Star Wars à Los Angeles ! ✨\n🌌 100 000 objets de cinéma à découvrir.\n🚀 Envoie ça à un fan de Star Wars ! Et toi, connais tu ce musée ?",
+         'phrases': [{'dit': "L'info du jour : à Los Angeles, un musée Star Wars ouvre ses portes."}]}
+    Vd.legendes_recoupees(d, textes)
+    for c in ('titre_tiktok', 'legende_tiktok', 'legende_instagram'):
+        assert '100' not in d[c], (c, d[c])
+    assert 'Los Angeles' in d['legende_tiktok'] and 'Réponds en commentaire' in d['legende_tiktok']
+    assert 'connais tu ce musée' in d['legende_instagram']
+
+
 if __name__ == '__main__':
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_')]
     rates = 0

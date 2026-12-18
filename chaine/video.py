@@ -398,6 +398,29 @@ def retirer_phrases(d, fautives, actus, bornes, jeu=None):
     return None
 
 
+def legendes_recoupees(d, textes):
+    """Les légendes et le titre passent le recoupement des chiffres de la voix (18/12/2026 : « 100 000 », retiré du texte lu faute d'une
+    seconde source, restait dans les légendes TikTok et Instagram). Une phrase de légende qui porte un nombre non recoupé est retirée ;
+    un titre fautif est remplacé par l'accroche lue."""
+    for c in ('legende_tiktok', 'legende_instagram'):
+        morceaux = re.split(r'((?<=[.!?])[ \t]+|\n)', d.get(c) or '')
+        garde = []
+        for k in range(0, len(morceaux), 2):
+            phrase, sep = morceaux[k], (morceaux[k + 1] if k + 1 < len(morceaux) else '')
+            if phrase.strip() and verifier_chiffres(phrase, textes):
+                log(f'{c} : phrase retirée (chiffre non recoupé) :', phrase[:80])
+                continue
+            garde.append(phrase + sep)
+        d[c] = re.sub(r'\n{3,}', '\n\n', ''.join(garde)).strip()
+    if verifier_chiffres(d.get('titre_tiktok') or '', textes):
+        t = re.sub(r"^L'info du jour : |^En ce moment : ", '', d['phrases'][0]['dit']).rstrip('. ')
+        while len(t) > 80 and ' ' in t:
+            t = t.rsplit(' ', 1)[0]
+        log('titre TikTok remplacé (chiffre non recoupé) :', d.get('titre_tiktok'), '→', t)
+        d['titre_tiktok'] = t[:1].upper() + t[1:]
+    return d
+
+
 def _phrases_de(texte):
     return [s.strip() for s in re.split(r'(?<=[.!?])\s+', texte or '') if len(re.findall(r"[\wÀ-ÿ']+", s)) >= 3]
 
@@ -736,6 +759,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
         if serie.get('sujet_sur'):
             d['sujet'] = serie['sujet_sur'](d, actus)
     actu = actus[d['actu']]
+    legendes_recoupees(d, actu['textes'])
     if serie.get('orthographe'):  # le texte LU passe le dictionnaire, qui ne dépend pas de la machine (11/12/2026 : « s'approché »)
         fautes = mots_inconnus([p['dit'] for p in d['phrases']] + [d.get('titre_tiktok', ''), d.get('legende_tiktok', '')],
                                [actu['phrase'], actu['detail']] + list(actu['textes']))
