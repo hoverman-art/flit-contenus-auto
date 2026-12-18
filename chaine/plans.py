@@ -200,8 +200,10 @@ def choisir(sujet, cands, dossier, combien=3, cles=None):
     """Les plans qui montrent VRAIMENT le sujet (l'événement, la personne, l'objet), du meilleur au moins bon. Un appel au modèle, puis
     la règle en code (nomme_le_sujet) : Gemini avait retenu le métro de Lyon pour la Fête des Lumières (essai du 07/12)."""
     os.makedirs(dossier, exist_ok=True)
+    avant = len(cands)
     if cles is not None:  # un plan dont le titre ne nomme pas le sujet n'est même pas montré
         cands = [c for c in cands if nomme_le_sujet(c, cles)]
+    log(f'plans filmés libres : {avant} trouvés (Commons, NASA), {len(cands)} nomment le sujet :', [c['titre'][:50] for c in cands[:6]])
     images, gardes = [], []
     for k, c in enumerate(cands):
         im = apercu(c, os.path.join(dossier, f'apercu{k}.jpg'))
