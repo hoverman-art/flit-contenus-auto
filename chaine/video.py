@@ -360,6 +360,108 @@ def controler(d, actus, bornes=ACTU['bornes'], jeu=None):
     return verifier_chiffres(faits, actus[i]['textes'])
 
 
+# Le jeudi 17/12/2026, dix sept passages sans vidéo : une date lue sur la seule fiche de Flit faisait abandonner toute la vidéo, deux phrases
+# retirées à la relecture faisaient LEVER le contrôle de longueur (7 phrases, 397 caractères), et chaque échec avait payé ses appels au
+# modèle jusqu'au plafond des Neurons. Une phrase douteuse sort de la vidéo, jamais toute la vidéo ; une vidéo raccourcie reste publiable.
+MINI_RACCOURCIE = (5, 300)  # phrases (Flit et la question comprises) et caractères lus au moins, après un retrait : 25 s de voix environ
+
+
+def bornes_souples(bornes):
+    return (min(bornes[0], MINI_RACCOURCIE[0]), bornes[1], min(bornes[2], MINI_RACCOURCIE[1]), bornes[3])
+
+
+def phrases_douteuses(d, actus):
+    """Les phrases dont un nombre ou une date n'est pas recoupé par deux sources (règle pure, celle de verifier_chiffres, phrase à phrase)."""
+    textes = actus[d['actu']]['textes']
+    return {k for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin')
+            and verifier_chiffres(' '.join([p['dit']] + textes_des_habillages(p)), textes)}
+
+
+def retirer_phrases(d, fautives, actus, bornes, jeu=None):
+    """Retire les phrases `fautives` de la vidéo. Rend None si la vidéo reste publiable (accroche saine, 5 phrases et 300 caractères au
+    moins, tous ses chiffres recoupés), sinon la raison ; `d` n'est alors pas touché."""
+    if not fautives:
+        return None
+    if 0 in fautives:
+        return 'l’accroche est fautive'
+    essai = json.loads(json.dumps(d))
+    essai['phrases'] = [p for k, p in enumerate(essai['phrases']) if k not in fautives]
+    try:
+        manque = controler(essai, actus, bornes_souples(bornes), jeu)
+    except ValueError as x:
+        return str(x)
+    if manque:
+        return f'chiffres non recoupés : {manque}'
+    log('phrases retirées de la vidéo :', sorted(fautives), '; il reste', len(essai['phrases']), 'phrases')
+    d.clear()
+    d.update(essai)
+    return None
+
+
+def _phrases_de(texte):
+    return [s.strip() for s in re.split(r'(?<=[.!?])\s+', texte or '') if len(re.findall(r"[\wÀ-ÿ']+", s)) >= 3]
+
+
+def _proche(a, b):
+    """Deux phrases qui disent la même chose (le détail d'une actu reprend souvent sa phrase d'accroche)."""
+    ma, mb = set(_sans_accents(a).split()), set(_sans_accents(b).split())
+    return bool(ma and mb) and len(ma & mb) / min(len(ma), len(mb)) >= 0.6
+
+
+ARTICLES_DEBUT = re.compile(r"^(Le|La|Les|Un|Une|Des|Du|Au|Aux|Ce|Cette|Ces|L'|L’)(?=[\s'’])")
+
+
+def texte_de_secours(actus, avec_photos, choix, serie):
+    """La vidéo quand le modèle ne peut pas écrire son texte (Neurons épuisés, texte refusé deux fois) : l'actu DÉJÀ rédigée et recoupée
+    (sa phrase, puis son détail), lue telle quelle, sans appel au modèle pour l'écrire, puis relue une fois contre les articles. Les
+    habillages sont posés en code (habillages_d_appoint). Lève une erreur nommée « texte de secours » si même ce texte est impossible."""
+    i = avec_photos[0] if avec_photos else next((k for k, c in enumerate(choix) if c), 0)
+    a = actus[i]
+    tete = "L'info du jour : " if serie.get('etiquette') == 'INFO DU JOUR' else 'En ce moment : '
+    accroche = a['phrase'].strip()
+    accroche = ARTICLES_DEBUT.sub(lambda m: m.group(0).lower(), accroche, count=1)
+    suite = [s for s in _phrases_de(a.get('detail')) if not _proche(s, a['phrase'])]
+    n = max(1, len(choix[i]) if i < len(choix) else 1)
+    effets = [('choc', 'flash'), ('avance', 'fondu'), ('glisse', 'balayage'), ('recule', 'fondu'), ('avance', 'secousse')]
+    phrases = [{'dit': tete + accroche, 'sous_titre': tete + accroche, 'scene': 'titre', 'photo': 0, 'mouvement': 'choc', 'entree': 'flash', 'habillages': []}]
+    for k, s in enumerate(suite):
+        m, e = effets[(k + 1) % len(effets)]
+        phrases.append({'dit': s, 'sous_titre': s, 'scene': 'photo', 'photo': (k + 1) % n, 'mouvement': m, 'entree': e, 'habillages': []})
+    lieu = (lieu_en_france(a) or (0, 0, None))[2]
+    court = re.split(r'\s*[:,(]\s*', a.get('titre_evenement') or a['sujet'])[0]
+    sujet = lieu or ' '.join(court.split()[:3])
+    titre_tk = a['phrase'].rstrip('. ')
+    while len(titre_tk) > 80 and ' ' in titre_tk:
+        titre_tk = titre_tk.rsplit(' ', 1)[0]
+    d = {'actu': i, 'titre': [{'t': (a.get('titre_evenement') or a['sujet']).lower(), 'h': True}], 'sous_ligne': '', 'sujet': sujet,
+         'phrases': phrases, 'son': 0, 'titre_tiktok': titre_tk,
+         'legende_tiktok': f"{a['phrase']} {' '.join(suite)} Envoie ça à quelqu'un qui aime la culture ! Et toi, tu le savais ? Réponds en commentaire 👇",
+         'legende_instagram': f"✨ {a['phrase']}\n" + ''.join(f'📌 {s}\n' for s in suite) + '\nEt toi, tu le savais ? Dis le nous en commentaire 👇',
+         'hashtags': [A.normaliser(sujet)] if sujet else []}
+    bornes = bornes_souples(serie['bornes'])
+    try:
+        manque = controler(d, actus, bornes, serie.get('jeu'))
+    except ValueError as x:
+        raise RuntimeError(f'texte de secours impossible : {x}')
+    if manque:
+        raison = retirer_phrases(d, phrases_douteuses(d, actus), actus, serie['bornes'], serie.get('jeu'))
+        if raison:
+            raise RuntimeError(f'texte de secours impossible : {raison}')
+    articles = '\n\n'.join(t[:4000] for t in a['textes'])
+    faits = {str(k): p['dit'] for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin')}
+    problemes = A.verifier_faits(faits, articles)
+    if problemes:
+        log('relecture du texte de secours :', problemes)
+        raison = retirer_phrases(d, {int(k) for k in problemes}, actus, serie['bornes'], serie.get('jeu'))
+        if raison:
+            raise RuntimeError(f'texte de secours impossible : {raison}')
+    habillages_d_appoint(d)
+    if controler(d, actus, bornes, serie.get('jeu')):  # un habillage ne reprend que les nombres de sa phrase : jamais vrai, gardé par prudence
+        raise RuntimeError('texte de secours impossible : chiffres des habillages')
+    log('texte de secours :', len(d['phrases']), 'phrases,', sum(len(p['dit']) for p in d['phrases']), 'caractères')
+    return d
+
+
 # Fondateur, 08/12/2026 : la vidéo du jeudi raconte une DÉCOUVERTE, comme les tunnels sous la Lune ; celle du jour d'abord, sinon une des
 # trois derniers jours (une découverte reste neuve plusieurs jours) ; aucune, l'événement culturel de Flit. Le filtre est en code : le
 # 08/12, faute de découverte parmi Avengers, Star Wars et l'EPR2, le modèle avait pris l'expédition d'Inoxtag.
@@ -552,48 +654,51 @@ def produire(actus, serie):
                 log(pauvre, ': gardé quand même')
             return d
         return d
-    d = etape(f'{px}_script', script_valide)
-    if serie.get('sujet_sur'):  # « Tape « X » dans Flit » ne nomme qu'un sujet qui existe dans Flit (short.py)
-        d['sujet'] = serie['sujet_sur'](d, actus)
-
     def echec(message):  # le texte gardé en réserve est fautif : la relance suivante en écrit un autre au lieu de le rejouer
         oublier(f'{px}_script')
         raise RuntimeError(message)
 
-    def sans_nombres(manque):
-        log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
-        r = ia(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources) : retire l'information entière,
+    def texte_du_modele():
+        """Le texte écrit par le modèle, recoupé et relu. Une phrase douteuse en sort (retirer_phrases), jamais toute la vidéo."""
+        d = etape(f'{px}_script', script_valide)
+        if serie.get('sujet_sur'):  # « Tape « X » dans Flit » ne nomme qu'un sujet qui existe dans Flit (short.py)
+            d['sujet'] = serie['sujet_sur'](d, actus)
+        jeu = serie.get('jeu')
+
+        def sans_nombres(manque):
+            log('chiffres non recoupés dans le texte de la vidéo :', manque, ': réécriture')
+            r = ia(f"""Réécris ces phrases SANS les nombres {manque} (non confirmés par deux sources) : retire l'information entière,
 dans "dit", "sous_titre" et les habillages (un habillage qui ne porte plus que ce nombre est retiré), ne la remplace JAMAIS par une
 formule vague (« au début des années à venir »). Garde le même nombre de phrases, les mêmes scènes, aucun tiret. JSON : {{"phrases": [mêmes objets]}}
 {json.dumps(d['phrases'], ensure_ascii=False)}""", temperature=0.2, cle_liste='phrases')
-        if len(r.get('phrases', [])) == len(d['phrases']):
-            d['phrases'] = r['phrases']
-        return controler(d, actus, bornes, serie.get('jeu'))
-    try:
-        manque = controler(d, actus, bornes, serie.get('jeu'))
-        if manque and sans_nombres(manque):
-            echec(f'chiffres non recoupés : {controler(d, actus, bornes, serie.get('jeu'))} : pas de vidéo aujourd’hui')
-        actu = actus[d['actu']]
-        articles = '\n\n'.join(t[:4000] for t in actu['textes'])
-        for tour in range(3):  # relecture des faits du texte lu et des encadrés, deux réécritures au plus
-            faits = {str(k): ' '.join([p['dit']] + textes_des_habillages(p))
-                     for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
-            problemes = A.verifier_faits(faits, articles)
-            if not problemes:
-                break
-            log('relecture des faits de la vidéo :', problemes)
-            if tour == 2:
-                # une phrase de fait encore fautive sort de la vidéo, si l'accroche est saine et qu'il reste assez de phrases
-                fautives = {int(k) for k in problemes}
-                restantes = [p for k, p in enumerate(d['phrases']) if k not in fautives]
-                if 0 in fautives or len(restantes) < bornes[0]:
-                    echec(f'faits à corriger dans la vidéo : {problemes} : pas de vidéo aujourd’hui')
-                log('phrases retirées à la relecture des faits :', sorted(fautives))
-                d['phrases'] = restantes
-                if controler(d, actus, bornes, serie.get('jeu')):
-                    echec(f'chiffres non recoupés après retrait : pas de vidéo aujourd’hui')
-                break
-            r = ia(f"""{serie['consignes'] or A.CONSIGNES}
+            if len(r.get('phrases', [])) == len(d['phrases']):
+                d['phrases'] = r['phrases']
+            if not controler(d, actus, bornes_souples(bornes), jeu):
+                return
+            # les nombres que la réécriture n'a pas retirés emportent LEUR phrase (17/12 : « du 16 au 26 », lu sur la seule fiche de Flit)
+            raison = retirer_phrases(d, phrases_douteuses(d, actus), actus, bornes, jeu)
+            if raison:
+                echec(f'chiffres non recoupés : {raison} : pas de vidéo écrite par le modèle')
+        try:
+            if controler(d, actus, bornes, jeu):
+                sans_nombres(controler(d, actus, bornes, jeu))
+            actu = actus[d['actu']]
+            articles = '\n\n'.join(t[:4000] for t in actu['textes'])
+            for tour in range(3):  # relecture des faits du texte lu et des encadrés, deux réécritures au plus
+                faits = {str(k): ' '.join([p['dit']] + textes_des_habillages(p))
+                         for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')}
+                problemes = A.verifier_faits(faits, articles)
+                if not problemes:
+                    break
+                log('relecture des faits de la vidéo :', problemes)
+                if tour == 2:
+                    # une phrase de fait encore fautive sort de la vidéo, si l'accroche est saine et qu'il en reste assez (17/12 : 7 phrases et
+                    # 397 caractères restants faisaient LEVER le contrôle de longueur, aucune vidéo)
+                    raison = retirer_phrases(d, {int(k) for k in problemes}, actus, bornes, jeu)
+                    if raison:
+                        echec(f'faits à corriger dans la vidéo ({raison}) : {problemes} : pas de vidéo écrite par le modèle')
+                    break
+                r = ia(f"""{serie['consignes'] or A.CONSIGNES}
 
     Corrige ces phrases de vidéo : les passages signalés ci dessous sont absents des articles, déformés ou jugent sans source. Réécris SEULEMENT
     les phrases concernées, fidèles aux articles, même longueur, mêmes scènes, aucun tiret ; garde [[ ]] autour de 1 à 3 mots clés dans
@@ -603,21 +708,34 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     Phrases : {json.dumps(d['phrases'], ensure_ascii=False)}
     Articles : {articles[:9000]}
     JSON : {{"phrases": [la liste complète, mêmes objets]}}""", temperature=0.2, cle_liste='phrases')
-            if len(r.get('phrases', [])) == len(d['phrases']):
-                d['phrases'] = r['phrases']
-            manque = controler(d, actus, bornes, serie.get('jeu'))
-            if manque and sans_nombres(manque):
-                echec(f'chiffres non recoupés après correction : {controler(d, actus, bornes, serie.get('jeu'))} : pas de vidéo aujourd’hui')
-    except Exception:  # un texte qui ne passe pas les contrôles n'est jamais rejoué par la relance
-        oublier(f'{px}_script')
-        raise
-    if montage_pauvre(d):  # le modèle a posé trop peu d'habillages : le code complète d'après ce que disent les phrases
-        avant = json.loads(json.dumps(d['phrases']))
-        log(montage_pauvre(d), ': habillages complétés en code')
-        habillages_d_appoint(d)
-        if controler(d, actus, bornes, serie.get('jeu')):
-            d['phrases'] = avant
-            controler(d, actus, bornes, serie.get('jeu'))
+                if len(r.get('phrases', [])) == len(d['phrases']):
+                    d['phrases'] = r['phrases']
+                manque = controler(d, actus, bornes_souples(bornes), jeu)
+                if manque:
+                    sans_nombres(manque)
+        except Exception:  # un texte qui ne passe pas les contrôles n'est jamais rejoué par la relance
+            oublier(f'{px}_script')
+            raise
+        if montage_pauvre(d):  # le modèle a posé trop peu d'habillages : le code complète d'après ce que disent les phrases
+            avant = json.loads(json.dumps(d['phrases']))
+            log(montage_pauvre(d), ': habillages complétés en code')
+            habillages_d_appoint(d)
+            if controler(d, actus, bornes_souples(bornes), jeu):
+                d['phrases'] = avant
+                controler(d, actus, bornes_souples(bornes), jeu)
+        return d
+    try:
+        d = texte_du_modele()
+    except Exception as x:
+        # Le texte du modèle est impossible (Neurons épuisés, texte refusé) : la vidéo se fait quand même, avec l'actu déjà rédigée et
+        # recoupée (texte_de_secours), sauf pour une série à durée imposée (le Short), qui n'a pas de secours.
+        if serie.get('duree'):
+            raise
+        log('texte du modèle impossible :', str(x)[:240], ': texte de secours (l’actu déjà rédigée et recoupée)')
+        d = etape(f'{px}_secours', lambda: texte_de_secours(actus, avec_photos, choix, serie))
+        if serie.get('sujet_sur'):
+            d['sujet'] = serie['sujet_sur'](d, actus)
+    actu = actus[d['actu']]
     if serie.get('orthographe'):  # le texte LU passe le dictionnaire, qui ne dépend pas de la machine (11/12/2026 : « s'approché »)
         fautes = mots_inconnus([p['dit'] for p in d['phrases']] + [d.get('titre_tiktok', ''), d.get('legende_tiktok', '')],
                                [actu['phrase'], actu['detail']] + list(actu['textes']))
@@ -669,8 +787,12 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     requetes = [actu.get('titre_evenement'), actu.get('ville')] + list(actu.get('images') or [actu['sujet']])
     plans_prets = []
     try:
-        cles = PL.cles_du_sujet(actu.get('titre_evenement') or actu['sujet'], actu.get('ville'))
-        retenus = etape(f'{px}_plans', lambda: PL.choisir(actu['phrase'], PL.candidats(requetes, f"{actu['phrase']} {actu.get('detail', '')}"),
+        # les plans de Commons et de la NASA sont titrés en anglais : le nom anglais de chaque terme (Wikipédia, sans clé) sert à les
+        # chercher et à reconnaître le sujet dans leur titre (18/12/2026)
+        en = {q: PL.anglais(q) for q in requetes if q}
+        cles = PL.cles_du_sujet(actu.get('titre_evenement') or actu['sujet'], actu.get('ville'),
+                                anglais=[en[q] for q in en if en[q] and q != actu.get('ville')])
+        retenus = etape(f'{px}_plans', lambda: PL.choisir(actu['phrase'], PL.candidats(requetes, f"{actu['phrase']} {actu.get('detail', '')}", en=en),
                                                           os.path.join(dossier, 'apercus'), cles=cles))
         for j, c in enumerate(retenus):
             try:

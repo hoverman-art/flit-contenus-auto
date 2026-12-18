@@ -45,6 +45,18 @@ jobs:
         with: {node-version: '22'}
       - name: ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg wfrench >/dev/null
+      - name: Jour de Paris
+        id: jour
+        run: echo "jour=$(TZ=Europe/Paris date +%F)" >> "$GITHUB_OUTPUT"
+      # Les étapes du jour (articles lus, actus rédigées, photos et plans choisis) passent d'un passage à l'autre : une relance ne repaie
+      # pas en Neurons ce qu'un passage précédent a déjà fait (17/12/2026 : chaque passage repartait de zéro, plafond atteint au deuxième).
+      # Que des textes et des adresses publiques, aucun secret ; un essai (publier=non) n'y touche pas.
+      - uses: actions/cache/restore@v4
+        if: inputs.publier != 'non'
+        with:
+          path: sortie/*/etapes
+          key: etapes-video-${{ steps.jour.outputs.jour }}-${{ github.run_id }}
+          restore-keys: etapes-video-${{ steps.jour.outputs.jour }}-
       - name: Vidéo
         run: |
           # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)
@@ -63,6 +75,11 @@ jobs:
           FLIT_PUBLIER: ${{ inputs.publier || 'oui' }}
           FLIT_CHROME: /usr/bin/google-chrome
           FLIT_JOUR: ${{ inputs.publier == 'non' && inputs.jour || '' }}
+      - uses: actions/cache/save@v4
+        if: always() && inputs.publier != 'non'
+        with:
+          path: sortie/*/etapes
+          key: etapes-video-${{ steps.jour.outputs.jour }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: video, path: sortie/*/video/*.mp4, retention-days: 14, if-no-files-found: ignore}

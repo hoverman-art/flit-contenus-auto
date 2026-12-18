@@ -71,6 +71,25 @@ def test_une_photo_de_personne_porte_son_nom_de_famille():
     assert I.personne_dans('biathlon', 'File:Biathlon 2013-007.jpg')  # pas une personne : rien à exiger
 
 
+# Fondateur, 18/12/2026 : « il faut des vidéos avec de vrais plans filmés, libres, gratuits et sans clé d'API ». Commons cherchait en
+# français dans TOUT le texte des fiches : « Albatros » ramenait un TGV et un avion de chasse, « biathlon » rien. Ses vidéos sont presque
+# toutes titrées en anglais : la recherche passe AUSSI par le titre, avec le nom anglais du sujet (Wikipédia, sans clé).
+def test_la_recherche_commons_passe_par_le_titre_et_par_l_anglais():
+    r = PL.requetes_commons('Albatros', 'Laysan albatross')
+    assert 'Albatros filetype:video' in r
+    assert 'filetype:video intitle:laysan intitle:albatross' in r
+    assert 'filetype:video intitle:albatros' in r
+    assert PL.requetes_commons('Proust', None) == ['Proust filetype:video', 'filetype:video intitle:proust']
+
+
+def test_un_plan_titre_en_anglais_nomme_le_sujet_francais():
+    cles = PL.cles_du_sujet("Wisdom, l'albatros record", anglais=['Laysan albatross', 'Midway Atoll'])
+    assert PL.nomme_le_sujet({'source': 'commons', 'titre': 'File:Laysan albatross nests on Midway Atoll NWR.webm'}, cles)
+    cles = PL.cles_du_sujet('Des tunnels sous la Lune', anglais=['Moon'])
+    assert PL.nomme_le_sujet({'source': 'nasa', 'titre': 'Moon surface seen by Apollo 17'}, cles)
+    assert not PL.nomme_le_sujet({'source': 'commons', 'titre': 'File:TGVs, ICE 3 and V250.webm'}, PL.cles_du_sujet('Albatros', anglais=['Albatross']))
+
+
 if __name__ == '__main__':
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_')]
     for n, f in tests:

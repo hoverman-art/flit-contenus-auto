@@ -32,28 +32,64 @@ def _mots(t):
     return {normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", t or '')}
 
 
-def cles_du_sujet(titre, ville=None):
+def cles_du_sujet(titre, ville=None, anglais=()):
     """Les mots qui nomment le sujet lui même : ni la ville (un plan du métro de Lyon n'est pas la Fête des Lumières, essai du 07/12),
     ni un mot courant (« fête » ramenait la Fête de la musique). « noms » : ses noms propres (une majuscule hors du premier mot), que le
-    plan doit TOUS porter (un marché de Noël de Strasbourg n'est pas celui des Tuileries)."""
+    plan doit TOUS porter (un marché de Noël de Strasbourg n'est pas celui des Tuileries). `anglais` : les noms anglais du sujet
+    (Wikipédia), car les plans de Commons et de la NASA sont presque tous titrés en anglais (18/12/2026) ; un plan qui porte tous les
+    mots de l'un d'eux nomme aussi le sujet."""
     cles = _mots(titre) - _mots(ville) - COURANTS - GENERIQUES
     majuscules = _mots(' '.join(w for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", titre or '')[1:] if w[0].isupper()))
-    return {'cles': cles, 'noms': majuscules & cles}
+    en = [m for m in (_mots(t) - _mots(ville) - COURANTS - GENERIQUES for t in anglais or () if t) if m]
+    return {'cles': cles | set().union(*en) if en else cles, 'noms': majuscules & cles, 'anglais': en}
 
 
 def nomme_le_sujet(c, cles):
     """Règle pure : le plan nomme le sujet par son titre (Commons et la NASA ont des titres descriptifs). Racines de 5 lettres :
-    « lumière » vaut « lumières »."""
+    « lumière » vaut « lumières », « albatros » vaut « albatross »."""
     if not cles or not cles['cles']:
         return False
     racines = {m[:5] for m in _mots(c.get('titre', ''))}
     if cles['noms']:
-        return all(k[:5] in racines for k in cles['noms'])
+        if all(k[:5] in racines for k in cles['noms']):
+            return True
+        return any(all(k[:5] in racines for k in mots) for mots in cles.get('anglais') or [])
     return any(k[:5] in racines for k in cles['cles'])
 
 
-def commons(requete, n=6):
-    params = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{requete} filetype:video', 'gsrnamespace': 6,
+_ANGLAIS = {}
+
+
+def anglais(terme):
+    """Le titre anglais de l'article Wikipédia français `terme` (« Albatros » → « Albatross »), sans clé ; None s'il n'y en a pas."""
+    if not terme:
+        return None
+    if terme not in _ANGLAIS:
+        try:
+            d = http_json('https://fr.wikipedia.org/w/api.php?' + urllib.parse.urlencode(
+                {'action': 'query', 'prop': 'langlinks', 'lllang': 'en', 'redirects': 1, 'titles': terme, 'format': 'json', 'formatversion': 2}), delai=30)
+            liens = ((d.get('query', {}).get('pages') or [{}])[0].get('langlinks') or [])
+            _ANGLAIS[terme] = liens[0].get('title') if liens else None
+        except Exception as e:
+            log('Wikipédia (titre anglais) indisponible :', type(e).__name__)
+            _ANGLAIS[terme] = None
+    return _ANGLAIS[terme]
+
+
+def requetes_commons(terme, en=None):
+    """Les recherches Commons d'un terme (règle pure) : le texte des fiches, puis le TITRE seul, en anglais puis en français. Essai du
+    18/12/2026 : « Albatros » dans le texte ramenait un TGV et un avion de chasse ; « intitle:albatross » ramène 16 plans d'albatros."""
+    sortie = [f'{terme} filetype:video']
+    for t in (en, terme):
+        mots = [normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", t or '')][:3]
+        r = 'filetype:video ' + ' '.join(f'intitle:{m}' for m in mots) if mots else None
+        if r and r not in sortie:
+            sortie.append(r)
+    return sortie
+
+
+def commons(recherche, n=6):
+    params = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': recherche, 'gsrnamespace': 6,
               'gsrlimit': 20, 'prop': 'videoinfo', 'viprop': 'url|size|extmetadata|mime|derivatives'}
     try:
         d = http_json(API + '?' + urllib.parse.urlencode(params), delai=40)
@@ -127,15 +163,23 @@ def sonder(c):
     return c
 
 
-def candidats(requetes, texte_sujet='', n=8):
+def candidats(requetes, texte_sujet='', n=8, en=None):
+    """Les plans libres qui peuvent montrer le sujet : Commons (texte des fiches, puis titres en anglais et en français), et la NASA
+    quand le sujet touche l'espace. `en` : {terme: nom anglais}, sinon cherché sur Wikipédia."""
     vus, sortie = set(), []
     for q in [x for x in requetes if x][:4]:
-        for c in commons(q) + (nasa(q) if ESPACE.search(texte_sujet + ' ' + q) else []):
+        nom_en = (en or {}).get(q) if en is not None else anglais(q)
+        trouves = []
+        for r in requetes_commons(q, nom_en):
+            trouves += commons(r)
+        if ESPACE.search(texte_sujet + ' ' + q):
+            trouves += nasa(nom_en or q)
+        for c in trouves:
             if c['url'] not in vus:
                 vus.add(c['url']); sortie.append(c)
-        if len(sortie) >= n:
+        if len(sortie) >= 2 * n:
             break
-    sortie = [sonder(c) for c in sortie[:n]]
+    sortie = [sonder(c) for c in sortie[:2 * n]]
     return [c for c in sortie if min(c['largeur'], c['hauteur']) >= 720 and c['duree'] >= 4]
 
 
