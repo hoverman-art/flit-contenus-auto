@@ -289,7 +289,9 @@
   "instagram_url": "https://www.instagram.com/p/DhFOYwmFTxL/",
   "instagram_ok": true,
   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539649920996179968",
-  "linkedin_ok": true
+  "linkedin_ok": true,
+  "tiktok_url": "https://www.tiktok.com/@flitquiz1/photo/7720702835263899681",
+  "tiktok_ok": true
  },
  "video_envoi": "George Lucas Museum",
  "video": {
@@ -371,6 +373,8 @@
     ]
    }
   },
-  "plans": []
- }
+  "plans": [],
+  "rapporte": true
+ },
+ "concept_rapporte": true
 }
