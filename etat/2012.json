@@ -84,6 +84,16 @@
     ]
    }
   },
-  "plans": []
- }
+  "plans": [],
+  "rapporte": true,
+  "tiktok_url": "https://www.tiktok.com/@flitquiz1/video/7721443689448474657",
+  "tiktok_ok": true,
+  "instagram_url": "https://www.instagram.com/reel/DhLht-xKk5d/",
+  "instagram_ok": true,
+  "youtube_url": "https://www.youtube.com/watch?v=zBXMofhpzew",
+  "youtube_ok": true,
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540453909950275585",
+  "linkedin_ok": true
+ },
+ "concept_rapporte": true
 }
