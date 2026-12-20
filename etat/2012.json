@@ -1,0 +1,89 @@
+{
+ "appels_ia": 13,
+ "modeles": {
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 10,
+  "@cf/google/gemma-4-26b-a4b-it": 3
+ },
+ "neurones": 1138.9,
+ "video_envoi": "Neurones humains et robotique",
+ "video": {
+  "format": "video",
+  "tiktok": "sp_g1BTteHFwI5r9f9TTuZSW",
+  "instagram": "sp_SXzxZ3YDbOs7yxwOgFQME",
+  "youtube": "sp_2ZKMmF6kOXlfQrY6g9u",
+  "linkedin": "sp_V2gGkhNPqhQyHUXRzFgGm",
+  "erreurs": {},
+  "legende_linkedin": "Neurones humains + robot = 🤯\n\nL'info du jour : des neurones humains pilotent un robot chien. Des chercheurs australiens ont réalisé cette prouesse. Ils ont connecté un robot quadrupède à une puce. Le robot se déplace vers une cible, grâce à eux !\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Robotique » dans Flit.\n\nSources : Futur, Numerama\n\n#culture #actualité #soireequiz",
+  "heures": {
+   "tiktok": "2026-12-20T17:49:00Z",
+   "instagram": "2026-12-20T18:15:00Z",
+   "youtube": "2026-12-20T18:30:00Z",
+   "linkedin": "2026-12-20T16:30:00Z"
+  },
+  "youtube_titre": "Neurones humains + robot = 🤯 #Shorts",
+  "youtube_description": "Des neurones humains pilotent un robot chien ! 🤖 Un pas de géant pour l'IA. Envoie ça à ton ami geek 🤓. Qu'en penses tu ? Réponds en commentaire 👇\n\nTape « Robotique » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis.\n\nAbonne toi pour l'actu culture du moment, sourcée, à chaque Short.\nTikTok : https://www.tiktok.com/@flitquiz1\nInstagram : https://www.instagram.com/quiz_flit_app\n\nFlit Quiz, le quiz de culture territoriale sourcé, sur l'App Store : https://apps.apple.com/app/id6765675381\nSoirée quiz sur la télé avec tes amis : https://flitnco.com/soiree-quiz\nLe site : https://flitnco.com\n\nSources : Futur, Numerama\nImages : ZEISS Microscopy from Germany, CC BY 2.0 ; ManuelSchottdorf, CC BY‑SA 4.0 ; Ns takes photos, CC BY 4.0 ; Wisstock, CC BY 4.0\n\n#Shorts #robotique #ia #intelligenceartificielle #neurones #science",
+  "youtube_mots_cles": [
+   "Robotique",
+   "ia",
+   "intelligenceartificielle",
+   "neurones",
+   "science",
+   "technologie",
+   "futur",
+   "innovation",
+   "Flit",
+   "quiz",
+   "culture",
+   "actu du jour",
+   "cinéma",
+   "séries",
+   "soirée quiz",
+   "Shorts"
+  ],
+  "tiktok_raison": "18 h 49",
+  "actu": "Neurones humains et robotique",
+  "duree": 29.73,
+  "son": {
+   "id": "7429355940480239617",
+   "titre": "All Yours - Instrumental",
+   "artiste": "Tyler Herwig",
+   "genres": [
+    "POP"
+   ]
+  },
+  "comptes": {},
+  "texte": [
+   "L'info du jour : des neurones humains pilotent un robot chien.",
+   "Des chercheurs australiens ont réalisé cette prouesse.",
+   "Ils ont connecté un robot quadrupède à une puce.",
+   "Le robot se déplace vers une cible, grâce à eux !",
+   "Ce système consomme moins d'énergie qu'une IA classique.",
+   "Et il s'adapte mieux à l'imprévu.",
+   "Cette technologie a été présentée à NeurIPS.",
+   "Tape « Robotique » dans Flit.",
+   "Et toi… ça te fait rêver ?"
+  ],
+  "legende_tiktok": "Des neurones humains pilotent un robot chien ! 🤖 Un pas de géant pour l'IA. Envoie ça à ton ami geek 🤓. Qu'en penses tu ? Réponds en commentaire 👇\n\nSources : Futur, Numerama\nImages : ZEISS Microscopy from Germany, CC BY 2.0 ; ManuelSchottdorf, CC BY‑SA 4.0 ; Ns takes photos, CC BY 4.0 ; Wisstock, CC BY 4.0\n\n#robotique #ia #intelligenceartificielle #neurones #science",
+  "legende_instagram": "🧠 Des neurones humains pilotent un robot chien !\n🤖 Une avancée majeure en informatique biologique.\n⚡️ Plus économe en énergie et adaptable.\nEt toi, ça t'impressionne ?\n\nTape « Robotique » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.\n\nSources : Futur, Numerama\nImages : ZEISS Microscopy from Germany, CC BY 2.0 ; ManuelSchottdorf, CC BY‑SA 4.0 ; Ns takes photos, CC BY 4.0 ; Wisstock, CC BY 4.0\n\n#robotique #ia #intelligenceartificielle #neurones #science",
+  "fichier": "sortie/2012/video/flit_video_2012.mp4",
+  "controle": {
+   "bloquants": [],
+   "avis": {
+    "accroche": "Une image microscopique de neurones colorés avec le texte 'L'info du jour : NEURONES HUMAINS. Une avancée majeure en informatique biologique !'",
+    "note_accroche": 7,
+    "a_revoir": [
+     {
+      "instant": "00:10",
+      "detail": "Le texte 'Ce système consomme moins d'énergie qu'une' est coupé en deux et semble incomplet visuellement avant l'apparition des puces de bénéfices."
+     }
+    ],
+    "conseils": [
+     "Éviter de couper les phrases importantes en deux blocs de texte trop éloignés pour maintenir la fluidité de lecture.",
+     "Réduire la quantité de texte superposé sur les images de neurones très détaillées pour améliorer le contraste et la lisibilité.",
+     "Synchroniser plus précisément l'apparition des mots-clés (ex: 'Moins énergivore') avec la voix off pour renforcer l'impact."
+    ]
+   }
+  },
+  "plans": []
+ }
+}
