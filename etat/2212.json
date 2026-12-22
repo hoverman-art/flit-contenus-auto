@@ -1,1 +1,345 @@
-{}
+{
+ "appels_ia": 16,
+ "modeles": {
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 16
+ },
+ "neurones": 1730.99,
+ "jour": {
+  "date": "L'INFO CULTURE DU 22 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/2212/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 45%",
+   "titre": [
+    {
+     "t": "LES HANDBALLEUSES FRANÇAISES SONT CHAMPIONNES D’EUROPE !",
+     "h": true
+    }
+   ],
+   "aussi": "Et aussi : tombe de Ramsès II, Shigeru Ban exposé, Starship récupéré, lecture et scrolling",
+   "credit": "Équipe de France de handball en action : Wenflou, CC0"
+  },
+  "actus": [
+   {
+    "rubrique": "SPORT",
+    "photo": "jour/2212/actu1.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Les handballeuses françaises sont championnes d'Europe après leur victoire face à l'Allemagne !",
+    "detail": "L'équipe de France de handball a remporté le championnat d'Europe en battant l'Allemagne 28 18 à Katowice, en Pologne. C'est leur deuxième titre européen.",
+    "sources": "Sources : franceinfo, L'Équipe",
+    "credit": "Équipe de handballeuses françaises célébrant la victoire : Delusion23, CC BY‑SA 3.0"
+   },
+   {
+    "rubrique": "ARCHÉOLOGIE",
+    "photo": "jour/2212/actu2.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Une tombe de la famille de Ramsès II, incluant sa mère et son fils, est découverte près du Caire !",
+    "detail": "Des archéologues ont découvert à Saqqarah, au sud du Caire, un tombeau contenant les sarcophages de la reine Isis Néféret et de son fils Khâemouaset, issus de la famille de Ramsès II. La découverte pourrait éclairer les rites funéraires de l'Égypte ancienne.",
+    "sources": "Sources : franceinfo, Le Monde, Le Figaro",
+    "credit": "Ramsès II, roi divinisé de l'Égypte ancienne : Unknown artistUnknown artist, CC BY‑SA 3.0"
+   },
+   {
+    "rubrique": "ARCHITECTURE",
+    "photo": "jour/2212/actu3.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Shigeru Ban expose son œuvre au Centre Pompidou Metz, dont le bâtiment qu'il a conçu.",
+    "detail": "Une exposition consacrée à l'architecte Shigeru Ban est présentée au Centre Pompidou Metz. Il a conçu ce bâtiment, et l'exposition présente son travail, mettant en avant son approche inventive et humaniste de l'architecture.",
+    "sources": "Sources : Le Figaro, actu.fr",
+    "credit": "Shigeru Ban, architecte japonais : 準建築人手札網站, CC BY 2.0"
+   },
+   {
+    "rubrique": "ESPACE",
+    "photo": "jour/2212/actu4.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "SpaceX réussit à récupérer les deux étages de sa fusée Starship lors d'un vol test !",
+    "detail": "SpaceX a réussi à récupérer le premier étage (Super Heavy) de sa fusée Starship grâce à la tour Mechazilla, après un vol orbital. C'est la première fois qu'une fusée orbitale est intégralement récupérée.",
+    "sources": "Sources : Le Monde, Numerama",
+    "credit": "Allumage des moteurs de Starship lors d'un vol test : Steve Jurvetson, CC BY 2.0"
+   },
+   {
+    "rubrique": "SCIENCES",
+    "photo": "jour/2212/actu5.jpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "ty": -300,
+    "phrase": "Une étude révèle que le « scrolling » sur écran peut influencer notre compréhension de la lecture.",
+    "detail": "Une étude a comparé la lecture avec défilement manuel et automatique sur ordinateur. Les résultats suggèrent que le défilement manuel peut être moins efficace pour la compréhension de textes longs.",
+    "sources": "Sources : franceinfo, 20 Minutes",
+    "credit": "Robert McDougal lisant des nouvelles à la télévision : Geoff Charles, CC BY‑SA 4.0"
+   }
+  ],
+  "sujet": "Katowice"
+ },
+ "actus": [
+  {
+   "histoire": 0,
+   "rubrique": "SPORT",
+   "phrase": "Les handballeuses françaises sont championnes d'Europe après leur victoire face à l'Allemagne !",
+   "detail": "L'équipe de France de handball a remporté le championnat d'Europe en battant l'Allemagne 28 18 à Katowice, en Pologne. C'est leur deuxième titre européen.",
+   "sources": "Sources : franceinfo, L'Équipe",
+   "images": [
+    "France women's national handball team",
+    "Handball ball",
+    "Katowice, Poland"
+   ],
+   "organisations": [
+    "France women's national handball team"
+   ],
+   "sujet": "Victoire handballeuses françaises",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Le bonheur des Françaises, sacrées championnes d'Europe",
+     "lien": "https://www.franceinfo.fr/sports/handball/championnat-d-europe/le-bonheur-des-francaises-sacrees-championnes-d-europe_8337906.html#xtor=RSS-3-%5Bsports%5D"
+    },
+    {
+     "source": "L'Équipe",
+     "titre": "Un récital et un travail de « haute couture » des Bleues : une finale en chef-d'oeuvre qui sacre une génération dorée",
+     "lien": "https://www.lequipe.fr/Handball/Article/Un-recital-et-un-travail-de-haute-couture-des-bleues-une-finale-en-chef-d-oeuvre-qui-sacre-une-generation-doree/1752425#at_medium=RSS_feeds"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:France women's national handball team.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/France_women%27s_national_handball_team.JPG/1920px-France_women%27s_national_handball_team.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:France_women%27s_national_handball_team.JPG",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Delusion23",
+    "largeur": 4320,
+    "hauteur": 3240,
+    "description": "Équipe de handballeuses françaises célébrant la victoire"
+   },
+   "photo": "jour/2212/actu1.jpg",
+   "credit": "Équipe de handballeuses françaises célébrant la victoire : Delusion23, CC BY‑SA 3.0"
+  },
+  {
+   "histoire": 1,
+   "rubrique": "ARCHÉOLOGIE",
+   "phrase": "Une tombe de la famille de Ramsès II, incluant sa mère et son fils, est découverte près du Caire !",
+   "detail": "Des archéologues ont découvert à Saqqarah, au sud du Caire, un tombeau contenant les sarcophages de la reine Isis Néféret et de son fils Khâemouaset, issus de la famille de Ramsès II. La découverte pourrait éclairer les rites funéraires de l'Égypte ancienne.",
+   "sources": "Sources : franceinfo, Le Monde, Le Figaro",
+   "images": [
+    "Ramsès II",
+    "Saqqara",
+    "Sarcophagus"
+   ],
+   "organisations": [],
+   "sujet": "Tombe famille Ramsès II",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "\"Une découverte magnifique\" : les tombes d'une épouse de Ramsès II et de son fils retrouvées au sud du Caire",
+     "lien": "https://www.franceinfo.fr/monde/afrique/egypte/une-decouverte-magnifique-les-tombes-d-une-epouse-de-ramses-ii-et-de-son-fils-retrouvees-au-sud-du-caire_8339183.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "source": "Le Monde",
+     "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
+     "lien": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
+    },
+    {
+     "source": "Le Figaro",
+     "titre": "Cinquante ans après le sauvetage de Ramsès II, les rayons gamma continuent à protéger le patrimoine",
+     "lien": "https://www.lefigaro.fr/sciences/cinquante-ans-apres-le-sauvetage-de-ramses-ii-les-rayons-gamma-continuent-a-proteger-le-patrimoine-20261220"
+    }
+   ],
+   "photo_info": {
+    "titre": "Openverse : Un roi, Ramsès II ou l’ancien roi divinisé Aménophis I er .",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/P1200400_Louvre_un_roi_E16277_rwk.jpg",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=30221007",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Unknown artistUnknown artist",
+    "largeur": 1919,
+    "hauteur": 2500,
+    "description": "Ramsès II, roi divinisé de l'Égypte ancienne"
+   },
+   "photo": "jour/2212/actu2.jpg",
+   "credit": "Ramsès II, roi divinisé de l'Égypte ancienne : Unknown artistUnknown artist, CC BY‑SA 3.0"
+  },
+  {
+   "histoire": 2,
+   "rubrique": "ARCHITECTURE",
+   "phrase": "Shigeru Ban expose son œuvre au Centre Pompidou Metz, dont le bâtiment qu'il a conçu.",
+   "detail": "Une exposition consacrée à l'architecte Shigeru Ban est présentée au Centre Pompidou Metz. Il a conçu ce bâtiment, et l'exposition présente son travail, mettant en avant son approche inventive et humaniste de l'architecture.",
+   "sources": "Sources : Le Figaro, actu.fr",
+   "images": [
+    "Shigeru Ban",
+    "Centre Pompidou-Metz",
+    "Bamboo structure"
+   ],
+   "organisations": [
+    "Centre Pompidou-Metz"
+   ],
+   "sujet": "Shigeru Ban exposition",
+   "articles": [
+    {
+     "source": "Le Figaro",
+     "titre": "Au Centre Pompidou-Metz, son architecte Shigeru Ban expose quarante ans de carrière",
+     "lien": "https://www.lefigaro.fr/arts-expositions/au-centre-pompidou-metz-son-architecte-shigeru-ban-expose-quarante-ans-de-carriere-20261221"
+    },
+    {
+     "source": "actu.fr",
+     "titre": "Metz voit sa population baisser pour la première fois depuis près de 10 ans : voici les derniers chiffres",
+     "lien": "https://actu.fr/grand-est/metz_57463/metz-voit-sa-population-baisser-pour-la-premiere-fois-depuis-pres-de-10-ans-voici-les-derniers-chiffres_65205990.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Shigeru Ban.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Shigeru_Ban.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Shigeru_Ban.jpg",
+    "licence": "CC BY 2.0",
+    "auteur": "準建築人手札網站",
+    "largeur": 1128,
+    "hauteur": 1066,
+    "description": "Shigeru Ban, architecte japonais"
+   },
+   "photo": "jour/2212/actu3.jpg",
+   "credit": "Shigeru Ban, architecte japonais : 準建築人手札網站, CC BY 2.0"
+  },
+  {
+   "histoire": 3,
+   "rubrique": "ESPACE",
+   "phrase": "SpaceX réussit à récupérer les deux étages de sa fusée Starship lors d'un vol test !",
+   "detail": "SpaceX a réussi à récupérer le premier étage (Super Heavy) de sa fusée Starship grâce à la tour Mechazilla, après un vol orbital. C'est la première fois qu'une fusée orbitale est intégralement récupérée.",
+   "sources": "Sources : Le Monde, Numerama",
+   "images": [
+    "SpaceX Starship",
+    "Mechazilla",
+    "SpaceX launch pad"
+   ],
+   "organisations": [
+    "SpaceX"
+   ],
+   "sujet": "SpaceX récupère fusée",
+   "articles": [
+    {
+     "source": "Le Monde",
+     "titre": "SpaceX franchit une étape historique en récupérant le premier étage de sa fusée dont elle attend à présent le retour",
+     "lien": "https://www.lemonde.fr/sciences/article/2026/12/22/spacex-franchit-une-etape-historique-en-recuperant-le-premier-etage-de-sa-fusee-dont-elle-attend-a-present-le-retour_6824470_1650684.html"
+    },
+    {
+     "source": "Numerama",
+     "titre": "16e vol du Starship : première grande étape réussie pour SpaceX, le rattrapage du Super Heavy par la tour Mechazilla",
+     "lien": "https://www.numerama.com/sciences/2405139-16e-vol-du-starship-premiere-grande-etape-reussie-pour-spacex-le-rattrapage-du-super-heavy-par-la-tour-mechazilla.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "Openverse : SpaceX Starship ignition during IFT-5",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/SpaceX_Starship_ignition_during_IFT-5.jpg",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=153992086",
+    "licence": "CC BY 2.0",
+    "auteur": "Steve Jurvetson",
+    "largeur": 2308,
+    "hauteur": 2470,
+    "description": "Allumage des moteurs de Starship lors d'un vol test"
+   },
+   "photo": "jour/2212/actu4.jpg",
+   "credit": "Allumage des moteurs de Starship lors d'un vol test : Steve Jurvetson, CC BY 2.0"
+  },
+  {
+   "histoire": 4,
+   "rubrique": "SCIENCES",
+   "phrase": "Une étude révèle que le « scrolling » sur écran peut influencer notre compréhension de la lecture.",
+   "detail": "Une étude a comparé la lecture avec défilement manuel et automatique sur ordinateur. Les résultats suggèrent que le défilement manuel peut être moins efficace pour la compréhension de textes longs.",
+   "sources": "Sources : franceinfo, 20 Minutes",
+   "images": [
+    "Reading on screen",
+    "Scrolling interface",
+    "Human brain"
+   ],
+   "organisations": [],
+   "sujet": "Lecture et écrans",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "ChatGPT-6.3 peut-il vraiment lire sur les lèvres ?",
+     "lien": "https://www.franceinfo.fr/societe/chatgpt-6-3-peut-il-vraiment-lire-sur-les-levres_8338976.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "Lire sur écran : comment le « scrolling » influence‑t‑il nos lectures ?",
+     "lien": "https://www.20minutes.fr/high-tech/sciences/4270216-20261220-lire-ecran-comment-scrolling-influence-lectures?at_medium=display&at_campaign=149"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Test pictures of a television screen with Robert McDougal reading the news (1522902).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Test_pictures_of_a_television_screen_with_Robert_McDougal_reading_the_news_%281522902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Test_pictures_of_a_television_screen_with_Robert_McDougal_reading_the_news_(1522902).jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Geoff Charles",
+    "largeur": 1677,
+    "hauteur": 1146,
+    "description": "Robert McDougal lisant des nouvelles à la télévision"
+   },
+   "photo": "jour/2212/actu5.jpg",
+   "credit": "Robert McDougal lisant des nouvelles à la télévision : Geoff Charles, CC BY‑SA 4.0"
+  }
+ ],
+ "textes_actus": [
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Victorieuses de l'Allemagne (28-18) en finale du championnat d'Europe, dimanche à Katowice (Pologne), les Bleues ont remporté pour la deuxième fois de leur histoire ce titre européen. Un bonheur total. Article rédigé par franceinfo: sport France Télévisions - Rédaction Sport Publié le 20/12/2026 21:25 Vidéo suivante Lyon s’en sort après une fin de match folle en Coupe de France 1:11 vidéo 1 minute 11 commenter partager Copier le lien Facebook Whatsapp X Email Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? Le sacre européen des handballeuses françaises, des surprises en Coupe de France, Pau nouveau leader du Top 14… Le récap sport du week-end vidéo \"On s'est beaucoup, beaucoup battues\" : l'exploit des handballeuses françaises, sacrées championnes d'Europe \"Ça a été une forme de masterclass\", salue le directeur technique national après la victoire des Bleues à l'Euro de handball vidéo L'impressionnante victoire des Françaises en finale de l'Euro, un titre qui les qualifie pour les JO 2028 L'équipe de France sacrée championne d'Europe de handball après un récital contre l'Allemagne en finale Déserts sportifs : quand le sport se déplace pour irriguer les territoires démunis d'équipements Arefeh Azimi, cette Iranienne de 13 ans est devenue virale après avoir enlevé son voile au foot Lyon s’en sort après une fin de match folle en Coupe de France L'impressionnante victoire des Françaises en finale de l'Euro, un titre qui les qualifie pour les JO 2028 Ambiance de feu pour le retour des Girondins de Bordeaux à Chaban-Delmas La judokate française Romane Dicko contrainte de passer un test de féminité Les Françaises en finale de l'Euro au terme d'un scénario totalement fou \"Il faut mettre des grains de sable partout\" : les Françaises confiantes avant la demi-finale de l'Euro \"Faites-moi rêver, donnez-moi de l'espoir\" : le message poignant de l'athlète Julia Chérot, atteinte d'un cancer Tension et délivrance : avec les Françaises devant le match de l'Allemagne qui les qualifie pour les demi-finales de l'Euro \"C'est une très bonne nouvelle\" : Lilian Calmejane impatient de voir Paul Seixas sur le Tour de France 2027 L'équipe de France domine la Croatie et se qualifie pour les demi-finales de l'Euro grâce à l'Allemagne Le but égalisateur à l'ultime seconde de Chloé Valentini pour offrir aux Bleues le match nul face à la Suède à l'Euro \"C'est encore très douloureux\" : l'émotion de l’entraîneur de Lorient, Alexandre Dujeux, au moment d'évoquer la disparition de sa femme Bactéries, polluants chimiques : la face cachée des salles de sport Le triathlon, trait d'union entre Valentin et son frère Théophile, polyhandicapé Le Français Alexandre Texier, chouchou de la franchise de hockey des Canadiens de Montréal Yann Schrub champion d'Europe de cross-country après un sprint fou \"15h de voyage pour un match de rugby...\" Antoine Dupont et le Stade toulousain débutent bien la Coupe des champions Leçon de fléchettes avec le numéro 1 français : Thibault Tricole Avant les championnats d'Europe de cross-country, ils racontent leur premier cross à l'école \"Ce qui m'angoisse, c'est de potentiellement passer un mois avec des criminels russes\" : il a passé 51 jours en prison en Russie La Boucle des braves, la course où les moins bons coureurs sont célébrés et les meilleurs hués Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… Recevez à 8h30 notre sélection de l’actualité sportive : articles, résultats, vidéos… France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Sport\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Un récital et un travail de « haute couture » des Bleues : une finale en chef-d'oeuvre qui sacre une génération dorée. Dans le doute il y a quelques jours, l'équipe de France est allée chercher dimanche soir son deuxième titre européen en assommant la colossale Allemagne (28-18), au bout d'une partition collective impressionnante."
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. 1:31 \"Une découverte magnifique\" : les tombes d'une épouse de Ramsès II et de son fils retrouvées au sud du Caire Publié le 21/12/2026 22:54 Mis à jour le 21/12/2026 23:09 voir dans l'app (Nouvelle fenêtre) voir plus tard Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo JT de 20h du Lundi 21 décembre 2026 France 2 L'équipe du JT En semaine Article rédigé par France 2 - E.Cornet, S.Desjars, G.Liaboeuf. Édité par l'agence 6médias France Télévisions Au sud du Caire, des archéologues ont découvert à Saqqarah un tombeau vieux de 3 000 ans contenant les sarcophages en granite rose de la reine Isis-Néféret et de son fils Khâemouaset, issus de la famille de Ramsès II. Une trouvaille rare qui pourrait éclairer les rites funéraires de l'Egypte ancienne. Ce texte correspond à une partie de la retranscription du reportage ci-dessus. Cliquez sur la vidéo pour la regarder dans son intégralité. La découverte concerne Ramsès II , l'un des plus illustres pharaons de l'Antiquité. Elle a eu lieu à Saqqarah, au sud du Caire , dans un tombeau vieux de 3 000 ans, où ont été retrouvés les sarcophages en granite rose de son fils, Khâemouaset, et de sa mère, la reine Isis-Néféret, deuxième épouse du pharaon. C'est une découverte magnifique, dans la mesure où une tombe de reine, c'est assez rare d'en découvrir, mais surtout d'une reine qui est très importante, c'est l'une des deux grandes épouses de Ramsès II, c'est la mère de l'héritier\" , explique Marc Gabolde, professeur d'Égyptologie à l'Université Paul Valéry de Montpellier. Les fouilles ont également mis au jour des amulettes ou des vases funéraires en albâtre. Leur étude devrait permettre d'en savoir plus sur les croyances et les rites funéraires de l'Égypte ancienne. Depuis deux ans, le pays a intensifié ses campagnes de fouilles, profitant de techniques de recherche toujours plus pointues. Résultat, les découvertes se multiplient comme en janvier 2025, avec la sépulture du pharaon Thoutmôsis II, ou des tombes de hauts fonctionnaires quasi intactes. À chaque fois, elles sont l'occasion d'annonces faites en grande pompe par les officiels égyptiens. \"Je tiens à dire que chaque jour, avec chaque découverte, l'Égypte écrit une nouvelle ligne de l'histoire de l'humanité. Et ce n'est pas la dernière\" , avait déclaré Hisham El-Leithy du Conseil suprême des antiquités égyptiennes. Une façon de maintenir les projecteurs sur les trésors archéologiques de l'Égypte est donc de stimuler le tourisme, l'une des plus importantes ressources du pays. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? vidéo Le président algérien relance la France sur l'indemnisation des victimes des essais nucléaires Le président algérien Abdelmadjid Tebboune relance la France sur l'indemnisation des victimes des essais nucléaires dans le Sahara Pourquoi l'Emiratie Lana Nusseibeh, l'une des favorites pour succéder à Antonio Guterres au secrétariat général de l'ONU, est-elle décriée ? Soumission chimique : un ex-élu britannique condamné à la prison à vie Un étudiant reconstitue des documents liés à l'affaire Epstein grâce à l'IA Un adolescent de 15 ans meurt après trois passages aux urgences Déserts sportifs : quand le sport se déplace pour irriguer les territoires démunis d'équipements Les Casques bleus français se préparent à quitter le sud du Liban Enfant placé dans le Morbihan : la colère des parents ne retombe pas Allemagne : en Saxe-Anhalt, l’AfD veut soutenir un art \"patriote\" Comment Swann, 15 ans, a-t-il pu succomber à une mononucléose ? \"David Lisnard, c’est bizarre qu’il n'ait pas été élu Miss France\" s'interroge Julien Odoul Jean-Noël Barrot : “Je viens d’entrer à Gaza, en territoire palestinien” Deux jeunes mis en examen pour un projet d'attentat visant notamment des personnalités de LFI Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à 92 ans Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Retrouvez tous les jours à 19h les événements marquants de l’actualité internationale Retrouvez tous les jours à 19h les événements marquants de l’actualité internationale France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Monde\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II. Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire.",
+   "Passer la publicité Passer la publicité Publicité Suivez l’actu en temps réel avec l’application Le Figaro Réservé aux abonnés Cinquante ans après le sauvetage de Ramsès II, les rayons gamma continuent à protéger le patrimoine Par Vincent Bordenave Google (ouvre un nouvel onglet) Google Discover (ouvre un nouvel onglet) Google News (ouvre un nouvel onglet) Sujets Ramsès Lire dans l’app Sauvegarder Fermer Sauvegarder un article Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Copier le lien Lien copié Mail Facebook X Linkedin Messenger WhatsApp Test d’irradiation d’une momie égyptienne du Musée des beaux-arts de Grenoble dans l’irradiateur d’ARC-Nucléart CEA/ARC-Nucléart REPORTAGE - Depuis le traitement de la momie du pharaon avec des sources radioactives en 1976, le laboratoire ARC-Nucléart perpétue ce savoir-faire pour sauver les objets anciens. Tuer sans détruire. Traquer et annihiler toute trace de vie chez une personne morte il y a pourtant plusieurs millénaires. C’est un peu le défi que se sont lancé, il y a cinquante ans, les experts du Commissariat à l’énergie atomique (CEA), quand la momie de Ramsès II , passée entre leurs mains, a été soumise à une dose de rayonnement gamma mortelle pour un être humain. Cinquante ans plus tard, le souvenir de ce passage est encore vif, et les leçons de cet épisode ont profité à l’ensemble du patrimoine archéologique français. Pour en prendre la mesure, il faut se rendre au pied des Alpes, à Grenoble, dans le laboratoire ARC-Nucléart, pour « Atelier de recherche et de conservation Nucléart » , installé sur le site du CEA . C’est ici que se trouve le seul irradiateur au monde exclusivement dédié aux œuvres du patrimoine. « D’autres irradiateurs peuvent ponctuellement effectuer des tâches similaires ailleurs, mais ce n’est pas leur fonction première, explique Laurent Cortella, ingénieur… Cet article est réservé aux abonnés. Il vous reste 88% à découvrir. Lire dans l’app Passer les contenus recommandés La rédaction vous conseille Des scientifiques dévoilent le secret de la Grande Pyramide de Kheops pour résister aux séismes Des particules élémentaires permettent de détecter des réacteurs nucléaires, même à l’arrêt Cinquante ans après le sauvetage de Ramsès II, les rayons gamma continuent à protéger le patrimoine Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Mail Facebook X WhatsApp Copier le lien Lien copié Messenger 20 commentaires Plus d'options Imprimer Signaler une faute d'orthographe S'abonner Passer la publicité Passer la publicité 20 commentaires Fustigator Senestrophobe Quand j'étais en terminale, en 1979, notre prof de physique nous avait emmené visiter Saclay où nous avions entre autres pu voir les installations où la momie avait été irradiée et Fontenay aux Roses, où nous avions visité le Tokamak. Je m'en souviens comme si c'était hier. 3h de car AR pour se rendre en IDF mais ça valait le coup. Est-ce que ces irradiations dénaturent les ADN des corps irradiés ; bloquant alors pour toujours des possibilités d'analyses sur certains reliquats de ces ADN ? La Cour de justice de l’Union européenne a jugé que la limite de 50 milligrammes de nitrate par litre d’eau n’était pas respectée dans plus de cent zones de distribution du pays. DÉCRYPTAGE - Cheminée ouverte, insert, poêle à bûches ou à granulés… Tout savoir sur les interdictions, la santé, les bons choix et les gestes efficaces. DÉCRYPTAGE - Dans les bassins de Pékin, le nageur français a établi un nouveau record mondial sur 200 m nage libre en effectuant d’impressionnantes coulées sur le côté. Ces dernières lui confèrent-elles un avantage hydrodynamique ? ARCHÉOLOGIE - Contemporains de Ramsès II, d'importants ensembles funéraires mis au jour près des premières pyramides fournissent aux égyptologues un terreau de fouilles inépuisable. VIDÉO - Alors que le nouveau biopic biblique de Ridley Scott sort en salle mercredi, Le Figaro a imaginé un dialogue entre Moïse et son attaché de presse à propos du décevant long métrage. Tous les jours, Mohammed Aïssaoui, du Figaro littéraire , donne son avis sur un livre de poche publié récemment."
+  ],
+  [
+   "Passer la publicité Passer la publicité Publicité Suivez l’actu en temps réel avec l’application Le Figaro Réservé aux abonnés Au Centre Pompidou-Metz, son architecte Shigeru Ban expose quarante ans de carrière Par Béatrice de Rochebouët Envoyée spéciale à Metz (Moselle) Google (ouvre un nouvel onglet) Google Discover (ouvre un nouvel onglet) Google News (ouvre un nouvel onglet) Sujets Architecture Centre pompidou de metz Shigeru Ban Lire dans l’app Sauvegarder Fermer Sauvegarder un article Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Copier le lien Lien copié Mail Facebook X Linkedin Messenger WhatsApp Centre Pompidou-Metz, en Moselle. Shigeru Ban Architects Europe & Jean de Gastines Architectes REPORTAGE - Seize ans après l’achèvement du musée, le Japonais est commissaire et scénographe d’une rétrospective dans son bâtiment. Il raconte sa vision inventive, poétique et humaniste de l’architecture. Qui de mieux placé que Shigeru Ban , l’auteur du Centre Pompidou-Metz avec Jean de Gastines, pour raconter quarante ans de carrière au sein de sa propre architecture ? « Je la connais comme personne et je réalise ici mon rêve de revenir seize ans après l’inauguration du musée, pour faire cette rétrospective dont j’ai moi-même assuré le commissariat et la scénographie » , répond le Japonais vêtu de noir, large sourire derrière ses cheveux gris mi-longs, à l’aube de ses 70 ans. À l’époque, l’édifice couronné par un drôle de « chapeau chinois » imitant le bambou tressé - une charpente en bois lamellé-collé recouverte d’une membrane blanche en fibre de verre et téflon - n’avait pas totalement conquis. Aujourd’hui, il a fini par s’intégrer dans cette zone de la ville jadis en friche jouxtant la gare. Mais sa silhouette insolite, presque solitaire sur son vaste parvis, au milieu d’un environnement urbain hétéroclite, continue de surprendre. Cet article est réservé aux abonnés. Il vous reste 88% à découvrir. Lire dans l’app Passer les contenus recommandés La rédaction vous conseille Kengo Kuma, architecte japonais de la cathédrale d’Angers : « J’espère rendre hommage aux bâtisseurs qui m’ont précédé » Grands travaux au musée du Louvre : le concours d’architecture est relancé Au Centre Pompidou-Metz, son architecte Shigeru Ban expose quarante ans de carrière Pour sauvegarder un article vous devez être connecté, vous pourrez ainsi les consulter sur tous vos appareils. Mail Facebook X WhatsApp Copier le lien Lien copié Messenger Commentez Plus d'options Imprimer Signaler une faute d'orthographe S'abonner Passer la publicité Passer la publicité Aucun commentaire Il n'y a actuellement aucun commentaire concernant cet article. Soyez le premier à donner votre avis ! RENCONTRE - Le rappeur toulousain a pioché dans les collections publiques d’art contemporain et investit l’institution avec son exposition labyrinthique. Une vision ludique revendiquée de manière décomplexée. RÉCIT - Au Musée d’arts, l’exposition « Surréelles » réhabilite les créatrices et les médiatrices associées, de près ou de loin, au mouvement d’André Breton. RÉCIT - Après trois ans de retard et des budgets dépassés, cet ancien garage Citroën ouvre enfin ses portes ce samedi. Le succès de ce pôle de culture, d’architecture et d’art de vivre dépend beaucoup de l’accord passé avec l’institution parisienne. La célèbre Villa de la capitale italienne ne peut repousser ses murs du XVII e siècle pour accueillir plus de monde. La direction a lancé, avec un mécène, un concours d’architecture pour un nouveau bâtiment. RÉCIT - Précurseur de l’architecture moderne, Tony Garnier, véritable référence à travers le monde est boudé dans sa ville natale. Une incongruité qu’entend réparer l’Institut qui porte son nom en faisant classer son œuvre au patrimoine mondial de l’Unesco. Les voitures sont de retour sur l’ancien fief des usines Renault à Boulogne grâce à ce lieu dévolu à l’art contemporain. Il ouvre avec l’exposition « Moteur imaginaire », trait d’union entre 50 chefs-d’œuvre de la collection de l’entreprise et les choix de Laurent Dumas, instigateur de cette renaissance. Devenue en l’espace de quelques décennies l’incarnation du mot « vitesse », la capitale coréenne reste une ville qui s’offre lentement. Son architecture se déploie comme un gigantesque patchwork aux coutures invisibles, suspendu entre plusieurs époques. Transformer les espaces de vente en « destinations » uniques, minimalistes et sophistiquées à la fois : tel est le credo de ces designers qui imaginent des lieux plus expérimentaux et hybrides. REPORTAGE - Quoi de neuf à Tokyo ? Jour après jour, la capitale japonaise se transforme, construisant ainsi son avenir. Malgré cette modernité affichée, ses 33 millions d’habitants savent conserver leurs traditions. Tout en les réinventant. DÉCRYPTAGE - L’architecte Alain Moatti et la présidente de la Chambre se sont longuement expliqués, mercredi 16 septembre, sur ces travaux si contestés. CRITIQUE - Un livre enveloppant, tout en finesse, sur une petite équipe d’architectes qui quitte Tokyo pour travailler à un projet de bibliothèque au pied du volcan Asama. Une oeuvre remarquable qui offre un portrait du Japon moderne. Les noms des cinq finalistes, architectes et paysagistes, ont été dévoilés. Ils devront imaginer un jardin propre à la sculpture de Picasso qui reliera mieux le cœur de Paris et le musée.",
+   "Actu Grand Est Moselle Metz --> Metz voit sa population baisser pour la première fois depuis près de 10 ans : voici les derniers chiffres L’Insee vient tout juste de dévoiler ses derniers chiffres du recensement de la population. Est-ce que Metz poursuit sa progression en cours depuis 2018 ? Voici la réponse. En fin d’année, l’ Insee (Institut national de la statistique et des études économiques) a l’habitude de publier ses derniers chiffres du recensement de la population . L’an dernier, on vous expliquait que Metz (Moselle) avait gagné des habitants . Est-ce toujours le cas ? Voici la réponse. Nancy perd-elle toujours des habitants ? Voici ce que révèlent les derniers chiffres du recensement Depuis 2018, Metz gagne des habitants . En 2023, elle comptait notamment 850 personnes de plus qu’en 2022 . Malheureusement, en 2025, ce n’était pas le cas : l’Insee indique que la capitale mosellane a perdu 77 résidents. Sa population est alors passée à 122 495 habitants au 1er janvier 2025 contre 122 572 au 1er janvier 2023. Cela reste très faible comparée à sa voisine, Nancy , qui continue de subir une baisse démographique (- 1 196 habitants entre 2023 et 2025). Metz reste la troisième ville la plus peuplée du Grand Est , derrière Strasbourg et Reims . Elle est aussi la deuxième ville du top 10 qui a la plus forte dynamique d’évolution annuelle entre 2019 et 2025 (+ 0,6 %), derrière Thionville (+1,1 %). Même si Metz a perdu des habitants, l’ Euro-Métropole de Metz en a tout de même fortement gagné : on comptait 235 767 personnes au 1er janvier 2025 contre 232 612 en 2023, soit 3 155 résidents de plus. Personnalisez votre actualité en ajoutant vos villes et médias en favori avec Mon Actu . a Réservé aux abonnés Metz voit sa population baisser pour la première fois depuis près de 10 ans : voici les derniers chiffres Bas-Rhin : un adolescent de 13 ans en urgence absolue après avoir été percuté par un tracteur Plus de 100 produits sans prix affiché : un hypermarché Leclerc sanctionné en Lorraine Pour Noël, ce maire de Lorraine offre sa prime de l'État aux plus précaires : \"C'est important de penser à eux\" a Réservé aux abonnés À Nancy, le prix du stationnement augmente dans plusieurs rues : découvrez lesquelles \"On est assez épargnés par les vols\" : comment la police protège le marché de Noël de Metz"
+  ],
+  [
+   "SpaceX franchit une étape historique en récupérant le premier étage de sa fusée dont elle attend à présent le retour. L’entreprise américaine avait échoué, en novembre, à rattraper le propulseur de sa fusée mais était parvenue à récupérer le deuxième étage. Elle réalisera une prouesse technique et décisive si elle remplit les deux objectifs lors de la même mission.",
+   "Et de 16 ! Il était 22 heures passées, ce lundi 21 décembre 2026, lorsque le Starship s’est envolé pour la 16e fois . Si cela peut désormais ressembler à une routine pour l’entreprise spatiale, cette mission vise une nouvelle étape importante dans la carrière de la fusée géante. Cette fois, SpaceX entend récupérer les deux étages du Starship : le vaisseau et le propulseur Super Heavy. Un mois auparavant, SpaceX avait réussi à rattraper pour la première fois le vaisseau en plein vol, par la tour Mechazilla . Le propulseur Super Heavy, lui, avait fini dans le golfe du Mexique . Pour ce 16e vol, l’objectif est donc de réussir cette double récupération, ce qui serait une première pour une fusée orbitale ( le premier vol orbital du Starship avait eu lieu en septembre ). Au début de l’ouverture de la fenêtre de tir, ce 21 décembre, le Starship a bien décollé vers le ciel . La veille, lors d’une première tentative de décollage, tout avait été arrêté juste avant cette étape, à cause d’un problème de fuite . Ce lundi soir, pas d’incident similaire à déplorer a priori, et la fusée a pu s’arracher à la gravité terrestre. Décollage du Starship le 21 décembre 2026. // Source : Capture d’écran X @SpaceX Le Super Heavy est revenu dans les bras de la tour Mechazilla Quelques minutes après le début de ce vol, le propulseur Super Heavy est redescendu vers la terre ferme. Il a ensuite été attrapé , comme prévu, par la tour Mechazilla. Super Heavy has been caught by Mechazilla! pic.twitter.com/lqsrIwiS50 L’un des principaux enjeux de ce vol est de démontrer que le Starship peut devenir une fusée intégralement réutilisable. Cela n’avait pas pu advenir avec le 15e vol de la fusée mi-novembre, même si la récupération du vaisseau avait réussi, car celle du Super Heavy avait échoué. Cette fois, SpaceX coche cette étape importante sur sa liste. Outre le bon déroulement de la mission, qui inclut notamment un vol orbital à environ 275 km d’altitude et le déploiement de 24 satellites Starlink V3, c’est donc surtout la dernière étape de récupération du vaisseau qui va être scrutée avec attention. Il faudra s’armer de patience, car le rattrapage du second étage est prévu environ 22 heures et demie après le décollage du Starship : rendez-vous mardi en fin de journée pour en avoir le cœur net. Zéro publicité, fonctions avancées de lecture, articles résumés par l'I.A, contenus exclusifs et plus encore. Tout le monde n'a pas les moyens de payer pour l'information. C'est pourquoi nous maintenons notre journalisme ouvert à tous. Mais si vous le pouvez, voici trois bonnes raisons de soutenir notre travail : Si vous croyez en un web gratuit et à une information de qualité accessible au plus grand nombre, rejoignez Numerama+. Ajoutez Numerama à votre écran d'accueil et restez connectés au futur ! Tous nos articles sont aussi sur notre profil Google : suivez-nous pour ne rien manquer ! Bénéficiez de nombreux avantages en devenant adhérent·e Numerama+"
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. Lire sur les lèvres d'une personne filmée sans le son : c'est ce que promet la dernière version de ChatGPT, vidéos à l'appui, sur les réseaux sociaux. Nous avons voulu vérifier ce que l'IA est vraiment capable de faire, et le résultat est sans appel : ces vidéos sont à regarder avec prudence. 1:39 vidéo 1 minute 39 commenter partager Copier le lien Facebook Whatsapp X Email Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? La justice ordonne le blocage du site de piratage de presse et de livres Bookys Comment les autorités comptent-elles sécuriser les centres-villes, les centres commerciaux et les gares lors de la mobilisation du 19 décembre ? Comment s'organise la mobilisation du 19 décembre sur les réseaux sociaux ? Un des \"principaux réseaux\" de trafic de stupéfiants sur le dark web démantelé, quatre personnes mises en examen Soumission chimique : un ex-élu britannique condamné à la prison à vie Un étudiant reconstitue des documents liés à l'affaire Epstein grâce à l'IA Un adolescent de 15 ans meurt après trois passages aux urgences Déserts sportifs : quand le sport se déplace pour irriguer les territoires démunis d'équipements Les Casques bleus français se préparent à quitter le sud du Liban Enfant placé dans le Morbihan : la colère des parents ne retombe pas Allemagne : en Saxe-Anhalt, l’AfD veut soutenir un art \"patriote\" Comment Swann, 15 ans, a-t-il pu succomber à une mononucléose ? \"David Lisnard, c’est bizarre qu’il n'ait pas été élu Miss France\" s'interroge Julien Odoul Jean-Noël Barrot : “Je viens d’entrer à Gaza, en territoire palestinien” Deux jeunes mis en examen pour un projet d'attentat visant notamment des personnalités de LFI Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à 92 ans Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Retrouvez tous les jours à 17h30 notre sélection de contenus “société” Retrouvez tous les jours à 17h30 notre sélection de contenus “société” France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Société\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Actualité Actualité Société Monde Economie Faits divers Santé Politique Justice Fake Off Conflit israélo-palestinien Guerre en Iran Guerre en Ukraine Locales Locales Nos villes Île-de-France Occitanie Nouvelle Aquitaine Grand Est Auvergne-Rhône-Alpes Bretagne Provence Alpes Côte d'Azur Divertissement Divertissement Culture T'as vu ? People Web Télévision Médias Cinéma Série Eurovision 2026 Céline Dion Sport Sport Football Rugby Tennis Cyclisme Basket Handball Biathlon Paris sportifs Coupe du monde 2026 Ligue 1 Ligue des champions Top 14 High-Tech High-Tech Sciences Espace Réseaux sociaux Intelligence artificielle Amazon Google Méta Apple Planète Planète Environnement Énergie Animaux Écologie Météo Instant Instant Bien-être Habitat Style Explorer A table 20Minus Animaux Animaux Chien Chat NAC Animaux sauvages Protection des animaux Générateur de prénoms Gaming Gaming Jeux vidéo eSport Twitch Vie Pro Vie Pro Fiches métiers Vie de bureau Entrepreneuriat Reconversion professionnelle Conso Conso Nos comparatifs Rappel de produit Guide d'achat Guide d'achat Bons plans Comparatifs Tests produits Evènements Résultats et tirages FDJ High-Tech Loisirs Soins Jeux Jeux Jeux de lettres Jeux de chiffres Jeux Inclassables Quiz et jeux concours Services Services Annonces légales Minutes Maison Sportune Bébés et Mamans Journal des Seniors Cuisine d'Annie Mes Notices Infos trafic 20 Minutes : Actualités et infos en direct Lire sur écran : comment le « scrolling » influence‑t‑il nos lectures ? Un élève travaille à la lecture dans une classe d'un lycée avec une tablette. - B. Weißbrod/DPA/Sipa Scroller soi-même n’est pas toujours la meilleure façon de lire, explique Alexis Besseyrias, doctorant en psychologie à l’université de Poitiers. Pour lire des textes longs, une majorité de supports numériques nous proposent de « scroller » . Mais ce mode de défilement, que l’on contrôle soi-même, est-il réellement adapté à la lecture ? L’une des règles d’or de la conception des interfaces numériques, « Keep users in control » , stipule que l’utilisateur doive garder le contrôle de sa navigation. Mais, à l’ère de la sauvegarde automatique et de la voiture autonome, on pourrait rétorquer que l’automatisation de certaines tâches devient un levier d’efficacité. Qu’en est-il ? Deux principaux types de lecture peuvent être distingués. Une lecture dite « de compréhension » , le plus souvent récréative et qui implique une lecture exhaustive des textes comme lorsqu’on lit un roman ou un article de journal. D’un autre côté, une lecture dite « fonctionnelle » qui se réfère à une lecture plus utilitariste et qui vise un objectif précis comme rechercher des informations spécifiques dans un texte, ou suivre une recette de cuisine. C’est en considérant ces différents aspects que nous avons mené une étude avec deux types de scrolling. Sur ordinateur, nous avons demandé à 72 adultes de lire six textes documentaires. Pour trois de ces textes, le défilement se faisait avec l’aide d’une souris d’ordinateur mais pour les trois autres, les participants ne touchaient à rien : le texte défilait automatiquement de bas en haut, à l’image d’un générique de film. Naturellement, ce défilement automatique se faisait à vitesse raisonnable, basé sur la vitesse moyenne de lecture chez des adultes pour lire des textes informatifs complexes, soit environ 225 mots par minute. Le but étant de tester les performances des lecteurs, il nous fallait donc mettre en place des questionnaires pour chaque texte. Mais rappelons-nous que deux types de lecture sont également possibles. Pour évaluer la lecture de compréhension, une moitié des participants commençait par lire le texte, puis répondait à des questions de compréhension. L’autre moitié des participants, en revanche, commençait par lire les questions pour rechercher activement les réponses dans le texte. Ici, il s’agit donc d’une lecture fonctionnelle, mue par un but précis. Commençons par la lecture de compréhension : si le type de défilement n’a pas impacté la compréhension, les participants ont cependant lu plus rapidement avec le défilement automatique. La souris de l’ordinateur semble ici représenter une charge qui ralentit la lecture. En automatisant le défilement du texte, les lecteurs peuvent se concentrer uniquement sur la lecture. George Lucas avait donc raison avec la saga Star Wars ! Présenter l’intrigue en faisant défiler un texte était une méthode tout à fait idoine pour rapidement comprendre les enjeux des films avant de profiter de l’action en toute quiétude. Néanmoins, si avant de voir cette introduction, on vous demande de repérer précisément quels sont ces plans secrets que les rebelles ont obtenus, vous aurez plus de mal à réaliser cette tâche. En effet, les participants devant rechercher des réponses précises ont été bien meilleurs en utilisant la souris d’ordinateur. Pour un temps de lecture équivalent, contrôler le défilement a permis aux lecteurs de mettre en place des stratégies de recherche plus efficaces que lorsque le texte défile automatiquement. D’une part, le défilement automatique ne s’arrête pas et il ne s’agit pas de rater de potentielles informations pertinentes. Le lecteur n’a donc pas le loisir de s’arrêter sur une réponse pour prendre le temps de la comprendre, de la relire et de la mémoriser : il faut s’assurer de lire la suite. Retenir une information tout en lisant la suite du texte et sans oublier les autres questions posées n’est pas commode. D’autre part, la souris d’ordinateur n’est plus une charge mais un support de recherche. Les lecteurs peuvent donc prendre le temps de s’arrêter quand ils le souhaitent, afin de mémoriser les informations pertinentes, mais peuvent tout aussi bien aller beaucoup plus vite lorsque le texte à l’écran est inutile pour répondre aux questions. Les lecteurs adoptent alors un comportement de balayage rapide du document , à la recherche de mots-clés pertinents. Néanmoins, établir des stratégies de recherche efficaces n’est pas chose aisée. La lecture fonctionnelle fait rarement l’objet d’un enseignement explicite . À l’école, on apprend principalement à lire un texte du début à la fin, pas à le scanner rapidement pour en extraire des informations précises, une capacité que les élèves doivent généralement acquérir par eux-mêmes. En adaptant le contenu et la vitesse de défilement de nos textes, nous avons donc reconduit cette expérimentation avec des collégiens de sixième et de cinquième. Ce qui fut marquant chez les collégiens concerne la différence criante avec les adultes lors de la recherche d’information. Bien que plus lents avec le défilement automatique, les collégiens répondaient mieux aux questions qu’avec le contrôle du défilement, et ce, quelle que soit leur fréquence d’utilisation des outils numériques et d’une souris d’ordinateur (c’est un point que nous avons contrôlé chez les collégiens). Ces jeunes lecteurs éprouvaient des difficultés à utiliser efficacement le contrôle du défilement et l’utilisation"
+  ]
+ ],
+ "habit": {
+  "titre": [
+   {
+    "t": "LES HANDBALLEUSES FRANÇAISES SONT CHAMPIONNES D’EUROPE !",
+    "h": true
+   }
+  ],
+  "aussi": "Et aussi : tombe de Ramsès II, Shigeru Ban exposé, Starship récupéré, lecture et scrolling",
+  "sujet_flit": "Katowice",
+  "titre_tiktok": "🇫🇷 CHAMPIONNES D'EUROPE ! Les Bleues sur le toit de l'Europe 🏆",
+  "legende_tiktok": "🎉 Les handballeuses françaises sont championnes d'Europe après leur victoire éclatante face à l'Allemagne 28 18 à Katowice, en Pologne ! C'est leur deuxième titre européen, une performance exceptionnelle qui fait vibrer la France ! 🥳 🏛️ Une tombe de la famille de Ramsès II, dont sa mère et son fils, a été découverte près du Caire. 🏗️ L'architecte Shigeru Ban expose son œuvre au Centre Pompidou Metz, bâtiment qu'il a lui même conçu. 🚀 SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol test. 📱 Une étude révèle que scroller sur écran peut influencer notre compréhension de la lecture. Envoie ça à quelqu'un qui adore le sport et les belles réussites ! 💪 Réponds en commentaire 👇",
+  "legende_instagram": "🏆 Les handballeuses françaises championnes d'Europe ! Une victoire éclatante 28 18 face à l'Allemagne à Katowice. 🥳 ⚱️ Découverte d'une tombe familiale de Ramsès II près du Caire. 🏢 Shigeru Ban exposé au Centre Pompidou Metz, le bâtiment qu'il a créé. 🚀 Starship : SpaceX récupère les deux étages de sa fusée. 🧠 Lecture et scrolling : une étude sur l'impact sur la compréhension. 🔖 Enregistre ce post pour ne rien manquer de l'actualité positive. Quel est ton moment préféré de cette journée ? ✨",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#handball",
+   "#culture",
+   "#science"
+  ],
+  "date": "L'INFO CULTURE DU 22 DÉCEMBRE"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "tiktok": "sp_XwMj6GGWPvqtrA83JRLMe",
+  "instagram": "sp_XmOzsp4GgP7wXUoNwW1OI",
+  "linkedin": "sp_HBC7tZfCabxjwfq1Zmwf",
+  "heures": {
+   "tiktok": "2026-12-22T17:49:00Z",
+   "instagram": "2026-12-22T07:30:00Z",
+   "linkedin": "2026-12-22T11:15:00Z"
+  },
+  "tiktok_raison": "18 h 49",
+  "comptes": {},
+  "legende_tiktok": "🎉 Les handballeuses françaises sont championnes d'Europe après leur victoire éclatante face à l'Allemagne 28 18 à Katowice, en Pologne ! C'est leur deuxième titre européen, une performance exceptionnelle qui fait vibrer la France ! 🥳 🏛️ Une tombe de la famille de Ramsès II, dont sa mère et son fils, a été découverte près du Caire. 🏗️ L'architecte Shigeru Ban expose son œuvre au Centre Pompidou Metz, bâtiment qu'il a lui même conçu. 🚀 SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol test. 📱 Une étude révèle que scroller sur écran peut influencer notre compréhension de la lecture. Envoie ça à quelqu'un qui adore le sport et les belles réussites ! 💪 Réponds en commentaire 👇\n\nSources : franceinfo, L'Équipe, Le Monde, Le Figaro, actu.fr, Numerama, 20 Minutes\nImages : Wenflou, CC0 ; Delusion23, CC BY‑SA 3.0 ; Unknown artistUnknown artist, CC BY‑SA 3.0 ; 準建築人手札網站, CC BY 2.0 ; Steve Jurvetson, CC BY 2.0 ; Geoff Charles, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #handball #culture #science",
+  "legende_instagram": "🏆 Les handballeuses françaises championnes d'Europe ! Une victoire éclatante 28 18 face à l'Allemagne à Katowice. 🥳 ⚱️ Découverte d'une tombe familiale de Ramsès II près du Caire. 🏢 Shigeru Ban exposé au Centre Pompidou Metz, le bâtiment qu'il a créé. 🚀 Starship : SpaceX récupère les deux étages de sa fusée. 🧠 Lecture et scrolling : une étude sur l'impact sur la compréhension. 🔖 Enregistre ce post pour ne rien manquer de l'actualité positive. Quel est ton moment préféré de cette journée ? ✨\n\nEnvie de tester ta culture ? Tape « Katowice » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : franceinfo, L'Équipe, Le Monde, Le Figaro, actu.fr, Numerama, 20 Minutes\nImages : Wenflou, CC0 ; Delusion23, CC BY‑SA 3.0 ; Unknown artistUnknown artist, CC BY‑SA 3.0 ; 準建築人手札網站, CC BY 2.0 ; Steve Jurvetson, CC BY 2.0 ; Geoff Charles, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #handball #culture #science",
+  "legende_linkedin": "🇫🇷 CHAMPIONNES D'EUROPE ! Les Bleues sur le toit de l'Europe 🏆\n\nL'actu culture du jour en 5 points :\n1. Les handballeuses françaises sont championnes d'Europe après leur victoire face à l'Allemagne !\n2. Une tombe de la famille de Ramsès II, incluant sa mère et son fils, est découverte près du Caire !\n3. Shigeru Ban expose son œuvre au Centre Pompidou Metz, dont le bâtiment qu'il a conçu.\n4. SpaceX réussit à récupérer les deux étages de sa fusée Starship lors d'un vol test !\n5. Une étude révèle que le « scrolling » sur écran peut influencer notre compréhension de la lecture.\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Katowice » dans Flit.\n\nSources : franceinfo, L'Équipe, Le Monde, Le Figaro, actu.fr, Numerama, 20 Minutes\n\n#culture #actualité #soireequiz",
+  "erreurs": {}
+ }
+}

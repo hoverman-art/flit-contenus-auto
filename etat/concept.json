@@ -1,7 +1,89 @@
 {
- "jour": "2026-12-20",
- "medianes": {},
- "meilleurs": [],
- "moins_bons": [],
+ "jour": "2026-12-22",
+ "medianes": {
+  "tiktok": 1
+ },
+ "meilleurs": [
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-18T17:50:50.000Z",
+   "likes": 2,
+   "vues": 257,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 2,
+   "legende": "La Bibliothèque nationale de France a acquis 900 manuscrits de Marcel Proust pour 7,7 millions d’euros, un fonds incluant des brouillons inédits et des lettres. Le manuscrit du Temps retrouvé sera exposé. ✨ À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en un espace d'échange et de création. À Paris, redécouverte d'œuvres d'Ellsworth Kelly influencées par Mondrian et Taeuber Arp. Un cinéma vendéen crée sa propre affiche pour Dune 3 par initiative ! 🎬 Envoie ça à quelqu'un qui aime la culture ! Quel est ton musée préféré ? Réponds en commentaire 👇 Sources : Le Monde, 20",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7720702976133729575?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 2.0
+  },
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-15T17:51:28.000Z",
+   "likes": 1,
+   "vues": 239,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 1,
+   "legende": "Moïse Kouamé et Clara Burel seront au rendez vous de l'Open d'Australie 2027 ! 🤩 Kouamé avait atteint le troisième tour à Roland Garros en 2026, tandis que Burel participera à son sixième Open d'Australie. 📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec \"De l'autre côté du lac\". 🎬 Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" ! 🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros. 😊 Le bonheur : les liens humains sont essentiels, selon la science. Envoie ça à quelqu'un qui a besoin d'un peu de positif dans sa journée ! 😉 Quel est ton fi",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7719589877892812071?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 1.0
+  },
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-20T17:51:40.000Z",
+   "likes": 0,
+   "vues": 257,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 0,
+   "legende": "Des neurones humains pilotent un robot chien ! 🤖 Un pas de géant pour l'IA. Envoie ça à ton ami geek 🤓. Qu'en penses tu ? Réponds en commentaire 👇 Sources : Futur, Numerama Images : ZEISS Microscopy from Germany, CC BY 2.0 ; ManuelSchottdorf, CC BY‑SA 4.0 ; Ns takes photos, CC BY 4.0 ; Wisstock, CC BY 4.0 #robotique #ia #intelligenceartificielle #neurones #science",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7721445318281202983?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 0.0
+  }
+ ],
+ "moins_bons": [
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-20T17:51:40.000Z",
+   "likes": 0,
+   "vues": 257,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 0,
+   "legende": "Des neurones humains pilotent un robot chien ! 🤖 Un pas de géant pour l'IA. Envoie ça à ton ami geek 🤓. Qu'en penses tu ? Réponds en commentaire 👇 Sources : Futur, Numerama Images : ZEISS Microscopy from Germany, CC BY 2.0 ; ManuelSchottdorf, CC BY‑SA 4.0 ; Ns takes photos, CC BY 4.0 ; Wisstock, CC BY 4.0 #robotique #ia #intelligenceartificielle #neurones #science",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7721445318281202983?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 0.0
+  },
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-15T17:51:28.000Z",
+   "likes": 1,
+   "vues": 239,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 1,
+   "legende": "Moïse Kouamé et Clara Burel seront au rendez vous de l'Open d'Australie 2027 ! 🤩 Kouamé avait atteint le troisième tour à Roland Garros en 2026, tandis que Burel participera à son sixième Open d'Australie. 📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec \"De l'autre côté du lac\". 🎬 Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" ! 🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros. 😊 Le bonheur : les liens humains sont essentiels, selon la science. Envoie ça à quelqu'un qui a besoin d'un peu de positif dans sa journée ! 😉 Quel est ton fi",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7719589877892812071?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 1.0
+  },
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-18T17:50:50.000Z",
+   "likes": 2,
+   "vues": 257,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "score": 2,
+   "legende": "La Bibliothèque nationale de France a acquis 900 manuscrits de Marcel Proust pour 7,7 millions d’euros, un fonds incluant des brouillons inédits et des lettres. Le manuscrit du Temps retrouvé sera exposé. ✨ À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en un espace d'échange et de création. À Paris, redécouverte d'œuvres d'Ellsworth Kelly influencées par Mondrian et Taeuber Arp. Un cinéma vendéen crée sa propre affiche pour Dune 3 par initiative ! 🎬 Envoie ça à quelqu'un qui aime la culture ! Quel est ton musée préféré ? Réponds en commentaire 👇 Sources : Le Monde, 20",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7720702976133729575?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 2.0
+  }
+ ],
  "historique": []
 }
