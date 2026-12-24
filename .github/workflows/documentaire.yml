@@ -1,0 +1,39 @@
+# Le mini documentaire (25/12/2026) : ses plans calculés, partagés entre des machines gratuites. JAMAIS lancé à ce jour, aucun horaire, aucune clé :
+# il ne publie rien, n'écrit rien dans le dépôt et rend seulement des images. Le montage (voix, archives, son) se fait ensuite sur le Mac.
+# Arrêté à l'heure dite, un lot garde ses images : relancer avec le même épisode reprend où il s'est arrêté (cache par lot).
+name: Documentaire (images)
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'Épisode (documentaires/<nom>.json)', default: 'ep01', required: true}
+permissions: {contents: read}
+concurrency: {group: flit-documentaire, cancel-in-progress: false}
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: {lot: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+    env:
+      FLIT_DOCUMENTAIRES: ${{ github.workspace }}/medias
+      EPISODE: ${{ inputs.episode }}
+      LOT: ${{ matrix.lot }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/cache@v4
+        with:
+          path: medias
+          key: documentaire-${{ inputs.episode }}-${{ matrix.lot }}-${{ github.run_id }}
+          restore-keys: documentaire-${{ inputs.episode }}-${{ matrix.lot }}-
+      - name: Calculer ce lot (arrêt à 5 h 20)
+        run: |
+          case "$EPISODE" in *[!a-z0-9]*) echo "nom d'épisode refusé"; exit 1;; esac
+          python3 -I chaine/documentaire.py calculer "documentaires/$EPISODE.json" --lot "$LOT/15" --minutes 320 --logiciel
+      - uses: actions/upload-artifact@v4
+        with: {name: 'images-${{ inputs.episode }}-${{ matrix.lot }}', path: medias, retention-days: 5}

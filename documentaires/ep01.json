@@ -1,0 +1,1502 @@
+{
+ "id": "episode1",
+ "serie": "Le temps volé",
+ "numero": 1,
+ "sur": 6,
+ "titre": "Le pays qui a effacé un vendredi",
+ "sujet_flit": "Histoire mondiale",
+ "voix": "Fenrir",
+ "vitesse": 1.05,
+ "phrases": [
+  {
+   "id": "p01",
+   "dit": "Un 30 décembre, un pays entier a effacé son vendredi.",
+   "sous_titre": "Un [[30 décembre]], un pays entier a effacé son [[vendredi]].",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "The change effectively erases Friday 30 December 2011 from its calendar"
+    },
+    {
+     "url": "https://www.bbc.com/news/world-asia-16351377",
+     "extrait": "missing out on 30 December entirely"
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "dit": "On est aux Samoa, des îles au milieu du Pacifique, le jeudi 29 décembre 2011.",
+   "sous_titre": "On est aux [[Samoa]], des îles au milieu du Pacifique, le jeudi [[29 décembre 2011]].",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "as the clock struck midnight on Thursday"
+    },
+    {
+     "url": "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/",
+     "extrait": "the clock struck midnight on Thursday, December 29, 2011"
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "dit": "À Apia, la capitale, la foule attend sous l'horloge.",
+   "sous_titre": "À Apia, la capitale, la foule attend sous [[l'horloge]].",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "Samoans who had gathered around the main clock tower in the capital, Apia"
+    },
+    {
+     "url": "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/",
+     "extrait": "Samoans who had gathered around a clock tower in the Samoan capital city of Apia"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "dit": "Minuit sonne. Demain, c'est vendredi, non ?",
+   "sous_titre": "[[Minuit]] sonne. Demain, c'est vendredi, non ?",
+   "sources": [
+    {
+     "url": "https://www.bbc.com/news/world-asia-16351377",
+     "extrait": "As the clock struck midnight"
+    },
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "cheered and clapped as the clock struck midnight on Thursday"
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "dit": "Non. C'est samedi.",
+   "sous_titre": "Non. C'est [[samedi]].",
+   "silence_avant": 0.9,
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "time jumped forward 24 hours to Saturday"
+    },
+    {
+     "url": "https://www.bbc.com/news/world-asia-16351377",
+     "extrait": "fast-forwarded to 31 December"
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "dit": "Les klaxons tournent autour de la place : ici, le 30 décembre 2011 n'a jamais existé.",
+   "sous_titre": "Les klaxons tournent autour de la place : ici, le [[30 décembre 2011]] n'a jamais existé.",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "Drivers circled the clock tower blaring their horns"
+    },
+    {
+     "url": "https://www.bbc.com/news/world-asia-16351377",
+     "extrait": "going round the town centre clock and tooting their horns"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Ligne_de_changement_de_date",
+     "extrait": "supprimant le vendredi 30 décembre 2011 de son calendrier"
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "dit": "La coupable est une ligne invisible. D'un côté, c'est aujourd'hui. De l'autre, c'est déjà demain.",
+   "sous_titre": "La coupable est une [[ligne invisible]]. D'un côté, c'est aujourd'hui. De l'autre, c'est déjà [[demain]].",
+   "sources": [
+    {
+     "url": "https://www.timeanddate.com/news/time/samoa-dateline.html",
+     "extrait": "The dateline runs across the Pacific Ocean and separates one day from the next"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Ligne_de_changement_de_date",
+     "extrait": "il est nécessaire lorsqu'on le traverse d'ajouter ou de retrancher un jour"
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "dit": "Quand il était vendredi aux Samoa, il était déjà samedi en Nouvelle-Zélande.",
+   "sous_titre": "Quand il était [[vendredi]] aux Samoa, il était déjà [[samedi]] en Nouvelle-Zélande.",
+   "sources": [
+    {
+     "url": "https://www.bbc.com/news/world-asia-16351377",
+     "extrait": "While it's Friday here, it's Saturday in New Zealand"
+    },
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "When it was dawn on Sunday in Samoa, it was already Monday morning in Sydney and Auckland"
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "dit": "Deux jours d'affaires perdus chaque semaine, calcule le Premier ministre.",
+   "sous_titre": "[[Deux jours]] d'affaires perdus chaque semaine, calcule le Premier ministre.",
+   "sources": [
+    {
+     "url": "https://www.timeanddate.com/news/time/samoa-dateline.html",
+     "extrait": "we're losing out on two working days a week"
+    },
+    {
+     "url": "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/",
+     "extrait": "we’re losing out on two working days a week"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "dit": "Alors les Samoa n'ont pas bougé. C'est la ligne qu'elles ont déplacée.",
+   "sous_titre": "Alors les Samoa n'ont pas bougé. C'est [[la ligne]] qu'elles ont déplacée.",
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Samoa",
+     "extrait": "déplacer la ligne de changement de date à l'est de l'archipel"
+    },
+    {
+     "url": "https://www.timeanddate.com/news/time/samoa-dateline.html",
+     "extrait": "Samoa will switch time zones by redrawing the international dateline"
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "dit": "Le plus fou : ceux qui devaient travailler ce vendredi ont été payés. Pour un jour qui n'existe pas.",
+   "sous_titre": "Le plus fou : ceux qui devaient travailler ce vendredi ont été [[payés]]. Pour un jour qui n'existe pas.",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "all those scheduled to work on the nonexistent Friday will be given a full day's pay"
+    },
+    {
+     "url": "https://www.aljazeera.com/news/2011/12/30/pacific-islands-lose-a-day-in-dateline-warp",
+     "extrait": "government has decreed that workers will still be paid"
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "dit": "Et ce n'était pas leur premier tour. En 1892, les Samoa avaient fait l'inverse : elles ont vécu deux fois le 4 juillet.",
+   "sous_titre": "Et ce n'était pas leur premier tour. En [[1892]], les Samoa avaient fait l'inverse : elles ont vécu [[deux fois]] le 4 juillet.",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+     "extrait": "The original shift to the east side of the line was made in 1892, when Samoa celebrated 4 July twice"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Ligne_de_changement_de_date",
+     "extrait": "Le changement a été fait en répétant le lundi 4 juillet 1892"
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "dit": "À raconter au réveillon : à moins d'une heure d'avion de là, on peut fêter deux fois le même anniversaire.",
+   "sous_titre": "À raconter au réveillon : à moins d'une heure d'avion de là, on peut fêter [[deux fois]] le même anniversaire.",
+   "sources": [
+    {
+     "url": "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/",
+     "extrait": "You can have two birthdays, two weddings and two wedding anniversaries on the same date – on separate days – in less than an hour’s flight"
+    },
+    {
+     "url": "https://www.timeanddate.com/news/time/samoa-dateline.html",
+     "extrait": "a time difference of a whole day between the two territories, which are a mere 30 miles apart"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Time_in_Samoa",
+     "extrait": "Samoa uses UTC+13:00 as standard time"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Samoa_Time_Zone",
+     "extrait": "The zone includes the U.S. territory of American Samoa"
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "dit": "Mais en France aussi, des jours ont disparu. Pas un. Dix, d'un seul coup, en décembre 1582.",
+   "sous_titre": "Mais en [[France]] aussi, des jours ont disparu. Pas un. [[Dix]], d'un seul coup, en décembre 1582.",
+   "sources": [
+    {
+     "url": "https://media4.obspm.fr/public/ressources_lu/pages_tp-calendrier/cal-gregorien-2.html",
+     "extrait": "le dimanche 9 décembre 1582 eut pour lendemain le lundi 20 décembre"
+    },
+    {
+     "url": "https://fr.aleteia.org/2017/10/04/quand-le-pape-decida-de-supprimer-10-jours-du-calendrier/",
+     "extrait": "supprimera dix jours deux mois plus tard, entre le 9 et le 20 décembre 1582"
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "dit": "Qui les a pris ? Réponse à l'épisode deux.",
+   "sous_titre": "[[Qui les a pris ?]] Réponse à l'épisode 2.",
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Un 30 décembre, un pays entier a effacé son vendredi.",
+  "pourquoi_il_compte": "Deux jours d'affaires perdus chaque semaine, calcule le Premier ministre.",
+  "ce_qui_a_change": "Alors les Samoa n'ont pas bougé. C'est la ligne qu'elles ont déplacée.",
+  "a_emporter": "À raconter au réveillon : à moins d'une heure d'avion de là, on peut fêter deux fois le même anniversaire."
+ },
+ "verifie_le": "2026-12-24",
+ "plans": [
+  {
+   "id": "01-crochet",
+   "a": "p01",
+   "matiere": "scene",
+   "scene": "calendrier",
+   "reglages": {
+    "efface": [
+     30
+    ],
+    "instants": [
+     {
+      "mot": "p01:effacé",
+      "plus": -0.05
+     }
+    ],
+    "entree": 0.5,
+    "cadre": {
+     "largeurVue": 10.6,
+     "tour": 20,
+     "haut": 50,
+     "z": 0.9
+    },
+    "cadreFin": {
+     "largeurVue": 7.4,
+     "tour": 12,
+     "x": 0.8,
+     "z": 2.4
+    }
+   },
+   "sons": [
+    {
+     "son": "pluie_de_cases",
+     "quand": 0,
+     "gain": -9
+    },
+    {
+     "son": "eclat",
+     "quand": {
+      "mot": "p01:effacé",
+      "plus": -0.05
+     },
+     "gain": -3
+    }
+   ],
+   "textes": [
+    {
+     "type": "castor",
+     "pose": "surprise",
+     "quand": {
+      "mot": "p01:effacé",
+      "plus": 0.15
+     },
+     "x": 830,
+     "y": 1000,
+     "largeur": 380
+    }
+   ]
+  },
+  {
+   "id": "02-iles",
+   "a": "p02",
+   "matiere": "archive",
+   "archive": "apia",
+   "depuis": 20,
+   "vitesse": 2.2,
+   "cadre": {
+    "x": 0.78
+   },
+   "credit": "Vue réelle · atterrissage à Apia, babstar99, CC BY 3.0",
+   "ambiance": "mer",
+   "ambiance_gain": -13,
+   "sons": [
+    {
+     "son": "souffle",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "03-iles-date",
+   "a": {
+    "mot": "p02:le jeudi",
+    "plus": -0.05
+   },
+   "matiere": "archive",
+   "archive": "apia",
+   "depuis": 48,
+   "vitesse": 2.2,
+   "cadre": {
+    "x": 0.72
+   },
+   "credit": "Vue réelle · atterrissage à Apia, babstar99, CC BY 3.0",
+   "ambiance": "mer",
+   "ambiance_gain": -13,
+   "textes": [
+    {
+     "type": "date",
+     "texte": "JEUDI 29 DÉCEMBRE 2011",
+     "quand": 0.1,
+     "y": 470,
+     "taille": 56
+    }
+   ],
+   "sons": [
+    {
+     "son": "pose",
+     "quand": 0.1,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "04-attente",
+   "a": "p03",
+   "matiere": "clip",
+   "clip": "W02",
+   "ambiance": "nuit",
+   "ambiance_gain": -14,
+   "sons": [
+    {
+     "son": "tocs",
+     "gain": -15
+    }
+   ],
+   "repli": {
+    "matiere": "scene",
+    "scene": "place",
+    "evenement": true,
+    "reglages": {
+     "voitures": 0,
+     "foule": 170,
+     "cadre": {
+      "largeurVue": 15,
+      "tour": 20,
+      "haut": 30,
+      "y": 3.6
+     },
+     "cadreFin": {
+      "largeurVue": 9.2,
+      "tour": 34,
+      "haut": 13,
+      "y": 4.9
+     }
+    }
+   }
+  },
+  {
+   "id": "05-minuit",
+   "a": {
+    "mot": "p03:l'horloge",
+    "plus": -0.05
+   },
+   "matiere": "clip",
+   "clip": "W03",
+   "ambiance": "nuit",
+   "ambiance_gain": -14,
+   "sons": [
+    {
+     "son": "tocs",
+     "gain": -13
+    },
+    {
+     "son": "cloche",
+     "quand": {
+      "mot": "p04:sonne",
+      "plus": -0.1
+     },
+     "gain": -5
+    }
+   ],
+   "repli": {
+    "matiere": "scene",
+    "scene": "place",
+    "evenement": true,
+    "reglages": {
+     "voitures": 0,
+     "foule": 40,
+     "minuit": {
+      "mot": "p04:sonne",
+      "plus": -0.1
+     },
+     "cadre": {
+      "largeurVue": 4.6,
+      "tour": 26,
+      "haut": 5,
+      "y": 7.15
+     },
+     "cadreFin": {
+      "largeurVue": 3.1,
+      "y": 7.35
+     }
+    }
+   }
+  },
+  {
+   "id": "06-palettes",
+   "a": {
+    "mot": "p04:Demain",
+    "plus": -0.12
+   },
+   "matiere": "scene",
+   "scene": "palettes",
+   "reglages": {
+    "titre": "DEMAIN À APIA",
+    "etapes": [
+     {
+      "mot": "",
+      "nombre": "  "
+     },
+     {
+      "t": {
+       "mot": "p04:vendredi",
+       "plus": -0.45
+      },
+      "mot": "VENDREDI",
+      "nombre": 30
+     },
+     {
+      "t": {
+       "mot": "p05:Non",
+       "plus": 0.1
+      },
+      "mot": "SAMEDI",
+      "nombre": 31
+     }
+    ],
+    "tremble": {
+     "mot": "p05:Non",
+     "plus": 0.05
+    },
+    "cadre": {
+     "largeurVue": 11.4,
+     "tour": -15,
+     "y": -0.9
+    },
+    "cadreFin": {
+     "largeurVue": 10.6,
+     "tour": 8,
+     "y": -0.9
+    }
+   },
+   "sons": [
+    {
+     "son": "palettes",
+     "quand": {
+      "mot": "p04:vendredi",
+      "plus": -0.45
+     },
+     "gain": -9
+    },
+    {
+     "son": "eclat",
+     "quand": {
+      "mot": "p05:Non",
+      "plus": 0.02
+     },
+     "gain": -11
+    },
+    {
+     "son": "palettes",
+     "quand": {
+      "mot": "p05:Non",
+      "plus": 0.1
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "07-fete",
+   "a": "p06",
+   "matiere": "clip",
+   "clip": "W04",
+   "ambiance": "nuit",
+   "ambiance_gain": -18,
+   "sons": [
+    {
+     "son": "klaxons",
+     "quand": 0,
+     "gain": -11
+    },
+    {
+     "son": "fusees",
+     "quand": 0.2,
+     "gain": -10
+    }
+   ],
+   "repli": {
+    "matiere": "scene",
+    "scene": "place",
+    "evenement": true,
+    "reglages": {
+     "voitures": 9,
+     "foule": 190,
+     "fete": 0,
+     "feux": true,
+     "cadre": {
+      "largeurVue": 14.5,
+      "tour": 38,
+      "haut": 25,
+      "y": 4.6
+     },
+     "cadreFin": {
+      "largeurVue": 12.4,
+      "tour": 10,
+      "haut": 20,
+      "y": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "08-jamais",
+   "a": {
+    "mot": "p06:ici",
+    "plus": -0.08
+   },
+   "matiere": "scene",
+   "scene": "calendrier",
+   "reglages": {
+    "efface": [
+     30
+    ],
+    "instants": [
+     99
+    ],
+    "entree": 0,
+    "cadre": {
+     "largeurVue": 6.2,
+     "tour": 16,
+     "haut": 44,
+     "x": 1,
+     "z": 2
+    },
+    "cadreFin": {
+     "largeurVue": 4.9,
+     "x": 1.2,
+     "z": 2.2
+    },
+    "avale": {
+     "mot": "p06:jamais",
+     "plus": -0.1
+    }
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p06:jamais",
+      "plus": -0.1
+     },
+     "gain": -8
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p06:jamais",
+      "plus": 0.35
+     },
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "09-ligne",
+   "a": "p07",
+   "matiere": "scene",
+   "scene": "carte",
+   "reglages": {
+    "ligne": {
+     "mot": "p07:ligne",
+     "plus": -0.1
+    },
+    "cadre": {
+     "lon": 183,
+     "lat": -26.5,
+     "largeurVue": 17.5,
+     "haut": 54,
+     "tour": 2
+    },
+    "cadreFin": {
+     "largeurVue": 13.6,
+     "lon": 184.5,
+     "lat": -24,
+     "tour": 12
+    },
+    "etiquettes": [
+     {
+      "texte": "SAMOA",
+      "lon": 188.1,
+      "lat": -13.6,
+      "t": 0.15,
+      "l": 3,
+      "h": 0.9,
+      "fond": "#161D33",
+      "couleur": "#FFFFFF"
+     },
+     {
+      "texte": "AUJOURD’HUI",
+      "lon": 193.4,
+      "lat": -24,
+      "t": {
+       "mot": "p07:aujourd'hui",
+       "plus": -0.1
+      },
+      "l": 4.0,
+      "ratio": 4.1
+     },
+     {
+      "texte": "DEMAIN",
+      "lon": 179.5,
+      "lat": -24,
+      "t": {
+       "mot": "p07:demain",
+       "plus": -0.1
+      },
+      "l": 4,
+      "fond": "#FAC738"
+     }
+    ]
+   },
+   "textes": [
+    {
+     "type": "date",
+     "texte": "Tracé simplifié",
+     "y": 330,
+     "taille": 28
+    }
+   ],
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p07:ligne",
+      "plus": -0.1
+     },
+     "gain": -9
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p07:aujourd'hui",
+      "plus": -0.1
+     },
+     "gain": -7
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p07:demain",
+      "plus": -0.1
+     },
+     "gain": -5
+    }
+   ],
+   "ambiance": "mer",
+   "ambiance_gain": -20
+  },
+  {
+   "id": "10-vendredi-samedi",
+   "a": "p08",
+   "matiere": "scene",
+   "scene": "carte",
+   "reglages": {
+    "cadre": {
+     "lon": 186.6,
+     "lat": -17,
+     "largeurVue": 8,
+     "haut": 56,
+     "tour": 8
+    },
+    "cadreFin": {
+     "lon": 181.0,
+     "lat": -27.5,
+     "largeurVue": 11.5
+    },
+    "etiquettes": [
+     {
+      "texte": "SAMOA\nvendredi",
+      "lon": 188.1,
+      "lat": -13.6,
+      "t": {
+       "mot": "p08:vendredi",
+       "plus": -0.15
+      },
+      "l": 2.5,
+      "ratio": 2.1,
+      "h": 0.7
+     },
+     {
+      "texte": "NOUVELLE\nZÉLANDE\nsamedi",
+      "lon": 175.8,
+      "lat": -38.5,
+      "t": {
+       "mot": "p08:samedi",
+       "plus": -0.35
+      },
+      "l": 3.7,
+      "ratio": 1.75,
+      "h": 1.1,
+      "fond": "#FAC738"
+     }
+    ]
+   },
+   "ambiance": "mer",
+   "ambiance_gain": -20,
+   "sons": [
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p08:vendredi",
+      "plus": -0.15
+     },
+     "gain": -7
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p08:samedi",
+      "plus": -0.35
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "11-port",
+   "a": "p09",
+   "matiere": "archive",
+   "archive": "samoa1949",
+   "depuis": 416.6,
+   "cadre": {
+    "film": true,
+    "x": 0.5,
+    "eq": "contrast=1.12:brightness=.03"
+   },
+   "credit": "Archive · Samoa, 1949 · Archives New Zealand, CC BY 3.0",
+   "ambiance": "mer",
+   "ambiance_gain": -15,
+   "sons": [
+    {
+     "son": "souffle",
+     "gain": -13
+    }
+   ]
+  },
+  {
+   "id": "12-navire",
+   "a": {
+    "mot": "p09:chaque",
+    "plus": -0.05
+   },
+   "matiere": "archive",
+   "archive": "samoa1949",
+   "depuis": 424.4,
+   "cadre": {
+    "film": true,
+    "x": 0.3,
+    "eq": "contrast=1.12:brightness=.02"
+   },
+   "credit": "Archive · Samoa, 1949 · Archives New Zealand, CC BY 3.0",
+   "ambiance": "mer",
+   "ambiance_gain": -15
+  },
+  {
+   "id": "13-bouge",
+   "a": "p10",
+   "matiere": "scene",
+   "scene": "carte",
+   "reglages": {
+    "bouge": {
+     "mot": "p10:la ligne",
+     "plus": -0.05
+    },
+    "dureeBouge": 1.0,
+    "cadre": {
+     "lon": 188.0,
+     "lat": -15.1,
+     "largeurVue": 4.6,
+     "haut": 58,
+     "tour": -6
+    },
+    "cadreFin": {
+     "largeurVue": 3.9,
+     "tour": 8
+    },
+    "etiquettes": [
+     {
+      "texte": "SAMOA\nvendredi",
+      "vers": "SAMOA\nsamedi",
+      "tVers": {
+       "mot": "p10:la ligne",
+       "plus": 0.75
+      },
+      "lon": 188.4,
+      "lat": -13.55,
+      "t": 0.1,
+      "l": 1.45,
+      "ratio": 2.1,
+      "h": 0.45
+     }
+    ]
+   },
+   "textes": [
+    {
+     "type": "date",
+     "texte": "Tracé simplifié",
+     "y": 330,
+     "taille": 28
+    }
+   ],
+   "ambiance": "mer",
+   "ambiance_gain": -18,
+   "sons": [
+    {
+     "son": "eclat",
+     "quand": {
+      "mot": "p10:la ligne",
+      "plus": 0.02
+     },
+     "gain": -10
+    },
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p10:la ligne",
+      "plus": -0.1
+     },
+     "gain": -7
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p10:la ligne",
+      "plus": 0.85
+     },
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "14-payes",
+   "a": "p11",
+   "matiere": "clip",
+   "clip": "W08",
+   "sons": [
+    {
+     "son": "piece",
+     "quand": {
+      "mot": "p11:payés",
+      "plus": -0.05
+     },
+     "gain": -8
+    }
+   ],
+   "repli": {
+    "matiere": "archive",
+    "archive": "samoa1949",
+    "depuis": 407.6,
+    "cadre": {
+     "film": true,
+     "x": 0.98,
+     "eq": "contrast=1.1:brightness=.08:gamma=1.25"
+    },
+    "credit": "Archive · Samoa, 1949 · Archives New Zealand, CC BY 3.0"
+   }
+  },
+  {
+   "id": "15-pieces",
+   "a": {
+    "mot": "p11:Pour un",
+    "plus": -0.1
+   },
+   "matiere": "scene",
+   "scene": "calendrier",
+   "reglages": {
+    "efface": [
+     30
+    ],
+    "instants": [
+     -9
+    ],
+    "entree": 0,
+    "pieces": 0.02,
+    "cadre": {
+     "largeurVue": 4.9,
+     "tour": 20,
+     "haut": 40,
+     "x": 1.1,
+     "z": 2.3
+    },
+    "cadreFin": {
+     "largeurVue": 3.9
+    }
+   },
+   "sons": [
+    {
+     "son": "piece",
+     "quand": 0.45,
+     "gain": -8
+    },
+    {
+     "son": "piece",
+     "quand": 0.95,
+     "gain": -9
+    },
+    {
+     "son": "piece",
+     "quand": 1.45,
+     "gain": -11
+    }
+   ]
+  },
+  {
+   "id": "16-retour",
+   "a": "p12",
+   "matiere": "scene",
+   "scene": "carte",
+   "reglages": {
+    "retour": true,
+    "bouge": {
+     "mot": "p12:l'inverse",
+     "plus": -0.5
+    },
+    "dureeBouge": 0.9,
+    "cadre": {
+     "lon": 188.0,
+     "lat": -15.1,
+     "largeurVue": 4.2,
+     "haut": 58,
+     "tour": 8
+    },
+    "cadreFin": {
+     "largeurVue": 5.2,
+     "tour": -6
+    },
+    "etiquettes": [
+     {
+      "texte": "SAMOA",
+      "lon": 187.95,
+      "lat": -13.55,
+      "t": -1,
+      "l": 1.3,
+      "h": 0.45,
+      "fond": "#161D33",
+      "couleur": "#FFFFFF"
+     }
+    ]
+   },
+   "textes": [
+    {
+     "type": "annee",
+     "texte": "1892",
+     "quand": {
+      "mot": "p12:1892",
+      "plus": -0.1
+     },
+     "y": 290
+    },
+    {
+     "type": "date",
+     "texte": "Tracé simplifié",
+     "y": 460,
+     "taille": 28,
+     "quand": {
+      "mot": "p12:1892",
+      "plus": -0.1
+     }
+    }
+   ],
+   "ambiance": "mer",
+   "ambiance_gain": -18,
+   "sons": [
+    {
+     "son": "cloche",
+     "quand": {
+      "mot": "p12:1892",
+      "plus": -0.1
+     },
+     "gain": -14
+    },
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p12:l'inverse",
+      "plus": -0.5
+     },
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "17-double",
+   "a": {
+    "mot": "p12:elles ont",
+    "plus": -0.08
+   },
+   "matiere": "scene",
+   "scene": "calendrier",
+   "reglages": {
+    "titre": "JUILLET 1892",
+    "premier": 4,
+    "jours": 31,
+    "double": 4,
+    "tDouble": {
+     "mot": "p12:deux fois",
+     "plus": -0.25
+    },
+    "entree": 0,
+    "cadre": {
+     "largeurVue": 7.6,
+     "tour": 14,
+     "haut": 50,
+     "x": -0.6,
+     "z": -0.4
+    },
+    "cadreFin": {
+     "largeurVue": 5.6,
+     "x": -1.9,
+     "z": -1.0
+    }
+   },
+   "sons": [
+    {
+     "son": "palettes",
+     "quand": {
+      "mot": "p12:deux fois",
+      "plus": -0.25
+     },
+     "gain": -13
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p12:deux fois",
+      "plus": 0.35
+     },
+     "gain": -2
+    }
+   ]
+  },
+  {
+   "id": "18-avion",
+   "a": "p13",
+   "matiere": "archive",
+   "archive": "apia",
+   "depuis": 62,
+   "vitesse": 1.6,
+   "cadre": {
+    "x": 0.6
+   },
+   "credit": "Vue réelle · atterrissage à Apia, babstar99, CC BY 3.0",
+   "ambiance": "mer",
+   "ambiance_gain": -14,
+   "sons": [
+    {
+     "son": "souffle",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "19-deux-jours",
+   "a": {
+    "mot": "p13:on peut",
+    "plus": -0.05
+   },
+   "matiere": "scene",
+   "scene": "carte",
+   "reglages": {
+    "retour": true,
+    "cadre": {
+     "lon": 188.5,
+     "lat": -15.3,
+     "largeurVue": 4.8,
+     "haut": 56,
+     "tour": 4
+    },
+    "cadreFin": {
+     "largeurVue": 4.1,
+     "tour": -4
+    },
+    "etiquettes": [
+     {
+      "texte": "SAMOA\n31 décembre",
+      "lon": 187.3,
+      "lat": -13.55,
+      "t": 0.05,
+      "l": 1.75,
+      "ratio": 2.3,
+      "h": 0.75,
+      "fond": "#FAC738"
+     },
+     {
+      "texte": "SAMOA AMÉRICAINES\n30 décembre",
+      "lon": 190.15,
+      "lat": -15.1,
+      "t": 0.55,
+      "l": 1.75,
+      "ratio": 2.6,
+      "h": 0.12
+     }
+    ]
+   },
+   "textes": [
+    {
+     "type": "date",
+     "texte": "Tracé simplifié",
+     "y": 330,
+     "taille": 28
+    }
+   ],
+   "ambiance": "mer",
+   "ambiance_gain": -18,
+   "sons": [
+    {
+     "son": "pose",
+     "quand": 0.05,
+     "gain": -6
+    },
+    {
+     "son": "pose",
+     "quand": 0.55,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "20-france",
+   "a": "p14",
+   "matiere": "clip",
+   "clip": "W12",
+   "sons": [
+    {
+     "son": "bougies",
+     "quand": 0.4,
+     "gain": -8
+    }
+   ],
+   "repli": {
+    "matiere": "scene",
+    "scene": "calendrier",
+    "reglages": {
+     "titre": "DÉCEMBRE 1582",
+     "premier": 5,
+     "jours": 31,
+     "entree": 0.7,
+     "nuit": true,
+     "cadre": {
+      "largeurVue": 10.6,
+      "tour": -14,
+      "haut": 50,
+      "z": 0.7
+     },
+     "cadreFin": {
+      "largeurVue": 8.4,
+      "tour": -4,
+      "z": 0.6
+     }
+    }
+   }
+  },
+  {
+   "id": "21-dix-jours",
+   "a": {
+    "mot": "p14:Pas un",
+    "plus": -0.08
+   },
+   "matiere": "scene",
+   "scene": "calendrier",
+   "reglages": {
+    "titre": "DÉCEMBRE 1582",
+    "premier": 5,
+    "jours": 31,
+    "entree": 0,
+    "nuit": true,
+    "efface": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "instants": [
+     {
+      "mot": "p14:Dix",
+      "plus": -0.03
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.08
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.19
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.30000000000000004
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.41000000000000003
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.52
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.63
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.74
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.85
+     },
+     {
+      "mot": "p14:Dix",
+      "plus": 0.96
+     }
+    ],
+    "ferme": {
+     "mot": "p14:en décembre",
+     "plus": 0.1
+    },
+    "cadre": {
+     "largeurVue": 8.4,
+     "tour": -4,
+     "haut": 50,
+     "z": 0.6
+    },
+    "cadreFin": {
+     "largeurVue": 9.4,
+     "tour": 8,
+     "z": 0.8
+    }
+   },
+   "sons": [
+    {
+     "son": "eclat",
+     "quand": {
+      "mot": "p14:Dix",
+      "plus": -0.03
+     },
+     "gain": -5
+    },
+    {
+     "son": "eclat",
+     "quand": {
+      "mot": "p14:Dix",
+      "plus": 0.45
+     },
+     "gain": -8
+    },
+    {
+     "son": "eclat",
+     "quand": {
+      "mot": "p14:Dix",
+      "plus": 0.9
+     },
+     "gain": -8
+    },
+    {
+     "son": "pluie_de_cases",
+     "quand": {
+      "mot": "p14:en décembre",
+      "plus": 0.2
+     },
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "22-suite",
+   "a": "p15",
+   "matiere": "scene",
+   "scene": "calendrier",
+   "reglages": {
+    "titre": "DÉCEMBRE 1582",
+    "premier": 5,
+    "jours": 31,
+    "entree": 0,
+    "nuit": true,
+    "efface": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "instants": [
+     -9,
+     -9,
+     -9,
+     -9,
+     -9,
+     -9,
+     -9,
+     -9,
+     -9,
+     -9
+    ],
+    "ferme": -9,
+    "cadre": {
+     "largeurVue": 9.4,
+     "tour": 8,
+     "haut": 50,
+     "z": 0.8
+    },
+    "cadreFin": {
+     "largeurVue": 12.5,
+     "tour": 20,
+     "z": -1.2
+    }
+   },
+   "textes": [
+    {
+     "type": "castor",
+     "pose": "thinking",
+     "quand": 0.1,
+     "x": 540,
+     "y": 1010,
+     "largeur": 430,
+     "jusqua": {
+      "mot": "p15:Réponse",
+      "plus": -0.05
+     }
+    },
+    {
+     "type": "geant",
+     "texte": "ÉPISODE 2",
+     "sous": "Dix jours volés aux Français",
+     "quand": {
+      "mot": "p15:Réponse"
+     },
+     "y": 330,
+     "taille": 150
+    },
+    {
+     "type": "castor",
+     "pose": "victory",
+     "quand": {
+      "mot": "p15:l'épisode",
+      "plus": 0.3
+     },
+     "x": 540,
+     "y": 960,
+     "largeur": 480
+    },
+    {
+     "type": "date",
+     "texte": "À toi de jouer dans Flit",
+     "quand": {
+      "mot": "p15:l'épisode",
+      "plus": 0.8
+     },
+     "y": 1580,
+     "taille": 52
+    }
+   ],
+   "sons": [
+    {
+     "son": "tocs",
+     "quand": 0,
+     "gain": -14
+    },
+    {
+     "son": "cloche",
+     "quand": {
+      "mot": "p15:Réponse"
+     },
+     "gain": -10
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p15:l'épisode",
+      "plus": 0.8
+     },
+     "gain": -6
+    }
+   ]
+  }
+ ],
+ "nappes": [
+  {
+   "son": "tension",
+   "de": 0,
+   "a": {
+    "mot": "p05:Non",
+    "plus": -0.75
+   },
+   "gain": -17,
+   "fondu": 0.4
+  },
+  {
+   "son": "clair",
+   "de": {
+    "mot": "p06"
+   },
+   "a": {
+    "mot": "p10"
+   },
+   "gain": -18
+  },
+  {
+   "son": "tension",
+   "de": {
+    "mot": "p10",
+    "plus": -0.2
+   },
+   "a": {
+    "mot": "p13"
+   },
+   "gain": -17
+  },
+  {
+   "son": "clair",
+   "de": {
+    "mot": "p13",
+    "plus": -0.2
+   },
+   "a": {
+    "mot": "p14:Pas un",
+    "plus": -0.1
+   },
+   "gain": -18,
+   "fondu": 0.6
+  },
+  {
+   "son": "tension",
+   "de": {
+    "mot": "p14:Dix"
+   },
+   "gain": -16,
+   "fondu": 0.6
+  }
+ ],
+ "fin": 2.8
+}

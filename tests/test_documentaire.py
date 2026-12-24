@@ -1,0 +1,166 @@
+"""Le mini documentaire (fondateur, 25/12/2026 : « generation de video gratuit procedurale »). Aucun appel payant, aucun réseau pour calculer
+ou monter ; une image calculée n'est jamais recalculée ; un épisode se calcule en plusieurs passages. Lancer : python3 -I tests/test_documentaire.py"""
+import glob, json, os, re, sys, tempfile, urllib.request
+os.environ['FLIT_ETAT'] = tempfile.mkdtemp()
+os.environ['FLIT_DOCUMENTAIRES'] = tempfile.mkdtemp()
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RACINE, 'chaine')); sys.path.insert(0, os.path.join(RACINE, 'gabarits'))
+import documentaire as D
+
+MINUTAGE = [{'debut': 0.0, 'fin': 2.0, 'segments': [[0.0, 2.0]]}, {'debut': 2.5, 'fin': 5.0, 'segments': [[2.5, 5.0]]}]
+
+
+def episode(**k):
+    return {'id': 'essai', 'serie': 'Le temps volé', 'numero': 1, 'sur': 6, 'titre': 'Essai', 'sujet_flit': 'Le calendrier', 'phrases': [
+        {'id': 'a', 'dit': 'Un pays a effacé son vendredi.', 'sous_titre': 'Un pays a effacé son [[vendredi]].'},
+        {'id': 'b', 'dit': 'La ligne a bougé.', 'sous_titre': 'La [[ligne]] a bougé.'}],
+        'plans': [{'id': 'un', 'a': 'a', 'matiere': 'scene', 'scene': 'calendrier', 'reglages': {'instants': [{'mot': 'a:effacé'}]}},
+                  {'id': 'deux', 'a': 'b', 'matiere': 'clip', 'clip': 'W04', 'repli': {'matiere': 'scene', 'scene': 'carte', 'reglages': {}}}], 'fin': 1.0, **k}
+
+
+class Doublure:
+    """Remplace le moteur de rendu : écrit de fausses images, compte les demandes, et peut tomber en panne après `panne` images."""
+    def __init__(self, panne=None): self.demandes, self.panne = [], panne
+    def __call__(self, demande):
+        for k in demande['images']:
+            if self.panne is not None and len(self.demandes) >= self.panne: raise RuntimeError('coupure')
+            f = D.image(demande['dossier'], k)
+            if os.path.exists(f): continue
+            os.makedirs(demande['dossier'], exist_ok=True); open(f, 'w').write('x'); self.demandes.append(f)
+
+
+def refuse(f, *mots):
+    try: f()
+    except (ValueError, SystemExit) as e:
+        assert all(m in str(e) for m in mots), str(e); return
+    raise AssertionError('aurait dû être refusé : ' + ' '.join(mots))
+
+
+def test_les_plans_se_calent_sur_le_mot_dit():
+    p = D.derouler(episode(), MINUTAGE)
+    assert [x['id'] for x in p] == ['un', 'deux'] and p[0]['debut'] == 0 and p[0]['fin'] == p[1]['debut'] and 2.3 < p[1]['debut'] <= 2.5
+    assert 0.3 < p[0]['reglages']['instants'][0] < 1.6                      # le mot « effacé », en secondes depuis le début du plan
+    assert p[1]['fin'] == 6.0                                               # la carte de fin est comptée
+
+
+def test_un_mot_absent_se_dit_et_ne_se_devine_pas():
+    e = episode(); e['plans'][0]['reglages']['instants'] = [{'mot': 'a:cathédrale'}]
+    refuse(lambda: D.derouler(e, MINUTAGE), 'cathédrale')
+
+
+def test_une_image_calculee_ne_l_est_jamais_deux_fois_et_une_coupure_reprend():
+    plans = D.derouler(episode(), MINUTAGE)
+    moteur = Doublure(panne=20)
+    try: D.calculer(plans, moteur); raise AssertionError('la coupure doit remonter')
+    except RuntimeError: pass
+    suite = Doublure(); D.calculer(plans, suite)
+    total = sum(D.nombre_d_images(p) for p in plans)
+    assert len(suite.demandes) == total - 20 and not set(suite.demandes) & set(moteur.demandes)
+    rien = Doublure(); D.calculer(plans, rien); assert rien.demandes == []
+
+
+def test_changer_un_reglage_ne_recalcule_que_ce_plan():
+    plans = D.derouler(episode(id='autre'), MINUTAGE); D.calculer(plans, Doublure())
+    plans[1]['reglages']['tour'] = 12; m = Doublure(); D.calculer(plans, m)
+    assert m.demandes and all('deux' in f for f in m.demandes)
+
+
+def test_les_lots_couvrent_tout_sans_se_recouvrir():
+    plans = D.derouler(episode(), MINUTAGE); plans[0]['reglages']['x'] = 'lots'; plans[1]['reglages']['x'] = 'lots'
+    vus = []
+    for i in range(1, 6):
+        m = Doublure(); D.calculer(plans, m, lot=(i, 5)); vus.append(set(m.demandes))
+    assert sum(map(len, vus)) == len(set().union(*vus)) == sum(D.nombre_d_images(p) for p in plans)
+    assert max(map(len, vus)) - min(map(len, vus)) <= 2
+
+
+def test_un_passage_s_arrete_a_l_heure_et_le_dit():
+    plans = D.derouler(episode(), MINUTAGE); plans[0]['reglages']['x'] = 'temps'
+    horloge = iter(range(0, 100000, 30)); m = Doublure()
+    assert D.calculer(plans, m, minutes=1, maintenant=lambda: next(horloge)) is False and 0 < len(m.demandes) < sum(D.nombre_d_images(p) for p in plans)
+
+
+def test_un_clip_deja_rendu_remplace_son_repli():
+    dossier = os.path.join(D.dossier('essai'), 'clips'); os.makedirs(dossier, exist_ok=True)
+    assert D.derouler(episode(), MINUTAGE)[1]['matiere'] == 'scene'
+    f = os.path.join(dossier, 'W04.mp4'); open(f, 'w').write('clip')
+    try:
+        p = D.derouler(episode(), MINUTAGE)[1]
+        assert p['matiere'] == 'clip' and p['fichier'] == f
+    finally: os.remove(f)
+
+
+def test_un_plan_genere_porte_toujours_reconstitution():
+    p = {'id': 'x', 'matiere': 'clip', 'clip': 'W04', 'mention': 'Archive de 2011'}
+    assert D.mention(p) == 'Reconstitution'                                  # même si l'épisode écrit autre chose
+    assert D.mention({'id': 'x', 'matiere': 'scene', 'evenement': True}) == 'Reconstitution'
+    assert D.mention({'id': 'x', 'matiere': 'scene'}) == ''
+    e = episode(); dossier = os.path.join(D.dossier('essai'), 'clips'); f = os.path.join(dossier, 'W04.mp4'); open(f, 'w').write('clip')
+    try:
+        plans = D.derouler(e, MINUTAGE)
+        assert 'Reconstitution' in D.page(e, plans[1], MINUTAGE) and 'IA' in D.legende(e, plans)
+    finally: os.remove(f)
+    assert 'IA' not in D.legende(e, D.derouler(e, MINUTAGE))
+
+
+def test_une_archive_sans_licence_libre_prouvee_est_refusee():
+    for fiche in ({'licence': 'CC BY-NC 2.0', 'preuve': ['x'], 'page': 'u', 'auteur': 'a'}, {'licence': 'CC BY 3.0', 'preuve': [], 'page': 'u', 'auteur': 'a'}, {'licence': '', 'preuve': ['x'], 'page': 'u', 'auteur': 'a'}):
+        refuse(lambda: D.verifier_fiche('essai', fiche), 'licence')
+    D.verifier_fiche('ok', {'licence': 'CC BY 3.0', 'preuve': ['{{LicenseReview}}'], 'page': 'u', 'auteur': 'a'})
+
+
+def test_un_petit_clip_lent_recoit_des_images_intermediaires():
+    lent, normal = D.filtre_d_images({'matiere': 'clip'}, 16), D.filtre_d_images({'matiere': 'clip'}, 30)
+    assert 'minterpolate=fps=30' in lent and 'minterpolate' not in normal and 'minterpolate' in D.filtre_d_images({'matiere': 'clip'}, 24)
+    assert lent.index('minterpolate') < lent.index('scale=1080:1920') and 'minterpolate' not in D.filtre_d_images({'matiere': 'archive'}, 24)
+
+
+def test_le_trou_de_2011_ne_se_referme_pas():
+    """Aux Samoa, le 31 décembre 2011 est resté un samedi : refermer le trou montrerait un vendredi 31. En 1582, la semaine a continué."""
+    for f in glob.glob(os.path.join(RACINE, 'documentaires', 'ep[0-9][0-9].json')):
+        for p in json.load(open(f)).get('plans', []):
+            for q in (p, p.get('repli') or {}):
+                r = q.get('reglages', {})
+                if q.get('scene') == 'calendrier' and r.get('titre', 'DÉCEMBRE 2011') == 'DÉCEMBRE 2011': assert 'ferme' not in r, p['id']
+
+
+def test_ni_reseau_ni_cle_pour_calculer_et_monter():
+    code = open(os.path.join(RACINE, 'chaine', 'documentaire.py')).read()
+    for interdit in ('CLOUDFLARE', 'flux', 'higgsfield', 'kaggle', 'gemini', 'elevenlabs', 'pfm_', 'APIFY'):
+        assert interdit.lower() not in code.lower(), interdit
+    vrai, urllib.request.urlopen = urllib.request.urlopen, lambda *a, **k: (_ for _ in ()).throw(AssertionError('appel réseau'))
+    try: plans = D.derouler(episode(id='reseau'), MINUTAGE); D.calculer(plans, Doublure()); D.page(episode(), plans[0], MINUTAGE)
+    finally: urllib.request.urlopen = vrai
+
+
+def test_un_plan_trop_long_ou_un_tiret_est_refuse():
+    long = [{'debut': 0, 'fin': 12, 'segments': []}, {'debut': 12.5, 'fin': 14, 'segments': []}]
+    refuse(lambda: D.verifier(episode(), D.derouler(episode(), long)), 'un', 's')
+    e = episode(); e['plans'][0]['textes'] = [{'texte': 'JEUDI — SAMEDI', 'quand': 0}]
+    refuse(lambda: D.verifier(e, D.derouler(e, MINUTAGE)), 'tiret')
+
+
+def test_les_episodes_ecrits_tiennent():
+    """Chaque phrase de fait garde deux sources de deux sites différents ; chaque scène et chaque archive citée existe."""
+    for f in sorted(glob.glob(os.path.join(RACINE, 'documentaires', 'ep[0-9][0-9].json'))):
+        e = json.load(open(f))
+        for p in e['phrases']:
+            sites = {re.sub(r'^www\.', '', u['url'].split('/')[2]) for u in p['sources']}
+            assert len(sites) >= 2 or not p['sources'], (e['id'], p['id'], sites)
+            assert re.sub(r'\[\[|\]\]', '', p['sous_titre']).replace('épisode 2', 'épisode deux') == p['dit'], p['id']
+        for p in e.get('plans', []):
+            for q in (p, p.get('repli') or {}):
+                if q.get('scene'): assert os.path.exists(os.path.join(RACINE, 'scenes', q['scene'] + '.js')), q['scene']
+        assert set(e['grille']) == {'moment_reconnu', 'pourquoi_il_compte', 'ce_qui_a_change', 'a_emporter'}
+        dits = [p['dit'] for p in e['phrases']]
+        assert all(v in dits for v in e['grille'].values())
+        minutage = f.replace('.json', '.minutage.json')          # les plans se calent sur la vraie voix, tous assez courts, sans tiret
+        if e.get('plans') and os.path.exists(minutage):
+            plans = D.derouler(e, json.load(open(minutage)))
+            D.verifier(e, [p for p in plans if p['matiere'] != 'archive'])
+            assert all(p.get('mention') is None or p['matiere'] == 'clip' for p in plans)
+
+
+if __name__ == '__main__':
+    for nom, f in list(globals().items()):
+        if nom.startswith('test_'): f(); print('ok', nom)

@@ -1,0 +1,129 @@
+"""Les sons des documentaires, calculés par du code (aucun fichier pris ailleurs) : cloche, tic, éclat, palettes, klaxon, pièces, souffle, mer, nuit, nappes.
+Chaque son est fabriqué une fois, puis gardé dans FLIT_DOCUMENTAIRES/sons."""
+import array, math, os, random, subprocess, wave
+from commun import RACINE
+
+DOSSIER = os.path.join(os.environ.get('FLIT_DOCUMENTAIRES') or os.path.join(RACINE, 'sortie', 'documentaires'), 'sons')
+R = 48000
+S = lambda f, t: math.sin(2 * math.pi * f * t)
+
+
+def _bruit(graine, lissage=1.0):
+    a, y = random.Random(graine), 0.0
+    while True:
+        y += (a.uniform(-1, 1) - y) * lissage
+        yield y
+
+
+def _rendre(duree, f):
+    return [f(k / R) for k in range(int(duree * R))]
+
+
+def _notes(evenements, duree, coup):
+    """Mélange de petits coups : [(instant, réglage)] ; `coup(réglage)` rend ses échantillons."""
+    m = [0.0] * int(duree * R)
+    for t, x in evenements:
+        for k, v in enumerate(coup(x)):
+            i = int(t * R) + k
+            if i < len(m):
+                m[i] += v
+    return m
+
+
+def cloche():
+    part = [(.5, .5, .55), (1, 1, .8), (1.19, .6, 1.0), (1.5, .45, 1.3), (2, .7, 1.2), (2.74, .35, 2.2), (3.76, .2, 3.2), (5.1, .12, 5)]
+    b = _bruit(1, .5)
+    return _rendre(4.6, lambda t: sum(a * S(174 * r, t) * math.exp(-t * d) for r, a, d in part) * min(1, t * 900) + next(b) * math.exp(-t * 90) * 1.4)
+
+
+def tic():
+    b = _bruit(2, .9)
+    return _rendre(.09, lambda t: next(b) * math.exp(-t * 260) + .5 * S(2300, t) * math.exp(-t * 170))
+
+
+def tocs():
+    """Une seconde sur deux : l'horloge qu'on attend."""
+    return _notes([(k * .5, 1 if k % 2 else .7) for k in range(8)], 4, lambda g: [g * v for v in tic()])
+
+
+def eclat():
+    b, c = _bruit(3, .7), _bruit(4, .06)
+    a = random.Random(5)
+    corps = _rendre(1.5, lambda t: next(b) * math.exp(-t * 22) + 2.4 * next(c) * math.exp(-t * 7) + 1.1 * S(62 - 20 * t, t) * math.exp(-t * 9))
+    grelons = _notes([(.12 + a.random() ** .7 * 1.2, a.uniform(900, 2600)) for _ in range(46)], 1.5, lambda f: _rendre(.03, lambda t: .28 * S(f, t) * math.exp(-t * 160)))
+    return [x + y for x, y in zip(corps, grelons)]
+
+
+def palettes():
+    a = random.Random(6)
+    return _notes([(k * .045 + a.random() * .012, a.uniform(.5, 1)) for k in range(16)], .95, lambda g: [g * v for v in _rendre(.03, lambda t: (a.uniform(-1, 1) + S(1150, t)) * math.exp(-t * 190))])
+
+
+def klaxons():
+    def un(x):
+        f, d, g = x
+        return _rendre(d, lambda t: g * (math.tanh(3 * (S(f, t) + S(f * 1.26, t))) * .5) * min(1, t * 60, (d - t) * 40))
+    m = _notes([(0, (392, .28, .8)), (.38, (392, .5, .8)), (.8, (330, .3, .55)), (1.2, (440, .22, .5)), (1.5, (440, .55, .5)), (1.9, (349, .6, .65)), (2.6, (392, .25, .5)), (2.95, (392, .5, .5))], 4, un)
+    y, s = 0.0, []
+    for v in m:
+        y += (v - y) * .22; s.append(y)
+    return s
+
+
+def piece():
+    return _notes([(0, 1), (.09, .7), (.2, .5), (.29, .3)], .9, lambda g: _rendre(.5, lambda t: g * (S(2093, t) + .7 * S(3136, t) + .4 * S(4700, t)) * math.exp(-t * 13)))
+
+
+def souffle():
+    b = _bruit(8, .25)
+    return _rendre(.7, lambda t: next(b) * math.sin(math.pi * t / .7) ** 2 * (1 + 2 * t))
+
+
+def pose():
+    b = _bruit(9, .35)
+    return _rendre(.22, lambda t: S(150 - 200 * t, t) * math.exp(-t * 26) + next(b) * math.exp(-t * 80) * .8)
+
+
+def pluie_de_cases():
+    a = random.Random(10)
+    p = pose()
+    return _notes([(k * .028 + a.random() * .02, a.uniform(.35, .8)) for k in range(24)], 1.1, lambda g: [g * v for v in p])
+
+
+def fusees():
+    b = _bruit(12, .12)
+    return _notes([(t, g) for t, g in ((0, .8), (.55, 1), (.95, .6), (1.6, .9), (2.2, .7))], 3.6, lambda g: _rendre(1.1, lambda t: g * (3 * next(b) * math.exp(-t * 6) + S(70, t) * math.exp(-t * 11))))
+
+
+def bougies():
+    b = _bruit(13, .3)
+    return _notes([(k * .28, 1) for k in range(10)], 3.2, lambda g: _rendre(.24, lambda t: next(b) * math.sin(math.pi * t / .24) ** 2))
+
+
+def _lavfi(expression, duree, chemin):
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', expression, '-t', str(duree), '-ar', str(R), '-ac', '2', chemin], check=True)
+
+
+FONDS = {   # longs, faits par ffmpeg : bruit filtré qui respire, ou accord tenu
+    'mer': ("anoisesrc=c=brown:r=48000:a=.8:seed=3,lowpass=f=900,volume='.55+.45*sin(2*PI*t/6.4)':eval=frame", 25.6),
+    'nuit': ("aevalsrc='.05*sin(2*PI*4300*t)*(.5+.5*sin(2*PI*17*t))*gt(sin(2*PI*1.3*t),.2)+.04*sin(2*PI*3900*t)*(.5+.5*sin(2*PI*23*t))*gt(sin(2*PI*.9*t+1),.3)+.09*(random(0)-.5)':s=48000,lowpass=f=6000", 20),
+    'tension': ("aevalsrc='(.3*sin(2*PI*55*t)+.22*sin(2*PI*82.4*t+.6*sin(2*PI*.11*t))+.14*sin(2*PI*110.3*t)+.10*sin(2*PI*130.8*t+sin(2*PI*.07*t))+.05*sin(2*PI*261.9*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:90|170:.3|.2", 48),
+    'clair': ("aevalsrc='(.24*sin(2*PI*73.4*t)+.18*sin(2*PI*110*t)+.14*sin(2*PI*146.8*t+.5*sin(2*PI*.13*t))+.12*sin(2*PI*185*t)+.08*sin(2*PI*293.7*t+sin(2*PI*.09*t))+.05*sin(2*PI*440.5*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:110|210:.3|.2", 48),
+}
+COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies)}
+
+
+def chemin(nom):
+    f = os.path.join(DOSSIER, nom + '.wav')
+    if os.path.exists(f):
+        return f
+    os.makedirs(DOSSIER, exist_ok=True)
+    if nom in FONDS:
+        _lavfi(*FONDS[nom], f)
+        return f
+    x = COURTS[nom]()
+    k = .85 * 32767 / max(1e-9, max(map(abs, x)))
+    with wave.open(f, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(R)
+        w.writeframes(array.array('h', (int(v * k) for v in x)).tobytes())
+    return f
