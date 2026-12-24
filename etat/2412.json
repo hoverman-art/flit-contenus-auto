@@ -71,6 +71,19 @@
   },
   "plans": [],
   "reserve": "01-boule-de-noel",
-  "reserve_raison": "aucune photo libre pour les actus de la vidéo"
- }
+  "reserve_raison": "aucune photo libre pour les actus de la vidéo",
+  "rapporte": true,
+  "tiktok_url": "https://www.tiktok.com/@flitquiz1/video/7722929339037403175",
+  "tiktok_ok": true,
+  "instagram_url": "https://www.instagram.com/reel/DhV04w3NsS4/",
+  "instagram_ok": true,
+  "youtube_url": "https://www.youtube.com/watch?v=HO-ouazkCDg",
+  "youtube_ok": true,
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541903448963833856",
+  "linkedin_ok": true
+ },
+ "manques": [],
+ "concept_rapporte": true,
+ "reserve_signalee": true,
+ "soir_juge": true
 }
