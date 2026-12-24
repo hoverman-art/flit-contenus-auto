@@ -314,7 +314,7 @@
    "cadre": {
     "x": 0.78
    },
-   "credit": "Vue réelle · atterrissage à Apia, babstar99, CC BY 3.0",
+   "credit": "Vue réelle, tournée un autre jour · babstar99, CC BY 3.0",
    "ambiance": "mer",
    "ambiance_gain": -13,
    "sons": [
@@ -337,7 +337,7 @@
    "cadre": {
     "x": 0.72
    },
-   "credit": "Vue réelle · atterrissage à Apia, babstar99, CC BY 3.0",
+   "credit": "Vue réelle, tournée un autre jour · babstar99, CC BY 3.0",
    "ambiance": "mer",
    "ambiance_gain": -13,
    "textes": [
@@ -482,7 +482,7 @@
      "y": -0.9
     },
     "cadreFin": {
-     "largeurVue": 10.6,
+     "largeurVue": 11.2,
      "tour": 8,
      "y": -0.9
     }
@@ -555,7 +555,8 @@
       "y": 5
      }
     }
-   }
+   },
+   "mouvement": "vif"
   },
   {
    "id": "08-jamais",
@@ -574,16 +575,16 @@
     ],
     "entree": 0,
     "cadre": {
-     "largeurVue": 6.2,
+     "largeurVue": 9.6,
      "tour": 16,
      "haut": 44,
-     "x": 1,
-     "z": 2
+     "x": 0.5,
+     "z": 1.0
     },
     "cadreFin": {
-     "largeurVue": 4.9,
-     "x": 1.2,
-     "z": 2.2
+     "largeurVue": 7.8,
+     "x": 0.8,
+     "z": 2.0
     },
     "avale": {
      "mot": "p06:jamais",
@@ -667,14 +668,6 @@
      }
     ]
    },
-   "textes": [
-    {
-     "type": "date",
-     "texte": "Tracé simplifié",
-     "y": 330,
-     "taille": 28
-    }
-   ],
    "sons": [
     {
      "son": "souffle",
@@ -702,7 +695,8 @@
     }
    ],
    "ambiance": "mer",
-   "ambiance_gain": -20
+   "ambiance_gain": -20,
+   "mention": "Carte au tracé simplifié"
   },
   {
    "id": "10-vendredi-samedi",
@@ -718,8 +712,8 @@
      "tour": 8
     },
     "cadreFin": {
-     "lon": 181.0,
-     "lat": -27.5,
+     "lon": 181.4,
+     "lat": -29.5,
      "largeurVue": 11.5
     },
     "etiquettes": [
@@ -737,8 +731,8 @@
      },
      {
       "texte": "NOUVELLE\nZÉLANDE\nsamedi",
-      "lon": 175.8,
-      "lat": -38.5,
+      "lon": 177.2,
+      "lat": -34.5,
       "t": {
        "mot": "p08:samedi",
        "plus": -0.35
@@ -769,20 +763,13 @@
      },
      "gain": -6
     }
-   ]
+   ],
+   "mention": "Carte au tracé simplifié"
   },
   {
    "id": "11-port",
    "a": "p09",
-   "matiere": "archive",
-   "archive": "samoa1949",
-   "depuis": 416.6,
-   "cadre": {
-    "film": true,
-    "x": 0.5,
-    "eq": "contrast=1.12:brightness=.03"
-   },
-   "credit": "Archive · Samoa, 1949 · Archives New Zealand, CC BY 3.0",
+   "matiere": "clip",
    "ambiance": "mer",
    "ambiance_gain": -15,
    "sons": [
@@ -790,7 +777,19 @@
      "son": "souffle",
      "gain": -13
     }
-   ]
+   ],
+   "clip": "W06",
+   "repli": {
+    "matiere": "archive",
+    "archive": "samoa1949",
+    "depuis": 416.6,
+    "cadre": {
+     "film": true,
+     "x": 0.5,
+     "eq": "contrast=1.12:brightness=.03"
+    },
+    "credit": "Archive · Samoa, 1949 · Archives New Zealand, CC BY 3.0"
+   }
   },
   {
    "id": "12-navire",
@@ -849,14 +848,6 @@
      }
     ]
    },
-   "textes": [
-    {
-     "type": "date",
-     "texte": "Tracé simplifié",
-     "y": 330,
-     "taille": 28
-    }
-   ],
    "ambiance": "mer",
    "ambiance_gain": -18,
    "sons": [
@@ -884,7 +875,8 @@
      },
      "gain": -3
     }
-   ]
+   ],
+   "mention": "Carte au tracé simplifié"
   },
   {
    "id": "14-payes",
@@ -939,7 +931,8 @@
     },
     "cadreFin": {
      "largeurVue": 3.9
-    }
+    },
+    "titre": " "
    },
    "sons": [
     {
@@ -1004,16 +997,6 @@
       "plus": -0.1
      },
      "y": 290
-    },
-    {
-     "type": "date",
-     "texte": "Tracé simplifié",
-     "y": 460,
-     "taille": 28,
-     "quand": {
-      "mot": "p12:1892",
-      "plus": -0.1
-     }
     }
    ],
    "ambiance": "mer",
@@ -1035,7 +1018,8 @@
      },
      "gain": -7
     }
-   ]
+   ],
+   "mention": "Carte au tracé simplifié"
   },
   {
    "id": "17-double",
@@ -1056,16 +1040,16 @@
     },
     "entree": 0,
     "cadre": {
-     "largeurVue": 7.6,
+     "largeurVue": 10.4,
      "tour": 14,
      "haut": 50,
-     "x": -0.6,
-     "z": -0.4
+     "x": 0,
+     "z": 0.6
     },
     "cadreFin": {
-     "largeurVue": 5.6,
-     "x": -1.9,
-     "z": -1.0
+     "largeurVue": 8.6,
+     "x": -0.1,
+     "z": 0.6
     }
    },
    "sons": [
@@ -1097,7 +1081,7 @@
    "cadre": {
     "x": 0.6
    },
-   "credit": "Vue réelle · atterrissage à Apia, babstar99, CC BY 3.0",
+   "credit": "Vue réelle, tournée un autre jour · babstar99, CC BY 3.0",
    "ambiance": "mer",
    "ambiance_gain": -14,
    "sons": [
@@ -1118,7 +1102,7 @@
    "reglages": {
     "retour": true,
     "cadre": {
-     "lon": 188.5,
+     "lon": 189.1,
      "lat": -15.3,
      "largeurVue": 4.8,
      "haut": 56,
@@ -1141,7 +1125,7 @@
      },
      {
       "texte": "SAMOA AMÉRICAINES\n30 décembre",
-      "lon": 190.15,
+      "lon": 191.0,
       "lat": -15.1,
       "t": 0.55,
       "l": 1.75,
@@ -1150,14 +1134,6 @@
      }
     ]
    },
-   "textes": [
-    {
-     "type": "date",
-     "texte": "Tracé simplifié",
-     "y": 330,
-     "taille": 28
-    }
-   ],
    "ambiance": "mer",
    "ambiance_gain": -18,
    "sons": [
@@ -1171,7 +1147,8 @@
      "quand": 0.55,
      "gain": -6
     }
-   ]
+   ],
+   "mention": "Carte au tracé simplifié"
   },
   {
    "id": "20-france",

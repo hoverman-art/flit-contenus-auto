@@ -115,6 +115,27 @@ def test_un_petit_clip_lent_recoit_des_images_intermediaires():
     assert lent.index('minterpolate') < lent.index('scale=1080:1920') and 'minterpolate' not in D.filtre_d_images({'matiere': 'archive'}, 24)
 
 
+def test_la_voix_n_est_demandee_qu_une_fois_et_le_son_se_mixe():
+    import array, io, math, wave
+    def dire(texte, voix, vitesse, cle):
+        dits.append(texte); b = io.BytesIO(); w = wave.open(b, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+        w.writeframes(array.array('h', (int(9000 * math.sin(k / 9)) if 7000 < k < 40000 else 0 for k in range(48000))).tobytes()); w.close(); return b.getvalue()
+    dits, e = [], episode(id='son', voix='Fenrir', vitesse=1.05, nappes=[{'son': 'tension', 'de': 0, 'gain': -18}]); os.environ['GOOGLE_TTS_CLE'] = 'essai'
+    e['plans'][0]['sons'] = [{'son': 'pose', 'quand': {'mot': 'a:effacé'}}]
+    m, _ = D.faire_voix(e, dire); assert len(dits) == 2 and D.faire_voix(e, dire)[0] == m and len(dits) == 2
+    assert m[0]['fin'] < 1.7 and abs(m[1]['debut'] - m[0]['fin'] - D.PAUSE) < .01          # les blancs de la voix sont coupés
+    f = os.path.join(D.dossier('son'), 'son.wav'); plans = D.derouler(e, m); D.mixer(e, plans, m, f)
+    with wave.open(f) as w: assert abs(w.getnframes() / w.getframerate() - plans[-1]['fin']) < .05
+
+
+def test_un_mouvement_vif_ne_recoit_aucune_image_inventee():
+    """Calculées sur un mouvement rapide, les images intermédiaires laissent des fantômes (essai du 25/12/2026) : chaque image est alors montrée
+    deux fois, à cadence régulière. 16 images par seconde passent à 15, soit 6 % plus lent, jamais une image sur huit répétée au hasard."""
+    vif = D.filtre_d_images({'matiere': 'clip', 'mouvement': 'vif'}, 16)
+    assert 'minterpolate' not in vif and 'setpts=PTS*1.066667' in vif and 'fps=15,fps=30' in vif
+    assert 'fps=30' in D.filtre_d_images({'matiere': 'clip', 'mouvement': 'vif'}, 24) and 'fps=15' not in D.filtre_d_images({'matiere': 'clip', 'mouvement': 'vif'}, 24)
+
+
 def test_le_trou_de_2011_ne_se_referme_pas():
     """Aux Samoa, le 31 décembre 2011 est resté un samedi : refermer le trou montrerait un vendredi 31. En 1582, la semaine a continué."""
     for f in glob.glob(os.path.join(RACINE, 'documentaires', 'ep[0-9][0-9].json')):
@@ -158,7 +179,6 @@ def test_les_episodes_ecrits_tiennent():
         if e.get('plans') and os.path.exists(minutage):
             plans = D.derouler(e, json.load(open(minutage)))
             D.verifier(e, [p for p in plans if p['matiere'] != 'archive'])
-            assert all(p.get('mention') is None or p['matiere'] == 'clip' for p in plans)
 
 
 if __name__ == '__main__':

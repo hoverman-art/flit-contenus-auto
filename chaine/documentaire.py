@@ -214,8 +214,11 @@ def filtre_d_images(p, ips_source):
     """Le filtre ffmpeg d'un clip ou d'une archive. Un clip de moins de 25 images par seconde (16 pour les petits modèles) reçoit des images
     intermédiaires calculées d'après le mouvement ; répétées, elles saccadent. Agrandi en dernier, puis un peu de netteté."""
     c, v = p.get('cadre', {}), p.get('vitesse', 1)
-    lent = p['matiere'] == 'clip' and ips_source * v < 25
+    vif = p.get('mouvement') == 'vif'    # un mouvement rapide : aucune image inventée, chaque image montrée deux fois à cadence régulière
+    lent = p['matiere'] == 'clip' and ips_source * v < 25 and not vif
     vitesse = f'setpts=PTS/{v},' + (f'minterpolate=fps={IPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1' if lent else f'fps={IPS}')
+    if p['matiere'] == 'clip' and vif and 13 <= ips_source * v < 20:
+        vitesse = f'setpts=PTS*{ips_source / (IPS / 2):.6f},fps={IPS // 2},fps={IPS}'
     x, y, couleur = c.get('x', .5), c.get('y', .5), ',eq=' + c['eq'] if c.get('eq') else ''
     if c.get('film'):    # un film ancien 4:3 : une fenêtre 4:5 sur son propre reflet flou, au lieu d'être agrandi trois fois
         return (f'[0:v]{vitesse}{couleur},split[a][b];[a]crop=ih*9/16:ih:(iw-ow)*{x}:0,scale={L // 8}:{H // 8},gblur=6,scale={L}:{H}:flags=bicubic,eq=brightness=-.12:saturation=.7[f];'
@@ -247,7 +250,7 @@ def decouper(p):
 CSS = f"""
 .st{{top:1395px}} .st .b{{background:none;font-size:78px;line-height:1.1;color:rgba(255,255,255,.62);-webkit-text-stroke:15px {G.ENCRE};paint-order:stroke fill;letter-spacing:-.5px}}
 .serie{{position:absolute;left:54px;top:150px;display:flex;align-items:center;gap:16px;z-index:900;font-weight:900;font-size:31px;letter-spacing:1.5px;color:#fff}}
-.serie b{{background:{G.JAUNE};color:{G.ENCRE};padding:7px 16px;border-radius:12px;font-weight:900}} .serie span{{text-shadow:0 2px 12px rgba(8,11,22,.8)}}
+.serie b{{background:{G.JAUNE};color:{G.ENCRE};padding:7px 16px;border-radius:12px;font-weight:900}} .serie span{{background:rgba(22,29,51,.62);padding:7px 14px;border-radius:12px}}
 .mention{{position:absolute;left:54px;top:222px;z-index:900;font-weight:800;font-size:27px;color:#fff;background:rgba(8,11,22,.62);padding:8px 18px;border-radius:12px}}
 .date{{position:absolute;left:0;right:0;text-align:center;z-index:41}} .date span{{display:inline-block;background:{G.PAPIER};color:{G.ENCRE};font-weight:900;font-size:66px;padding:16px 38px;border-radius:26px;box-shadow:0 12px 0 {G.ORANGE},0 30px 60px rgba(0,0,0,.35)}}
 .annee{{position:absolute;left:54px;font-weight:900;font-size:150px;letter-spacing:-5px;color:{G.PAPIER};z-index:40;text-shadow:0 8px 40px rgba(0,0,0,.55)}}
@@ -387,7 +390,7 @@ def mixer(e, plans, minutage, sortie):
         filtres += [mix(pistes['fonds'], 'f0'), '[f0][clef]sidechaincompress=threshold=.03:ratio=5:attack=40:release=420[f]']; suite += '[f]'
     else:
         filtres.append('[clef]anullsink')
-    filtres.append(f'{suite}amix=inputs={suite.count("[")}:normalize=0:duration=longest,atrim=0:{total:.3f},apad=whole_dur={total:.3f},afade=t=out:st={total - .5:.3f}:d=.5,loudnorm=I=-14:TP=-1.5:LRA=11[m]')
+    filtres.append(f'{suite}amix=inputs={suite.count("[")}:normalize=0:duration=longest,atrim=0:{total:.3f},apad=whole_dur={total:.3f},afade=t=out:st={total - .5:.3f}:d=0.5,loudnorm=I=-14:TP=-1.5:LRA=11[m]')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *entrees, '-filter_complex', ';'.join(filtres), '-map', '[m]', '-ar', '48000', sortie], check=True)
 
 
