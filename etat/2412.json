@@ -1,8 +1,8 @@
 {
- "appels_ia": 23,
+ "appels_ia": 36,
  "modeles": {
-  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 22,
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 35,
   "@cf/google/gemma-4-26b-a4b-it": 1
  },
- "neurones": 2498.79
+ "neurones": 3900.38
 }
