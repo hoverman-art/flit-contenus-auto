@@ -15,10 +15,14 @@ APP_STORE = 'https://apps.apple.com/app/id6765675381'
 SITE, SOIREE = 'https://flitnco.com', 'https://flitnco.com/soiree-quiz'
 MOTS_CLES = ['Flit', 'quiz', 'culture', 'actu du jour', 'cinéma', 'séries', 'soirée quiz', 'Shorts']
 # Ce que l'app fait aujourd'hui, rien de plus (pas de visite ni de récit d'un lieu : retirés de l'app le 04/12/2026)
+MOTS_ACTU = {'actu du jour', 'cinéma', 'séries'}  # jamais sur une vidéo de la réserve : ce n'est pas une actualité
 ABONNEMENT = ("Abonne toi pour l'actu culture du moment, sourcée, à chaque Short.\n"
               "TikTok : https://www.tiktok.com/@flitquiz1\n"
               "Instagram : https://www.instagram.com/quiz_flit_app")
+PLAY = 'https://play.google.com/store/apps/details?id=com.flitnco.app'  # en ligne depuis le 24/12/2026
+ABONNEMENT_CULTURE = ABONNEMENT.replace("l'actu culture du moment, sourcée, à chaque Short", 'une histoire vraie et sourcée à chaque Short')
 APP = (f"Flit Quiz, le quiz de culture territoriale sourcé, sur l'App Store : {APP_STORE}\n"
+       f"Sur Google Play : {PLAY}\n"
        f"Soirée quiz sur la télé avec tes amis : {SOIREE}\n"
        f"Le site : {SITE}")
 
@@ -53,11 +57,11 @@ def sans_arobases(t):
     return re.sub(r'(?<![\w@])@(?=\w)', '', t or '')
 
 
-def description(legende, appel, sources, credits, hashtags):
+def description(legende, appel, sources, credits, hashtags, actu=True):
     """La description : la nouvelle, l'appel à jouer, l'abonnement, les liens, puis les sources et les crédits des images."""
     tags = ' '.join({t.lower(): t for t in reversed(['#Shorts'] + [h if h.startswith('#') else '#' + h for h in hashtags if h])}.values())
     tags = ' '.join(reversed(tags.split()))  # « #Shorts » une seule fois, quelle que soit sa casse, et en tête
-    blocs = [sans_tirets(legende), appel, ABONNEMENT, APP, f'{sans_arobases(sources)}\n{credits}', tags]
+    blocs = [sans_tirets(legende), appel, ABONNEMENT if actu else ABONNEMENT_CULTURE, APP, f'{sans_arobases(sources)}\n{credits}', tags]
     d = '\n\n'.join(b.strip() for b in blocs if b and b.strip())
     d = re.sub(r'[<>]', '', d)
     if TIRETS.search(d):
@@ -65,10 +69,10 @@ def description(legende, appel, sources, credits, hashtags):
     return d[:4800]
 
 
-def mots_cles(hashtags, sujet=''):
+def mots_cles(hashtags, sujet='', actu=True):
     """Les mots clés (snippet.tags) : 500 caractères au plus en tout chez YouTube."""
     vus, total = [], 0
-    for m in [sujet] + [h.lstrip('#') for h in hashtags] + MOTS_CLES:
+    for m in [sujet] + [h.lstrip('#') for h in hashtags] + [m for m in MOTS_CLES if actu or m not in MOTS_ACTU]:
         m = sans_tirets(m or '').strip()
         if m and m.lower() not in [v.lower() for v in vus] and total + len(m) + 1 <= 450:
             vus.append(m)

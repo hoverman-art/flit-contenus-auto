@@ -6,7 +6,8 @@ et ne sont jamais écrites dans un journal. Règles du fondateur tenues ici, en 
   - aucun tiret dans un texte montré ou publié ;
   - la voix Gemini est interdite (payante) : la voix est Google Cloud Chirp 3 HD, gratuite (google_tts.py) ;
   - un fait chiffré n'est gardé que si DEUX sources au moins le donnent (verifier_chiffres) ;
-  - au moindre doute, on ne publie rien (une exception fait échouer le job, et GitHub prévient par e-mail) ;
+  - au moindre doute, on ne publie pas ce contenu là : la vidéo du jour laisse alors sa place à une vidéo de la réserve (reserve.py) ;
+  - au plus un mail d'échec par jour (fondateur, 24/12/2026) : une cause attendue (Attendu) finit en vert, un défaut est rouge (passage.py) ;
   - pas de post tous les jours : quatre jours par semaine au plus, un contenu par jour, toujours l'actualité du moment (au_programme) ;
   - le modèle est Gemma 3 sur Cloudflare Workers AI, jamais la clé gratuite Gemini de l'app (ia).
 """
@@ -35,9 +36,24 @@ def secret(nom):
     return v
 
 
+class Attendu(RuntimeError):
+    """Une cause ATTENDUE pour laquelle un passage ne peut rien faire : quota du modèle épuisé, pas de photo libre, faits non recoupés, aucun
+    événement. Le passage finit en vert et la cause va dans l'état du jour (passage.py). Tout le reste (KeyError, jeton refusé, rendu cassé,
+    Post for Me en panne) est un défaut et reste rouge : ne lever Attendu que pour une cause nommée ici."""
+
+
+class QuotaEpuise(Attendu):
+    """Le quota gratuit du modèle est épuisé pour aujourd'hui : plus aucun appel ne peut aboutir avant 00:00 UTC (1 h à Paris l'hiver)."""
+
+
+def maintenant():
+    """L'heure de Paris (un seul endroit, pour que les tests la posent)."""
+    return datetime.datetime.now(PARIS)
+
+
 def aujourdhui():
     force = os.environ.get('FLIT_JOUR', '').strip()
-    return datetime.date.fromisoformat(force) if force else datetime.datetime.now(PARIS).date()
+    return datetime.date.fromisoformat(force) if force else maintenant().date()
 
 
 def cle_jour(d=None):
@@ -61,7 +77,7 @@ def date_longue(d=None):
 # moment », post supprimé). Plus AUCUN post qui n'est pas l'actualité du moment ou un événement en cours de Flit : le samedi n'a pas de post.
 #   vendredi : le carrousel « 4 bonnes nouvelles culture » de l'actu du jour, à l'essai (fondateur, 15/12/2026 : 4e jour de post ; mêmes règles).
 CALENDRIER = {1: 'carrousel', 3: 'video_info', 4: 'carrousel_vendredi', 6: 'video_evenement'}
-FORMATS = ('carrousel', 'carrousel_vendredi', 'video_info', 'video_evenement')
+FORMATS = ('carrousel', 'carrousel_vendredi', 'video_info', 'video_evenement', 'video_reserve')  # video_reserve : forcé à la main seulement
 
 
 def au_programme(d=None):
@@ -115,6 +131,19 @@ def etat_lire(cle=None):
 def etat_ecrire(e, cle=None):
     os.makedirs(ETAT, exist_ok=True)
     json.dump(e, open(etat_chemin(cle), 'w'), ensure_ascii=False, indent=1)
+
+
+def noter_passage(quoi, cause):
+    """Garde dans l'état du jour pourquoi un passage n'a rien publié ; le bilan du soir le dit au fondateur. La même cause ne prend qu'une ligne."""
+    e = etat_lire()
+    passages = e.setdefault('passages', [])
+    heure, cause = f'{maintenant():%H h %M}', str(cause)[:300]
+    if passages and (passages[-1]['quoi'], passages[-1]['cause']) == (quoi, cause):
+        passages[-1].update(dernier=heure, fois=passages[-1].get('fois', 1) + 1)
+    else:
+        passages.append({'heure': heure, 'quoi': quoi, 'cause': cause})
+    e['passages'] = passages[-40:]
+    etat_ecrire(e)
 
 
 def etape(nom, faire):
@@ -198,7 +227,7 @@ def morceaux_titre(liste, maxi=90):
         if not m.get('h') and m['t'] != ' ':
             m['t'] = (' ' if k > 0 else '') + m['t'] + (' ' if k < len(morceaux) - 1 else '')
     if not morceaux or len(''.join(m['t'] for m in morceaux)) > maxi:
-        raise RuntimeError('titre absent ou trop long')
+        raise Attendu('titre absent ou trop long')
     return morceaux
 
 
@@ -403,7 +432,7 @@ def verifier_sensible(*textes):
     for t in textes:
         mot = sensible(t if isinstance(t, str) else json.dumps(t, ensure_ascii=False))
         if mot:
-            raise RuntimeError(f'sujet sensible (« {mot} ») : rien n’est envoyé')
+            raise Attendu(f'sujet sensible (« {mot} ») : rien n’est envoyé')
 
 
 def refuse(texte):
@@ -519,6 +548,33 @@ def neurones_du_jour():
     return float((json.load(open(p)) if os.path.exists(p) else {}).get(jour, 0.0))
 
 
+def _quota():
+    return os.path.join(ETAT, 'quota.json')
+
+
+def noter_quota(raison, plafond=None):
+    """Le quota du jour est épuisé : les passages suivants ne refont pas un travail voué à l'échec (24/12/2026 : cinq passages de dix minutes).
+    Jour UTC, celui de Cloudflare. `plafond` : le plafond de la chaîne qui a arrêté l'appel ; le relever (FLIT_CF_NEURONES_JOUR) rouvre le jour."""
+    os.makedirs(ETAT, exist_ok=True)
+    json.dump({'jour': datetime.datetime.now(datetime.timezone.utc).date().isoformat(), 'raison': raison, 'plafond': plafond,
+               'heure': f'{maintenant():%H h %M}'}, open(_quota(), 'w'), ensure_ascii=False, indent=1)
+
+
+def quota_epuise():
+    """La raison pour laquelle le modèle ne répondra plus aujourd'hui, ou None."""
+    if not os.path.exists(_quota()):
+        return None
+    q = json.load(open(_quota()))
+    if q.get('jour') != datetime.datetime.now(datetime.timezone.utc).date().isoformat() or q.get('plafond') not in (None, NEURONES_JOUR):
+        return None
+    return q.get('raison')
+
+
+def _plus_de_quota(raison, plafond=None):
+    noter_quota(raison, plafond)
+    return QuotaEpuise(raison)
+
+
 def _compter(n, modele):
     p = _registre()
     jour = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -576,9 +632,11 @@ def _demander(modele, contenu, temperature, sortie):
 def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SORTIE):
     """Un objet JSON écrit par Gemma 3 (Workers AI). `images` : des JPEG (octets), lus par le modèle s'il les accepte ; sinon il juge sur
     le texte (les consignes nomment chaque image par son fichier). Lève une erreur si le modèle ne répond pas : rien n'est publié."""
+    if quota_epuise():
+        raise QuotaEpuise(quota_epuise())
     e = etat_lire()
     if e.get('appels_ia', 0) >= PLAFOND_APPELS:
-        raise RuntimeError(f'plafond de {PLAFOND_APPELS} appels au modèle atteint aujourd’hui')
+        raise QuotaEpuise(f'plafond de {PLAFOND_APPELS} appels au modèle atteint aujourd’hui')
     consigne = prompt + '\n\nRéponds UNIQUEMENT par l’objet JSON demandé, sans texte autour.'
     derniere = None
     for k in range(essais):
@@ -596,7 +654,7 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
             'url': 'data:image/jpeg;base64,' + base64.b64encode(i).decode()}} for i in images]) if avec_images else texte_prompt
         estime = neurones(m, len(texte_prompt) // 3 + (JETONS_IMAGE * len(images) if avec_images else 0), 1200)
         if neurones_du_jour() + estime > NEURONES_JOUR:
-            raise RuntimeError(f'plafond de {NEURONES_JOUR} Neurons du jour atteint (Cloudflare) : rien de plus aujourd’hui')
+            raise _plus_de_quota(f'plafond de {NEURONES_JOUR} Neurons du jour atteint (Cloudflare) : rien de plus aujourd’hui', NEURONES_JOUR)
         attente = _dernier_appel[0] + INTERVALLE - time.time()
         if attente > 0:
             time.sleep(attente)
@@ -614,7 +672,7 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
             if ex.code in (401, 403):
                 raise RuntimeError(f'Cloudflare refuse le jeton ({ex.code}) : vérifier CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_AI_TOKEN')
             if ex.code == 429 and ('neuron' in bas or 'allocation' in bas or 'daily' in bas):
-                raise RuntimeError('Neurons gratuits du jour épuisés sur ce compte Cloudflare : rien de plus aujourd’hui')
+                raise _plus_de_quota('Neurons gratuits du jour épuisés sur ce compte Cloudflare : rien de plus aujourd’hui')
             if avec_images and ex.code in (400, 413, 422):
                 log(f'{m} refuse les images ({ex.code}) : modèle suivant, sinon choix sur le nom des fichiers')
                 if len([x for x in MODELES_IMAGES if x not in _ecartes]) > 1:
@@ -658,7 +716,7 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
         if k < essais - 1:
             log(f'modèle : {derniere[:90]}, nouvel essai')
             time.sleep(min(60, 10 * (k + 1)))
-    raise RuntimeError(f'le modèle n’a pas répondu : {derniere}')
+    raise Attendu(f'le modèle n’a pas répondu : {derniere}')
 
 
 # ---------- réseau ----------
@@ -695,7 +753,7 @@ def heure_utc(heure, minute):
     """L'heure de Paris du jour, en UTC ISO ; None si elle est passée (on publie alors tout de suite)."""
     d = aujourdhui()
     quand = datetime.datetime(d.year, d.month, d.day, heure, minute, tzinfo=PARIS)
-    if quand <= datetime.datetime.now(PARIS) + datetime.timedelta(minutes=3):
+    if quand <= maintenant() + datetime.timedelta(minutes=3):
         return None
     return quand.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
@@ -724,23 +782,30 @@ def posts_tiktok_du_jour():
     return sortie
 
 
+def posts_depuis(iso):
+    """Les posts de la chaîne créés sur Post for Me depuis cet instant (UTC, ISO) : un envoi coupé en route a peut être tout de même abouti."""
+    depuis = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')) - datetime.timedelta(minutes=1)
+    return [p for p in pfm('GET', '/v1/social-posts?limit=50').get('data', []) if p.get('created_at') and p.get('status') != 'deleted'
+            and datetime.datetime.fromisoformat(p['created_at'].replace('Z', '+00:00')) >= depuis]
+
+
 def creneau_tiktok(preferes, ecart_heures=1):
     """Fondateur, 05/12/2026 : chaque contenu part AUSSI sur TikTok, plus de place sautée (l'ancienne règle des deux posts par jour est levée).
     Le premier créneau préféré à `ecart_heures` des posts TikTok du jour ; sinon le premier quart d'heure libre après lui ; sinon tout de suite.
     Rend (heure UTC ISO, ou None pour tout de suite) et la raison."""
     deja = posts_tiktok_du_jour()
     d = aujourdhui()
-    maintenant = datetime.datetime.now(PARIS)
+    a_present = maintenant()
 
     def libre(q, ecart):
-        return q > maintenant + datetime.timedelta(minutes=5) and all(abs((q - t).total_seconds()) >= ecart * 3600 for t, _ in deja)
+        return q > a_present + datetime.timedelta(minutes=5) and all(abs((q - t).total_seconds()) >= ecart * 3600 for t, _ in deja)
     for ecart in (ecart_heures, ecart_heures / 2):
         for h, m in preferes:
             q = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS)
             if libre(q, ecart):
                 return heure_utc(h, m), f'{h} h {m:02d}'
     h, m = preferes[0]
-    q = max(datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS), maintenant + datetime.timedelta(minutes=10))
+    q = max(datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS), a_present + datetime.timedelta(minutes=10))
     fin = datetime.datetime(d.year, d.month, d.day, 23, 50, tzinfo=PARIS)
     while q <= fin:
         if libre(q, 0.5):

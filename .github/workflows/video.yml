@@ -29,7 +29,7 @@ on:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
-      format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, video_info ou video_evenement pour forcer un essai', default: ''}
+      format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, video_info, video_evenement ou video_reserve (une vidéo de la réserve) pour forcer', default: ''}
       reseaux: {description: 'vide = tous les réseaux de la série, à leur heure ; youtube (ou tiktok, instagram, linkedin, séparés par des virgules) = ces réseaux SEULS, tout de suite', default: ''}
 permissions: {contents: write}
 concurrency: {group: flit-contenus, cancel-in-progress: false}
@@ -61,8 +61,9 @@ jobs:
         run: |
           # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)
           export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"
-          # Cloudflare peut refuser un moment (429, 5xx) : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
-          for i in 1 2 3; do python3 chaine/video.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
+          # Les nouveaux essais et la couleur du passage sont dans chaine/passage.py : une cause attendue finit en vert, un défaut en rouge, une
+          # fois par jour (fondateur, 24/12/2026 : au plus un mail par jour)
+          python3 chaine/video.py
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -82,7 +83,7 @@ jobs:
           key: etapes-video-${{ steps.jour.outputs.jour }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: video, path: sortie/*/video/*.mp4, retention-days: 14, if-no-files-found: ignore}
+        with: {name: video, path: sortie/*/video*/*.mp4, retention-days: 14, if-no-files-found: ignore}
       - name: Garder l'état du jour (sujets déjà traités, publications, rapport)
         if: always() && inputs.publier != 'non'
         run: |

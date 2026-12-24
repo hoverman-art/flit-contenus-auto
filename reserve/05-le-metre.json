@@ -1,0 +1,380 @@
+{
+ "id": "05-le-metre",
+ "sujet": "Sciences",
+ "etiquette": "SCIENCES",
+ "titre": [
+  {
+   "t": "qui a décidé",
+   "h": false
+  },
+  {
+   "t": "la longueur du mètre ?",
+   "h": true
+  }
+ ],
+ "sous_ligne": "Réponse entre Dunkerque et Barcelone",
+ "phrases": [
+  {
+   "dit": "Tu connais ta taille en mètres. Mais qui a décidé de la longueur du mètre ?",
+   "sous_titre": "Tu connais ta taille en mètres. Mais qui a décidé de la [[longueur du mètre]] ?",
+   "scene": "titre",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [],
+   "sans_fait": true
+  },
+  {
+   "dit": "Pendant la Révolution, la France veut une seule mesure pour tout le pays.",
+   "sous_titre": "Pendant la [[Révolution]], la France veut une seule mesure pour tout le pays.",
+   "scene": "photo",
+   "photo": 6,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "La demande",
+     "texte": "Une seule mesure pour tout le royaume",
+     "mot": "seule"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://observatoiredeparis.psl.eu/10-decembre-1799-bicentenaire-du-systeme-metrique.html",
+     "extrait": "on souhaitait qu’il n’y eût qu’une mesure pour tout le royaume"
+    },
+    {
+     "url": "https://www.larousse.fr/encyclopedie/divers/m%C3%A8tre/69848",
+     "extrait": "la définition d'une nouvelle unité de mesure de longueur se fit pendant la Révolution française"
+    }
+   ]
+  },
+  {
+   "dit": "Les savants la cherchent sur la Terre elle même.",
+   "sous_titre": "Les savants la cherchent sur [[la Terre]] elle même.",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://observatoiredeparis.psl.eu/10-decembre-1799-bicentenaire-du-systeme-metrique.html",
+     "extrait": "la grandeur du quart de méridien terrestre pour base du nouveau système de mesures"
+    },
+    {
+     "url": "https://www.larousse.fr/encyclopedie/divers/m%C3%A8tre/69848",
+     "extrait": "dix millionième partie du quart de méridien terrestre"
+    }
+   ]
+  },
+  {
+   "dit": "En 1792, deux astronomes se mettent au travail : Delambre et Méchain.",
+   "sous_titre": "En [[1792]], deux astronomes se mettent au travail : Delambre et Méchain.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": 3,
+   "photo2_mot": "Méchain",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1792",
+     "sous": "le grand départ",
+     "mot": "1792"
+    },
+    {
+     "type": "pastilles",
+     "mot": "Delambre",
+     "items": [
+      {
+       "texte": "Delambre",
+       "mot": "Delambre"
+      },
+      {
+       "texte": "Méchain",
+       "mot": "Méchain"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://observatoiredeparis.psl.eu/10-decembre-1799-bicentenaire-du-systeme-metrique.html",
+     "extrait": "1792 : les astronomes Jean-Baptiste Delambre et Pierre Méchain commencent la mesure"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Méridienne_de_Delambre_et_Méchain",
+     "extrait": "Jean-Baptiste Joseph Delambre et Pierre-François Méchain entre 1792 et 1798"
+    }
+   ]
+  },
+  {
+   "dit": "L'un part de Dunkerque, l'autre de Barcelone.",
+   "sous_titre": "L'un part de [[Dunkerque]], l'autre de Barcelone.",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "carte_france",
+     "texte": "Dunkerque",
+     "lat": 51.03,
+     "lon": 2.37,
+     "mot": "Dunkerque"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.larousse.fr/encyclopedie/divers/m%C3%A8tre/69848",
+     "extrait": "l'un partant de Dunkerque, l'autre de Barcelone"
+    },
+    {
+     "url": "https://observatoiredeparis.psl.eu/10-decembre-1799-bicentenaire-du-systeme-metrique.html",
+     "extrait": "un arc du méridien de Paris entre Dunkerque et Barcelone"
+    }
+   ]
+  },
+  {
+   "dit": "Ils en tirent le mètre : le trajet du pôle à l'équateur, divisé par dix millions.",
+   "sous_titre": "Ils en tirent le mètre : le trajet du pôle à l'équateur, divisé par [[dix millions]].",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "Le mètre",
+     "texte": "Un dix millionième du trajet du pôle à l'équateur",
+     "mot": "mètre"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Mètre",
+     "extrait": "la dix-millionième partie de l'arc du méridien terrestre compris entre le pôle boréal et l'équateur"
+    },
+    {
+     "url": "https://www.larousse.fr/encyclopedie/divers/m%C3%A8tre/69848",
+     "extrait": "dix millionième partie du quart de méridien terrestre"
+    }
+   ]
+  },
+  {
+   "dit": "En 1799, la loi le fixe, et il finit par gagner presque toute la planète.",
+   "sous_titre": "En [[1799]], la loi le fixe, et il finit par gagner presque toute la planète.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "ADOPTÉ EN 1799",
+     "mot": "loi"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://observatoiredeparis.psl.eu/10-decembre-1799-bicentenaire-du-systeme-metrique.html",
+     "extrait": "la loi du 10 décembre 1799 (19 frimaire an VIII) définit le mètre […] la vie quotidienne des hommes de plus de 130 pays"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Mètre_étalon",
+     "extrait": "La loi du 19 Frimaire, an VIII (10 décembre 1799) précisa"
+    }
+   ]
+  },
+  {
+   "dit": "À Paris, deux mètres anciens se voient encore : rue de Vaugirard et place Vendôme.",
+   "sous_titre": "À Paris, deux mètres anciens se voient encore : rue de [[Vaugirard]] et place Vendôme.",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": 7,
+   "photo2_mot": "Vendôme",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "pastilles",
+     "mot": "Vaugirard",
+     "items": [
+      {
+       "texte": "Rue de Vaugirard",
+       "mot": "Vaugirard"
+      },
+      {
+       "texte": "Place Vendôme",
+       "mot": "Vendôme"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.pariszigzag.fr/secret/histoire-insolite-paris/petite-histoire-du-metre-revolutionnaire",
+     "extrait": "Le premier se situe au numéro 36 de la rue de Vaugirard […] Le second se trouve sur le mur de l’actuel ministère de la justice, 13 place Vendôme"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Mètre_étalon",
+     "extrait": "dont seuls deux sont encore visibles à ce jour, place Vendôme et rue de Vaugirard"
+    }
+   ]
+  },
+  {
+   "dit": "Prochain passage à Paris : va te mesurer au mur.",
+   "sous_titre": "Prochain passage à Paris : va te mesurer [[au mur]].",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [],
+   "sans_fait": true
+  },
+  {
+   "dit": "Tape « Sciences » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Sciences]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, tu mesures combien ?",
+   "sous_titre": "Et toi, tu mesures [[combien]] ?",
+   "scene": "fin",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Tu connais ta taille en mètres. Mais qui a décidé de la longueur du mètre ?",
+  "pourquoi_il_compte": "Pendant la Révolution, la France veut une seule mesure pour tout le pays.",
+  "ce_qui_a_change": "En 1799, la loi le fixe, et il finit par gagner presque toute la planète.",
+  "a_emporter": "À Paris, deux mètres anciens se voient encore : rue de Vaugirard et place Vendôme."
+ },
+ "titre_tiktok": "Qui a décidé la longueur du mètre ?",
+ "legende_tiktok": "Qui a décidé la longueur du mètre ? 📏 En 1792, deux astronomes partent mesurer la Terre, l'un de Dunkerque, l'autre de Barcelone. Envoie ça à quelqu'un qui triche sur sa taille 😏 Tu mesures combien ? Réponds en commentaire 👇",
+ "legende_instagram": "📏 Pendant la Révolution, la France veut une seule mesure pour tout le pays.\n🌍 En 1792, deux astronomes, Delambre et Méchain, partent mesurer la Terre.\n📜 En 1799, la loi fixe le mètre.\n📍 À Paris, deux mètres anciens se voient encore : rue de Vaugirard et place Vendôme.\n\nEt toi, tu mesures combien ?",
+ "legende_linkedin": "Qui a décidé la longueur du mètre ?\n\nPendant la Révolution, la France veut une seule mesure pour tout le pays. En 1792, Delambre et Méchain mesurent la Terre, l'un depuis Dunkerque, l'autre depuis Barcelone. En 1799, la loi fixe le mètre. À Paris, deux mètres anciens se voient encore.",
+ "hashtags": [
+  "sciences",
+  "paris",
+  "dunkerque",
+  "histoire",
+  "metre"
+ ],
+ "sources": "Sources : Observatoire de Paris, Larousse, Paris ZigZag, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/05-le-metre/1.jpg",
+   "description": "Mètre étalon, rue de Vaugirard",
+   "auteur": "The wub",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Standard metre, rue de Vaugirard, Paris 2025-09-05.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Standard_metre,_rue_de_Vaugirard,_Paris_2025-09-05.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Standard_metre%2C_rue_de_Vaugirard%2C_Paris_2025-09-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/2.jpg",
+   "description": "Mètre ruban",
+   "auteur": "Asurnipal",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Dornbirn-Ebnit-Tape measure-02ASD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dornbirn-Ebnit-Tape_measure-02ASD.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dornbirn-Ebnit-Tape_measure-02ASD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/3.jpg",
+   "description": "Portrait de Delambre",
+   "auteur": "Holl, Benjamin, 1808-1884, engraver; Boilly, Louis, 1761-184",
+   "licence": "domaine public",
+   "titre": "File:Delambre - from the original by Boilly in the possession of Delambre's family at Amiens - engraved by B. Holl. LCCN2004679001 (cropped).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Delambre_-_from_the_original_by_Boilly_in_the_possession_of_Delambre%27s_family_at_Amiens_-_engraved_by_B._Holl._LCCN2004679001_(cropped).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Delambre_-_from_the_original_by_Boilly_in_the_possession_of_Delambre%27s_family_at_Amiens_-_engraved_by_B._Holl._LCCN2004679001_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/4.jpg",
+   "description": "Portrait de Méchain",
+   "auteur": "Narcisse Garnier",
+   "licence": "domaine public",
+   "titre": "File:Narcisse Garnier portrait de Pierre Méchain - IMG 20250819 112518 (cropped).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Narcisse_Garnier_portrait_de_Pierre_M%C3%A9chain_-_IMG_20250819_112518_(cropped).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Narcisse_Garnier_portrait_de_Pierre_M%C3%A9chain_-_IMG_20250819_112518_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/5.jpg",
+   "description": "Barcelone vue du ciel",
+   "auteur": "dronepicr",
+   "licence": "CC BY 2.0",
+   "titre": "File:Aerial view of Nova Icària Beach and Port Olímpic in Barcelona, Spain (51227308625).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Nova_Ic%C3%A0ria_Beach_and_Port_Ol%C3%ADmpic_in_Barcelona,_Spain_(51227308625).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Aerial_view_of_Nova_Ic%C3%A0ria_Beach_and_Port_Ol%C3%ADmpic_in_Barcelona%2C_Spain_%2851227308625%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/6.jpg",
+   "description": "Jardin de l'Observatoire de Paris",
+   "auteur": "Mbzt",
+   "licence": "CC BY 4.0",
+   "titre": "File:CF6673 Paris 14e jardin observatoire de Paris rwk.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CF6673_Paris_14e_jardin_observatoire_de_Paris_rwk.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/CF6673_Paris_14e_jardin_observatoire_de_Paris_rwk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/7.jpg",
+   "description": "Relevé de Delambre et Méchain",
+   "auteur": "Jean-Baptiste Joseph Delambre / Pierre Méchain",
+   "licence": "domaine public",
+   "titre": "File:Delambre, Méchain - Base du système métrique décimal, T.1 (page 743 crop).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Delambre,_M%C3%A9chain_-_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal,_T.1_(page_743_crop).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Delambre%2C_M%C3%A9chain_-_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal%2C_T.1_%28page_743_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/05-le-metre/8.jpg",
+   "description": "Mètre étalon, place Vendôme",
+   "auteur": "Chabe01",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Mètre Étalon Place Vendôme - Paris I (FR75) - 2022-05-27 - 1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:M%C3%A8tre_%C3%89talon_Place_Vend%C3%B4me_-_Paris_I_(FR75)_-_2022-05-27_-_1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/M%C3%A8tre_%C3%89talon_Place_Vend%C3%B4me_-_Paris_I_%28FR75%29_-_2022-05-27_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}

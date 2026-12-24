@@ -12,7 +12,7 @@ Usage : python3 chaine/evenement.py   (FLIT_PUBLIER=non pour un essai)"""
 import concurrent.futures as cf, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import actus as A, performance as P, video as Vd, wikipedia as N
-from commun import ETAT, aujourdhui, en_service, etape, etat_lire, historique_ajouter, http_json, log, normaliser, oublier, parti
+from commun import Attendu, ETAT, aujourdhui, en_service, etape, etat_lire, historique_ajouter, http_json, log, normaliser, oublier, parti
 
 SITE = 'https://flitnco.com/api'
 DEJA = os.path.join(ETAT, 'evenements_video.json')
@@ -225,7 +225,7 @@ def actus_du_soir():
             a['rubrique'] = 'EN CE MOMENT'
             return actus
         log('événement écarté à la rédaction :', e['titre'])
-    raise RuntimeError('aucun événement culturel de Flit présentable aujourd’hui : pas de vidéo')
+    raise Attendu('aucun événement culturel de Flit présentable aujourd’hui : pas de vidéo')
 
 
 def main():

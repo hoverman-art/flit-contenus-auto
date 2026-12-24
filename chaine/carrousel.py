@@ -7,8 +7,9 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, comptes as C, images as I, linkedin as L, performance as P
-from commun import (RACINE, INSTAGRAM, LINKEDIN, TIKTOK, TIRETS, tenter, au_programme, cle_jour, creneau_tiktok, date_longue, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
+from commun import (Attendu, RACINE, INSTAGRAM, LINKEDIN, TIKTOK, TIRETS, tenter, au_programme, cle_jour, creneau_tiktok, date_longue, en_service, etape, etat_ecrire, etat_lire, heure_utc, historique_ajouter, lancer, oublier,
                     log, chrome, pfm_envoyer, pfm_publier, prevu, verifier_sensible)
+from passage import passage
 import gabarit_carrousel as G
 
 HEURE_INSTAGRAM = (8, 30)        # comme Le Média Positif
@@ -27,7 +28,7 @@ def preparer():
         actus = A.rediger(histoires, garder=8)  # jusqu'à huit : les suivantes remplacent une actu sans photo libre (illustrer)
         if len(actus) < (4 if vendredi else 3):
             oublier('histoires')
-            raise RuntimeError(f'seulement {len(actus)} actus recoupées : pas de carrousel {"de 4 bonnes nouvelles " if vendredi else ""}aujourd’hui')
+            raise Attendu(f'seulement {len(actus)} actus recoupées : pas de carrousel {"de 4 bonnes nouvelles " if vendredi else ""}aujourd’hui')
         return actus
     actus = etape('actus', actus_recoupees)
     if vendredi:
@@ -57,7 +58,7 @@ def illustrer(cle, actus, habiller, px='', mini=3, maxi=5):
         gardees += [(a, c) for a, c in zip(suivantes, photos_des(suivantes, f'{px}photos_suite')) if c]
     if len(gardees) < mini:
         oublier(f'{px}photos', f'{px}photos_suite')  # 15/12/2026 : le choix raté restait gardé, les deux relances rejouaient le même résultat vide
-        raise RuntimeError(f'pas assez de photos libres et sûres ({len(gardees)} actu(s) sur {len(actus)}, {mini} au moins) : pas de carrousel aujourd’hui')
+        raise Attendu(f'pas assez de photos libres et sûres ({len(gardees)} actu(s) sur {len(actus)}, {mini} au moins) : pas de carrousel aujourd’hui')
     gardees = gardees[:maxi]
     dossier_img = os.path.join(RACINE, 'public', 'jour', cle)
     for k, (a, c) in enumerate(gardees):
@@ -172,4 +173,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    passage('carrousel', main)

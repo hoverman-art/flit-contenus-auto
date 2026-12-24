@@ -3,14 +3,17 @@ deux médias), le dimanche l'événement culturel de Flit (evenement.py). Le tex
 la voix Fenrir (Google Chirp 3 HD, gratuite ; JAMAIS la voix Gemini, payante), le gabarit vidéo HTML (sous titres mot à mot, habillages
 sur le mot dit) capturé image par image, le son TikTok du moment posé à la publication, comptes officiels identifiés. TikTok à 18 h 49,
 réel Instagram à 19 h 15 (heure de Paris).
-Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publication)"""
+Quand rien de tout cela n'est possible, une vidéo de la RÉSERVE sort à la place (reserve.py ; fondateur, 24/12/2026) : voir main.
+Usage : python3 chaine/video.py        (FLIT_PUBLIER=non pour un essai sans publication ; FLIT_FORMAT=video_reserve pour la réserve)"""
 import datetime, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
-import actus as A, comptes as C, controle as CV, images as I, linkedin as L, performance as P, plans as PL, youtube as Y
-from commun import (RACINE, oublier, parti, reseau_voulu, reseaux_voulus, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, tenter, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
+import actus as A, comptes as C, controle as CV, images as I, linkedin as L, performance as P, plans as PL, reserve as R, youtube as Y
+from passage import SansNouvelEssai, passage
+from commun import (Attendu, RACINE, posts_depuis, quota_epuise, oublier, parti, reseau_voulu, reseaux_voulus, accentuer, en_texte, majuscules, INSTAGRAM, TIKTOK, TIRETS, tenter, au_programme, chrome, cle_jour, creneau_tiktok, en_service, etape, etat_ecrire, etat_lire, historique_ajouter, ia, heure_utc, lancer, log, morceaux_titre,
                     pfm, pfm_envoyer, pfm_publier, prevu, sans_tirets, verifier_chiffres, verifier_sensible, mots_inconnus)
 from google_tts import synthetiser_phrases
+import commun
 import gabarit_video as V
 
 VOIX, VITESSE = 'Fenrir', 1.05   # validées par le fondateur le 04/12/2026 (Aoede, la voix de la soirée quiz, est l'autre voix permise)
@@ -68,6 +71,18 @@ ACTU = {
            "8. la source : le média, la revue ou l'institution qui l'annonce.",
     'bornes': (7, 12, 420, 880),
 }
+# La vidéo de la réserve : même voix, mêmes heures, mais ni l'étiquette, ni les mots de l'actualité (le texte est dans reserve/*.json)
+RESERVE = {
+    'cle': 'video', 'prefixe': 'video_reserve', 'voix': VOIX, 'vitesse': VITESSE, 'creneaux_tk': TIKTOK_SOIR, 'heure_ig': HEURE_INSTAGRAM, 'tags': [],
+    'actu': False,
+    'appel': "Tape « {sujet} » dans Flit (iPhone et Android) et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).",
+}
+# Avant cette heure, un passage raté laisse sa chance à la vidéo du jour (les passages reviennent toutes les heures) ; après, la réserve prend sa
+# place. TikTok part à 18 h 49 et LinkedIn à 17 h 30 ; les passages de GitHub arrivent toutes les 20 à 75 minutes l'après midi (17, 20 et
+# 24/12/2026) et le montage dure une dizaine de minutes : à partir de 14 h, trois à cinq passages peuvent encore tenir l'heure.
+HEURE_RESERVE = (14, 0)
+# Après cette heure, une vidéo du jour déjà ratée aujourd'hui ne se retente plus : le temps du passage va à la réserve.
+HEURE_RESERVE_SEULE = (16, 30)
 TYPES_SCENE = ('titre', 'photo', 'flit', 'fin')
 LIMITES = {'geant': {'texte': 9, 'sous': 30}, 'carte': {'titre': 32, 'texte': 72}, 'tampon': {'texte': 18}, 'carte_france': {'texte': 22}}
 LIMITES_ITEMS = {'pastilles': (2, 4, 24), 'coches': (2, 3, 30)}
@@ -465,11 +480,11 @@ def texte_de_secours(actus, avec_photos, choix, serie):
     try:
         manque = controler(d, actus, bornes, serie.get('jeu'))
     except ValueError as x:
-        raise RuntimeError(f'texte de secours impossible : {x}')
+        raise Attendu(f'texte de secours impossible : {x}')
     if manque:
         raison = retirer_phrases(d, phrases_douteuses(d, actus), actus, serie['bornes'], serie.get('jeu'))
         if raison:
-            raise RuntimeError(f'texte de secours impossible : {raison}')
+            raise Attendu(f'texte de secours impossible : {raison}')
     articles = '\n\n'.join(t[:4000] for t in a['textes'])
     faits = {str(k): p['dit'] for k, p in enumerate(d['phrases']) if p.get('scene') not in ('flit', 'fin')}
     problemes = A.verifier_faits(faits, articles)
@@ -477,7 +492,7 @@ def texte_de_secours(actus, avec_photos, choix, serie):
         log('relecture du texte de secours :', problemes)
         raison = retirer_phrases(d, {int(k) for k in problemes}, actus, serie['bornes'], serie.get('jeu'))
         if raison:
-            raise RuntimeError(f'texte de secours impossible : {raison}')
+            raise Attendu(f'texte de secours impossible : {raison}')
     habillages_d_appoint(d)
     if controler(d, actus, bornes, serie.get('jeu')):  # un habillage ne reprend que les nombres de sa phrase : jamais vrai, gardé par prudence
         raise RuntimeError('texte de secours impossible : chiffres des habillages')
@@ -576,16 +591,107 @@ def actus_de_repli():
 
 def main():
     """Le calendrier (commun.au_programme) : le jeudi, l'info du jour montée comme la vidéo de la Lune ; le dimanche, l'événement
-    culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien."""
-    if not en_service() or not prevu('video_info', 'video_evenement'):
+    culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien.
+    Une vidéo sort toujours (fondateur, 24/12/2026) : quand celle du jour ne peut pas se faire, la réserve prend sa place à partir de
+    HEURE_RESERVE. Le quota du modèle épuisé, on ne retente rien : avant cette heure le passage s'arrête, après il va droit à la réserve."""
+    if not en_service() or not prevu('video_info', 'video_evenement', 'video_reserve'):
         return
+    essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
+    e = etat_lire()
+    if parti(e.get('video')) and not essai:
+        log('vidéo déjà publiée aujourd’hui :', e['video']); return
+    if not essai and e.get('video_envoi') and not e.get('video'):
+        reprendre_l_envoi(e)
+    heure = (commun.maintenant().hour, commun.maintenant().minute)
+    defaut = None
+    deja_ratee = any(p['quoi'] == 'vidéo' for p in e.get('passages') or [])
+    if au_programme() == 'video_reserve':
+        raison = 'demandée à la main'
+    elif quota_epuise():
+        raison = quota_epuise()
+        log('le modèle ne répondra plus aujourd’hui, la vidéo du jour n’est pas tentée :', raison)
+    elif deja_ratee and heure >= HEURE_RESERVE_SEULE:
+        raison = e['passages'][-1]['cause']
+        log('vidéo du jour déjà ratée aujourd’hui, l’heure de l’envoi approche : droit à la réserve')
+    else:
+        try:
+            video_du_jour()
+            return
+        except (Exception, SystemExit) as x:  # SystemExit : un secret du modèle absent, un refus de la voix
+            if etat_lire().get('video_envoi') and not essai:
+                raise  # l'envoi avait commencé : le passage suivant regarde d'abord ce qui est parti (reprendre_l_envoi)
+            raison = str(x)
+            if not isinstance(x, Attendu):
+                defaut, raison = x, f'DÉFAUT {type(x).__name__} : {x}'
+    if au_programme() != 'video_reserve' and heure < HEURE_RESERVE:
+        if defaut:
+            raise defaut
+        raise Attendu(f'{raison} (la réserve attend {HEURE_RESERVE[0]} h)')
+    log('LA RÉSERVE PREND LA PLACE DE LA VIDÉO DU JOUR :', raison[:300])
+    publier_la_reserve(raison, defaut)
+
+
+def reprendre_l_envoi(e):
+    """Un passage est mort pendant l'envoi : l'état ne dit pas ce qui est parti. Post for Me le sait. Quelque chose est parti : jamais une
+    seconde vidéo le même jour, et un regard s'impose (rouge, une fois). Rien n'est parti : la vidéo se refait."""
+    partis = posts_depuis(e['video_envoi_a']) if e.get('video_envoi_a') else [{'id': 'inconnu'}]
+    if partis:
+        if e.get('video_envoi_reserve'):
+            R.noter_utilise(e['video_envoi_reserve'])
+        raise SansNouvelEssai(f"envoi coupé en route pour « {e['video_envoi']} » : {len(partis)} post(s) déjà sur Post for Me ({partis[0]['id']}), "
+                              'rien n’est renvoyé')
+    log('l’envoi précédent n’avait rien fait partir : la vidéo se refait')
+    for c in ('video_envoi', 'video_envoi_a', 'video_envoi_reserve'):
+        e.pop(c, None)
+    etat_ecrire(e)
+
+
+def publier_la_reserve(raison, defaut=None):
+    """Monte et envoie une vidéo de la réserve. Un scénario qui ne se monte pas laisse sa place au suivant (deux au plus). `defaut` : le vrai
+    défaut qui a empêché la vidéo du jour ; la vidéo sort quand même, puis il est relevé (le passage finit en rouge)."""
+    libres = R.disponibles()
+    if not libres:
+        raise defaut or Attendu(f'la réserve est vide, aucune vidéo ({raison})')
+    for k, s in enumerate(libres[:2]):
+        try:
+            pub = produire_la_reserve(s, raison)
+            break
+        except (Exception, SystemExit) as x:
+            if etat_lire().get('video_envoi') or k + 1 >= len(libres[:2]):
+                raise
+            defaut = defaut or x
+            log('scénario de réserve impossible à monter :', s['id'], type(x).__name__, str(x)[:200], ': le suivant')
+    if parti(pub):
+        R.noter_utilise(s['id'])
+        historique_ajouter([s['titre_tiktok']])  # le titre, pas « Cinéma » ou « Sciences » : un thème entier serait écarté des sujets suivants
+        if defaut:
+            raise SansNouvelEssai(f'la vidéo de réserve « {s["id"]} » est partie, mais la vidéo du jour est tombée sur un défaut : '
+                                  f'{type(defaut).__name__} : {defaut}') from defaut
+
+
+def produire_la_reserve(s, raison):
+    """Du scénario écrit à la vidéo publiée, sans aucun appel au modèle ni à Apify."""
+    log('vidéo de réserve :', s['id'], ';', len(R.disponibles()) - 1, 'autres prêtes')
+    d = json.loads(json.dumps(s))
+    d['raison'] = raison[:300]
+    photos = [dict(p, local=os.path.join(R.DOSSIER, p['fichier'])) for p in d['photos']]
+    actu = {'sujet': s['sujet'], 'sujet_photos': s['sujet'], 'rubrique': s['etiquette'], 'sources': s['sources'], 'organisations': [], 'personnes': []}
+    sons = etape('video_sons', sons_du_moment)
+    d['son'] = son_discret(sons)
+    return monter(d, actu, photos, dict(RESERVE, etiquette=s['etiquette']), sons)
+
+
+def son_discret(sons):
+    """Le son TikTok du moment qui passe sous une voix, sans demander au modèle : le premier instrumental, sinon le premier."""
+    return next((i for i, s in enumerate(sons) if re.search(r'instrumental|piano|lofi|lo fi|acoustic', s.get('titre') or '', re.I)), 0 if sons else None)
+
+
+def video_du_jour():
+    """La vidéo du jour (info du jeudi, événement du dimanche), ou une erreur ; Attendu quand la cause est connue."""
     if au_programme() == 'video_evenement':
         import evenement
         evenement.main()
         return
-    e = etat_lire()
-    if parti(e.get('video')) and os.environ.get('FLIT_PUBLIER', 'oui') == 'oui':
-        log('vidéo déjà publiée aujourd’hui :', e['video']); return
     actus = info_du_jour()
     if not actus:
         log('aucune découverte recoupée ces trois derniers jours : place à l’événement culturel de Flit, comme le dimanche')
@@ -622,24 +728,26 @@ def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
     """Envoie la vidéo déjà téléversée (`media`) aux réseaux de la série, chacun à son heure. `yt` : (titre, description, mots clés) du Short.
     Fondateur, 15/12/2026 : YouTube reçoit LE montage vidéo (la même vidéo que TikTok et le réel), jamais le diaporama d'un carrousel. Un
     lancement limité à des réseaux (FLIT_RESEAUX) est un lancement à la main : YouTube et LinkedIn partent alors tout de suite.
-    TikTok et Instagram, qui refusent, arrêtent l'envoi ; YouTube et LinkedIn, qui refusent, ne bloquent personne (`erreurs`)."""
+    Un réseau qui refuse ne bloque personne (`erreurs`, que le bilan du soir annonce). Jusqu'au 24/12/2026, un refus d'Instagram arrêtait l'envoi
+    APRÈS TikTok, sans rien écrire : le passage suivant republiait la vidéo. Si TOUS refusent, l'erreur remonte et le passage recommence."""
     reseaux = reseaux_de(serie)
     a_la_main = bool(reseaux_voulus())
     id_tk, quand_tk, raison_tk, id_ig, quand_ig = None, None, 'pas sur TikTok pour cette série', None, None
+    erreurs = {}
     if not reseau_voulu('tiktok'):
         raison_tk = 'pas sur TikTok pour ce lancement'
     if 'tiktok' in reseaux:
         quand_tk, raison_tk = creneau_tiktok(serie['creneaux_tk'])
         log('TikTok :', raison_tk)
-        id_tk = None if quand_tk == 'saute' else pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk)
+        if quand_tk != 'saute':
+            id_tk = tenter(erreurs, 'tiktok', lambda: pfm_publier(TIKTOK, [{'url': media}], tk[:2150], {'tiktok_business': conf_tk}, quand_tk))
     if 'instagram' in reseaux:
         media_ig = {'url': media}
         if ig_p:
             media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
         conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
         quand_ig = heure_utc(*serie['heure_ig'])
-        id_ig = pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig)
-    erreurs = {}
+        id_ig = tenter(erreurs, 'instagram', lambda: pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig))
     quand_yt, id_yt = (None if a_la_main else Y.heure()), None
     if reseau_voulu('youtube'):
         id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt))
@@ -647,6 +755,8 @@ def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
     if 'linkedin' in reseaux:
         quand_li = None if a_la_main else heure_utc(*L.HEURE_VIDEO)
         id_li = tenter(erreurs, 'linkedin', lambda: L.publier([{'url': media}], legende_li, quand_li))
+    if erreurs and not any((id_tk, id_ig, id_yt, id_li)):
+        raise RuntimeError(f'aucun réseau n’a accepté la vidéo : {erreurs}')
     return {'tiktok': id_tk, 'instagram': id_ig, 'youtube': id_yt, 'linkedin': id_li, 'erreurs': erreurs, 'tiktok_raison': raison_tk,
             'heures': {'tiktok': quand_tk if quand_tk != 'saute' else None, 'instagram': quand_ig, 'youtube': quand_yt, 'linkedin': quand_li}}
 
@@ -659,6 +769,9 @@ def produire(actus, serie):
                                                     [I.candidates(a.get('images') or [a['sujet']], n=10, par_requete=2) if a.get('personnes')
                                                      else I.candidates(a.get('images') or [a['sujet']], n=8) for a in actus], combien=5))
     sons = etape(f'{px}_sons', sons_du_moment)
+    if not any(choix):  # Commons occupé ou rien de libre (24/12/2026) : le choix vide n'est pas gardé, et le texte n'est pas écrit pour rien
+        oublier(f'{px}_photos')
+        raise Attendu('aucune photo libre pour les actus de la vidéo')
     avec_photos = [i for i, c in enumerate(choix) if len(c) >= 3]  # une vidéo à une seule photo est terne : trois au moins si possible
 
     def script_valide():  # gardé en réserve seulement s'il est bien formé : une relance réécrit un texte raté, elle ne le rejoue pas
@@ -679,7 +792,7 @@ def produire(actus, serie):
         return d
     def echec(message):  # le texte gardé en réserve est fautif : la relance suivante en écrit un autre au lieu de le rejouer
         oublier(f'{px}_script')
-        raise RuntimeError(message)
+        raise Attendu(message)
 
     def texte_du_modele():
         """Le texte écrit par le modèle, recoupé et relu. Une phrase douteuse en sort (retirer_phrases), jamais toute la vidéo."""
@@ -767,10 +880,22 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
             echec(f'mots inconnus du dictionnaire et des articles dans le texte lu : {fautes} : pas de vidéo, le texte sera réécrit')
     photos = choix[d['actu']]
     if not photos:
-        raise RuntimeError('aucune photo libre pour l’actu de la vidéo')
+        raise Attendu('aucune photo libre pour l’actu de la vidéo')
+    return monter(d, actu, photos, serie, sons)
+
+
+def monter(d, actu, photos, serie, sons):
+    """Du texte arrêté à la vidéo publiée : voix, montage, contrôle mesuré, légendes, envoi ; l'état du jour garde le résultat sous serie['cle'].
+    Commun à la vidéo du jour (produire) et à celle de la réserve (produire_la_reserve), pour qui tout ce qui demande le modèle ou Apify est
+    déjà écrit (`reserve` : pas de plans filmés à choisir, pas d'avis avant l'envoi, photos lues dans le dépôt)."""
+    cle, px, reserve = cle_jour(), serie['prefixe'], serie.get('actu') is False
+
+    def echec(message):
+        oublier(f'{px}_script')
+        raise Attendu(message)
     dossier = os.path.join(RACINE, 'sortie', cle, px)
     os.makedirs(dossier, exist_ok=True)
-    fichiers = [I.telecharger(p, os.path.join(RACINE, 'public', 'jour', cle, f'{px}{k + 1}.jpg')) for k, p in enumerate(photos)]
+    fichiers = [p['local'] if p.get('local') else I.telecharger(p, os.path.join(RACINE, 'public', 'jour', cle, f'{px}{k + 1}.jpg')) for k, p in enumerate(photos)]
     # La voix, phrase par phrase : le minutage exact cale les scènes et les sous titres
     voix = os.path.join(dossier, 'voix.wav')
     minutage = synthetiser_phrases([p['dit'] for p in d['phrases']], voix, serie['voix'], serie['vitesse'])
@@ -811,6 +936,8 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     requetes = [actu.get('titre_evenement'), actu.get('ville')] + list(actu.get('images') or [actu['sujet']])
     plans_prets = []
     try:
+        if reserve:
+            raise Attendu('photos choisies dans le scénario')
         # les plans de Commons et de la NASA sont titrés en anglais : le nom anglais de chaque terme (Wikipédia, sans clé) sert à les
         # chercher et à reconnaître le sujet dans leur titre (18/12/2026)
         en = {q: PL.anglais(q) for q in requetes if q}
@@ -854,7 +981,7 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     # La vidéo finie est regardée avant l'envoi : un défaut mesuré (noir, voix muette) l'arrête, l'avis du modèle va au rapport
     ecran = V.textes_montres(plan)
     verifier_sensible(d['sujet'], *[p['dit'] for p in d['phrases']], *ecran)  # aucun sujet sensible, même dans une suite (07/12)
-    controle = CV.controler_video(mp4, ecran, [p['dit'] for p in d['phrases']], d['sujet'])
+    controle = CV.controler_video(mp4, ecran, [p['dit'] for p in d['phrases']], d['sujet'], avec_avis=not reserve)
     if controle['bloquants']:
         raise RuntimeError(f'vidéo arrêtée avant l’envoi : {controle["bloquants"]}')
     # Légendes, comptes, publication
@@ -875,19 +1002,25 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
     if serie.get('jeu'):
         tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{appel}\n\n{sources}\n{credits}\n\n{tags}"
     appel_yt = f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis."
+    if reserve:  # légendes écrites et relues à la main : sans_tirets écraserait leurs lignes vides
+        appel = serie['appel'].format(sujet=d['sujet'])
+        tk = f"{d['legende_tiktok']}\n\n{sources}\n{credits}\n\n{tags}"
+        ig = f"{d['legende_instagram']}\n\n{appel}\n\n{sources_ig}\n{credits}\n\n{tags}"
     if TIRETS.search(tk) or TIRETS.search(ig):
         raise RuntimeError('tiret dans une légende')
     son = sons[d['son']] if isinstance(d.get('son'), int) and 0 <= d['son'] < len(sons) else (sons[0] if sons else None)
     essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
     if not essai:  # dès ici, un échec ne doit plus jamais donner lieu à une autre vidéo le même jour (evenement.main)
         e0 = etat_lire()
-        e0[serie['cle'] + '_envoi'] = actu['sujet']
+        e0[serie['cle'] + '_envoi'], e0[serie['cle'] + '_envoi_a'] = actu['sujet'], datetime.datetime.now(datetime.timezone.utc).isoformat()
+        if reserve:
+            e0[serie['cle'] + '_envoi_reserve'] = d['id']
         etat_ecrire(e0)
     # Les réseaux de la série (reseaux_de) : TikTok, Instagram et LinkedIn par défaut ; le Short actu ciné (short.py) ne part que sur YouTube
     reseaux = reseaux_de(serie)
     # YouTube (fondateur, 11/12/2026) : la même vidéo en Short, si reglages.json l'allume ; éteint, on ne téléverse rien pour lui
-    yt = (Y.titre(d['titre_tiktok']), Y.description(d['legende_tiktok'], appel_yt, actu['sources'], credits, [t for t in tags.split() if t]),
-          Y.mots_cles(d.get('hashtags') or [], d['sujet']))
+    yt = (Y.titre(d['titre_tiktok']), Y.description(d['legende_tiktok'], appel_yt, actu['sources'], credits, [t for t in tags.split() if t], actu=not reserve),
+          Y.mots_cles(d.get('hashtags') or [], d['sujet'], actu=not reserve))
     vers_youtube = Y.allume() and not essai and reseau_voulu('youtube')
     if not essai and not (vers_youtube or {'tiktok', 'instagram', 'linkedin'} & set(reseaux)):
         raise RuntimeError('aucun réseau allumé pour cette vidéo : rien à publier')
@@ -896,7 +1029,9 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
                'disclose_your_brand': True, 'disclose_branded_content': False}
     if son:
         conf_tk['music_sound_info'] = {'music_sound_id': son['id'], 'music_sound_volume': 14, 'video_original_sound_volume': 100}
-    legende_li = L.legende_video(d, d['sujet'], actu['sources']) if 'linkedin' in reseaux else None
+    legende_li = None
+    if 'linkedin' in reseaux:
+        legende_li = L.legende_ecrite(d['legende_linkedin'], d['sujet'], actu['sources']) if reserve else L.legende_video(d, d['sujet'], actu['sources'])
     envoi = diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li)
     id_tk, id_ig, id_yt, id_li, erreurs = envoi['tiktok'], envoi['instagram'], envoi['youtube'], envoi['linkedin'], envoi['erreurs']
     yt_titre, yt_description, yt_tags = yt
@@ -908,10 +1043,12 @@ formule vague (« au début des années à venir »). Garde le même nombre de p
                   'tiktok_raison': raison_tk, 'actu': actu['sujet'], 'duree': duree, 'son': son, 'comptes': trouves,
                   'texte': [p['dit'] for p in d['phrases']], 'legende_tiktok': tk, 'legende_instagram': ig, 'fichier': os.path.relpath(mp4, RACINE),
                   'controle': controle, 'plans': [{k: c[k] for k in ('source', 'titre', 'page', 'licence', 'auteur')} for c in plans_utilises]}
+    if reserve:
+        e[serie['cle']].update(reserve=d['id'], reserve_raison=d['raison'])
     etat_ecrire(e)
     log('VIDÉO', json.dumps({k: e[serie['cle']][k] for k in ('tiktok', 'instagram', 'youtube', 'linkedin', 'actu', 'duree', 'erreurs')}, ensure_ascii=False))
     return e[serie['cle']]
 
 
 if __name__ == '__main__':
-    main()
+    passage('vidéo', main)

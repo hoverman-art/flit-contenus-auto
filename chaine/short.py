@@ -15,6 +15,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
 import actus as A, semaine as S, video as Vd, youtube as Y
+from passage import passage
 from commun import aujourdhui, au_programme, en_service, etape, etat_lire, historique_ajouter, log
 
 JOURS = (0, 2)  # lundi, mercredi (le vendredi est un jour de carrousel depuis le 15/12/2026)
@@ -123,4 +124,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    passage('short', main)

@@ -50,8 +50,9 @@ jobs:
         run: |
           # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)
           export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"
-          # Cloudflare peut refuser un moment (429, 5xx) : trois essais, 4 min d'écart ; les étapes déjà faites sont reprises, pas refaites
-          for i in 1 2 3; do python3 chaine/carrousel.py && exit 0; [ $i -lt 3 ] && echo "essai $i raté, nouvel essai dans 4 min" && sleep 240; done; exit 1
+          # Les nouveaux essais et la couleur du passage sont dans chaine/passage.py : une cause attendue finit en vert, un défaut en rouge, une
+          # fois par jour (fondateur, 24/12/2026 : au plus un mail par jour)
+          python3 chaine/carrousel.py
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

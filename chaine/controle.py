@@ -88,9 +88,10 @@ JSON : {{"accroche": "...", "note_accroche": 0, "a_revoir": [{{"instant": "mm:ss
             'conseils': [str(c)[:300] for c in (r.get('conseils') or [])[:3]]}
 
 
-def controler_video(mp4, textes_ecran, texte_lu, sujet):
-    """{'bloquants': [défauts mesurés], 'avis': {...}} ; la publication s'arrête si 'bloquants' n'est pas vide."""
+def controler_video(mp4, textes_ecran, texte_lu, sujet, avec_avis=True):
+    """{'bloquants': [défauts mesurés], 'avis': {...}} ; la publication s'arrête si 'bloquants' n'est pas vide. `avec_avis` faux : la vidéo de
+    la réserve, dont le texte et les photos ont déjà été relus, ne demande rien au modèle."""
     bloquants = mesurer(mp4)
-    resultat = {'bloquants': bloquants, 'avis': {} if bloquants else avis(mp4, textes_ecran, texte_lu, sujet)}
+    resultat = {'bloquants': bloquants, 'avis': {} if bloquants or not avec_avis else avis(mp4, textes_ecran, texte_lu, sujet)}
     log('contrôle de la vidéo :', resultat)
     return resultat

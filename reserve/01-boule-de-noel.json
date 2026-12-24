@@ -1,0 +1,390 @@
+{
+ "id": "01-boule-de-noel",
+ "du": "12-20",
+ "au": "12-26",
+ "sujet": "Noël",
+ "etiquette": "HISTOIRE DE NOËL",
+ "titre": [
+  {
+   "t": "ta boule de Noël",
+   "h": false
+  },
+  {
+   "t": "remplace une pomme",
+   "h": true
+  }
+ ],
+ "sous_ligne": "Une histoire née en Moselle",
+ "phrases": [
+  {
+   "dit": "Regarde ton sapin : ta boule de Noël remplace une pomme.",
+   "sous_titre": "Regarde ton sapin : ta boule de Noël remplace une [[pomme]].",
+   "scene": "titre",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://fr.aleteia.org/2017/12/02/dou-viennent-les-boules-de-noel/",
+     "extrait": "on manqua de belles pommes rouges pour décorer le sapin de Noël"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Goetzenbruck",
+     "extrait": "Traditionnellement, on accrochait des pommes au sapin"
+    }
+   ]
+  },
+  {
+   "dit": "Avant elle, on accrochait de vrais fruits aux branches.",
+   "sous_titre": "Avant elle, on accrochait de [[vrais fruits]] aux branches.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "DE VRAIS FRUITS",
+     "mot": "vrais"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/massif-des-vosges-fabrication-boule-de-noel/",
+     "extrait": "les fruits venaient à manquer pour décorer les sapins"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Goetzenbruck",
+     "extrait": "Traditionnellement, on accrochait des pommes au sapin"
+    }
+   ]
+  },
+  {
+   "dit": "Mais en 1858, la sécheresse vide les vergers des Vosges du Nord.",
+   "sous_titre": "Mais en [[1858]], la sécheresse vide les vergers des Vosges du Nord.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1858",
+     "sous": "sans pommes",
+     "mot": "1858"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.aleteia.org/2017/12/02/dou-viennent-les-boules-de-noel/",
+     "extrait": "Au cours de l'hiver 1858, dans les Vosges du Nord, on manqua de belles pommes rouges […] la récolte de fruits avait été mauvaise à cause d’une grande sécheresse"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Boule_de_Noël",
+     "extrait": "en 1858, une grande sécheresse priva les Vosges du Nord et la Moselle de pommes et de fruits en général"
+    }
+   ]
+  },
+  {
+   "dit": "On raconte qu'un souffleur de verre de Goetzenbruck, en Moselle, a une idée.",
+   "sous_titre": "On raconte qu'un souffleur de verre de [[Goetzenbruck]], en Moselle, a une idée.",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "carte_france",
+     "texte": "Goetzenbruck",
+     "lat": 48.977,
+     "lon": 7.379,
+     "mot": "Goetzenbruck"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/massif-des-vosges-fabrication-boule-de-noel/",
+     "extrait": "La légende raconte que la boule de Noël fut inventée en 1858 […] Un souffleur de verre de Goetzenbruck"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Boule_de_Noël",
+     "extrait": "Un artisan verrier de Goetzenbruck, en Moselle"
+    }
+   ]
+  },
+  {
+   "dit": "Il remplace les pommes par des boules en verre.",
+   "sous_titre": "Il remplace les pommes par des [[boules en verre]].",
+   "scene": "photo",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "POMMES EN VERRE",
+     "mot": "verre"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/massif-des-vosges-fabrication-boule-de-noel/",
+     "extrait": "eu alors l’idée de souffler quelques boules en verre"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Goetzenbruck",
+     "extrait": "créer des boules représentant une pomme et d'autres fruits"
+    }
+   ]
+  },
+  {
+   "dit": "Personne n'a retenu son nom, mais son idée a fait le tour du monde.",
+   "sous_titre": "Personne n'a retenu son nom, mais son idée a fait le [[tour du monde]].",
+   "scene": "photo",
+   "photo": 6,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "L'inventeur",
+     "texte": "Un verrier resté anonyme",
+     "mot": "nom"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.aleteia.org/2017/12/02/dou-viennent-les-boules-de-noel/",
+     "extrait": "Personne n’a retenu le nom de ce souffleur inspiré […] exportées dans le monde entier"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Goetzenbruck",
+     "extrait": "Le créateur anonyme de la boule de Noël […] décorer les sapins de Noël du monde entier"
+    }
+   ]
+  },
+  {
+   "dit": "En 1964, le plastique gagne : la verrerie arrête ses boules.",
+   "sous_titre": "En [[1964]], le plastique gagne : la verrerie arrête ses boules.",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1964",
+     "sous": "le verre recule",
+     "mot": "1964"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.aleteia.org/2017/12/02/dou-viennent-les-boules-de-noel/",
+     "extrait": "La production s’arrêta en 1964, le plastique"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Goetzenbruck",
+     "extrait": "En 1964, Vergo arrête de souffler des boules de Noël"
+    }
+   ]
+  },
+  {
+   "dit": "Depuis 1998, on les souffle de nouveau à la bouche, à Meisenthal, le village voisin.",
+   "sous_titre": "Depuis [[1998]], on les souffle de nouveau à la bouche, à Meisenthal, le village voisin.",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "coches",
+     "mot": "souffle",
+     "items": [
+      {
+       "texte": "Soufflées à la bouche",
+       "mot": "souffle"
+      },
+      {
+       "texte": "À Meisenthal",
+       "mot": "Meisenthal"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/massif-des-vosges-fabrication-boule-de-noel/",
+     "extrait": "Depuis 1998, le Centre international d’art verrier (CIAV) de Meisenthal perpétue le savoir-faire […] en verre soufflé à la bouche"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Meisenthal",
+     "extrait": "Depuis 1998, le Centre international d'art verrier (CIAV) de Meisenthal […] produit à nouveau, selon des rituels ancestraux, des boules de Noël en verre"
+    }
+   ]
+  },
+  {
+   "dit": "À raconter à table : une boule rouge, c'est une pomme en verre.",
+   "sous_titre": "À raconter à table : une boule rouge, c'est une pomme [[en verre]].",
+   "scene": "photo",
+   "photo": 7,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Goetzenbruck",
+     "extrait": "créer des boules représentant une pomme et d'autres fruits"
+    },
+    {
+     "url": "https://www.routard.com/fr/mag/reportage/a/moselle-meisenthal-et-bitche-au-pays-des-boules-de-noel",
+     "extrait": "point de fruits à suspendre dans les sapins de Noël"
+    }
+   ]
+  },
+  {
+   "dit": "Tape « Noël » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Noël]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 7,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, ta plus vieille boule de Noël, elle vient d'où ?",
+   "sous_titre": "Et toi, ta plus vieille boule de Noël, elle vient [[d'où]] ?",
+   "scene": "fin",
+   "photo": 7,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Regarde ton sapin : ta boule de Noël remplace une pomme.",
+  "pourquoi_il_compte": "Personne n'a retenu son nom, mais son idée a fait le tour du monde.",
+  "ce_qui_a_change": "Il remplace les pommes par des boules en verre.",
+  "a_emporter": "À raconter à table : une boule rouge, c'est une pomme en verre."
+ },
+ "titre_tiktok": "Ta boule de Noël remplace une pomme",
+ "legende_tiktok": "Ta boule de Noël remplace une pomme 🍎 En 1858, la sécheresse vide les vergers des Vosges du Nord. On raconte qu'un verrier de Moselle souffle alors des boules en verre. Envoie ça à la personne qui décore le sapin 🎄 Ta plus vieille boule vient d'où ? Réponds en commentaire 👇",
+ "legende_instagram": "🍎 Avant la boule de Noël, on accrochait de vrais fruits au sapin.\n☀️ En 1858, la sécheresse vide les vergers des Vosges du Nord.\n🔥 On raconte qu'un souffleur de verre de Goetzenbruck, en Moselle, les remplace par des boules en verre.\n🎄 Depuis 1998, on les souffle de nouveau à la bouche, à Meisenthal.\n\nEt toi, ta plus vieille boule de Noël, elle vient d'où ?",
+ "legende_linkedin": "Ta boule de Noël remplace une pomme\n\nEn 1858, la sécheresse prive de fruits les sapins des Vosges du Nord. On raconte qu'un souffleur de verre de Goetzenbruck, en Moselle, les remplace par des boules en verre. À Meisenthal, le village voisin, on les souffle de nouveau à la bouche depuis 1998.",
+ "hashtags": [
+  "noel",
+  "moselle",
+  "vosges",
+  "bouledenoel",
+  "patrimoine"
+ ],
+ "sources": "Sources : France.fr, Aleteia, Routard, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/01-boule-de-noel/1.jpg",
+   "description": "Boule rouge dans un sapin",
+   "auteur": "Luca Florio",
+   "licence": "CC BY-SA 2.0",
+   "titre": "File:( M E R R Y - X M A S ) - Flickr - ElleFlorio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:(_M_E_R_R_Y_-_X_M_A_S_)_-_Flickr_-_ElleFlorio.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/%28_M_E_R_R_Y_-_X_M_A_S_%29_-_Flickr_-_ElleFlorio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/2.jpg",
+   "description": "Pomme givrée sur sa branche",
+   "auteur": "Roman Eisele",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Bad Rappenau - Bonfeld - Mühlberg - der letzte Apfel des Jahres 2018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bad_Rappenau_-_Bonfeld_-_M%C3%BChlberg_-_der_letzte_Apfel_des_Jahres_2018.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Bad_Rappenau_-_Bonfeld_-_M%C3%BChlberg_-_der_letzte_Apfel_des_Jahres_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/3.jpg",
+   "description": "Pommier nu dans un verger",
+   "auteur": "Johann Jaritz",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Poertschach Winklern Gaisrueckenstrasse Streuobstwiese Apfelbaum 06022016 0558.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Poertschach_Winklern_Gaisrueckenstrasse_Streuobstwiese_Apfelbaum_06022016_0558.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Poertschach_Winklern_Gaisrueckenstrasse_Streuobstwiese_Apfelbaum_06022016_0558.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/4.jpg",
+   "description": "Verre en fusion au four",
+   "auteur": "Feist, Michael - FunnyFence - catchthefuture",
+   "licence": "CC BY-SA 2.0",
+   "titre": "File:1210242 mobile honey hole (23810894436).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1210242_mobile_honey_hole_(23810894436).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/1210242_mobile_honey_hole_%2823810894436%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/5.jpg",
+   "description": "Verre brûlant au bout de la canne",
+   "auteur": "Valerie Everett",
+   "licence": "CC BY-SA 2.0",
+   "titre": "File:ExtremelyHotGlass.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ExtremelyHotGlass.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/ExtremelyHotGlass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/6.jpg",
+   "description": "Meisenthal, en Moselle",
+   "auteur": "Speculos",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Meisenthal 01b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Meisenthal_01b.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Meisenthal_01b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/7.jpg",
+   "description": "Boule de Noël rouge",
+   "auteur": "Flocci Nivis",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:20191228Frohn-Wald-Weg 06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20191228Frohn-Wald-Weg_06.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/20191228Frohn-Wald-Weg_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/01-boule-de-noel/8.jpg",
+   "description": "Sapin de Noël décoré",
+   "auteur": "Sebring12Hrs",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Sapin de Noël 16.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sapin_de_No%C3%ABl_16.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Sapin_de_No%C3%ABl_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}

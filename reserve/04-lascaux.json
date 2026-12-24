@@ -1,0 +1,371 @@
+{
+ "id": "04-lascaux",
+ "sujet": "Lascaux",
+ "etiquette": "PRÉHISTOIRE",
+ "titre": [
+  {
+   "t": "pourquoi personne",
+   "h": false
+  },
+  {
+   "t": "ne voit Lascaux",
+   "h": true
+  }
+ ],
+ "sous_ligne": "La vraie grotte est fermée",
+ "phrases": [
+  {
+   "dit": "Tu as déjà vu ces chevaux en photo. Les vrais, presque personne ne les voit.",
+   "sous_titre": "Tu as déjà vu ces chevaux en photo. Les vrais, [[presque personne]] ne les voit.",
+   "scene": "titre",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://mymodernmet.com/fr/grotte-de-lascaux/",
+     "extrait": "Aujourd’hui la grotte originale de Lascaux est toujours fermée et la présence humaine est extrêmement limitée"
+    },
+    {
+     "url": "https://www.hominides.com/musees-et-sites/grotte-de-lascaux/",
+     "extrait": "Pas d’accès à l’original"
+    }
+   ]
+  },
+  {
+   "dit": "Le 12 septembre 1940, quatre adolescents découvrent la grotte de Lascaux.",
+   "sous_titre": "Le [[12 septembre 1940]], quatre adolescents découvrent la grotte de Lascaux.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1940",
+     "sous": "la découverte",
+     "mot": "1940"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/regions/DRAC-Nouvelle-Aquitaine/Actualites/La-grotte-de-Lascaux-nous-emerveille-depuis-80-ans",
+     "extrait": "sa découverte fortuite par quatre adolescents, il y a tout juste 80 ans, le 12 septembre 1940"
+    },
+    {
+     "url": "https://www.history.com/this-day-in-history/september-12/lascaux-cave-paintings-discovered",
+     "extrait": "September 12, 1940 […] four teenagers discover a collection of"
+    }
+   ]
+  },
+  {
+   "dit": "Elle est à Montignac, en Dordogne.",
+   "sous_titre": "Elle est à [[Montignac]], en Dordogne.",
+   "scene": "photo",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte_france",
+     "texte": "Montignac",
+     "lat": 45.054,
+     "lon": 1.168,
+     "mot": "Montignac"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Grotte_de_Lascaux",
+     "extrait": "située dans la commune de Montignac-Lascaux dans le département français de la Dordogne"
+    },
+    {
+     "url": "https://www.futura-sciences.com/planete/questions-reponses/france-grottes-lascaux-deroule-visite-5238/",
+     "extrait": "Découverte en 1940 en Dordogne […] la grotte originale à Montignac"
+    }
+   ]
+  },
+  {
+   "dit": "Le public se presse : jusqu'à 1 800 visiteurs par jour.",
+   "sous_titre": "Le public se presse : jusqu'à [[1 800 visiteurs]] par jour.",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1 800",
+     "sous": "visiteurs par jour",
+     "mot": "800"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/regions/DRAC-Nouvelle-Aquitaine/Actualites/La-grotte-de-Lascaux-nous-emerveille-depuis-80-ans",
+     "extrait": "Lascaux recevait jusqu’à 1800 visiteurs par jour"
+    },
+    {
+     "url": "https://mymodernmet.com/fr/grotte-de-lascaux/",
+     "extrait": "jusqu'à 1800 visiteurs par jour"
+    }
+   ]
+  },
+  {
+   "dit": "Mais leur souffle, leur chaleur et leur humidité abîment les parois.",
+   "sous_titre": "Mais leur [[souffle]], leur chaleur et leur humidité abîment les parois.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "coches",
+     "mot": "souffle",
+     "items": [
+      {
+       "texte": "Le souffle",
+       "mot": "souffle"
+      },
+      {
+       "texte": "La chaleur",
+       "mot": "chaleur"
+      },
+      {
+       "texte": "L'humidité",
+       "mot": "humidité"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.hominides.com/musees-et-sites/grotte-de-lascaux/",
+     "extrait": "dû en grande partie au gaz carbonique, à la chaleur et à la vapeur d’eau amenés par les visiteurs"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Grotte_de_Lascaux",
+     "extrait": "un excès de dioxyde de carbone induit par la respiration des visiteurs, qui provoque une acidification de la vapeur d'eau expirée corrodant les parois"
+    }
+   ]
+  },
+  {
+   "dit": "En 1963, le ministre André Malraux ferme la grotte.",
+   "sous_titre": "En [[1963]], le ministre André Malraux ferme la grotte.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "FERMÉE EN 1963",
+     "mot": "ferme"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/regions/DRAC-Nouvelle-Aquitaine/Actualites/La-grotte-de-Lascaux-nous-emerveille-depuis-80-ans",
+     "extrait": "Sa fermeture en avril 1963 sur décision du ministre de la Culture André Malraux"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Grotte_de_Lascaux",
+     "extrait": "Le 17 avril 1963, André Malraux, alors ministre chargé des Affaires culturelles, décide d'interdire l'accès"
+    }
+   ]
+  },
+  {
+   "dit": "Alors on la recopie : une réplique ouvre en 1983, puis une autre, complète, en 2016.",
+   "sous_titre": "Alors on la recopie : une réplique ouvre en 1983, puis une autre, [[complète]], en 2016.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "pastilles",
+     "mot": "1983",
+     "items": [
+      {
+       "texte": "1983",
+       "mot": "1983"
+      },
+      {
+       "texte": "2016",
+       "mot": "2016"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://mymodernmet.com/fr/grotte-de-lascaux/",
+     "extrait": "inaugurée en 1983 […] a ouvert ses portes au public en 2016. C'est la seule reproduction complète de la grotte"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Grotte_de_Lascaux",
+     "extrait": "a ouvert ses portes le 18 juillet 1983 […] voit le jour à proximité du site original fin 2016"
+    }
+   ]
+  },
+  {
+   "dit": "Fermer la grotte, c'était la sauver.",
+   "sous_titre": "Fermer la grotte, c'était la [[sauver]].",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "Une idée neuve",
+     "texte": "Protéger une œuvre avant de la montrer",
+     "mot": "sauver"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/regions/DRAC-Nouvelle-Aquitaine/Actualites/La-grotte-de-Lascaux-nous-emerveille-depuis-80-ans",
+     "extrait": "fondatrice de l’idée de “ conservation préventive ”"
+    },
+    {
+     "url": "https://www.futura-sciences.com/planete/questions-reponses/france-grottes-lascaux-deroule-visite-5238/",
+     "extrait": "fermée au public en 1963 afin d'être préservée"
+    }
+   ]
+  },
+  {
+   "dit": "À retenir : à Lascaux, on admire la copie pour protéger l'original.",
+   "sous_titre": "À retenir : à Lascaux, on admire la copie pour [[protéger l'original]].",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.futura-sciences.com/planete/questions-reponses/france-grottes-lascaux-deroule-visite-5238/",
+     "extrait": "fermée au public en 1963 afin d'être préservée […] Une reconstitution de la grotte a été créée"
+    },
+    {
+     "url": "https://www.hominides.com/musees-et-sites/grotte-de-lascaux/",
+     "extrait": "le fac-similé de la grotte originale […] préserver le patrimoine mondial"
+    }
+   ]
+  },
+  {
+   "dit": "Tape « Lascaux » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Lascaux]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, une copie parfaite, ça te suffit, ou tu veux le vrai ?",
+   "sous_titre": "Et toi, une copie parfaite, ça te suffit, ou tu veux [[le vrai]] ?",
+   "scene": "fin",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Tu as déjà vu ces chevaux en photo. Les vrais, presque personne ne les voit.",
+  "pourquoi_il_compte": "Mais leur souffle, leur chaleur et leur humidité abîment les parois.",
+  "ce_qui_a_change": "En 1963, le ministre André Malraux ferme la grotte.",
+  "a_emporter": "À retenir : à Lascaux, on admire la copie pour protéger l'original."
+ },
+ "titre_tiktok": "Pourquoi presque personne ne voit la vraie grotte de Lascaux",
+ "legende_tiktok": "Pourquoi presque personne ne voit la vraie grotte de Lascaux 🐎 Jusqu'à 1 800 visiteurs par jour : leur souffle abîmait les parois. En 1963, André Malraux la ferme. Envoie ça à quelqu'un qui aime la Dordogne 🧡 Une copie parfaite, ça te suffit ? Réponds en commentaire 👇",
+ "legende_instagram": "🐎 Le 12 septembre 1940, quatre adolescents découvrent la grotte de Lascaux, en Dordogne.\n👣 Le public se presse : jusqu'à 1 800 visiteurs par jour.\n🌫️ Leur souffle, leur chaleur et leur humidité abîment les parois.\n🔒 En 1963, la grotte ferme. Une réplique ouvre en 1983, une autre, complète, en 2016.\n\nEt toi, une copie parfaite, ça te suffit ?",
+ "legende_linkedin": "Pourquoi presque personne ne voit la vraie grotte de Lascaux\n\nDécouverte en 1940 par quatre adolescents, la grotte reçoit jusqu'à 1 800 visiteurs par jour. Leur souffle abîme les parois. En 1963, André Malraux la ferme. Depuis, on admire la copie pour protéger l'original.",
+ "hashtags": [
+  "lascaux",
+  "dordogne",
+  "prehistoire",
+  "perigord",
+  "patrimoine"
+ ],
+ "sources": "Sources : ministère de la Culture, Hominides, Futura, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/04-lascaux/1.jpg",
+   "description": "Cheval de Lascaux, reproduction",
+   "auteur": "Eline13Viki+",
+   "licence": "CC0",
+   "titre": "File:Peinture Grotte de Lascaux.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Peinture_Grotte_de_Lascaux.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Peinture_Grotte_de_Lascaux.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/04-lascaux/2.jpg",
+   "description": "Reproduction des peintures de Lascaux",
+   "auteur": "丘崈",
+   "licence": "CC0",
+   "titre": "File:拉斯科洞窟壁畫模型.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%8B%89%E6%96%AF%E7%A7%91%E6%B4%9E%E7%AA%9F%E5%A3%81%E7%95%AB%E6%A8%A1%E5%9E%8B.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/%E6%8B%89%E6%96%AF%E7%A7%91%E6%B4%9E%E7%AA%9F%E5%A3%81%E7%95%AB%E6%A8%A1%E5%9E%8B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/04-lascaux/3.jpg",
+   "description": "Entrée de la grotte de Lascaux",
+   "auteur": "Ethan Doyle White",
+   "licence": "CC BY-SA 3.0",
+   "titre": "File:Lascaux entrance.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lascaux_entrance.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Lascaux_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/04-lascaux/4.jpg",
+   "description": "Montignac, en Dordogne",
+   "auteur": "MOSSOT",
+   "licence": "CC BY-SA 3.0",
+   "titre": "File:Montignac - Maisons sur le quai rive droite avec l'église et le château.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Montignac_-_Maisons_sur_le_quai_rive_droite_avec_l%27%C3%A9glise_et_le_ch%C3%A2teau.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Montignac_-_Maisons_sur_le_quai_rive_droite_avec_l%27%C3%A9glise_et_le_ch%C3%A2teau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/04-lascaux/5.jpg",
+   "description": "La Vézère à Montignac",
+   "auteur": "Chris06",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:2025 Montignac-Lascaux (2) Pont sur la Vézère.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2025_Montignac-Lascaux_(2)_Pont_sur_la_V%C3%A9z%C3%A8re.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/2025_Montignac-Lascaux_%282%29_Pont_sur_la_V%C3%A9z%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}

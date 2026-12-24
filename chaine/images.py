@@ -2,7 +2,7 @@
 CC0, CC BY, CC BY SA), créditées. Jamais Pexels (règle du fondateur), jamais une image de télévision ni une capture d'écran.
 Gemma 3 (Cloudflare) regarde les vignettes et écarte une personne reconnaissable, un logo, un texte, une image hors sujet."""
 import html, json, os, re, time, urllib.parse
-from commun import ia, http, http_json, licence_affichee, log, normaliser, sans_tirets
+from commun import Attendu, ia, http, http_json, licence_affichee, log, normaliser, sans_tirets
 
 API = 'https://commons.wikimedia.org/w/api.php'
 LIBRES = re.compile(r'^(cc0|public domain|pd\b|pd-|cc by(-sa)? \d(\.\d)?( [a-z]+)?$|cc by(-sa)? \d\.\d igo$)', re.I)
@@ -18,11 +18,27 @@ PAS_UNE_PHOTO = re.compile(r"\b(chart|graph|graphique|diagram|diagramme|histogra
                            r"par an|detections?|distribution|evolution|cmyk|\d+ ?x ?\d+|dossier|manuscrit|manuscript|page|journal)\b", re.I)
 
 
+OCCUPE = 3  # essais quand la recherche de Commons répond « trop occupé »
+
+
+def interroger(params):
+    """L'API de Commons. Occupée, elle répond 200 avec un bloc « error » (« cirrussearch-too-busy-error », relevé le 24/12/2026) : lu comme une
+    réponse vide, ce refus d'un moment devenait « aucune photo libre ». On redemande, et un refus qui dure se dit dans le journal."""
+    for essai in range(OCCUPE):
+        d = http_json(API + '?' + urllib.parse.urlencode(params), delai=40)
+        if 'error' not in d:
+            return d
+        log('Commons occupé :', (d['error'] or {}).get('code'), '(nouvel essai)' if essai < OCCUPE - 1 else '(abandon)')
+        if essai < OCCUPE - 1:
+            time.sleep(8 * (essai + 1))
+    return {}
+
+
 def chercher(requete, n=8):
     params = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{requete} filetype:bitmap', 'gsrnamespace': 6,
               'gsrlimit': 20, 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1600}
     try:
-        d = http_json(API + '?' + urllib.parse.urlencode(params), delai=40)
+        d = interroger(params)
     except Exception as e:
         log('Commons indisponible :', type(e).__name__)
         return []
@@ -191,7 +207,7 @@ def telecharger(c, chemin):
         except Exception as e:
             log('téléchargement refusé, nouvel essai', type(e).__name__, getattr(e, 'code', ''))
             time.sleep(12 * (essai + 1))
-    raise RuntimeError(f'image impossible à télécharger : {c["titre"]}')
+    raise Attendu(f'image impossible à télécharger : {c["titre"]}')
 
 
 def photo_juste(dit, k, descriptions, personnes):

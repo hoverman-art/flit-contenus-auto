@@ -420,7 +420,7 @@ def carte_fin(debut, castor):
             f'La culture, <span class="h">là où tu es.</span></div>'
             f'<div style="position:absolute;left:0;right:0;top:1330px;display:flex;justify-content:center;{anim("pop", .5, debut + .8)}">'
             f'<span style="background:{ORANGE};color:{ENCRE};font-weight:900;font-size:44px;padding:22px 44px;border-radius:60px;'
-            f'box-shadow:0 12px 0 #B8720C">Télécharge Flit sur l’App Store</span></div></div>')
+            f'box-shadow:0 12px 0 #B8720C">Télécharge Flit, iPhone et Android</span></div></div>')
 
 
 def textes_montres(plan):

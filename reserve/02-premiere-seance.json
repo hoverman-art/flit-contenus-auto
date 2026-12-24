@@ -1,0 +1,373 @@
+{
+ "id": "02-premiere-seance",
+ "sujet": "Cinéma",
+ "etiquette": "HISTOIRE DU CINÉMA",
+ "titre": [
+  {
+   "t": "le premier ticket",
+   "h": false
+  },
+  {
+   "t": "de cinéma",
+   "h": true
+  }
+ ],
+ "sous_ligne": "Paris, 28 décembre 1895",
+ "phrases": [
+  {
+   "dit": "Tu payes ta place, la lumière baisse, le film démarre : tout ça commence dans un café.",
+   "sous_titre": "Tu payes ta place, la lumière baisse, le film démarre : tout ça commence dans [[un café]].",
+   "scene": "titre",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "dans le sous-sol du Grand Café […] Ils ont payé un franc"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Salon_indien_du_Grand_Café",
+     "extrait": "la première projection payante du Cinématographe des frères Lumière"
+    }
+   ]
+  },
+  {
+   "dit": "Paris, le 28 décembre 1895, une petite salle du Grand Café.",
+   "sous_titre": "Paris, le [[28 décembre 1895]], une petite salle du Grand Café.",
+   "scene": "photo",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1895",
+     "sous": "au Grand Café",
+     "mot": "1895"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "La première séance publique de cinéma a lieu le samedi 28 décembre 1895, dans le sous-sol du Grand Café"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Salon_indien_du_Grand_Café",
+     "extrait": "eut lieu le 28 décembre 1895 […] cette modeste salle"
+    }
+   ]
+  },
+  {
+   "dit": "Les frères Lumière, Auguste et Louis, vendent la place 1 franc.",
+   "sous_titre": "Les frères [[Lumière]], Auguste et Louis, vendent la place 1 franc.",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "pastilles",
+     "mot": "Auguste",
+     "items": [
+      {
+       "texte": "Auguste",
+       "mot": "Auguste"
+      },
+      {
+       "texte": "Louis",
+       "mot": "Louis"
+      }
+     ]
+    },
+    {
+     "type": "geant",
+     "texte": "1 FRANC",
+     "sous": "la place",
+     "mot": "franc"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/la-premiere-seance-de-cinema-au-grand-cafe-capucines/",
+     "extrait": "cette aventure des frères Auguste et Louis Lumière […] La séance est proposée à 1 franc"
+    },
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "les frères Lumière […] Ils ont payé un franc"
+    }
+   ]
+  },
+  {
+   "dit": "Au programme, dix films de moins d'une minute, dont la sortie d'une usine à Lyon.",
+   "sous_titre": "Au programme, dix films de moins d'une minute, dont la [[sortie d'une usine]] à Lyon.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "DIX FILMS",
+     "mot": "dix"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Salon_indien_du_Grand_Café",
+     "extrait": "dix films de Louis Lumière sont projetés […] La Sortie de l'usine Lumière à Lyon"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumière",
+     "extrait": "This presentation consisted of the following 10 short films […] runs approximately 50 seconds"
+    },
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "La sortie des ouvrières de l'usine Lumière […] « vues Lumière » de 50 secondes chacune"
+    }
+   ]
+  },
+  {
+   "dit": "Le premier soir, la salle est loin d'être pleine.",
+   "sous_titre": "Le premier soir, la salle est loin d'être [[pleine]].",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "Elle compte une centaine de places […] 35 badauds en tout et pour tout"
+    },
+    {
+     "url": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/la-premiere-seance-de-cinema-au-grand-cafe-capucines/",
+     "extrait": "seuls 35 curieux se déplacent"
+    }
+   ]
+  },
+  {
+   "dit": "Puis le bouche à oreille fait le reste : des centaines de gens font la queue.",
+   "sous_titre": "Puis le bouche à oreille fait le reste : des [[centaines]] de gens font la queue.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "SALLE COMBLE",
+     "mot": "centaines"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "amène des centaines de personnes à faire la queue devant le Grand Café"
+    },
+    {
+     "url": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/la-premiere-seance-de-cinema-au-grand-cafe-capucines/",
+     "extrait": "des centaines de personnes qui se pressent chaque soir devant le Grand Café Capucines"
+    }
+   ]
+  },
+  {
+   "dit": "Jusque là, sur la machine d'Edison, chacun regardait son film seul.",
+   "sous_titre": "Jusque là, sur la machine d'Edison, chacun regardait son film [[seul]].",
+   "scene": "photo",
+   "photo": 6,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "Avant",
+     "texte": "Un film pour une seule personne, dans une machine",
+     "mot": "seul"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nationalgeographic.com/history/history-magazine/article/creation-of-the-motion-picture-lumiere-brothers",
+     "extrait": "the Kinetoscope could show a motion picture to only one person at a time"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Kinétoscope",
+     "extrait": "destiné à visualiser, uniquement de façon individuelle"
+    }
+   ]
+  },
+  {
+   "dit": "Désormais, toute une salle rit devant la même image.",
+   "sous_titre": "Désormais, toute une salle rit devant la [[même image]].",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.nationalgeographic.com/history/history-magazine/article/creation-of-the-motion-picture-lumiere-brothers",
+     "extrait": "The Lumières held the world’s first public movie screening"
+    },
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "le public, médusé, assiste à la représentation de plusieurs sketches"
+    }
+   ]
+  },
+  {
+   "dit": "À placer avant le prochain film : le premier ticket coûtait 1 franc.",
+   "sous_titre": "À placer avant le prochain film : le premier ticket coûtait [[1 franc]].",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/la-premiere-seance-de-cinema-au-grand-cafe-capucines/",
+     "extrait": "La séance est proposée à 1 franc"
+    },
+    {
+     "url": "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+     "extrait": "Ils ont payé un franc"
+    }
+   ]
+  },
+  {
+   "dit": "Tape « Cinéma » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Cinéma]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, le premier film que tu as vu en salle, c'était lequel ?",
+   "sous_titre": "Et toi, le premier film que tu as vu [[en salle]], c'était lequel ?",
+   "scene": "fin",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Tu payes ta place, la lumière baisse, le film démarre : tout ça commence dans un café.",
+  "pourquoi_il_compte": "Désormais, toute une salle rit devant la même image.",
+  "ce_qui_a_change": "Jusque là, sur la machine d'Edison, chacun regardait son film seul.",
+  "a_emporter": "À placer avant le prochain film : le premier ticket coûtait 1 franc."
+ },
+ "titre_tiktok": "Le premier ticket de cinéma coûtait 1 franc",
+ "legende_tiktok": "Le premier ticket de cinéma coûtait 1 franc 🎬 Paris, le 28 décembre 1895 : les frères Lumière projettent dix films dans un café. La salle est loin d'être pleine, puis les gens font la queue. Envoie ça à la personne avec qui tu vas au cinéma 🍿 Ton premier film en salle ? Réponds en commentaire 👇",
+ "legende_instagram": "🎬 Le 28 décembre 1895, les frères Lumière projettent dix films dans une salle du Grand Café, à Paris.\n🎟️ La place coûte 1 franc.\n🍿 Jusque là, chacun regardait son film seul, dans une machine.\n👀 Depuis, toute une salle rit devant la même image.\n\nEt toi, le premier film que tu as vu en salle, c'était lequel ?",
+ "legende_linkedin": "Le premier ticket de cinéma coûtait 1 franc\n\nParis, le 28 décembre 1895 : les frères Lumière projettent dix films de moins d'une minute dans une salle du Grand Café. Jusque là, sur la machine d'Edison, chacun regardait son film seul. Le cinéma devient ce soir là une expérience de groupe.",
+ "hashtags": [
+  "cinema",
+  "lumiere",
+  "paris",
+  "lyon",
+  "histoire"
+ ],
+ "sources": "Sources : Herodote, National Geographic, Paris ZigZag, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/02-premiere-seance/1.jpg",
+   "description": "Auguste et Louis Lumière",
+   "auteur": "Unknown author Unknown author",
+   "licence": "domaine public",
+   "titre": "File:Lumière brothers.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lumi%C3%A8re_brothers.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Lumi%C3%A8re_brothers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/02-premiere-seance/2.jpg",
+   "description": "Cinématographe Lumière",
+   "auteur": "Benoît Prieur",
+   "licence": "CC0",
+   "titre": "File:Cinématographe Lumière numéro 101 équipé pour la prise de vue (1896) - Institut Lumière (Lyon).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9matographe_Lumi%C3%A8re_num%C3%A9ro_101_%C3%A9quip%C3%A9_pour_la_prise_de_vue_(1896)_-_Institut_Lumi%C3%A8re_(Lyon).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Cin%C3%A9matographe_Lumi%C3%A8re_num%C3%A9ro_101_%C3%A9quip%C3%A9_pour_la_prise_de_vue_%281896%29_-_Institut_Lumi%C3%A8re_%28Lyon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/02-premiere-seance/3.jpg",
+   "description": "Affiche du Cinématographe Lumière",
+   "auteur": "Marcellin Auzolle",
+   "licence": "domaine public",
+   "titre": "File:Cinématographe Lumière Poster.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9matographe_Lumi%C3%A8re_Poster.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Cin%C3%A9matographe_Lumi%C3%A8re_Poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/02-premiere-seance/4.jpg",
+   "description": "L'hôtel Scribe, où se tenait le Grand Café",
+   "auteur": "Guilhem Vellut from Tokyo, Japan",
+   "licence": "CC BY 2.0",
+   "titre": "File:Hotel Scribe, Paris July 2014.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Scribe,_Paris_July_2014.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Hotel_Scribe%2C_Paris_July_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/02-premiere-seance/5.jpg",
+   "description": "Projecteur ancien, Eden Théâtre de La Ciotat",
+   "auteur": "Gnrc",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Eden Theatre, projecteur1 - La Ciotat, Var, France.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Eden_Theatre,_projecteur1_-_La_Ciotat,_Var,_France.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Eden_Theatre%2C_projecteur1_-_La_Ciotat%2C_Var%2C_France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/02-premiere-seance/6.jpg",
+   "description": "Salle de l'Eden Théâtre, La Ciotat",
+   "auteur": "Guy Anfossi",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Salle de l'Eden Théâtre - 2021.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Salle_de_l%27Eden_Th%C3%A9%C3%A2tre_-_2021.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Salle_de_l%27Eden_Th%C3%A9%C3%A2tre_-_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/02-premiere-seance/7.jpg",
+   "description": "Cinématographe Lumière, de côté",
+   "auteur": "Benoît Prieur",
+   "licence": "CC0",
+   "titre": "File:Cinématographe Lumière numéro 101 équipé pour la prise de vue (1896) - Institut Lumière (Lyon) - 2.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9matographe_Lumi%C3%A8re_num%C3%A9ro_101_%C3%A9quip%C3%A9_pour_la_prise_de_vue_(1896)_-_Institut_Lumi%C3%A8re_(Lyon)_-_2.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cin%C3%A9matographe_Lumi%C3%A8re_num%C3%A9ro_101_%C3%A9quip%C3%A9_pour_la_prise_de_vue_%281896%29_-_Institut_Lumi%C3%A8re_%28Lyon%29_-_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}

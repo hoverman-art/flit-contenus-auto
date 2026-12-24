@@ -10,9 +10,9 @@ HASHTAGS = '#culture #actualité #soireequiz'
 SOIREE = 'https://flitnco.com/soiree-quiz'
 
 
-def _fin(sources, sujet):
+def _fin(sources, sujet, hashtags=HASHTAGS):
     return (f"Jouez ces sujets en soirée quiz d'équipe : {SOIREE}\nOu seul, dans l'application : tapez « {sujet} » dans Flit.\n\n"
-            f"{sources}\n\n{HASHTAGS}")
+            f"{sources}\n\n{hashtags}")
 
 
 def _net(t):
@@ -31,6 +31,11 @@ def legende_video(d, sujet, sources):
     """Le titre, les premières phrases lues (hors phrase Flit et fin), l'invitation à jouer en équipe, les sources, trois hashtags."""
     dits = [p['dit'] for p in d['phrases'] if p.get('scene') not in ('flit', 'fin') and not p['dit'].rstrip().endswith('?')][:4]
     return _net(f"{d['titre_tiktok']}\n\n{' '.join(dits)}\n\n{_fin(sources, sujet)}")
+
+
+def legende_ecrite(texte, sujet, sources):
+    """La légende déjà écrite d'une vidéo de la réserve : même fin, sans le mot dièse de l'actualité (ce n'en est pas une)."""
+    return _net(f"{texte}\n\n{_fin(sources, sujet, '#culture #patrimoine #soireequiz')}")
 
 
 def publier(medias, legende, quand):

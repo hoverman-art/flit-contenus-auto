@@ -42,7 +42,7 @@ def remise_a_zero():
     DEMANDES.clear()
     C._ecartes.clear()
     C._sans_images[0] = False
-    for f in ('neurones.json',):
+    for f in ('neurones.json', 'quota.json'):  # quota.json (24/12/2026) : le quota épuisé d'un test ne vaut pas pour le suivant
         p = os.path.join(C.ETAT, f)
         if os.path.exists(p):
             os.remove(p)

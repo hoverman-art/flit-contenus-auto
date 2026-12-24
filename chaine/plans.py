@@ -12,7 +12,7 @@ Gemma 3 (Cloudflare) regarde une image de chaque plan et écarte un inconnu au p
 Un plan retenu est découpé par ffmpeg en images 1080 x 1920 à 30 i/s, que la capture du gabarit fait défiler."""
 import glob, json, os, re, subprocess, time, urllib.parse
 from commun import GENERIQUES, UA, ia, http_json, log, normaliser, sans_tirets
-from images import LIBRES, PAS_UNE_PHOTO, _propre
+from images import LIBRES, PAS_UNE_PHOTO, _propre, interroger
 
 API = 'https://commons.wikimedia.org/w/api.php'
 ESPACE = re.compile(r"\b(espace|spatial\w*|lune|lunaire|mars|nasa|esa|[ée]toiles?|galaxie\w*|astronaut\w*|astronom\w*|satellite\w*|fus[ée]e\w*|"
@@ -92,7 +92,7 @@ def commons(recherche, n=6):
     params = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': recherche, 'gsrnamespace': 6,
               'gsrlimit': 20, 'prop': 'videoinfo', 'viprop': 'url|size|extmetadata|mime|derivatives'}
     try:
-        d = http_json(API + '?' + urllib.parse.urlencode(params), delai=40)
+        d = interroger(params)
     except Exception as e:
         log('Commons (vidéos) indisponible :', type(e).__name__)
         return []

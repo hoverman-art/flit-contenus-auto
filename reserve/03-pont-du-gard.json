@@ -1,0 +1,391 @@
+{
+ "id": "03-pont-du-gard",
+ "sujet": "Pont du Gard",
+ "etiquette": "PATRIMOINE",
+ "titre": [
+  {
+   "t": "ce pont servait",
+   "h": false
+  },
+  {
+   "t": "à porter de l'eau",
+   "h": true
+  }
+ ],
+ "sous_ligne": "Le Pont du Gard",
+ "phrases": [
+  {
+   "dit": "Tu ouvres le robinet, l'eau coule. À Nîmes, les Romains avaient déjà réglé ça.",
+   "sous_titre": "Tu ouvres le robinet, l'eau coule. À Nîmes, les [[Romains]] avaient déjà réglé ça.",
+   "scene": "titre",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://pontdugard.fr/en/discover/monument",
+     "extrait": "5 centuries of running water for the city of Nîmes"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Pont_du_Gard",
+     "extrait": "qui apportait l'eau de la Fontaine d'Eure, située au pied d'Uzès, jusqu'à la ville"
+    }
+   ]
+  },
+  {
+   "dit": "Le Pont du Gard n'est pas une route : c'est un tuyau géant, à 49 mètres de haut.",
+   "sous_titre": "Le Pont du Gard n'est pas une route : c'est un [[tuyau géant]], à 49 mètres de haut.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "49 M",
+     "sous": "de haut",
+     "mot": "49"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pontdugard.fr/en/discover/monument",
+     "extrait": "At 49 metres, it is the highest Roman bridge-aqueduct in the world"
+    },
+    {
+     "url": "https://www.france.fr/en/article/5-facts-about-the-pont-du-gard-to-impress-your-friends/",
+     "extrait": "49 metres The height of this Roman aqueduct"
+    }
+   ]
+  },
+  {
+   "dit": "Il fait passer l'eau au dessus du Gardon, entre Uzès et Nîmes.",
+   "sous_titre": "Il fait passer l'eau au dessus du [[Gardon]], entre Uzès et Nîmes.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte_france",
+     "texte": "Pont du Gard",
+     "lat": 43.947,
+     "lon": 4.535,
+     "mot": "Gardon"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/site-du-pont-du-gard/",
+     "extrait": "permettait à l'aqueduc de Nîmes de franchir la rivière du Gardon […] Construit entre Uzès et Nîmes"
+    },
+    {
+     "url": "https://whc.unesco.org/fr/list/344/",
+     "extrait": "pour permettre à l'aqueduc de Nîmes, long de près de 50 km, de franchir le Gardon"
+    }
+   ]
+  },
+  {
+   "dit": "En tout, l'eau voyage sur 50 kilomètres.",
+   "sous_titre": "En tout, l'eau voyage sur [[50 kilomètres]].",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "50 KM",
+     "sous": "de trajet",
+     "mot": "50"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pontdugard.fr/en/discover/monument",
+     "extrait": "over a distance of 50 kilometres to Nîmes"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Pont_du_Gard",
+     "extrait": "un aqueduc de plus de 50 km de longueur"
+    }
+   ]
+  },
+  {
+   "dit": "Et sur tout ce chemin, elle ne descend que d'environ 12 mètres.",
+   "sous_titre": "Et sur tout ce chemin, elle ne descend que d'environ [[12 mètres]].",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "12 M",
+     "sous": "de descente",
+     "mot": "12"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/site-du-pont-du-gard/",
+     "extrait": "sa pente moyenne est de seulement 12 m sur les 50 km de son parcours"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Pont_du_Gard",
+     "extrait": "le dénivelé entre les points de départ et d'arrivée n'est que de 12,6 m"
+    }
+   ]
+  },
+  {
+   "dit": "Ni pompe ni moteur : l'eau descend toute seule.",
+   "sous_titre": "Ni pompe ni moteur : l'eau [[descend toute seule]].",
+   "scene": "photo",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "coches",
+     "mot": "pompe",
+     "items": [
+      {
+       "texte": "Ni pompe ni moteur",
+       "mot": "pompe"
+      },
+      {
+       "texte": "Juste la pente",
+       "mot": "descend"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pontdugard.fr/en/discover/monument",
+     "extrait": "running water per day by gravity from a spring in Uzès"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Pont_du_Gard",
+     "extrait": "L'eau courante mettait une journée entière pour parvenir par gravité"
+    }
+   ]
+  },
+  {
+   "dit": "À Nîmes, elle change la vie : fontaines, thermes, eau courante chez les plus riches.",
+   "sous_titre": "À Nîmes, elle change la vie : [[fontaines]], thermes, eau courante chez les plus riches.",
+   "scene": "photo",
+   "photo": 6,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "pastilles",
+     "mot": "fontaines",
+     "items": [
+      {
+       "texte": "Fontaines",
+       "mot": "fontaines"
+      },
+      {
+       "texte": "Thermes",
+       "mot": "thermes"
+      },
+      {
+       "texte": "Eau courante",
+       "mot": "courante"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pontdugard.fr/en/discover/monument",
+     "extrait": "fountains, thermal baths, running water in wealthy homes"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+     "extrait": "it was distributed to fountains, baths and private homes around the city"
+    }
+   ]
+  },
+  {
+   "dit": "Elle coule ainsi pendant 5 siècles.",
+   "sous_titre": "Elle coule ainsi pendant [[5 siècles]].",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "5 SIÈCLES",
+     "mot": "siècles"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pontdugard.fr/en/discover/monument",
+     "extrait": "supplied the city of Nîmes with large quantities of pressurised water for 5 centuries"
+    },
+    {
+     "url": "https://www.france.fr/fr/article/site-du-pont-du-gard/",
+     "extrait": "alimenta en eau cette même ville pendant 5 siècles"
+    }
+   ]
+  },
+  {
+   "dit": "À retenir : 50 kilomètres de trajet, 12 mètres de descente.",
+   "sous_titre": "À retenir : 50 kilomètres de trajet, [[12 mètres]] de descente.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.france.fr/fr/article/site-du-pont-du-gard/",
+     "extrait": "sa pente moyenne est de seulement 12 m sur les 50 km de son parcours"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Pont_du_Gard",
+     "extrait": "un aqueduc de plus de 50 km de longueur […] n'est que de 12,6 m"
+    }
+   ]
+  },
+  {
+   "dit": "Tape « Pont du Gard » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Pont du Gard]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, tu es déjà passé dessous ?",
+   "sous_titre": "Et toi, tu es déjà passé [[dessous]] ?",
+   "scene": "fin",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Tu ouvres le robinet, l'eau coule. À Nîmes, les Romains avaient déjà réglé ça.",
+  "pourquoi_il_compte": "Et sur tout ce chemin, elle ne descend que d'environ 12 mètres.",
+  "ce_qui_a_change": "À Nîmes, elle change la vie : fontaines, thermes, eau courante chez les plus riches.",
+  "a_emporter": "À retenir : 50 kilomètres de trajet, 12 mètres de descente."
+ },
+ "titre_tiktok": "Le Pont du Gard n'est pas une route, c'est un tuyau géant",
+ "legende_tiktok": "Le Pont du Gard n'est pas une route, c'est un tuyau géant 🏛️ L'eau voyage sur 50 kilomètres et ne descend que d'environ 12 mètres. Ni pompe ni moteur. Envoie ça à quelqu'un du Sud ☀️ Tu es déjà passé dessous ? Réponds en commentaire 👇",
+ "legende_instagram": "🏛️ Le Pont du Gard est un tuyau géant, à 49 mètres de haut.\n💧 L'eau voyage sur 50 kilomètres, d'Uzès à Nîmes.\n📐 Elle ne descend que d'environ 12 mètres, sans pompe ni moteur.\n⛲ À l'arrivée : fontaines, thermes et eau courante, pendant 5 siècles.\n\nEt toi, tu es déjà passé dessous ?",
+ "legende_linkedin": "Le Pont du Gard n'est pas une route, c'est un tuyau géant\n\nPour amener l'eau à Nîmes, les Romains construisent un aqueduc de 50 kilomètres qui ne descend que d'environ 12 mètres. Ni pompe ni moteur : la pente suffit. La ville y gagne des fontaines, des thermes et l'eau courante, pendant 5 siècles.",
+ "hashtags": [
+  "pontdugard",
+  "nimes",
+  "rome",
+  "occitanie",
+  "patrimoine"
+ ],
+ "sources": "Sources : site du Pont du Gard, France.fr, UNESCO, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/03-pont-du-gard/1.jpg",
+   "description": "Le Pont du Gard et le Gardon",
+   "auteur": "Holger Uwe Schmitt",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:\"Ein architektonisches Meisterwerk der Römer\". 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%22Ein_architektonisches_Meisterwerk_der_R%C3%B6mer%22._02.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/%22Ein_architektonisches_Meisterwerk_der_R%C3%B6mer%22._02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/03-pont-du-gard/2.jpg",
+   "description": "Le Pont du Gard vu du ciel",
+   "auteur": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:1013 Pont du Gard Photo by Giles Laurent.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1013_Pont_du_Gard_Photo_by_Giles_Laurent.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/1013_Pont_du_Gard_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/03-pont-du-gard/3.jpg",
+   "description": "Les arches du Pont du Gard",
+   "auteur": "Chris06",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:2021 Pont du Gard (12).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Pont_du_Gard_(12).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/2021_Pont_du_Gard_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/03-pont-du-gard/4.jpg",
+   "description": "Intérieur de l'aqueduc, à Uzès",
+   "auteur": "Marianne Casamance",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:F30 - Aqueduc de Nîmes à Uzès 11.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:F30_-_Aqueduc_de_N%C3%AEmes_%C3%A0_Uz%C3%A8s_11.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/F30_-_Aqueduc_de_N%C3%AEmes_%C3%A0_Uz%C3%A8s_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/03-pont-du-gard/5.jpg",
+   "description": "Le Pont du Gard et sa vallée",
+   "auteur": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:1011 Pont du Gard Photo by Giles Laurent.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1011_Pont_du_Gard_Photo_by_Giles_Laurent.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/1011_Pont_du_Gard_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/03-pont-du-gard/6.jpg",
+   "description": "Vestiges de l'aqueduc, à Uzès",
+   "auteur": "Chris06",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Fontaine d'Eure (2).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fontaine_d%27Eure_(2).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Fontaine_d%27Eure_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/03-pont-du-gard/7.jpg",
+   "description": "Le Gardon, au pied du pont",
+   "auteur": "Holger Uwe Schmitt",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:\"Ein architektonisches Meisterwerk der Römer\". 18.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%22Ein_architektonisches_Meisterwerk_der_R%C3%B6mer%22._18.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/%22Ein_architektonisches_Meisterwerk_der_R%C3%B6mer%22._18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}

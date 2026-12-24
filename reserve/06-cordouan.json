@@ -1,0 +1,357 @@
+{
+ "id": "06-cordouan",
+ "sujet": "Cordouan",
+ "etiquette": "PATRIMOINE",
+ "titre": [
+  {
+   "t": "un château",
+   "h": true
+  },
+  {
+   "t": "en pleine mer",
+   "h": false
+  }
+ ],
+ "sous_ligne": "Le phare de Cordouan, en Gironde",
+ "phrases": [
+  {
+   "dit": "Versailles, tu connais. Voici le Versailles de la mer.",
+   "sous_titre": "Versailles, tu connais. Voici le [[Versailles de la mer]].",
+   "scene": "titre",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.routard.com/fr/guide/france/aquitaine-bordelais-landes/gironde/le-verdon-sur-mer/phare-de-cordouan",
+     "extrait": "Surnommé le « Versailles de la mer »"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Phare_de_Cordouan",
+     "extrait": "Surnommé à l'occasion le « Versailles de la mer »"
+    }
+   ]
+  },
+  {
+   "dit": "C'est un phare, planté à 7 kilomètres des côtes, devant la Gironde.",
+   "sous_titre": "C'est un phare, planté à [[7 kilomètres]] des côtes, devant la Gironde.",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte_france",
+     "texte": "Cordouan",
+     "lat": 45.586,
+     "lon": -1.173,
+     "mot": "phare"
+    },
+    {
+     "type": "geant",
+     "texte": "7 KM",
+     "sous": "au large",
+     "mot": "7"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Phare_de_Cordouan",
+     "extrait": "à sept kilomètres en mer sur le plateau de Cordouan"
+    },
+    {
+     "url": "https://www.routard.com/fr/guide/france/aquitaine-bordelais-landes/gironde/le-verdon-sur-mer/phare-de-cordouan",
+     "extrait": "à environ sept kilomètres des côtes"
+    }
+   ]
+  },
+  {
+   "dit": "Allumé en 1611, Cordouan est le plus ancien phare de France encore en service.",
+   "sous_titre": "Allumé en [[1611]], Cordouan est le plus ancien phare de France encore en service.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "DEPUIS 1611",
+     "mot": "1611"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.routard.com/fr/guide/france/aquitaine-bordelais-landes/gironde/le-verdon-sur-mer/phare-de-cordouan",
+     "extrait": "s’achèvent en 1611 […] le plus ancien phare de France en activité"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Phare_de_Cordouan",
+     "extrait": "Construit de 1584 à 1611 par Louis de Foix, c'est le plus ancien phare de France encore en activité"
+    }
+   ]
+  },
+  {
+   "dit": "Dedans, surprise : une chapelle et un appartement pour le roi.",
+   "sous_titre": "Dedans, surprise : une [[chapelle]] et un appartement pour le roi.",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "pastilles",
+     "mot": "chapelle",
+     "items": [
+      {
+       "texte": "Une chapelle",
+       "mot": "chapelle"
+      },
+      {
+       "texte": "Un appartement royal",
+       "mot": "appartement"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/fr/list/1625/",
+     "extrait": "des appartements pour le roi et une chapelle"
+    },
+    {
+     "url": "https://www.routard.com/fr/guide/france/aquitaine-bordelais-landes/gironde/le-verdon-sur-mer/phare-de-cordouan",
+     "extrait": "Le deuxième étage abrite une chapelle consacrée […] Au premier étage, cette salle voûtée grandiose"
+    }
+   ]
+  },
+  {
+   "dit": "Aucun roi n'y a dormi : ce luxe devait impressionner les marins du monde entier.",
+   "sous_titre": "Aucun roi n'y a dormi : ce luxe devait [[impressionner]] les marins du monde entier.",
+   "scene": "photo",
+   "photo": 6,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "Le message",
+     "texte": "Ici commence le royaume de France",
+     "mot": "impressionner"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/fr/list/1625/",
+     "extrait": "une pensée politique manifestée devant toutes les puissances maritimes européennes […] un monument-phare dédié au pouvoir royal"
+    },
+    {
+     "url": "https://www.routard.com/fr/guide/france/aquitaine-bordelais-landes/gironde/le-verdon-sur-mer/phare-de-cordouan",
+     "extrait": "bien qu’aucun souverain n’y ait jamais séjourné, témoigne de l’ambition royale du projet initial"
+    }
+   ]
+  },
+  {
+   "dit": "En 1823, il change la vie des marins : on y essaie la lentille de Fresnel.",
+   "sous_titre": "En [[1823]], il change la vie des marins : on y essaie la lentille de Fresnel.",
+   "scene": "photo",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1823",
+     "sous": "la lumière de Fresnel",
+     "mot": "1823"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Phare_de_Cordouan",
+     "extrait": "Le premier appareil lenticulaire de Fresnel à système tournant, application de l'invention d'Augustin Fresnel, est expérimenté à Cordouan en 1823"
+    },
+    {
+     "url": "https://mer.gouv.fr/bicentenaire-de-la-lentille-de-fresnel",
+     "extrait": "En 1823, Augustin Fresnel a testé pour la première fois sa lentille à échelons sur le phare de Cordouan"
+    }
+   ]
+  },
+  {
+   "dit": "La lumière porte bien plus loin, et les phares du monde entier suivent.",
+   "sous_titre": "La lumière porte bien plus loin, et les phares du [[monde entier]] suivent.",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Lentille_de_Fresnel",
+     "extrait": "Les phares du monde entier furent aussi rapidement équipés à la suite de cette invention"
+    },
+    {
+     "url": "https://mer.gouv.fr/bicentenaire-de-la-lentille-de-fresnel",
+     "extrait": "Elle a ensuite équipé les phares du monde entier"
+    }
+   ]
+  },
+  {
+   "dit": "Envie d'y monter ? Compte 301 marches.",
+   "sous_titre": "Envie d'y monter ? Compte [[301 marches]].",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "301",
+     "sous": "marches",
+     "mot": "301"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.routard.com/fr/guide/france/aquitaine-bordelais-landes/gironde/le-verdon-sur-mer/phare-de-cordouan",
+     "extrait": "L’ascension des 301 marches du phare"
+    },
+    {
+     "url": "https://www.letribunaldunet.fr/voyage/phare-cordouan-versailles-de-la-mer-plus-ancien-phare-france.html",
+     "extrait": "il faut gravir 301 marches pour atteindre le sommet"
+    }
+   ]
+  },
+  {
+   "dit": "Tape « Cordouan » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Cordouan]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, tu y passerais une nuit ?",
+   "sous_titre": "Et toi, tu y passerais [[une nuit]] ?",
+   "scene": "fin",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Versailles, tu connais. Voici le Versailles de la mer.",
+  "pourquoi_il_compte": "Aucun roi n'y a dormi : ce luxe devait impressionner les marins du monde entier.",
+  "ce_qui_a_change": "En 1823, il change la vie des marins : on y essaie la lentille de Fresnel.",
+  "a_emporter": "Envie d'y monter ? Compte 301 marches."
+ },
+ "titre_tiktok": "Le Versailles de la mer est un phare",
+ "legende_tiktok": "Le Versailles de la mer est un phare 🌊 Cordouan, au large de la Gironde, cache une chapelle et un appartement pour le roi. Allumé en 1611, il est toujours en service. Envoie ça à quelqu'un qui aime l'océan 💙 Tu y passerais une nuit ? Réponds en commentaire 👇",
+ "legende_instagram": "🌊 Cordouan, à 7 kilomètres au large de la Gironde, est surnommé le Versailles de la mer.\n🗼 Allumé en 1611, c'est le plus ancien phare de France encore en service.\n👑 Dedans : une chapelle et un appartement pour le roi.\n💡 En 1823, on y essaie la lentille de Fresnel.\n\nEt toi, tu y passerais une nuit ?",
+ "legende_linkedin": "Le Versailles de la mer est un phare\n\nAu large de la Gironde, Cordouan cache une chapelle et un appartement pour le roi. Allumé en 1611, c'est le plus ancien phare de France encore en service. En 1823, on y essaie la lentille de Fresnel, que les phares du monde entier adoptent.",
+ "hashtags": [
+  "cordouan",
+  "gironde",
+  "phare",
+  "bordeaux",
+  "patrimoine"
+ ],
+ "sources": "Sources : UNESCO, ministère de la Mer, Routard, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/06-cordouan/1.jpg",
+   "description": "Le phare de Cordouan",
+   "auteur": "Selvejp",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:2014-09-27 Le Verdon, Gironde, phare de Cordouan (3).JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-09-27_Le_Verdon,_Gironde,_phare_de_Cordouan_(3).JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/2014-09-27_Le_Verdon%2C_Gironde%2C_phare_de_Cordouan_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/06-cordouan/2.jpg",
+   "description": "Cordouan au large, vu du banc de sable",
+   "auteur": "Yann Gwilhoù",
+   "licence": "CC BY-SA 3.0",
+   "titre": "File:Cordouan banc sable 2010.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cordouan_banc_sable_2010.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Cordouan_banc_sable_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/06-cordouan/3.jpg",
+   "description": "Cordouan à marée basse",
+   "auteur": "Dimimis",
+   "licence": "CC BY-SA 3.0",
+   "titre": "File:Phare de Cordouan septembre 2013.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Phare_de_Cordouan_septembre_2013.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Phare_de_Cordouan_septembre_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/06-cordouan/4.jpg",
+   "description": "La tour de Cordouan",
+   "auteur": "Selvejp",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:2014-09-27 Le Verdon, Gironde, phare de Cordouan (30).JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-09-27_Le_Verdon,_Gironde,_phare_de_Cordouan_(30).JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/2014-09-27_Le_Verdon%2C_Gironde%2C_phare_de_Cordouan_%2830%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/06-cordouan/5.jpg",
+   "description": "L'escalier de Cordouan",
+   "auteur": "Selvejp",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:2014-09-27 Le Verdon, Gironde, phare de Cordouan (10).JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-09-27_Le_Verdon,_Gironde,_phare_de_Cordouan_(10).JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/2014-09-27_Le_Verdon%2C_Gironde%2C_phare_de_Cordouan_%2810%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/06-cordouan/6.jpg",
+   "description": "Cordouan au crépuscule",
+   "auteur": "Florian Pépellin",
+   "licence": "CC BY-SA 3.0",
+   "titre": "File:Phares Cordouan & la Coubre.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Phares_Cordouan_%26_la_Coubre.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Phares_Cordouan_%26_la_Coubre.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/06-cordouan/7.jpg",
+   "description": "Cordouan, gravure ancienne",
+   "auteur": "Charles Mercereau",
+   "licence": "domaine public",
+   "titre": "File:Btv1b10572088s phare de Cordouan retouche.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Btv1b10572088s_phare_de_Cordouan_retouche.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Btv1b10572088s_phare_de_Cordouan_retouche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}

@@ -1,0 +1,372 @@
+{
+ "id": "07-chaine-des-puys",
+ "sujet": "Auvergne",
+ "etiquette": "NATURE",
+ "titre": [
+  {
+   "t": "80 volcans",
+   "h": true
+  },
+  {
+   "t": "en pleine France",
+   "h": false
+  }
+ ],
+ "sous_ligne": "La chaîne des Puys, en Auvergne",
+ "phrases": [
+  {
+   "dit": "Un volcan, tu penses à l'Italie ou à l'Islande. La France en a 80, alignés.",
+   "sous_titre": "Un volcan, tu penses à l'Italie ou à l'Islande. La France en a [[80, alignés]].",
+   "scene": "titre",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/Actualites/Patrimoine-mondial-de-l-Unesco-une-victoire-volcanique",
+     "extrait": "Le classement de l’Unesco concerne les 80 volcans de la chaîne des Puys"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Chaîne_des_Puys",
+     "extrait": "un ensemble d'environ 80 volcans […] volcans alignés selon un axe orienté nord-sud"
+    }
+   ]
+  },
+  {
+   "dit": "C'est la chaîne des Puys, juste à côté de Clermont Ferrand.",
+   "sous_titre": "C'est la [[chaîne des Puys]], juste à côté de Clermont Ferrand.",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "carte_france",
+     "texte": "Clermont Ferrand",
+     "lat": 45.777,
+     "lon": 3.083,
+     "mot": "Clermont"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/Actualites/Patrimoine-mondial-de-l-Unesco-une-victoire-volcanique",
+     "extrait": "La chaîne des Puys […] à l’ouest de Clermont-Ferrand"
+    },
+    {
+     "url": "https://www.vinci-autoroutes.com/fr/decouvertes/idees-sorties/routes-thematiques/la-route-des-volcans-dauvergne/",
+     "extrait": "chaîne des Puys […] Au cœur du Parc naturel régional d’Auvergne"
+    }
+   ]
+  },
+  {
+   "dit": "Le plus haut, le puy de Dôme, monte à 1 465 mètres.",
+   "sous_titre": "Le plus haut, le puy de Dôme, monte à [[1 465 mètres]].",
+   "scene": "photo",
+   "photo": 3,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "1 465 M",
+     "sous": "le puy de Dôme",
+     "mot": "465"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/Actualites/Patrimoine-mondial-de-l-Unesco-une-victoire-volcanique",
+     "extrait": "le Puy de Dôme, point culminant à 1.465 mètres"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Chaîne_des_Puys",
+     "extrait": "le puy de Dôme (1 465 m) domine nettement les autres volcans"
+    }
+   ]
+  },
+  {
+   "dit": "Les premiers sont nés il y a environ 95 000 ans.",
+   "sous_titre": "Les premiers sont nés il y a environ [[95 000 ans]].",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "secousse",
+   "habillages": [
+    {
+     "type": "geant",
+     "texte": "95 000",
+     "sous": "ans",
+     "mot": "95"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/Actualites/Patrimoine-mondial-de-l-Unesco-une-victoire-volcanique",
+     "extrait": "âgés de 8400 à 95000 ans"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Chaîne_des_Puys",
+     "extrait": "les premières éruptions ont eu lieu il y a 95 000 ans environ"
+    }
+   ]
+  },
+  {
+   "dit": "Les plus jeunes n'ont que quelques milliers d'années : pour un volcan, c'est l'enfance.",
+   "sous_titre": "Les plus jeunes n'ont que quelques [[milliers d'années]] : pour un volcan, c'est l'enfance.",
+   "scene": "photo",
+   "photo": 2,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "TOUT JEUNES",
+     "mot": "jeunes"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.vinci-autoroutes.com/fr/decouvertes/idees-sorties/routes-thematiques/la-route-des-volcans-dauvergne/",
+     "extrait": "se sont éteints il y a seulement quelques milliers d’années"
+    },
+    {
+     "url": "https://www.futura-sciences.com/planete/questions-reponses/volcan-volcans-auvergne-peuvent-ils-reveiller-15805/",
+     "extrait": "avec une dernière éruption il y a 6.000 ans"
+    }
+   ]
+  },
+  {
+   "dit": "Endormis, mais pas éteints : les scientifiques les surveillent.",
+   "sous_titre": "Endormis, mais pas éteints : les scientifiques les [[surveillent]].",
+   "scene": "photo",
+   "photo": 4,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "choc",
+   "entree": "flash",
+   "habillages": [
+    {
+     "type": "coches",
+     "mot": "Endormis",
+     "items": [
+      {
+       "texte": "Endormis",
+       "mot": "Endormis"
+      },
+      {
+       "texte": "Pas éteints",
+       "mot": "éteints"
+      },
+      {
+       "texte": "Sous surveillance",
+       "mot": "surveillent"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.futura-sciences.com/planete/questions-reponses/volcan-volcans-auvergne-peuvent-ils-reveiller-15805/",
+     "extrait": "Ils seraient pour l'instant « endormis » […] étudient en continu la Chaîne des Puys"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Chaîne_des_Puys",
+     "extrait": "une reprise de l'activité volcanique dans cette région est possible […] une centaine de sismomètres à large bande ont été installés"
+    }
+   ]
+  },
+  {
+   "dit": "En 2018, l'Unesco les classe au patrimoine mondial.",
+   "sous_titre": "En [[2018]], l'Unesco les classe au patrimoine mondial.",
+   "scene": "photo",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "glisse",
+   "entree": "fondu",
+   "habillages": [
+    {
+     "type": "tampon",
+     "texte": "CLASSÉS EN 2018",
+     "mot": "classe"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.culture.gouv.fr/Actualites/Patrimoine-mondial-de-l-Unesco-une-victoire-volcanique",
+     "extrait": "Publié le 6 juillet 2018 […] a été inscrite le 2 juillet au patrimoine mondial par l'Unesco"
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Chaîne_des_Puys",
+     "extrait": "a été inscrite le 2 juillet 2018 sur la liste des sites naturels du patrimoine mondial de l'UNESCO"
+    }
+   ]
+  },
+  {
+   "dit": "La raison : ici, on voit comment un continent se déchire.",
+   "sous_titre": "La raison : ici, on voit comment un [[continent se déchire]].",
+   "scene": "photo",
+   "photo": 1,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "balayage",
+   "habillages": [
+    {
+     "type": "carte",
+     "titre": "Vu ici",
+     "texte": "La croûte terrestre qui se fissure",
+     "mot": "déchire"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/fr/list/1434/",
+     "extrait": "démontrent comment la croûte continentale se fissure"
+    },
+    {
+     "url": "https://www.culture.gouv.fr/Actualites/Patrimoine-mondial-de-l-Unesco-une-victoire-volcanique",
+     "extrait": "illustre de manière exceptionnelle le phénomène de rupture continentale"
+    }
+   ]
+  },
+  {
+   "dit": "À retenir pour la route : en Auvergne, un puy, c'est souvent un volcan.",
+   "sous_titre": "À retenir pour la route : en Auvergne, un [[puy]], c'est souvent un volcan.",
+   "scene": "photo",
+   "photo": 5,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "recule",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/Chaîne_des_Puys",
+     "extrait": "édifices volcaniques appelés puys"
+    },
+    {
+     "url": "https://whc.unesco.org/fr/list/1434/",
+     "extrait": "des volcans de la Chaîne des Puys"
+    }
+   ]
+  },
+  {
+   "dit": "Tape « Auvergne » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "sous_titre": "Tape « [[Auvergne]] » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "scene": "flit",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  },
+  {
+   "dit": "Et toi, tu monterais dormir au sommet d'un volcan endormi ?",
+   "sous_titre": "Et toi, tu monterais dormir au sommet d'un [[volcan endormi]] ?",
+   "scene": "fin",
+   "photo": 0,
+   "photo2": null,
+   "photo2_mot": "",
+   "mouvement": "avance",
+   "entree": "fondu",
+   "habillages": [],
+   "sources": []
+  }
+ ],
+ "grille": {
+  "moment_reconnu": "Un volcan, tu penses à l'Italie ou à l'Islande. La France en a 80, alignés.",
+  "pourquoi_il_compte": "La raison : ici, on voit comment un continent se déchire.",
+  "ce_qui_a_change": "En 2018, l'Unesco les classe au patrimoine mondial.",
+  "a_emporter": "À retenir pour la route : en Auvergne, un puy, c'est souvent un volcan."
+ },
+ "titre_tiktok": "La France a 80 volcans alignés",
+ "legende_tiktok": "La France a 80 volcans alignés 🌋 C'est la chaîne des Puys, à côté de Clermont Ferrand. Endormis, mais pas éteints : les scientifiques les surveillent. Envoie ça à quelqu'un qui aime la rando 🥾 Tu dormirais au sommet ? Réponds en commentaire 👇",
+ "legende_instagram": "🌋 80 volcans alignés, en pleine France : la chaîne des Puys, en Auvergne.\n⛰️ Le plus haut, le puy de Dôme, monte à 1 465 mètres.\n😴 Endormis, mais pas éteints : les scientifiques les surveillent.\n🏅 Depuis 2018, ils sont au patrimoine mondial.\n\nEt toi, tu monterais dormir au sommet d'un volcan endormi ?",
+ "legende_linkedin": "La France a 80 volcans alignés\n\nÀ côté de Clermont Ferrand, la chaîne des Puys montre comment un continent se déchire. C'est pour cela que l'Unesco l'a classée au patrimoine mondial en 2018. Endormis, mais pas éteints : les scientifiques surveillent ces volcans.",
+ "hashtags": [
+  "auvergne",
+  "volcans",
+  "puydedome",
+  "nature",
+  "clermontferrand"
+ ],
+ "sources": "Sources : ministère de la Culture, UNESCO, Futura, Wikipédia",
+ "photos": [
+  {
+   "fichier": "photos/07-chaine-des-puys/1.jpg",
+   "description": "Le puy de Dôme vu du Pariou",
+   "auteur": "Gegeours",
+   "licence": "CC BY-SA 3.0",
+   "titre": "File:Descente aménagée du Pariou.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Descente_am%C3%A9nag%C3%A9e_du_Pariou.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Descente_am%C3%A9nag%C3%A9e_du_Pariou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/07-chaine-des-puys/2.jpg",
+   "description": "Le cratère du Pariou et le puy de Dôme",
+   "auteur": "Dexter Perkins",
+   "licence": "CC0",
+   "titre": "File:Puy de Pariou and Puy de Dome (GeoDIL number - 2451).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Puy_de_Pariou_and_Puy_de_Dome_(GeoDIL_number_-_2451).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Puy_de_Pariou_and_Puy_de_Dome_%28GeoDIL_number_-_2451%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/07-chaine-des-puys/3.jpg",
+   "description": "Le cratère du puy Pariou",
+   "auteur": "Skyscraper5",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Puy du Pariou.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Puy_du_Pariou.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Puy_du_Pariou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/07-chaine-des-puys/4.jpg",
+   "description": "Le puy de Dôme",
+   "auteur": "Tangopaso",
+   "licence": "domaine public",
+   "titre": "File:Panoramique des Dômes - foot of the mountain.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panoramique_des_D%C3%B4mes_-_foot_of_the_mountain.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Panoramique_des_D%C3%B4mes_-_foot_of_the_mountain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/07-chaine-des-puys/5.jpg",
+   "description": "Dans le cratère du Pariou",
+   "auteur": "Clément Beckert",
+   "licence": "CC BY 2.5",
+   "titre": "File:Cratere puy de pariou.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cratere_puy_de_pariou.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Cratere_puy_de_pariou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  },
+  {
+   "fichier": "photos/07-chaine-des-puys/6.jpg",
+   "description": "La chaîne des Puys au crépuscule",
+   "auteur": "Nouill",
+   "licence": "CC BY-SA 4.0",
+   "titre": "File:Vue du Puy de Dôme depuis le Puy de Pariou.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_du_Puy_de_D%C3%B4me_depuis_le_Puy_de_Pariou.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Vue_du_Puy_de_D%C3%B4me_depuis_le_Puy_de_Pariou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "recadree": true
+  }
+ ],
+ "verifie_le": "2026-12-24"
+}
