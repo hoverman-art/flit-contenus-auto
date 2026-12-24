@@ -134,6 +134,8 @@ def test_un_mouvement_vif_ne_recoit_aucune_image_inventee():
     vif = D.filtre_d_images({'matiere': 'clip', 'mouvement': 'vif'}, 16)
     assert 'minterpolate' not in vif and 'setpts=PTS*1.066667' in vif and 'fps=15,fps=30' in vif
     assert 'fps=30' in D.filtre_d_images({'matiere': 'clip', 'mouvement': 'vif'}, 24) and 'fps=15' not in D.filtre_d_images({'matiere': 'clip', 'mouvement': 'vif'}, 24)
+    p = {'id': 'x', 'episode': 'cle', 'matiere': 'clip', 'fichier': __file__, 'debut': 0, 'fin': 1}
+    assert D.dossier_images(p) != D.dossier_images(dict(p, mouvement='vif'))          # changer la cadence refait les images
 
 
 def test_le_trou_de_2011_ne_se_referme_pas():

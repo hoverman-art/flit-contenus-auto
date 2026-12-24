@@ -163,7 +163,7 @@ def dossier_images(p):
     else:
         f = p.get('fichier') or source_archive(p)
         s = os.stat(f)
-        cle = _empreinte(f, s.st_size, int(s.st_mtime), p.get('depuis', 0), p.get('vitesse', 1), p.get('cadre', {}), nombre_d_images(p))
+        cle = _empreinte(f, s.st_size, int(s.st_mtime), p.get('depuis', 0), p.get('vitesse', 1), p.get('cadre', {}), nombre_d_images(p), *([p['mouvement']] if p.get('mouvement') else []))
     return os.path.join(base, f'{p["id"]}-{cle}')
 
 
