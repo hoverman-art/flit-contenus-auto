@@ -1,9 +1,22 @@
 {
- "jour": "2026-12-22",
+ "jour": "2026-12-24",
  "medianes": {
-  "tiktok": 1
+  "tiktok": 2
  },
  "meilleurs": [
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-22T17:51:32.000Z",
+   "likes": 23,
+   "vues": 288,
+   "partages": 0,
+   "enregistrements": 2,
+   "commentaires": 0,
+   "score": 27,
+   "legende": "🎉 Les handballeuses françaises sont championnes d'Europe après leur victoire éclatante face à l'Allemagne 28 18 à Katowice, en Pologne ! C'est leur deuxième titre européen, une performance exceptionnelle qui fait vibrer la France ! 🥳 🏛️ Une tombe de la famille de Ramsès II, dont sa mère et son fils, a été découverte près du Caire. 🏗️ L'architecte Shigeru Ban expose son œuvre au Centre Pompidou Metz, bâtiment qu'il a lui même conçu. 🚀 SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol test. 📱 Une étude révèle que scroller sur écran peut influencer notre compréhension",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7722187493591829793?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 13.5
+  },
   {
    "reseau": "tiktok",
    "date": "2026-12-18T17:50:50.000Z",
@@ -15,19 +28,6 @@
    "score": 2,
    "legende": "La Bibliothèque nationale de France a acquis 900 manuscrits de Marcel Proust pour 7,7 millions d’euros, un fonds incluant des brouillons inédits et des lettres. Le manuscrit du Temps retrouvé sera exposé. ✨ À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en un espace d'échange et de création. À Paris, redécouverte d'œuvres d'Ellsworth Kelly influencées par Mondrian et Taeuber Arp. Un cinéma vendéen crée sa propre affiche pour Dune 3 par initiative ! 🎬 Envoie ça à quelqu'un qui aime la culture ! Quel est ton musée préféré ? Réponds en commentaire 👇 Sources : Le Monde, 20",
    "url": "https://www.tiktok.com/@flitquiz1/video/7720702976133729575?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 2.0
-  },
-  {
-   "reseau": "tiktok",
-   "date": "2026-12-15T17:51:28.000Z",
-   "likes": 1,
-   "vues": 239,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "score": 1,
-   "legende": "Moïse Kouamé et Clara Burel seront au rendez vous de l'Open d'Australie 2027 ! 🤩 Kouamé avait atteint le troisième tour à Roland Garros en 2026, tandis que Burel participera à son sixième Open d'Australie. 📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec \"De l'autre côté du lac\". 🎬 Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" ! 🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros. 😊 Le bonheur : les liens humains sont essentiels, selon la science. Envoie ça à quelqu'un qui a besoin d'un peu de positif dans sa journée ! 😉 Quel est ton fi",
-   "url": "https://www.tiktok.com/@flitquiz1/video/7719589877892812071?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
    "rapport": 1.0
   },
   {
@@ -60,19 +60,6 @@
   },
   {
    "reseau": "tiktok",
-   "date": "2026-12-15T17:51:28.000Z",
-   "likes": 1,
-   "vues": 239,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "score": 1,
-   "legende": "Moïse Kouamé et Clara Burel seront au rendez vous de l'Open d'Australie 2027 ! 🤩 Kouamé avait atteint le troisième tour à Roland Garros en 2026, tandis que Burel participera à son sixième Open d'Australie. 📚 Sylvain Prudhomme remporte le prix Goncourt des détenus avec \"De l'autre côté du lac\". 🎬 Timothée Chalamet révèle son Batman préféré : \"The Dark Knight\" ! 🖼️ La Cène de Léonard de Vinci à Milan : le prix d'entrée augmente à 25 euros. 😊 Le bonheur : les liens humains sont essentiels, selon la science. Envoie ça à quelqu'un qui a besoin d'un peu de positif dans sa journée ! 😉 Quel est ton fi",
-   "url": "https://www.tiktok.com/@flitquiz1/video/7719589877892812071?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 1.0
-  },
-  {
-   "reseau": "tiktok",
    "date": "2026-12-18T17:50:50.000Z",
    "likes": 2,
    "vues": 257,
@@ -82,8 +69,64 @@
    "score": 2,
    "legende": "La Bibliothèque nationale de France a acquis 900 manuscrits de Marcel Proust pour 7,7 millions d’euros, un fonds incluant des brouillons inédits et des lettres. Le manuscrit du Temps retrouvé sera exposé. ✨ À Bordeaux, Thomas Hirschhorn et Fanny de Chaillé transforment le musée en un espace d'échange et de création. À Paris, redécouverte d'œuvres d'Ellsworth Kelly influencées par Mondrian et Taeuber Arp. Un cinéma vendéen crée sa propre affiche pour Dune 3 par initiative ! 🎬 Envoie ça à quelqu'un qui aime la culture ! Quel est ton musée préféré ? Réponds en commentaire 👇 Sources : Le Monde, 20",
    "url": "https://www.tiktok.com/@flitquiz1/video/7720702976133729575?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
-   "rapport": 2.0
+   "rapport": 1.0
+  },
+  {
+   "reseau": "tiktok",
+   "date": "2026-12-22T17:51:32.000Z",
+   "likes": 23,
+   "vues": 288,
+   "partages": 0,
+   "enregistrements": 2,
+   "commentaires": 0,
+   "score": 27,
+   "legende": "🎉 Les handballeuses françaises sont championnes d'Europe après leur victoire éclatante face à l'Allemagne 28 18 à Katowice, en Pologne ! C'est leur deuxième titre européen, une performance exceptionnelle qui fait vibrer la France ! 🥳 🏛️ Une tombe de la famille de Ramsès II, dont sa mère et son fils, a été découverte près du Caire. 🏗️ L'architecte Shigeru Ban expose son œuvre au Centre Pompidou Metz, bâtiment qu'il a lui même conçu. 🚀 SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol test. 📱 Une étude révèle que scroller sur écran peut influencer notre compréhension",
+   "url": "https://www.tiktok.com/@flitquiz1/video/7722187493591829793?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+   "rapport": 13.5
   }
  ],
- "historique": []
+ "historique": [],
+ "post": {
+  "reseau": "tiktok",
+  "date": "2026-12-22T17:51:32.000Z",
+  "likes": 23,
+  "vues": 288,
+  "partages": 0,
+  "enregistrements": 2,
+  "commentaires": 0,
+  "score": 27,
+  "legende": "🎉 Les handballeuses françaises sont championnes d'Europe après leur victoire éclatante face à l'Allemagne 28 18 à Katowice, en Pologne ! C'est leur deuxième titre européen, une performance exceptionnelle qui fait vibrer la France ! 🥳 🏛️ Une tombe de la famille de Ramsès II, dont sa mère et son fils, a été découverte près du Caire. 🏗️ L'architecte Shigeru Ban expose son œuvre au Centre Pompidou Metz, bâtiment qu'il a lui même conçu. 🚀 SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol test. 📱 Une étude révèle que scroller sur écran peut influencer notre compréhension",
+  "url": "https://www.tiktok.com/@flitquiz1/video/7722187493591829793?utm_campaign=tt4d_open_api&utm_source=7525924084635402257",
+  "rapport": 13.5
+ },
+ "concept": {
+  "famille": "exploit sportif de championnes françaises",
+  "angle": "Un record ou une victoire éclatante d'une équipe nationale française",
+  "accroche": "🎉 [Nom de l'équipe] sont championnes/champions [discipline] après leur victoire face à [adversaire] !",
+  "lieu": "Pologne",
+  "suite": "Privilégier les sujets qui mettent en avant des succès français ou des découvertes culturelles marquantes, en utilisant une accroche festive et un ton positif.",
+  "a_eviter": "Les sujets trop techniques ou abstraits, ainsi que les appels directs à l'interaction (questions, demandes de partage) et les sujets qui manquent d'un ancrage territorial fort.",
+  "mots_cles": [
+   "handball france",
+   "championnat europe handball",
+   "victoire sportive",
+   "culture france",
+   "actualités culturelles",
+   "faits positifs",
+   "decouvertes archeologiques",
+   "architecture metz"
+  ],
+  "sujet": "handball féminin",
+  "noms": [
+   "handballeuses françaises",
+   "Allemagne",
+   "Katowice",
+   "Ramsès II",
+   "Centre Pompidou Metz",
+   "Shigeru Ban"
+  ],
+  "mot_sujet": "handball"
+ },
+ "serie": [],
+ "depuis": "2026-12-24"
 }
