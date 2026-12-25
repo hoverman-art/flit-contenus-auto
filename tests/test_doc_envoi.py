@@ -65,6 +65,16 @@ def test_une_demande_deja_sortie_ne_revient_pas():
     assert P.demande({'id': 'a', 'question': 'x'}) == {} and P.demande({'id': 'b', 'question': 'y'})['id'] == 'b'
 
 
+def test_redecouper_garde_le_texte_et_ne_se_refait_pas():
+    import doc_passage as P
+    with tempfile.TemporaryDirectory() as t:
+        P.AUTO, P.COURANT = t, os.path.join(t, 'courant.json'); vrai = P.image_f; P.image_f = lambda i, n: os.path.join(t, 'dessins', i, n); os.makedirs(os.path.join(t, 'dessins', 'x'))
+        json.dump({'id': 'x', 'texte': 1, 'documents': [], 'decoupage': 1, 'images': [], 'jugements': {}}, open(os.path.join(t, 'x.json'), 'w')); open(os.path.join(t, 'x.episode.json'), 'w').write('{}'); open(os.path.join(t, 'x.episode.minutage.json'), 'w').write('[]')
+        c = P.redecouper({'id': 'x'}, {'redecouper': 1}); d = json.load(open(os.path.join(t, 'x.json')))
+        assert set(d) == {'id', 'texte', 'documents'} and sorted(os.listdir(t)) == ['courant.json', 'dessins', 'x.episode.minutage.json', 'x.json'] and not os.listdir(os.path.join(t, 'dessins')), os.listdir(t)
+        assert P.redecouper(c, {'redecouper': 1}) is c and P.redecouper({'id': 'x'}, {}) == {'id': 'x'}; P.image_f = vrai
+
+
 if __name__ == '__main__':
     R_ = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R_:

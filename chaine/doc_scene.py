@@ -73,6 +73,7 @@ def reparer(d, texte, docs=(), faits=None):
         if p['type'] == 'frise' and len(p.get('dates') or []) == 1:
             x = p['dates'][0]
             P[i] = {'type': 'chiffre', 'phrases': p['phrases'], 'nombre': x['an'], 'etiquette': x['etiquette'], 'dessin': x['dessin'], 'mot': x['mot']} if re.fullmatch(r'\d{1,8}', x['an']) else simple(p, dessin=x['dessin'], etiquette=x['an'][0].upper() + x['an'][1:], mot=x['mot'])
+        elif p['type'] == 'chiffre' and _chiffre_seul(p, D_): P[i] = simple(p, dessin=p.get('dessin'))
         elif p['type'] == 'decor' and not p.get('objets'): p['objets'] = [{**simple(p)['objets'][0], 'geste': 'leve'}]
         elif p['type'] in ('objets', 'frise', 'mots') and not (p.get('objets') or p.get('dates') or p.get('lignes')): P[i] = simple(p)
     for n in range(2, len(ph)):                                  # une phrase oubliée rejoint le plan d'à côté
@@ -81,6 +82,10 @@ def reparer(d, texte, docs=(), faits=None):
         if av and av['type'] != 'question' and long(av['phrases'] + [n]) <= 24: av['phrases'].append(n)
         elif ap and ap['type'] != 'reponse' and ap['phrases'][0] == n + 1 and long([n] + ap['phrases']) <= 24: ap['phrases'].insert(0, n)
         else: P.append(simple({'phrases': [n]})); P.sort(key=lambda p: p['phrases'][0])
+    for p in list(P):                                             # deux phrases dans un plan qui ne montre rien de la seconde : elle a son plan
+        if len(p['phrases']) < 2 or p['type'] in ('question', 'reponse'): continue
+        vus = [k for k, x in enumerate(dit(p)) if any(repere(y.get('mot'), x) for y in _reperes(p))]; reste = p['phrases'][max(vus) + 1:] if vus else []
+        if reste and long(reste) >= 5: p['phrases'] = p['phrases'][:max(vus) + 1]; P.insert(P.index(p) + 1, simple({'phrases': reste}))
     for x in [x for x in docs if x.get('phrase')]:                  # une vraie œuvre trouvée se montre, et sur la phrase qu'elle prouve
         ou = [p for p in P if p['type'] == 'preuve' and p.get('document') == x['nom']]
         if any(x['phrase'] in p['phrases'] for p in ou): continue
@@ -99,6 +104,11 @@ def reparer(d, texte, docs=(), faits=None):
             vues.add(_plat(x.get('etiquette') or ''))
         if i > 1 and P[i - 1]['type'] == P[i - 2]['type'] == p['type'] == 'objets' and fond and len(p['objets']) == 1 and p['objets'][0]['dessin'] != fond: P[i] = {'type': 'decor', 'phrases': p['phrases'], 'fond': fond, 'objets': [{**p['objets'][0], 'geste': 'leve'}]}
     return _sans_faux_ecrits(_noms(d))
+
+
+def _chiffre_seul(p, dits):
+    """Un « 1 » géant tiré de « 1er janvier » ou inventé ; « 7 » se garde si la voix le dit."""
+    n = (p.get('nombre') or '').strip(); return bool(re.fullmatch(r'\d', n)) and not any(re.search(rf'\b{n}\b', x) for x in dits)
 
 
 def simplifier(d, texte, faits, docs):
@@ -122,6 +132,7 @@ def _reparer_mots(d, texte):
         for x in _reperes(p):
             for k in ('etiquette', 'a', 'b', 'an', 'texte', 'replique'):
                 if x.get(k): x[k] = re.sub(r'\s+', ' ', TIRETS.sub(' ', x[k])).strip()
+            if x.get('etiquette') == '' and x.get('mot'): x['etiquette'] = x['mot']
             if x.get('etiquette'): x['etiquette'] = x['etiquette'][0].upper() + x['etiquette'][1:]
             if rang(x['mot']) is None:
                 w = next((x[k] for k in ('etiquette', 'b', 'a', 'texte', 'an') if x.get(k) and rang(x[k])), None)
@@ -169,7 +180,7 @@ def reproches(d, texte, faits, docs):
         if len(set(E)) < len(E): mal.append(f'{nom} : la même étiquette deux fois, dis ce qui change')
         doc = next((x for x in docs if x['nom'] == p.get('document')), {})
         if p['type'] == 'preuve' and doc.get('phrase') and doc['phrase'] not in (p.get('phrases') or []): mal.append(f"{nom} : {doc['nom']} ({doc['montre']}) se montre sur la phrase {doc['phrase']}, pas ici ; prends un autre type pour cette ligne")
-        if p['type'] == 'chiffre' and R.nombres_dits(p.get('nombre') or '') - set().union(*[R.nombres_dits(x) for x in dits]): mal.append(f"{nom} : le nombre géant « {p['nombre']} » n’est pas dit dans cette phrase")
+        if p['type'] == 'chiffre' and _chiffre_seul(p, dits) or p['type'] == 'chiffre' and R.nombres_dits(p.get('nombre') or '') - set().union(*[R.nombres_dits(x) for x in dits]): mal.append(f"{nom} : le nombre géant « {p['nombre']} » n’est pas dit dans cette phrase")
         if p['type'] == 'chiffre' and not re.search(r'\d', p.get('nombre') or '') and not (len(p.get('nombre') or 'x' * 9) < 9 and any(repere(p['nombre'], x) for x in dits)): mal.append(f'{nom} : « {p.get("nombre")} » n’est pas un nombre, prends un autre type')
         for x in docs:
             m = set(re.findall(r'\b[A-ZÉ]\w{3,}', x['montre'])[0 if x['montre'][:1].islower() else 1:]) & set(re.findall(r'\w+', ' '.join(dits)))
@@ -201,7 +212,7 @@ def reproches(d, texte, faits, docs):
     return list(dict.fromkeys(mal))
 
 
-def faiblesses(d):
+def faiblesses(d, texte=None):
     """Ce qui est permis mais affaiblit l'image : demandé au modèle deux fois, jamais bloquant."""
     noms, mal, avant = {}, [], set()
     for p in d['plans']:
@@ -213,6 +224,10 @@ def faiblesses(d):
                 if _plat(v) != _plat(e): mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : le dessin « {x['dessin']} » s'appelle déjà « {v} », il ne peut pas montrer aussi « {e} » : fais un nouveau dessin qui montre vraiment « {e} »")
         for n in ici & avant: mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : « {n} » est déjà dans le plan juste avant, montre autre chose")
         avant = ici
+    for p in d['plans'] if texte else []:
+        if p['type'] == 'mots' and not re.search(r'veut dire|veulent dire|signifi|vient d|viennent d|appel|nomm|\bnoms?\b|\bmots?\b|tradui|langue', ' '.join(texte['phrases'][n - 1]['dit'] for n in p['phrases']), re.I): mal.append(f"ligne « {','.join(map(str, p['phrases']))} | mots » : « mots » ne sert que pour le sens d'un nom ; montre plutôt la chose (objets ou decor)")
+    n = sum(p['type'] == 'decor' for p in d['plans'])
+    if n < 2 and len(d['plans']) >= 8: mal.append(f"{n} plan « decor », il en faut 2 : montre le LIEU où ça se passe (fond) avec quelqu'un ou quelque chose qui y entre, sur une phrase qui raconte un événement")
     return list(dict.fromkeys(mal))
 
 
@@ -418,17 +433,27 @@ def _plan(type_, corps):
     def remplir(cs, ns):
         nommes = {normaliser(k): v.strip() for k, _, v in (c.partition('=') for c in cs) if _}
         if nommes:
+            for k in ('geste', 'mot', 'etiquette'):                  # ce que le code sait compléter ne fait pas jeter une bonne ligne
+                if k in ns and ns[0] == 'dessin' or k in ns and ns[0] == 'an': nommes.setdefault(k, '')
+            if 'geste' in ns: nommes['geste'] = nommes['geste'] if nommes['geste'] in GESTES else 'marche' if nommes['geste'] else ''
+            if 'mot' in ns and not nommes.get('mot') and 'an' in ns: nommes['mot'] = nommes.get('an', '')
             if set(ns) - set(nommes): raise ValueError(f'{type_} : il manque {sorted(set(ns) - set(nommes))} dans « {" / ".join(cs)} »')
             return {k: nommes[k] for k in ns}
         if len(cs) != len(ns): raise ValueError(f'{type_} : {ns} attendus, reçu {cs}')
         return dict(zip(ns, cs))
+    geste = next((x[0].split('=')[1].strip() for x in B if len(x) == 1 and x[0].startswith('geste=')), ''); B = [x for x in B if not (len(x) == 1 and x[0].startswith('geste='))]
     if type_ == 'decor': r['fond'] = B.pop(0)[0].split('=')[-1].strip()
     if type_ == 'reponse':
         r = {**remplir(B[0], noms), 'lignes': [], 'objets': []}
         for x in B[1:]:
-            if x[0].startswith('+'): r['objets'].append(remplir([x[0].lstrip('+ '), *x[1:]], ['dessin', 'mot']))
+            if x[0].startswith('+'):
+                for y in re.split(r'\s*/\s*\+\s*', ' / '.join(x).lstrip('+ ')): r['objets'].append(remplir(y.split(' / '), ['dessin', 'mot']))
             else: y = remplir(x, ['texte', 'mot']); r['lignes'].append({'texte': y['texte'].strip('* '), 'fort': '*' in y['texte'], 'mot': y['mot']})
-    elif noms[0][0] == '*': r[noms[0][1:]] = [remplir(x, noms[1:]) for x in B]
+        for x, y in zip(r['objets'], r['lignes']): x['mot'] = x['mot'] or y['mot']
+        r['objets'] = [x for x in r['objets'] if x['mot']][:2]
+    elif noms[0][0] == '*':
+        r[noms[0][1:]] = [remplir(x, noms[1:]) for x in B]
+        for x in r.get('objets') or [] if type_ == 'decor' else []: x['geste'] = x['geste'] or (geste if geste in GESTES else 'leve')
     else: r.update(remplir([c for x in B for c in x], noms))
     return r
 
@@ -574,14 +599,14 @@ def main(chemin, arret=None):
     d['documents'] = [x for x in d['documents'] if not x.get('phrase') or document_juste(x, d['texte'], d['faits'])]
     if arret == 'documents': return 0
     c, mal, bon = None, None, None
-    for k in range(6):
+    for k in range(9):
         entier = c is None or len(mal) > 12
         c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte'], d['documents'], d['faits']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
         if mal and k >= 2 and not reproches(s := simplifier(c, d['texte'], d['faits'], d['documents']), d['texte'], d['faits'], d['documents']): c, mal = s, []; log('   simplifié par le code :', json.dumps(c['plans'], ensure_ascii=False))
         if not mal:
-            f = faiblesses(c)
-            if bon is None or len(f) < len(faiblesses(bon)): bon = json.loads(json.dumps(c))
-            if not f or k >= 3: break
+            f = faiblesses(c, d['texte'])
+            if bon is None or len(f) < len(faiblesses(bon, d['texte'])): bon = json.loads(json.dumps(c))
+            if not f or k >= 6: break
             mal = f; log('   permis, à améliorer :', f)
     if bon: c, mal = bon, []
     d['decoupage'], d['reproches'] = c, mal; d['mesures_scene'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}

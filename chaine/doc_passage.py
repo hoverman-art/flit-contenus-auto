@@ -26,6 +26,15 @@ def demande(d):
     return {} if d.get('id') in {x['id'] for x in lire(os.path.join(commun.ETAT, 'documentaires.json'), [])} else d
 
 
+def redecouper(c, dem):
+    """« redecouper » dans demande.json : un numéro neuf refait le découpage et les dessins, en gardant le texte, les preuves et la voix."""
+    if not dem.get('redecouper') or c.get('redecoupe') == dem['redecouper']: return c
+    d = lire(fiche(c)) or {}; e = fiche(c).replace('.json', '.episode.json')
+    for k in ('decoupage', 'images', 'jugements', 'reproches', 'ecran'): d.pop(k, None)
+    if os.path.exists(e): os.remove(e)
+    shutil.rmtree(image_f(c['id'], ''), ignore_errors=True); json.dump(d, open(fiche(c), 'w'), ensure_ascii=False); c = {**c, 'redecoupe': dem['redecouper']}; json.dump(c, open(COURANT, 'w'), ensure_ascii=False); log('découpage à refaire, texte et preuves gardés'); return c
+
+
 def fiche_ecrite(f):
     """Un texte repris à la main (« fiche » dans demande.json) : le robot l'illustre, mais relit lui même les pages citées et refait tous les contrôles."""
     import doc_recherche as D, doc_texte as T
@@ -44,13 +53,14 @@ def sujet(arret=None):
         for f in glob.glob(os.path.join(AUTO, dem['id'] + '*')): shutil.rmtree(f) if os.path.isdir(f) else os.remove(f)
         c = {'id': dem['id'], 'question': dem['question'], 'semaine': s, 'essai': dem.get('essai')}; garder(COURANT, c)
         if dem.get('fiche'): d, pages = fiche_ecrite(os.path.join(RACINE, dem['fiche'])); garder(fiche(c).replace('.json', '.pages.json'), pages); garder(fiche(c), d)
+    if c and dem.get('id'): c = redecouper(c, dem)
     L = [c] if c and (dem.get('id') or c['semaine'] == s) else []
     if not dem.get('id'):
         f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)
         if not os.path.exists(f): doc_sujet.main(f)
         L += [x for x in lire(f)['choix'] if x['id'] not in {y['id'] for y in L}]
     for x in L:                                      # une question sans réponse prouvée, ou sans texte clair, laisse sa place à la suivante
-        c = {'id': x['id'], 'question': x['question'], 'semaine': s, 'essai': dem.get('essai')}
+        c = {'id': x['id'], 'question': x['question'], 'semaine': s, 'essai': dem.get('essai'), 'redecoupe': dem.get('redecouper')}
         if doc_texte.main(c['question'], c['id'], fiche(c), arret): log('question abandonnée :', c['question']); continue
         garder(COURANT, c)
         if arret == 'documents': return doc_scene.main(fiche(), arret)

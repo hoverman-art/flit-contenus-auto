@@ -265,6 +265,32 @@ def test_un_dessin_ne_porte_pas_deux_noms():
     assert any('soleil' in x and 'Espagne' in x for x in S.faiblesses({'plans': p})) and not S.faiblesses({'plans': P}), S.faiblesses({'plans': P})
 
 
+def test_une_ligne_presque_juste_se_lit():
+    # 25/12/2026 : le forum, le Romain qui marche et le champ de bataille jetés quatre fois pour un « ; » mal placé
+    d = S.lire_plans("""2 | decor | fond=forum ; dessin=romain / etiquette=Chez les Romains / mot=Romains ; geste=marche
+5 | decor | fond=champ de bataille ; dessin=bouclier / geste=entre
+9 | frise | an=Moyen Âge / etiquette=Noël / dessin=bougie ; an=Pâques / etiquette=Pâques / dessin=coquille
+11 | reponse | dessin=soleil / cle=janvier ; texte=une guerre romaine * / mot=guerre ; texte=un roi de France / mot=roi ; + dessin=casque / + dessin=couronne""")
+    assert [p['type'] for p in d['plans']] == ['decor', 'decor', 'frise', 'reponse'], d['plans']
+    assert d['plans'][0]['objets'] == [{'dessin': 'romain', 'etiquette': 'Chez les Romains', 'mot': 'Romains', 'geste': 'marche'}] and d['plans'][1]['objets'][0]['geste'] == 'marche', d['plans']
+    assert d['plans'][2]['dates'][0]['mot'] == 'Moyen Âge' and [(x['dessin'], x['mot']) for x in d['plans'][3]['objets']] == [('casque', 'guerre'), ('couronne', 'roi')], d['plans'][3]
+
+
+def test_un_plan_ne_couvre_pas_en_silence_une_phrase_dont_il_ne_montre_rien():
+    t = copy.deepcopy(T); t['phrases'].insert(2, {'role': 'fait', 'dit': "Mais une guerre éclate très loin en Espagne.", 'faits': ['f1']}); p = copy.deepcopy(P); p[1]['phrases'] = [2, 3]; p[2]['phrases'] = [4]; p[3]['phrases'] = [5]
+    n = S.reparer({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, t, D, F); assert [q['phrases'] for q in n['plans']] == [[1], [2], [3], [4], [5]], n['plans']
+
+
+def test_un_nombre_geant_n_est_pas_celui_du_premier_janvier():
+    p = copy.deepcopy(P); p[1] = {'type': 'chiffre', 'phrases': [2], 'nombre': '1', 'etiquette': 'Mois', 'dessin': 'horloge', 'mot': 'mois'}
+    assert any('nombre géant' in x for x in mal(p)) and S.reparer({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, T, D, F)['plans'][1]['type'] == 'objets'
+
+
+def test_un_decoupage_sans_lieu_est_faible():
+    assert any('decor' in x for x in S.faiblesses({'plans': P * 3})) and not any('decor' in x for x in S.faiblesses({'plans': P}))
+    d = {'plans': [P[0], {'type': 'mots', 'phrases': [2], 'lignes': [{'a': 'poste', 'b': 'mars', 'mot': 'mars'}]}, P[3]]}; assert any('mots' in x for x in S.faiblesses(d, {'phrases': [{'dit': 'x'}, {'dit': 'Ils prennent leur poste en mars.'}]}))
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:
