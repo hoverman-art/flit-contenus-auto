@@ -134,6 +134,16 @@ def test_peu_de_documents_relance_une_deuxieme_recherche():
     assert [x['nom'] for x in r] == ['doc1', 'doc2'] and len(n) == 2 and 'roman coin 1' in n[1]
 
 
+def test_un_dessin_jamais_reussi_laisse_sa_place():
+    d = {'plans': change(3, objets=[{'dessin': 'casque', 'mot': 'guerre'}]), 'dessins': [{'nom': 'horloge', 'prompt': 'x'}, {'nom': 'casque', 'prompt': 'y'}]}
+    e = S.echanger(d, 'horloge', 'casque')
+    assert e['plans'][0]['dessin'] == e['plans'][3]['dessin'] == 'casque' and e['plans'][3]['objets'] == [] and [x['nom'] for x in e['dessins']] == ['casque'] and d['plans'][0]['dessin'] == 'horloge'
+    d['plans'][2] = {'type': 'decor', 'phrases': [3], 'fond': 'palais', 'objets': [{'dessin': 'casque', 'etiquette': 'x', 'mot': 'roi', 'geste': 'leve'}]}
+    e = S.echanger(d, 'palais', None)['plans'][2]; assert e['type'] == 'objets' and 'fond' not in e and e['objets'][0]['dessin'] == 'casque'
+    d = {'plans': [{'type': 'objets', 'phrases': [2], 'objets': [{'dessin': 'horloge', 'etiquette': 'a', 'mot': 'a'}, {'dessin': 'casque', 'etiquette': 'b', 'mot': 'b'}]}], 'dessins': d['dessins']}
+    assert [x['etiquette'] for x in S.echanger(d, 'horloge', 'casque')['plans'][0]['objets']] == ['b']
+
+
 def test_les_dessins_gardent_leur_couleur():
     d = S.lire_plans(LIGNES.replace('a marble statue', 'black and white engraving, a marble statue').replace('red cover"', 'red cover, black and white engraving"')); assert not any('black and white' in x['prompt'] for x in d['dessins'])
     d = S.reparer(S.lire_plans(LIGNES.replace('Charles IX / Charles', 'le roi / Charles')), T); assert d['plans'][2]['etiquette'] == 'Le roi'

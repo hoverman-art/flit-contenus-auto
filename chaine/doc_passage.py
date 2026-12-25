@@ -11,7 +11,7 @@ import commun, doc_modele as M, doc_regles as R
 from commun import RACINE, log
 
 AUTO = os.path.join(RACINE, 'documentaires', 'auto'); COURANT = os.path.join(AUTO, 'courant.json'); DEMANDE = os.path.join(RACINE, 'documentaires', 'demande.json')
-ESSAIS = 3                      # tirages d'un même dessin avant d'abandonner la vidéo
+ESSAIS = 2                      # tirages d'un même dessin avant qu'un dessin réussi prenne sa place (un passage en fait deux)
 
 
 def lire(f, defaut=None): return json.load(open(f)) if os.path.exists(f) else defaut
@@ -111,12 +111,28 @@ Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', ecrit
             x['graine'] = 7 + 101 * k
             if v.get('prompt') and len(v['prompt'].split()) >= 6: import doc_scene as S; x['prompt'] = (S.STYLE_FOND if x['genre'] == 'decor' else S.STYLE).format(v['prompt'].strip(' .'))
         garder(fiche(), d)
+    remplacer(d); garder(fiche(), d)
     log('dessins :', sum(bool((j.get(x['nom']) or {}).get('ok')) for x in d['images']), 'sur', len(d['images'])); return 0
 
 
 def _plans():
     import documentaire as D
     e = lire(episode_f()); m = lire(episode_f().replace('.json', '.minutage.json')); return D, e, m, D.derouler(e, m)
+
+
+def remplacer(d):
+    """Un dessin raté à tous ses tirages : le modèle choisit parmi les dessins réussis celui qui dit la même idée, et l'épisode se réécrit. Rien ne convient : le contrôle de l'écran arrêtera tout."""
+    import doc_scene as S
+    from doc_texte import garder
+    j = d['jugements']; bon = lambda n: (j.get(n) or {}).get('ok')
+    for x in [x for x in d['images'] if not bon(x['nom']) and (j.get(x['nom']) or {}).get('essais', 0) >= ESSAIS]:
+        n = x['nom']; C = {y['nom']: S.echanger(d['decoupage'], n, y['nom']) for y in d['images'] if bon(y['nom']) and y['genre'] == x['genre']}
+        if x['genre'] == 'decor': C['aucun'] = S.echanger(d['decoupage'], n, None)
+        dit = lambda c: set(S.reproches(c, d['texte'], d['faits'], d['documents'])); C = {k: c for k, c in C.items() if not dit(c) - dit(d['decoupage'])}
+        if not C: log(n, 'raté, et aucun remplaçant ne convient'); continue
+        v = M.demander(f"""Une vidéo de culture générale dit : « {_dit(d, n)} »\nLe dessin prévu ({next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n)}) est raté. Lequel de ceux ci va le mieux à sa place ?\n""" + '\n'.join(f"- {k} : {j[k]['dit'] if k in j else 'pas de décor'}" for k in C) + '\nRéponds en JSON.', M.objet(choix=tuple(C)), temperature=0, sortie=60)['choix']
+        log(n, 'RATÉ, remplacé par', v); d['decoupage'] = C[v]; d['images'] = [y for y in d['images'] if y['nom'] != n]; d.setdefault('rates', []).append({n: j.pop(n), 'par': v})
+        garder(episode_f(), S.episode(d['id'], d['question'], d['texte'], d['decoupage'], d['documents'], d['decoupage']['ambiance']))
 
 
 def ecran():

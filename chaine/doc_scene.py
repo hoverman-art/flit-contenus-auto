@@ -169,6 +169,21 @@ def images_a_dessiner(d):
              'prompt': (STYLE_FOND if x['nom'] in fonds else STYLE).format(x['prompt'].strip(' .'))} for x in d['dessins']]
 
 
+def echanger(d, nom, par):
+    """Un dessin que le modèle d'image ne réussit pas laisse sa place à un autre, déjà réussi ; un décor sans remplaçant devient un plan d'objets suspendus."""
+    d = json.loads(json.dumps(d)); d['dessins'] = [x for x in d['dessins'] if x['nom'] != nom]
+    for p in d['plans']:
+        if p.get('fond') == nom and par is None: p['type'] = 'objets'; del p['fond']
+        elif p.get('fond') == nom: p['fond'] = par
+        deja = {p.get('dessin')} | {x.get('dessin') for k in ('objets', 'dates') for x in p.get(k) or []}
+        if p.get('dessin') == nom: p['dessin'] = par; deja |= {par}; p['objets'] = [x for x in p['objets'] if x.get('dessin') != par] if p.get('objets') else p.get('objets') or []
+        if p.get('objets') and par in deja: p['objets'] = [x for x in p['objets'] if x.get('dessin') != nom] or p['objets']
+        for k in ('objets', 'dates'):
+            for x in p.get(k) or []:
+                if x.get('dessin') == nom: x['dessin'] = par
+    return d
+
+
 # ---------- les vrais documents ----------
 
 COMMONS = 'https://commons.wikimedia.org/w/api.php?'
