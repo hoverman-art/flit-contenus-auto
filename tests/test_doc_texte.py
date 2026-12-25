@@ -71,6 +71,22 @@ def test_des_lignes_simples_changent_le_texte():
     assert T.lignes('En 153 av. J.-C., Rome décide. [f2 et f3]') == [(None, False, 'En 153 av. J.-C., Rome décide.', ['f2', 'f3'])]
 
 
+
+def test_une_nuance_n_est_pas_un_reproche_une_cause_si():
+    t = {'phrases': [{'dit': 'Pourquoi ?', 'faits': []}, {'dit': 'Avant, en mars.', 'faits': ['f1']}, {'dit': 'Donc voilà.', 'faits': ['f1']}]}; F = {'f1': {'fait': 'x', 'sources': [{'url': 'u', 'extrait': 'y'}]}}
+    vrai = T.M.demander
+    def avec(ajout):
+        L = [{'reponse': 'r', 'flou': [], 'clarte': 9, 'envie': 9}, {'trop': [{'n': 2, 'ajout': ajout, 'raison': 'z'}], 'meme': True}]; T.M.demander = lambda *a, **k: L.pop(0)
+        try: return T.relire('q', 'r', t, F)
+        finally: T.M.demander = vrai
+    assert avec('nuance')[:2] == (9.0, []) and avec('cause')[1] and avec('cause')[0] < 8
+
+
+def test_une_phrase_ajoutee_ne_se_repete_pas():
+    t = {'phrases': [{'dit': 'Pourquoi ?', 'faits': []}, {'dit': 'Avant, en mars.', 'faits': ['f1']}, {'dit': 'Donc voilà.', 'faits': ['f1']}]}
+    assert len(T.appliquer(t, T.lignes('2+ : Avant, en mars ! [f1]'))['phrases']) == 3
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

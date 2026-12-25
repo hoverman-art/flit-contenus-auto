@@ -1,7 +1,7 @@
 # Essai du texte seul, sur la branche de travail : deux questions à la fois. À supprimer avant la fusion.
 name: Documentaire, essai du texte
 on: {push: {branches: [travail-documentaire], paths: [documentaires/essai-texte.json]}}
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 jobs:
   texte:
     runs-on: ubuntu-24.04
@@ -12,11 +12,15 @@ jobs:
         include:
           - {id: nouvel-an, question: "Pourquoi l'année commence le 1er janvier ?"}
           - {id: galette, question: "Pourquoi on mange la galette des rois ?"}
+          - {id: trinquer, question: "Pourquoi on trinque avant de boire ?"}
     env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_LLAMA: 'http://127.0.0.1:8080'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4                     # les faits déjà prouvés d'un essai précédent
+        continue-on-error: true
+        with: {name: 'faits-${{ matrix.id }}', path: documentaires/auto, run-id: '51813743383', github-token: '${{ github.token }}'}
       - run: outils/llama.sh; mkdir -p documentaires/auto
       - run: set -o pipefail; python3 chaine/doc_texte.py "$Q" "$ID" "documentaires/auto/$ID.json" faits 2>&1 | tee documentaires/auto/journal-faits.txt
         env: &q {Q: '${{ matrix.question }}', ID: '${{ matrix.id }}'}

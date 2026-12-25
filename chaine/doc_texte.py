@@ -184,11 +184,17 @@ def seconde_recherche(question, faits):
                       M.objet(fr=['texte'], en=['texte'], wiki_fr=['texte'], wiki_en=['texte']), temperature=.2, sortie=400)
 
 
-def _faits(faits): return '\n'.join(f"{k} : {f['fait']}" + ('  (DISCUTÉ : dis « sans doute »)' if f.get('doute') else '') for k, f in faits.items())
+def _detail(f):
+    """Le passage le plus parlant de ses sources, en français d'abord : c'est là que se cachent les détails concrets que le résumé a perdus."""
+    L = [x['extrait'] for x in f['sources'] if 25 < len(x['extrait']) < 420]
+    return max(L, key=lambda e: (len(re.findall(r'\b(?:le|la|les|des|est|du|une?)\b', e)) > 2, -abs(len(e) - 170)), default='')
+
+
+def _faits(faits, details=False): return '\n'.join(f"{k} : {f['fait']}" + ('  (DISCUTÉ : dis « sans doute »)' if f.get('doute') else '') + (f'\n     lu dans la source : « {_detail(f)} »' if details and _detail(f) else '') for k, f in faits.items())
 
 
 REGLES = """- Des phrases de 4 à 15 mots, simples, au présent, comme on parle à un ami. Une idée par phrase.
-- Chaque phrase mène à la suivante : si on enlève une phrase, l'histoire a un trou. Explique tout nom inconnu en trois mots (« les consuls, les deux chefs de Rome »).
+- Chaque phrase mène à la suivante : si on enlève une phrase, l'histoire a un trou. Explique tout nom inconnu en trois mots (« les consuls, les deux chefs de Rome »). Dis la chose elle même, jamais une formule vague : « décembre veut dire dixième », pas « décembre garde son ancienne position ».
 - N'ajoute aucun fait, aucun chiffre, aucune cause, aucun sentiment qui ne soit pas dans la liste. Pas de tiret, pas de guillemets compliqués, pas de « saviez vous », pas d'appel à s'abonner.
 - `faits` : les identifiants (f1, f2…) de TOUS les faits sur lesquels la phrase s'appuie. Seule la question n'en a pas."""
 
@@ -215,7 +221,7 @@ EXEMPLE du niveau attendu (autre sujet) :
 QUESTION : {question}
 LA RÉPONSE : {reponse}
 LES FAITS PROUVÉS, les seuls que tu as le droit d'utiliser (prends les 7 ou 8 qui font la meilleure histoire) :
-{_faits(faits)}
+{_faits(faits, True)}
 
 RÈGLES
 - 105 à 125 mots en tout : 11 à 14 phrases.
@@ -243,7 +249,10 @@ def appliquer(texte, L):
         if plus: P[min(k, n - 1) - 1].append({'dit': dit, 'faits': faits}) if dit else None
         elif k > 1 and (not dit or re.match(r'supprim', dit, re.I)): P[k - 1] = P[k - 1][1:] if k < n else P[k - 1]
         elif k > 1: P[k - 1][0] = {'dit': dit, 'faits': faits or P[k - 1][0].get('faits', [])}
-    return propre(roles({'phrases': [p for g in P for p in g if p['dit'].strip()]}))
+    vues, r = set(), []
+    for p in (p for g in P for p in g if p['dit'].strip()):
+        if normaliser(p['dit']) not in vues: vues.add(normaliser(p['dit'])); r.append(p)
+    return propre(roles({'phrases': r}))
 
 
 def corriger(question, reponse, texte, faits, reproches):
@@ -256,7 +265,7 @@ def corriger(question, reponse, texte, faits, reproches):
 {chr(10).join(f"{i + 1} : {p['dit']} [{', '.join(p['faits'])}]" for i, p in enumerate(texte['phrases']))}
 
 LES FAITS PROUVÉS, les seuls permis :
-{_faits(faits)}
+{_faits(faits, True)}
 
 CE QUI NE VA PAS :
 - {(chr(10) + '- ').join(reproches[:8])}{court}
@@ -269,6 +278,9 @@ CE QUI NE VA PAS :
 6 : SUPPRIMER""", temperature=.45, sortie=350, brut=True)))
 
 
+AJOUTS = ('cause', 'date', 'nombre', 'personne', 'lieu', 'evenement', 'nuance')
+
+
 def relire(question, reponse, texte, faits):
     """(note sur 10, reproches). Le premier relecteur n'a QUE le texte ; le second n'a que les faits et les phrases."""
     a = M.demander(f"""Tu entends ce texte une seule fois, dans une vidéo. Tu ne connais rien au sujet.
@@ -279,12 +291,13 @@ def relire(question, reponse, texte, faits):
 `flou` : les phrases (recopiées) que tu ne comprends pas, qui n'ont pas de lien avec la précédente, ou qui parlent de quelque chose qui n'a pas été présenté. Vide si tout est clair.
 `clarte` : de 0 à 10. `envie` : de 0 à 10, est ce que tu regardes jusqu'au bout ?
 Réponds en JSON.""", M.objet(reponse='texte', flou=['texte'], clarte='entier', envie='entier'), temperature=.1, sortie=500)
-    b = M.demander("Des faits prouvés, puis des phrases.\n\nFAITS\n" + '\n'.join(f"{k} : {f['fait']}" for k, f in faits.items()) + '\n\nPHRASES\n' + '\n'.join(f"{i + 1}. {p['dit']} {p['faits']}" for i, p in enumerate(texte['phrases'])) + f"""
+    b = M.demander("Des faits prouvés, puis des phrases.\n\nFAITS\n" + _faits(faits, True) + '\n\nPHRASES\n' + '\n'.join(f"{i + 1}. {p['dit']} {p['faits']}" for i, p in enumerate(texte['phrases'])) + f"""
 
-`trop` : les phrases qui affirment quelque chose que la liste ENTIÈRE des faits ne dit pas (une cause ajoutée, une date déplacée, un « tous », un « toujours », une exagération). Une chose dite par un autre fait de la liste, ou une explication banale (« les consuls, les chefs de Rome »), est permise. Pour chacune : `n` son numéro, `raison` en dix mots.
+`trop` : les phrases qui affirment quelque chose que la liste ENTIÈRE des faits ne dit pas (une cause ajoutée, une date déplacée, un « tous », un « toujours », une exagération). Une chose dite par un autre fait de la liste, ou une explication banale (« les consuls, les chefs de Rome »), est permise. Pour chacune : `n` son numéro, `ajout` ce qu'elle invente (cause, date, nombre, personne, lieu, evenement ; ou nuance si seule la façon de le dire change), `raison` en dix mots.
 `meme` : la réponse « {a['reponse']} » donne t elle, en gros, la même cause que « {reponse} » ? Un détail ou une date en moins n'est pas grave.
-Une tournure plus simple qui garde le sens est permise. Réponds en JSON.""", M.objet(trop=[M.objet(n='entier', raison='texte')], meme='vrai'), temperature=0, sortie=500)
-    mal = [f"pas clair : « {x[:90]} »" for x in a['flou'][:4]] + [f"phrase {x['n']} : dit plus que les preuves ({x['raison']})" for x in b['trop'] if 1 < x['n'] <= len(texte['phrases'])]
+Une tournure plus simple qui garde le sens est permise. Réponds en JSON.""", M.objet(trop=[M.objet(n='entier', ajout=AJOUTS, raison='texte')], meme='vrai'), temperature=0, sortie=500)
+    b['trop'] = [x for x in b['trop'] if x['ajout'] != 'nuance' and 1 < x['n'] <= len(texte['phrases'])]          # « peu de mois » pour « dix mois » : ce n'est pas une invention
+    mal = [f"pas clair : « {x[:90]} »" for x in a['flou'][:4]] + [f"phrase {x['n']} : dit plus que les preuves ({x['raison']})" for x in b['trop']]
     if not b['meme']: mal.append(f"un auditeur répond « {a['reponse']} » : la vraie réponse n'est pas passée ({reponse})")
     return (a['clarte'] + a['envie']) / 2 - 2 * len(b['trop']) - (0 if b['meme'] else 5) - .5 * len(a['flou']), mal, a['reponse']
 
