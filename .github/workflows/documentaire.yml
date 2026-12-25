@@ -60,7 +60,7 @@ jobs:
     needs: texte
     if: needs.texte.outputs.images != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 60               # 12 à 31 min mesurées ; une machine coincée laisse sa place à un dessin réussi
     strategy: {fail-fast: false, max-parallel: 14, matrix: {nom: '${{ fromJSON(needs.texte.outputs.images) }}'}}
     steps:
       - uses: actions/checkout@v4
@@ -97,7 +97,7 @@ jobs:
     needs: [texte, regard]
     if: ${{ !cancelled() && needs.regard.result == 'success' && needs.regard.outputs.images != '[]' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 60               # 12 à 31 min mesurées ; une machine coincée laisse sa place à un dessin réussi
     strategy: {fail-fast: false, max-parallel: 14, matrix: {nom: '${{ fromJSON(needs.regard.outputs.images) }}'}}
     steps:
       - uses: actions/checkout@v4
@@ -119,12 +119,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - *reprendre
-      - if: needs.dessins2.result == 'success'
+      - if: needs.dessins2.result != 'skipped'              # un tirage perdu ne fait pas perdre les autres
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with: {pattern: dessin-2-*, path: recues}
       - run: pip install -q opencv-python-headless numpy
-      - if: needs.dessins2.result == 'success'
-        run: outils/llama.sh vision && python3 chaine/doc_passage.py juger recues && pkill llama-server
+      - if: needs.dessins2.result != 'skipped'
+        run: mkdir -p recues && outils/llama.sh vision && python3 chaine/doc_passage.py juger recues dernier && pkill llama-server
       - run: python3 chaine/doc_passage.py ecran
       - uses: actions/cache/save@v4
         if: always()

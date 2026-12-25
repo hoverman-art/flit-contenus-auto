@@ -93,7 +93,7 @@ def _dit(d, nom):
     P = [p for p in d['decoupage']['plans'] if f'"{nom}"' in json.dumps(p, ensure_ascii=False)]; return ' '.join(dict.fromkeys(d['texte']['phrases'][n - 1]['dit'] for p in P for n in p['phrases']))
 
 
-def juger(recues):
+def juger(recues, dernier=False):
     import cv2, doc_images as I
     from doc_texte import garder
     d = lire(fiche()); j = d.setdefault('jugements', {})
@@ -121,6 +121,8 @@ Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', ecrit
             x['graine'] = 7 + 101 * k
             if v.get('prompt') and len(v['prompt'].split()) >= 6: import doc_scene as S; x['prompt'] = (S.STYLE_FOND if x['genre'] == 'decor' else S.STYLE).format(v['prompt'].strip(' .'))
         garder(fiche(), d)
+    for x in d['images'] if dernier else []:                      # une machine coincée n'a rien rendu : ce dessin aussi cède sa place
+        if not (j.get(x['nom']) or {}).get('ok'): j[x['nom']] = {'ok': False, 'dit': (j.get(x['nom']) or {}).get('dit', 'jamais reçu'), 'essais': ESSAIS}
     remplacer(d); garder(fiche(), d)
     log('dessins :', sum(bool((j.get(x['nom']) or {}).get('ok')) for x in d['images']), 'sur', len(d['images'])); return 0
 
@@ -175,4 +177,4 @@ if __name__ == '__main__':
     if a == 'reste':
         d = lire(fiche()); r = reste(d, lambda n: False); print('images=' + json.dumps(r)); print('id=' + d['id']); sys.exit(0)
     if a == 'sujet': sys.exit(sujet(sys.argv[2] if len(sys.argv) > 2 else None))
-    sys.exit({ 'voix': voix, 'ecran': ecran, 'finir': finir}[a]() if a != 'juger' else juger(sys.argv[2]))
+    sys.exit({ 'voix': voix, 'ecran': ecran, 'finir': finir}[a]() if a != 'juger' else juger(sys.argv[2], sys.argv[3:] == ['dernier']))
