@@ -1,0 +1,130 @@
+"""Le pilote du documentaire de la semaine. Chaque étape reprend ce qui est déjà fait (documentaires/auto, scenes/episodes, medias) : un passage coupé,
+ou le passage du lendemain, continue. Rien ici ne publie (doc_envoi.py s'en charge le jeudi).
+  sujet    la question de la semaine (documentaires/demande.json l'impose), son texte prouvé, ses documents, son découpage
+  voix     la voix gratuite et son minutage
+  reste    les dessins à calculer, pour la matrice de GitHub : images=["a","b"]
+  juger    <dossier des images reçues> : découpe, encre, et un regard du modèle ; ce qui est refusé repart avec un autre tirage
+  ecran    chaque texte de chaque plan se lit il ? quelques secondes par plan, avant les heures de calcul
+  finir    montage, contrôles, légendes, film rangé dans medias/pret/<id>/"""
+import glob, json, os, re, shutil, subprocess, sys, time
+import commun, doc_modele as M, doc_regles as R
+from commun import RACINE, log
+
+AUTO = os.path.join(RACINE, 'documentaires', 'auto'); COURANT = os.path.join(AUTO, 'courant.json'); DEMANDE = os.path.join(RACINE, 'documentaires', 'demande.json')
+ESSAIS = 3                      # tirages d'un même dessin avant d'abandonner la vidéo
+
+
+def lire(f, defaut=None): return json.load(open(f)) if os.path.exists(f) else defaut
+def courant(): return lire(COURANT) or sys.exit('aucun documentaire en cours')
+def fiche(c=None): return os.path.join(AUTO, (c or courant())['id'] + '.json')
+def episode_f(): return fiche().replace('.json', '.episode.json')
+def image_f(ident, nom): return os.path.join(RACINE, 'scenes', 'episodes', ident, nom)
+
+
+def sujet():
+    import doc_scene, doc_sujet, doc_texte, semaine
+    from doc_texte import garder
+    c, dem, s = lire(COURANT), lire(DEMANDE) or {}, semaine.semaine_iso()
+    if dem.get('id') and (not c or c['id'] != dem['id']): c = {'id': dem['id'], 'question': dem['question'], 'semaine': s}
+    if not c or (c['semaine'] != s and not dem.get('id')):
+        f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)
+        if not os.path.exists(f): doc_sujet.main(f)
+        L = lire(f)['choix']
+    else: L = [c]
+    for x in L:                                      # une question sans réponse prouvée, ou sans texte clair, laisse sa place à la suivante
+        c = {'id': x['id'], 'question': x['question'], 'semaine': s}
+        if doc_texte.main(c['question'], c['id'], fiche(c)): log('question abandonnée :', c['question']); continue
+        garder(COURANT, c)
+        if os.path.exists(episode_f()): return 0
+        if not doc_scene.main(fiche()): return 0
+        log('découpage impossible :', lire(fiche())['reproches'])
+    return 1
+
+
+def voix():
+    import documentaire as D
+    f = episode_f().replace('.json', '.minutage.json'); e = lire(episode_f())
+    if os.path.exists(f) and len(lire(f)) == len(e['phrases']): return 0
+    m, _ = D.faire_voix(e); json.dump(m, open(f, 'w'), indent=1); plans = D.derouler(e, m); D.verifier(e, plans)
+    log('voix :', m[-1]['fin'], 's ;', sum(D.nombre_d_images(p) for p in plans), 'images à calculer'); return 0
+
+
+def reste(d, existe):
+    """Les dessins qui manquent encore, sans ceux qui ont épuisé leurs tirages."""
+    j = d.get('jugements') or {}; return [x['nom'] for x in d['images'] if not (j.get(x['nom']) or {}).get('ok') and (j.get(x['nom']) or {}).get('essais', 0) < ESSAIS and not existe(x['nom'])]
+
+
+def _jpg(f, cote=640):
+    import cv2; i = cv2.imread(f); k = cote / max(i.shape[:2]); return cv2.imencode('.jpg', cv2.resize(i, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes()
+
+
+def _dit(d, nom):
+    """La phrase dite pendant que ce dessin est à l'écran."""
+    P = [p for p in d['decoupage']['plans'] if f'"{nom}"' in json.dumps(p, ensure_ascii=False)]; return ' '.join(dict.fromkeys(d['texte']['phrases'][n - 1]['dit'] for p in P for n in p['phrases']))
+
+
+def juger(recues):
+    import cv2, doc_images as I
+    from doc_texte import garder
+    d = lire(fiche()); j = d.setdefault('jugements', {})
+    for x in d.get('documents') or []:
+        if not (j.get(x['nom']) or {}).get('ok'): mal = I.fabriquer(cv2.imread(os.path.join(AUTO, d['id'] + '-documents', x['nom'] + '.jpg')), image_f(d['id'], x['nom']), 'document'); j[x['nom']] = {'ok': not mal, 'dit': mal or 'vrai document, choisi par le modèle qui voit : ' + x['montre']}
+    for x in d['images']:
+        n = x['nom']; f = next(iter(glob.glob(os.path.join(recues, '**', n + '.png'), recursive=True)), None)
+        if (j.get(n) or {}).get('ok') or not f: continue
+        k = (j.get(n) or {}).get('essais', 0) + 1; mal = I.fabriquer(cv2.imread(f), image_f(d['id'], n), x['genre']); sujet_ = next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n); v = {}
+        if not mal:
+            v = M.demander(f"""Regarde ce dessin. Il illustre, dans une vidéo de culture générale : « {_dit(d, n)} »
+On avait demandé : {sujet_}
+`vu` : ce que tu vois, en une phrase.
+`conforme` : vrai si l'essentiel de la demande est là (le bon objet, la bonne époque) ; un détail différent n'est pas grave.
+`defaut` : un défaut qui saute aux yeux sur un téléphone (membre en trop, visage raté, objet coupé, mots ou lettres écrits, objet moderne dans une scène ancienne), sinon vide.
+`celebre` : vrai si on reconnaît le visage d'une vraie personne célèbre.
+`prompt` : si quelque chose ne va pas, une meilleure description en anglais, 10 à 25 mots, plus simple ; sinon vide.
+Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
+            rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
+            mal = 'ne montre pas ce qui est dit' if not v['conforme'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut']
+        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'])
+        if mal:
+            for g in glob.glob(image_f(d['id'], n) + '*.webp'): os.remove(g)
+            x['graine'] = 7 + 101 * k
+            if v.get('prompt') and len(v['prompt'].split()) >= 6: import doc_scene as S; x['prompt'] = (S.STYLE_FOND if x['genre'] == 'decor' else S.STYLE).format(v['prompt'].strip(' .'))
+        garder(fiche(), d)
+    log('dessins :', sum(bool((j.get(x['nom']) or {}).get('ok')) for x in d['images']), 'sur', len(d['images'])); return 0
+
+
+def _plans():
+    import documentaire as D
+    e = lire(episode_f()); m = lire(episode_f().replace('.json', '.minutage.json')); return D, e, m, D.derouler(e, m)
+
+
+def ecran():
+    import doc_controles as C
+    from doc_texte import garder
+    d = lire(fiche()); manque = [x['nom'] for x in d['images'] if not (d.get('jugements') or {}).get(x['nom'], {}).get('ok')]
+    if manque: log('dessins jamais réussis :', manque); return 1
+    D, e, m, plans = _plans(); t = time.time(); r = C.ecran(C.relever(plans, D.moteur, os.path.join(D.dossier(e['id']), 'releve'), logiciel=sys.platform != 'darwin')); d['ecran'] = r; garder(fiche(), d); log(f'écran ({time.time() - t:.0f} s) :', r); return 0 if r['ok'] else 1
+
+
+def finir():
+    import doc_controles as C, documentaire as D
+    from doc_texte import garder, lu
+    D_, e, m, plans = _plans(); d = lire(fiche()); pages = lire(fiche().replace('.json', '.pages.json')); bandes = {}
+    def moteur(q):
+        r = D.moteur(q)
+        if r.get('bandes') is not None: bandes[os.path.basename(q['dossier'])] = (r.pop('bandes'), 'class="mention"' in open(q['page']).read())
+        return r
+    t = time.time(); mp4, planche, _ = D.monter(e, rendre=moteur); log(f'montage : {time.time() - t:.0f} s')
+    son = os.path.join(D.dossier(e['id']), 'son.wav'); ia = any('IA' in (p.get('mention') or '') for p in plans); L = C.legendes(d['question'], d['texte'], d['faits'], [x for x in d['documents'] if any(p.get('mention') == x['credit'] for p in plans)], ia)
+    c = {**C.film(mp4), **C.fond(d, pages, d['question']), 'voix': C.voix(e, son), 'legendes': C._rend(C.legendes_mauvaises(L, d['texte'])), 'sous_titres': C._rend([] if d['ecran']['ok'] else [d['ecran']['dit']])}
+    c['sous_titres'] = C._rend(([c['sous_titres']['dit']] if not c['sous_titres']['ok'] else []) + [x for b, men in bandes.values() for x in C.bandes_mauvaises(b, men)])
+    out = os.path.join(D.MEDIAS, 'pret', e['id']); os.makedirs(out, exist_ok=True); shutil.copy(mp4, os.path.join(out, 'video.mp4')); shutil.copy(planche, os.path.join(out, 'planche.jpg'))
+    garder(os.path.join(out, 'fiche.json'), {'id': e['id'], 'question': d['question'], 'texte': [p['dit'] for p in e['phrases']], 'duree': plans[-1]['fin'], 'ia': ia, 'controles': c, 'legendes': L, 'faits': d['faits'], 'documents': d['documents'], 'mesures': {k: d.get(k) for k in ('mesures', 'mesures_scene')}})
+    rate = {k: v['dit'] for k, v in c.items() if not v['ok']}; log('CONTRÔLES :', 'tous bons' if not rate else json.dumps(rate, ensure_ascii=False, indent=1)); log(lu(d['texte'])); return 0
+
+
+if __name__ == '__main__':
+    a = sys.argv[1]
+    if a == 'reste':
+        d = lire(fiche()); r = reste(d, lambda n: False); print('images=' + json.dumps(r)); print('id=' + d['id']); sys.exit(0)
+    sys.exit({'sujet': sujet, 'voix': voix, 'ecran': ecran, 'finir': finir}[a]() if a != 'juger' else juger(sys.argv[2]))

@@ -54,7 +54,7 @@ def retenir(S, M_, faits):
 
 
 def candidates(d=None):
-    d = d or commun.aujourdhui(); m = moments(d)
+    d = d or commun.aujourdhui(); m = moments(d + datetime.timedelta(3))          # la vidéo sort le jeudi : une fête passée d’ici là ne sert plus
     try: import semaine; cat = [x['titre'] for x in semaine.sujets()] or semaine.publics()
     except Exception as x: cat = []; log('catalogue muet', type(x).__name__)
     S = [(l, q) for a in amorces(m, cat) for l in ('google', 'youtube', 'tiktok') for q in _suggestions(l, a)]

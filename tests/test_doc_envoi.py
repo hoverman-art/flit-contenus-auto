@@ -1,0 +1,59 @@
+"""L'envoi du documentaire : un seul, jamais sans tous les contrôles, jamais sans feu vert ; et le partage du travail. Lancer : python3 tests/test_doc_envoi.py"""
+import json, os, sys, tempfile
+os.environ['FLIT_ETAT'] = tempfile.mkdtemp(); os.environ['FLIT_PUBLIER'] = 'oui'; os.environ['FLIT_JOUR'] = '2027-01-07'
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'chaine'))
+import commun, doc_regles as R, doc_envoi as E, doc_passage as P
+
+
+def pret(ident='sujet', bon=True):
+    d = tempfile.mkdtemp(); f = os.path.join(d, ident); os.makedirs(f); open(os.path.join(f, 'video.mp4'), 'wb').write(b'x')
+    json.dump({'id': ident, 'question': 'Pourquoi la galette des rois ?', 'controles': {k: {'ok': bon or k != 'voix', 'dit': '' if bon else 'raté'} for k in R.CONTROLES}, 'legendes': {'tiktok': 'a', 'instagram': 'b', 'youtube': {'titre': 't', 'description': 'd'}, 'linkedin': 'l'}, 'texte': ['x'], 'duree': 50}, open(os.path.join(f, 'fiche.json'), 'w'))
+    return d
+
+
+def monde(reglage, **k):
+    for f in os.listdir(commun.ETAT): os.remove(os.path.join(commun.ETAT, f))
+    if reglage is not None: json.dump(reglage, open(os.path.join(commun.ETAT, 'documentaire_reglage.json'), 'w'))
+    envois = []; E.commun.pfm_envoyer = lambda f: envois.append('media') or 'https://m'; E.diffuser = k.get('diffuser') or (lambda *a: envois.append('post') or {'tiktok': '1', 'instagram': '2', 'youtube': '3', 'linkedin': '4', 'erreurs': {}, 'tiktok_raison': '', 'heures': {}}); return envois
+
+
+def test_eteint_la_chaine_d_avant_continue():
+    e = monde(None); assert E.actif() is False and not e
+    monde({'publier': False}); assert E.actif() is False
+    monde({'publier': True}); assert E.actif() is True
+
+
+def test_un_envoi_et_un_seul():
+    e = monde({'publier': True, 'seul': True}); d = pret(); pub = E.publier(d); assert e == ['media', 'post'] and pub['tiktok'] == '1' and commun.etat_lire()['video']['documentaire'] == 'sujet'
+    assert [x['id'] for x in json.load(open(os.path.join(commun.ETAT, 'documentaires.json')))] == ['sujet']
+    try: E.publier(d); assert False
+    except commun.Attendu as x: assert 'déjà' in str(x)
+    assert e == ['media', 'post']
+
+
+def test_un_controle_rate_ou_pas_de_feu_vert_rien_ne_part():
+    for regl, dossier in (({'publier': True, 'seul': True}, pret(bon=False)), ({'publier': True}, pret()), ({'publier': True, 'seul': True}, pret(R.PREMIER)), ({'publier': True, 'seul': True}, tempfile.mkdtemp())):
+        e = monde(regl)
+        try: E.publier(dossier); assert False
+        except commun.Attendu: assert e == []
+
+
+def test_l_envoi_est_note_avant_de_partir():
+    def tombe(*a): raise RuntimeError('coupure')
+    monde({'publier': True, 'seul': True}, diffuser=tombe)
+    try: E.publier(pret()); assert False
+    except RuntimeError: pass
+    assert commun.etat_lire()['video_envoi'] and commun.etat_lire()['video_envoi_a']                             # le passage suivant regardera ce qui est parti
+
+
+def test_le_partage_du_calcul():
+    m = P.reste({'images': [{'nom': 'a'}, {'nom': 'b'}], 'jugements': {'a': {'ok': True}, 'b': {'ok': False, 'essais': 1}}}, lambda n: False); assert m == ['b']
+    assert P.reste({'images': [{'nom': 'b'}], 'jugements': {'b': {'ok': False, 'essais': P.ESSAIS}}}, lambda n: False) == []
+
+
+if __name__ == '__main__':
+    R_ = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
+    for n, f in R_:
+        try: f(); print('ok   ', n)
+        except Exception as x: rates += 1; print('ÉCHEC', n, type(x).__name__, str(x)[:300])
+    print(f'{len(R_) - rates}/{len(R_)}'); sys.exit(bool(rates))

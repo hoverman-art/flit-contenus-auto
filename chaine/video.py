@@ -692,6 +692,10 @@ def video_du_jour():
         import evenement
         evenement.main()
         return
+    import doc_envoi
+    if doc_envoi.actif():      # le jeudi, le documentaire « D'où ça vient ? » prend la place de l'info du jour ; pas prêt : la réserve (main)
+        doc_envoi.publier()
+        return
     actus = info_du_jour()
     if not actus:
         log('aucune découverte recoupée ces trois derniers jours : place à l’événement culturel de Flit, comme le dimanche')

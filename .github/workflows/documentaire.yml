@@ -1,0 +1,164 @@
+# Le documentaire de la semaine « D'où ça vient ? » : la question, le texte prouvé, les dessins, le calcul des images, le film et ses contrôles.
+# RIEN n'est publié ici : le jeudi, chaine/video.py envoie le film s'il a passé tous les contrôles ET si etat/documentaire_reglage.json l'allume.
+# Chaque étape reprend ce qui est fait (caches doc-*) : relancer continue. Aucun quota de modèle : tout est calculé sur ces machines gratuites.
+name: Documentaire de la semaine
+on:
+  push: {branches: [travail-documentaire], paths: ['documentaires/demande.json']}
+  workflow_dispatch: {}
+  # À ALLUMER par la session principale, après le feu vert. Le lundi la question et le texte ; le mardi et le mercredi reprennent ce qui manque.
+  # GitHub lance les horaires avec des heures de retard et en abandonne : plusieurs par jour, un passage fini s'arrête en deux minutes.
+  # schedule:
+  #   - cron: '23 3 * * 1,2,3'
+  #   - cron: '41 9 * * 1,2,3'
+  #   - cron: '17 15 * * 1,2,3'
+permissions: {contents: read}
+concurrency: {group: flit-documentaire, cancel-in-progress: false}
+env:
+  FLIT_PUBLIER: 'non'
+  PYTHONUNBUFFERED: '1'
+  FLIT_LLAMA: http://127.0.0.1:8080
+  FLIT_DOCUMENTAIRES: ${{ github.workspace }}/medias
+  FLIT_CHROME: /usr/bin/google-chrome
+jobs:
+  texte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    outputs: {images: '${{ steps.reste.outputs.images }}', id: '${{ steps.reste.outputs.id }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - &reprendre
+        uses: actions/cache/restore@v4
+        with: {path: &etat "documentaires/auto\nscenes/episodes\nmedias/*/voix", key: doc-etat-aucun, restore-keys: doc-etat-}
+      - run: outils/llama.sh vision
+      - run: python3 chaine/doc_passage.py sujet
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 chaine/doc_passage.py voix
+        env: {GOOGLE_TTS_CLE: '${{ secrets.GOOGLE_TTS_CLE }}'}
+      - id: reste
+        run: python3 chaine/doc_passage.py reste | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: *etat, key: 'doc-etat-${{ github.run_id }}-${{ github.run_attempt }}-1'}
+      - &montrer
+        uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'etat-${{ github.job }}', path: documentaires/auto, retention-days: 7, overwrite: true}
+
+  dessins:
+    needs: texte
+    if: needs.texte.outputs.images != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {nom: '${{ fromJSON(needs.texte.outputs.images) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - *reprendre
+      - run: outils/images.sh "documentaires/auto/$ID.json" "$NOM" recues
+        env: {ID: '${{ needs.texte.outputs.id }}', NOM: '${{ matrix.nom }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'dessin-1-${{ matrix.nom }}', path: recues/*.png, retention-days: 7, overwrite: true}
+
+  regard:
+    needs: [texte, dessins]
+    if: ${{ !cancelled() && needs.texte.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs: {images: '${{ steps.reste.outputs.images }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - *reprendre
+      - uses: actions/download-artifact@v4
+        with: {pattern: dessin-1-*, path: recues}
+      - run: pip install -q opencv-python-headless numpy
+      - run: outils/llama.sh vision
+      - run: python3 chaine/doc_passage.py juger recues
+      - id: reste
+        run: python3 chaine/doc_passage.py reste | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: *etat, key: 'doc-etat-${{ github.run_id }}-${{ github.run_attempt }}-2'}
+      - *montrer
+
+  dessins2:
+    needs: [texte, regard]
+    if: ${{ !cancelled() && needs.regard.result == 'success' && needs.regard.outputs.images != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {nom: '${{ fromJSON(needs.regard.outputs.images) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - *reprendre
+      - run: outils/images.sh "documentaires/auto/$ID.json" "$NOM" recues
+        env: {ID: '${{ needs.texte.outputs.id }}', NOM: '${{ matrix.nom }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'dessin-2-${{ matrix.nom }}', path: recues/*.png, retention-days: 7, overwrite: true}
+
+  ecran:
+    needs: [texte, regard, dessins2]
+    if: ${{ !cancelled() && needs.regard.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - *reprendre
+      - if: needs.dessins2.result == 'success'
+        uses: actions/download-artifact@v4
+        with: {pattern: dessin-2-*, path: recues}
+      - run: pip install -q opencv-python-headless numpy
+      - if: needs.dessins2.result == 'success'
+        run: outils/llama.sh vision && python3 chaine/doc_passage.py juger recues && pkill llama-server
+      - run: python3 chaine/doc_passage.py ecran
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: *etat, key: 'doc-etat-${{ github.run_id }}-${{ github.run_attempt }}-3'}
+      - *montrer
+
+  images:
+    needs: [texte, ecran]
+    if: ${{ !cancelled() && needs.ecran.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 15, matrix: {lot: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}
+    env: {ID: '${{ needs.texte.outputs.id }}', LOT: '${{ matrix.lot }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - *reprendre
+      - uses: actions/cache@v4
+        with: {path: 'medias/${{ needs.texte.outputs.id }}/images', key: 'doc-lot-${{ needs.texte.outputs.id }}-${{ matrix.lot }}-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'doc-lot-${{ needs.texte.outputs.id }}-${{ matrix.lot }}-'}
+      - run: python3 chaine/documentaire.py calculer "documentaires/auto/$ID.episode.json" --lot "$LOT/15" --minutes 320 --logiciel
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lot-${{ matrix.lot }}', path: 'medias/${{ needs.texte.outputs.id }}/images', retention-days: 5, compression-level: 0, overwrite: true}
+
+  film:
+    needs: [texte, images]
+    if: ${{ !cancelled() && needs.images.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {ID: '${{ needs.texte.outputs.id }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - *reprendre
+      - uses: actions/download-artifact@v4
+        with: {pattern: lot-*, path: 'medias/${{ needs.texte.outputs.id }}/images', merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper
+      - run: python3 chaine/doc_passage.py finir
+        env: {GOOGLE_TTS_CLE: '${{ secrets.GOOGLE_TTS_CLE }}'}
+      - uses: actions/cache/save@v4
+        with: {path: medias/pret, key: 'doc-film-${{ github.run_id }}-${{ github.run_attempt }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: film, path: medias/pret, retention-days: 14, compression-level: 0, overwrite: true}

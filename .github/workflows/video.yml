@@ -57,6 +57,10 @@ jobs:
           path: sortie/*/etapes
           key: etapes-video-${{ steps.jour.outputs.jour }}-${{ github.run_id }}
           restore-keys: etapes-video-${{ steps.jour.outputs.jour }}-
+      # Le documentaire de la semaine, s'il est prêt (.github/workflows/documentaire.yml) ; chaine/doc_envoi.py décide s'il part.
+      - uses: actions/cache/restore@v4
+        if: inputs.publier != 'non'
+        with: {path: medias/pret, key: doc-film-aucun, restore-keys: doc-film-}
       - name: Vidéo
         run: |
           # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)

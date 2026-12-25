@@ -1,7 +1,7 @@
 #!/bin/bash
-# Une machine GitHub calcule UNE image par Z-Image Turbo (licence Apache 2.0) : images.sh demande.json <rang> <dossier>. 1 330 s en 720x1280.
+# Une machine GitHub calcule UNE image par Z-Image Turbo (licence Apache 2.0) : images.sh fiche.json <nom> <dossier>. 1 330 s en 720x1280.
 set -euo pipefail
-P=$(jq -c ".images[$2]" "$1"); N=$(jq -r .nom <<<"$P"); S="$3"; mkdir -p "$S"; [ -s "$S/$N.png" ] && { echo "déjà faite : $N"; exit 0; }
+P=$(jq -c --arg n "$2" '.images[]|select(.nom==$n)' "$1"); N=$(jq -r .nom <<<"$P"); S="$3"; mkdir -p "$S"; [ -s "$S/$N.png" ] && { echo "déjà faite : $N"; exit 0; }
 jq -r .prompt <<<"$P" > /tmp/p.txt; D=${RUNNER_TEMP:-/tmp}/sd; mkdir -p "$D"; H=https://huggingface.co
 curl -sfL --retry 6 -o "$D/m.gguf" $H/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_K.gguf
 curl -sfL --retry 6 -o "$D/t.gguf" $H/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf

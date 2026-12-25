@@ -438,12 +438,12 @@ def mixer(e, plans, minutage, sortie):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *entrees, '-filter_complex', ';'.join(filtres), '-map', '[m]', '-ar', '48000', sortie], check=True)
 
 
-def monter(e, minutes=None):
+def monter(e, minutes=None, rendre=moteur):
     minutage, _ = faire_voix(e)
     plans = derouler(e, minutage)
     verifier(e, plans)
     d, depart = dossier(e['id']), time.time()
-    dossiers = [habiller(e, p, minutage, minutes=minutes, depart=depart) for p in plans]
+    dossiers = [habiller(e, p, minutage, rendre, minutes=minutes, depart=depart) for p in plans]
     liste = os.path.join(d, 'images.txt')
     with open(liste, 'w') as f:
         f.writelines(f"file '{image(x, k)}'\nduration {1 / IPS:.6f}\n" for x, p in zip(dossiers, plans) for k in range(nombre_d_images(p)))

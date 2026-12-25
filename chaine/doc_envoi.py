@@ -1,0 +1,44 @@
+"""L'envoi du documentaire, le jeudi, à la place de la vidéo d'actualité (chaine/video.py l'appelle). Une seule porte : doc_regles.peut_publier.
+Le réglage etat/documentaire_reglage.json n'est écrit que par la session principale : {"publier": true, "seul": true, "accord": ["nouvel-an"]}.
+Absent ou éteint : la chaîne d'avant, sans aucun changement. L'envoi est noté AVANT de partir : une coupure ne le fait jamais partir deux fois
+(video.reprendre_l_envoi regarde alors Post for Me)."""
+import datetime, glob, json, os
+import commun, doc_regles as R
+from commun import ETAT, RACINE, log
+
+PRET = os.path.join(os.environ.get('FLIT_DOCUMENTAIRES') or os.path.join(RACINE, 'medias'), 'pret')
+
+
+def _json(nom, defaut):
+    f = os.path.join(ETAT, nom); return json.load(open(f)) if os.path.exists(f) else defaut
+
+
+def reglage(): return _json('documentaire_reglage.json', {})
+
+
+def actif(): return reglage().get('publier') is True
+
+
+def diffuser(media, fiche):
+    """Les quatre comptes de Flit, chacun à son heure, par la fonction de la vidéo du jour."""
+    import linkedin, video, youtube
+    L, q = fiche['legendes'], fiche['question']; cles = sorted(R.cles(q)); assert linkedin and youtube
+    conf = {'title': commun.sans_tirets(q)[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True, 'disclose_your_brand': True, 'disclose_branded_content': False, 'is_ai_generated': fiche.get('ia') is True}
+    return video.diffuser({'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig']}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
+
+
+def publier(dossier=None):
+    """Envoie le film prêt, ou lève Attendu avec TOUTES les raisons de ne pas l'envoyer (la réserve prend alors sa place)."""
+    f = sorted(glob.glob(os.path.join(dossier or PRET, '*', 'fiche.json')), key=os.path.getmtime)
+    if not f: raise commun.Attendu('aucun documentaire prêt cette semaine')
+    fiche, mp4 = json.load(open(f[-1])), os.path.join(os.path.dirname(f[-1]), 'video.mp4'); faits = _json('documentaires.json', []); e = commun.etat_lire()
+    deja = next((x['jour'] for x in faits if x['id'] == fiche['id']), None) or e.get('video_envoi')
+    ok, non = R.peut_publier(fiche['controles'], {'id': fiche['id'], 'envoi': deja}, reglage())
+    if not ok or not os.path.exists(mp4): raise commun.Attendu('documentaire non envoyé : ' + ' | '.join(non or ['film absent']))
+    essai = os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
+    if not essai: e['video_envoi'], e['video_envoi_a'] = fiche['question'], datetime.datetime.now(datetime.timezone.utc).isoformat(); commun.etat_ecrire(e)
+    envoi = diffuser('https://exemple.invalid/video.mp4' if essai else commun.pfm_envoyer(mp4), fiche)
+    e = commun.etat_lire(); e['video'] = {'format': 'video', 'documentaire': fiche['id'], 'actu': fiche['question'], 'texte': fiche['texte'], 'duree': fiche['duree'], 'legende_tiktok': fiche['legendes']['tiktok'], 'legende_instagram': fiche['legendes']['instagram'], 'legende_linkedin': fiche['legendes']['linkedin'], **{k: envoi[k] for k in ('tiktok', 'instagram', 'youtube', 'linkedin', 'erreurs', 'tiktok_raison', 'heures')}}
+    if essai: log('ESSAI', json.dumps(envoi, ensure_ascii=False)); return e['video']
+    commun.etat_ecrire(e); json.dump(faits + [{'id': fiche['id'], 'question': fiche['question'], 'mots': sorted(R.cles(fiche['question'])), 'jour': str(commun.aujourdhui())}], open(os.path.join(ETAT, 'documentaires.json'), 'w'), ensure_ascii=False, indent=1)
+    return e['video']
