@@ -1,6 +1,6 @@
 """Le pilote du documentaire de la semaine. Chaque étape reprend ce qui est déjà fait (documentaires/auto, scenes/episodes, medias) : un passage coupé,
 ou le passage du lendemain, continue. Rien ici ne publie (doc_envoi.py s'en charge le jeudi).
-  sujet [faits|texte]    la question de la semaine (documentaires/demande.json l'impose), son texte prouvé, ses documents, son découpage
+  sujet [faits|texte|documents]    la question de la semaine (documentaires/demande.json l'impose), son texte prouvé, ses documents, son découpage
   voix     la voix gratuite et son minutage
   reste    les dessins à calculer, pour la matrice de GitHub : images=["a","b"]
   juger    <dossier des images reçues> : découpe, encre, et un regard du modèle ; ce qui est refusé repart avec un autre tirage
@@ -42,6 +42,7 @@ def sujet(arret=None):
         c = {'id': x['id'], 'question': x['question'], 'semaine': s, 'essai': dem.get('essai')}
         if doc_texte.main(c['question'], c['id'], fiche(c), arret): log('question abandonnée :', c['question']); continue
         garder(COURANT, c)
+        if arret == 'documents': return doc_scene.main(fiche(), arret)
         if arret: return 0
         if os.path.exists(episode_f()): return 0
         if not doc_scene.main(fiche()): return 0

@@ -51,6 +51,19 @@ def test_l_episode_a_ses_reperes_ses_mentions_et_sa_signature():
     assert all(p['scene'] == 'doc' and p['reglages']['id'] == 'essai' for p in e['plans'])
 
 
+
+def test_le_code_repare_ce_qu_il_sait_reparer():
+    p = change(1, lignes=[{'a': 'octobre', 'b': 'sept', 'mot': 'octobre'}, {'a': 'septembre', 'b': '7 – x', 'mot': 'septembre'}]); d = S.reparer({'plans': p, 'dessins': []}, T)
+    assert [x['mot'] for x in d['plans'][1]['lignes']] == ['septembre', 'sept'] and d['plans'][1]['lignes'][0]['b'] == '7 x'
+
+
+def test_une_retouche_ne_change_que_le_plan_en_cause():
+    vrai = S.M.demander; S.M.demander = lambda *a, **k: {'plans': [{'n': 3, 'plan': {**P[2], 'mot': 'roi', 'etiquette': 'Charles IX'}}], 'dessins': []}
+    try: d = S.retoucher(T, D, {'plans': change(2, mot='hiver'), 'dessins': [{'nom': 'horloge', 'prompt': Z['horloge']}]}, ['plan 3'])
+    finally: S.M.demander = vrai
+    assert d['plans'] == change(2, mot='roi') and [x['nom'] for x in d['dessins']] == ['horloge']
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

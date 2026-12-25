@@ -41,7 +41,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: journal-texte, path: "documentaires/journal-*.txt\ndocumentaires/auto/*.json", retention-days: 7, overwrite: true}
-      - run: outils/llama.sh vision          # le découpage regarde les œuvres trouvées
+      - run: |                               # l'œil du modèle ne se charge que pour choisir parmi les œuvres trouvées
+          set -o pipefail; outils/llama.sh vision; python3 chaine/doc_passage.py sujet documents 2>&1 | tee documentaires/journal-documents.txt; outils/llama.sh
       - run: set -o pipefail; python3 chaine/doc_passage.py sujet 2>&1 | tee documentaires/journal-scene.txt
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 chaine/doc_passage.py voix
         env: {GOOGLE_TTS_CLE: '${{ secrets.GOOGLE_TTS_CLE }}'}

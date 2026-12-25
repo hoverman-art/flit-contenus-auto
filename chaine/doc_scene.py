@@ -44,6 +44,26 @@ def _textes(p):
     return [x for q in [p] + _reperes(p) for k, x in q.items() if k in ('etiquette', 'a', 'b', 'an', 'texte', 'nombre', 'replique') and x]
 
 
+def reparer(d, texte):
+    """Ce que le code sait réparer sans redemander : un repère absent pris dans l'étiquette, des repères dits dans un autre ordre, un tiret."""
+    ph = texte['phrases']
+    for p in d['plans']:
+        dits = [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]
+        def rang(m):
+            for k, s in enumerate(dits):
+                w = repere(m, s)
+                if w: return (k, [x.strip('.,;:!?') for x in s.split()].index(w)) if w in [x.strip('.,;:!?') for x in s.split()] else (k, 0)
+        for x in _reperes(p):
+            for k in ('etiquette', 'a', 'b', 'an', 'texte', 'replique'):
+                if x.get(k): x[k] = re.sub(r'\s+', ' ', TIRETS.sub(' ', x[k])).strip()
+            if rang(x['mot']) is None:
+                w = next((x[k] for k in ('etiquette', 'b', 'a', 'texte', 'an') if x.get(k) and rang(x[k])), None)
+                if w: x['mot'] = next(repere(w, s) for s in dits if repere(w, s))
+        for k in ('objets', 'lignes', 'dates'):
+            if p['type'] != 'reponse' and p.get(k) and all(rang(x['mot']) for x in p[k]): p[k].sort(key=lambda x: rang(x['mot']))
+    return d
+
+
 def reproches(d, texte, faits, docs):
     """Ce qui ne va pas dans un découpage, dit au modèle ; vide : bon."""
     P, mal, ph = d.get('plans') or [], [], texte['phrases']; dessins = {x['nom']: x['prompt'] for x in d.get('dessins') or []}
@@ -239,21 +259,55 @@ RÈGLES
 Réponds en JSON."""
     if avant: p += '\n\nTON DÉCOUPAGE D’AVANT :\n' + json.dumps(avant, ensure_ascii=False) + '\n\nCE QUI NE VA PAS, corrige le et garde le reste :\n- ' + '\n- '.join(mal[:14])
     d = M.demander(p, _schema(docs), temperature=.4 if not avant else .25, sortie=3200)
-    for x in d['dessins']: x['nom'] = re.sub(r'\W', '', normaliser(x['nom']))
+    return _noms(d)
+
+
+def _noms(d):
+    """Des noms de dessins sans accent ni espace, et seulement ceux qui servent."""
+    net = lambda x: re.sub(r'\W', '', normaliser(x)); noms = set()
+    for x in d['dessins']: x['nom'] = net(x['nom'])
     for q in d['plans']:
         for y in [q] + _reperes(q):
             for k in ('dessin', 'fond'):
-                if y.get(k): y[k] = re.sub(r'\W', '', normaliser(y[k]))
-    noms = {y.get(k) for q in d['plans'] for y in [q] + _reperes(q) for k in ('dessin', 'fond')}; d['dessins'] = [x for x in {x['nom']: x for x in d['dessins']}.values() if x['nom'] in noms]
+                if y.get(k): y[k] = net(y[k]); noms.add(y[k])
+    d['dessins'] = [x for x in {x['nom']: x for x in d['dessins']}.values() if x['nom'] in noms]
     return d
 
 
-def main(chemin):
+def retoucher(texte, docs, d, mal):
+    """Ne refait que les plans en cause : un découpage entier demande un quart d'heure à la machine."""
+    dits = '\n'.join(f"{i + 1}. {p['dit']}" for i, p in enumerate(texte['phrases']))
+    r = M.demander(f"""Une vidéo se découpe en plans, chacun posé sur des phrases lues par une voix.
+
+LES PHRASES
+{dits}
+
+LES PLANS
+{chr(10).join(f'{i + 1}. ' + json.dumps(p, ensure_ascii=False) for i, p in enumerate(d['plans']))}
+
+LES DESSINS
+{chr(10).join(x['nom'] + ' : ' + x['prompt'] for x in d['dessins'])}
+Vrais documents : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'aucun'}
+
+CE QUI NE VA PAS
+- {(chr(10) + '- ').join(mal[:14])}
+
+Rends SEULEMENT ce qui change : `plans` : `n` le numéro du plan et `plan` sa nouvelle version, sur les mêmes phrases ; `dessins` : les dessins nouveaux ou réécrits (nom, prompt en anglais). `mot` est un mot EXACT de la phrase du plan ; une étiquette fait 24 signes au plus. Réponds en JSON.""",
+                   M.objet(plans=[M.objet(n='entier', plan=_schema(docs)['properties']['plans']['items'])], dessins=[M.objet(nom='texte', prompt='texte')]), temperature=.3, sortie=1800)
+    P = list(d['plans']); neufs = {re.sub(r'\W', '', normaliser(x['nom'])) for x in r['dessins']}
+    for x in r['plans']:
+        if 1 <= x['n'] <= len(P): P[x['n'] - 1] = x['plan']
+    return _noms({**d, 'plans': P, 'dessins': [x for x in d['dessins'] if x['nom'] not in neufs] + r['dessins']})
+
+
+def main(chemin, arret=None):
     d = json.load(open(chemin)); t = time.time(); dossier = os.path.join(os.path.dirname(chemin), d['id'] + '-documents')
     if 'documents' not in d: d['documents'] = trouver_documents(d['question'], d['texte'], d['faits'], dossier); garder(chemin, d)
+    if arret == 'documents': return 0
     c, mal = None, None
     for k in range(6):
-        c = decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
+        entier = c is None or any('couvrir les phrases' in m or 'pas assez de types' in m for m in mal) or len(mal) > 9
+        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
         if not mal: break
     d['decoupage'], d['reproches'] = c, mal; d['mesures_scene'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}
     if not mal:
