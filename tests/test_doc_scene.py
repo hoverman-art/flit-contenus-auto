@@ -134,6 +134,16 @@ def test_peu_de_documents_relance_une_deuxieme_recherche():
     assert [x['phrase'] for x in r] == [3, 3] and [x['nom'] for x in r] == ['doc1', 'doc2'] and len(n) == 2 and 'roman coin 1' in n[1]
 
 
+def test_un_grand_mot_est_un_mot_que_la_voix_dit():
+    f = lambda a, b: mal(change(1, lignes=[{'a': 'septembre', 'b': 'sept', 'mot': 'septembre'}, {'a': a, 'b': b, 'mot': 'sept'}]))
+    assert any('fonction' in x for x in f('nom', 'fonction')) and f('nom', '7') == [], f('nom', '7')
+
+
+def test_une_frise_porte_des_dates_et_des_etiquettes_differentes():
+    f = lambda *l: mal(change(1, type='frise', lignes=[], dates=[{'an': a, 'etiquette': e, 'dessin': 'horloge', 'mot': m} for (a, e), m in zip(l, ('mois', 'septembre'))]))
+    assert any('France' in x for x in f(('1564', 'Le roi'), ('France', 'Partout'))) and any('deux fois' in x for x in f(('Moyen Âge', 'Changement'), ('Noël', 'Changement'))) and f(('Moyen Âge', 'Le roi'), ('Noël', 'La fête')) == []
+
+
 def test_un_document_se_montre_sur_la_phrase_qu_il_prouve():
     d = [{**D[0], 'nom': 'doc1', 'montre': 'une statue romaine', 'phrase': 2}]; m = lambda p: S.reproches({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, T, F, d)
     assert any('phrase 2' in x for x in m(P)) and not any('phrase 2' in x for x in m([P[0], {'type': 'preuve', 'phrases': [2], 'document': 'doc1', 'etiquette': 'Rome', 'mot': 'septembre'}, *P[2:]][:2]))

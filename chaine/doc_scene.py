@@ -65,6 +65,12 @@ def reparer(d, texte):
     return d
 
 
+DATES = re.compile(r'\b(?:age|siecles?|antiquite|epoque|revolution|empire|guerre|noel|paques|epiphanie|aujourd|hier|demain|avant|apres|debut|fin|ans?|annees?|printemps|ete|automne|hiver|janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b')
+
+
+def _plat(t): return ' '.join(normaliser(w) for w in re.findall(r'\w+', t))
+
+
 def reproches(d, texte, faits, docs):
     """Ce qui ne va pas dans un découpage, dit au modèle ; vide : bon."""
     P, mal, ph = d.get('plans') or [], [], texte['phrases']; dessins = {x['nom']: x['prompt'] for x in d.get('dessins') or []}
@@ -87,6 +93,15 @@ def reproches(d, texte, faits, docs):
         nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 2, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
         if nb and not nb[1] <= len(nb[0] or []) <= nb[2]: mal.append(f'{nom} : il en faut {nb[1]} à {nb[2]}, pas {len(nb[0] or [])}')
         if p['type'] == 'preuve' and p.get('document') not in {x['nom'] for x in docs}: mal.append(f"{nom} : document inconnu « {p.get('document')} »")
+        if p['type'] == 'mots':
+            mots = set(_plat(' '.join(dits)).split()); ch = set().union(*[R.nombres_dits(x) for x in dits])
+            for t in [x.get(k) or '' for x in p.get('lignes') or [] for k in ('a', 'b')]:
+                if not (R.nombres_dits(t) and R.nombres_dits(t) <= ch) and {w for w in _plat(t).split() if len(w) > 2} - mots: mal.append(f'{nom} : le grand mot « {t} » n’est pas dit dans cette phrase ; « mots » ne sert que si la voix dit les deux côtés, sinon prends un autre type')
+        if p['type'] == 'frise':
+            for x in p.get('dates') or []:
+                if not re.search(r'\d', x.get('an') or '') and not DATES.search(_plat(x.get('an') or '')): mal.append(f"{nom} : « {x.get('an')} » n’est ni une date ni une époque ; prends « objets » ou « decor »")
+        E = [normaliser(x.get('etiquette') or '') for x in (p.get('objets') or []) + (p.get('dates') or []) if x.get('etiquette')]
+        if len(set(E)) < len(E): mal.append(f'{nom} : la même étiquette deux fois, dis ce qui change')
         doc = next((x for x in docs if x['nom'] == p.get('document')), {})
         if p['type'] == 'preuve' and doc.get('phrase') and doc['phrase'] not in (p.get('phrases') or []): mal.append(f"{nom} : {doc['nom']} ({doc['montre']}) se montre sur la phrase {doc['phrase']}, pas ici ; prends un autre type pour cette ligne")
         if p['type'] == 'chiffre' and R.nombres_dits(p.get('nombre') or '') - set().union(*[R.nombres_dits(x) for x in dits]): mal.append(f"{nom} : le nombre géant « {p['nombre']} » n’est pas dit dans cette phrase")
@@ -378,9 +393,9 @@ GUIDE = f"""EXEMPLE pour un autre texte, celui du Père Noël rouge (n'en repren
 LES TYPES
 - question : phrase 1, toujours ; cle = le mot de la question qui devient rouge, dessin = le grand objet qui dit le sujet.
 - objets : 1 à 3 objets suspendus, pour une liste ou une chose à montrer.
-- mots : 2 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça veut dire ; pour le sens d'un nom.
+- mots : 2 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça veut dire, tous les deux DITS dans la phrase ; seulement pour le sens d'un nom.
 - preuve : un des vrais documents (doc1, doc2…), nulle part ailleurs.
-- frise : 2 ou 3 dates sur une corde, si la phrase les dit.
+- frise : 2 ou 3 dates ou époques sur une corde, si la phrase les dit ; chaque étiquette dit ce qui se passe ce jour là, jamais deux fois la même.
 - decor : un lieu vide (fond) où entrent 1 ou 2 choses ; geste = marche, leve ou tombe ; pour un événement.
 - chiffre : nombre=153 / etiquette=avant notre ère / dessin=… / mot=153 ; un nombre géant, seulement si la phrase dit un nombre.
 - idee : une affiche qui se déchire, SEULEMENT si la voix dit qu'une réponse courante est fausse.
