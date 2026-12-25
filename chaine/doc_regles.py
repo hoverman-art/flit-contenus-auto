@@ -91,14 +91,22 @@ def fait_prouve(f, pages):
     return manque
 
 
+def liaison(p):
+    """Une phrase qui n'affirme rien (« Regarde le nom de tes mois », « Mais l'histoire vient de loin ») : courte, sans nombre, sans nom propre, sans cause. Le relecteur la juge quand même."""
+    d = p.get('dit') or ''
+    return p.get('role') == 'fait' and len(mots(d)) <= 12 and not nombres_dits(d) and not re.search(r"(?<!^)(?<![.!?] )\b[A-ZÉÈÀÂÎÔ]\w", d) and not re.search(r"\bcause\b|\bcar\b|parce|grâce|puisque|\bafin\b|\bpour (?:que|\w+er)\b|invent|obligé", d, re.I)
+
+
 def phrases_mal_prouvees(texte, faits, pages):
     """[(rang, raison)] : les phrases qui affirment sans deux preuves. Une question ou une réponse ne cite rien, mais un nombre se prouve toujours."""
-    mal = []
+    mal, liens = [], 0
     for i, p in enumerate(texte.get('phrases') or []):
         cites = [faits[k] for k in p.get('faits') or [] if k in faits]
         inconnus = [k for k in p.get('faits') or [] if k not in faits]
         raisons = [f'fait inconnu {k}' for k in inconnus] + [x for f in cites for x in fait_prouve(f, pages)]
-        if p.get('role') not in ('question', 'fin') and not cites: raisons.append('aucune preuve')
+        if p.get('role') not in ('question', 'fin') and not cites:
+            liens += liaison(p)
+            if not liaison(p) or liens > 2: raisons.append('aucune preuve')
         ok = _prouves_deux_fois([s for f in cites for s in f['sources']])
         calcul = p.get('calcul') or {}
         if calcul and {str(calcul.get('de')), str(calcul.get('a'))} <= ok and re.search(r'plus tard|après|avant|pendant|depuis', p['dit']):

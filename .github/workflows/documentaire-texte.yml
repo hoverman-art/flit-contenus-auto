@@ -12,7 +12,6 @@ jobs:
         include:
           - {id: nouvel-an, question: "Pourquoi l'année commence le 1er janvier ?"}
           - {id: galette, question: "Pourquoi on mange la galette des rois ?"}
-          - {id: trinquer, question: "Pourquoi on trinque avant de boire ?"}
     env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_LLAMA: 'http://127.0.0.1:8080'}
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +21,9 @@ jobs:
         continue-on-error: true
         with: {name: 'faits-${{ matrix.id }}', path: documentaires/auto, run-id: '51813743383', github-token: '${{ github.token }}'}
       - run: outils/llama.sh; mkdir -p documentaires/auto
+      - run: |                                                    # les pages lues restent, l'accord entre elles se refait
+          python3 -c "import json,os; f='documentaires/auto/$ID.json'; d=json.load(open(f)) if os.path.exists(f) else {}; [d.pop(k,0) for k in ('faits','reponse','texte','abandon','essais')]; d and json.dump(d,open(f,'w'))"
+        env: {ID: '${{ matrix.id }}'}
       - run: set -o pipefail; python3 chaine/doc_texte.py "$Q" "$ID" "documentaires/auto/$ID.json" faits 2>&1 | tee documentaires/auto/journal-faits.txt
         env: &q {Q: '${{ matrix.question }}', ID: '${{ matrix.id }}'}
       - uses: actions/upload-artifact@v4

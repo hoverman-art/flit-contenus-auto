@@ -87,6 +87,14 @@ def test_une_phrase_ajoutee_ne_se_repete_pas():
     assert len(T.appliquer(t, T.lignes('2+ : Avant, en mars ! [f1]'))['phrases']) == 3
 
 
+
+def test_une_phrase_refusee_s_enleve_sans_le_modele_si_le_texte_reste_assez_long():
+    long = 'mot ' * 14; P = [{'dit': 'Pourquoi ?', 'faits': []}] + [{'dit': f'{long}{i}.', 'faits': ['f1']} for i in range(8)] + [{'dit': 'Donc voilà.', 'faits': ['f1']}]
+    t = T.roles({'phrases': P}); n = T.elaguer(t, ['phrase 4 (« mot ») : aucune preuve', 'phrase 5 : dit plus que les preuves (x)'])
+    assert len(n['phrases']) == 8 and P[3] not in n['phrases'] and n['phrases'][-1]['role'] == 'reponse'
+    assert T.elaguer(t, ['phrase 10 : dit plus']) is None and T.elaguer(t, ['pas clair : « x »']) is None and T.elaguer(t, [f'phrase {i} : x' for i in range(2, 7)]) is None
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

@@ -59,6 +59,14 @@ def bon_texte():
     return {'phrases': [{'role': 'fait' if 0 < i < 9 else 'question' if i == 0 else 'reponse', 'dit': d, 'faits': ['f1']} for i, d in enumerate(dit)]}
 
 
+def test_deux_phrases_de_liaison_au_plus_se_passent_de_preuve():
+    P = lambda *d: {'phrases': [{'role': 'question', 'dit': 'Pourquoi ?', 'faits': []}] + [{'role': 'fait', 'dit': x, 'faits': []} for x in d] + [{'role': 'reponse', 'dit': 'Donc voilà.', 'faits': []}]}
+    n = lambda *d: [i for i, _ in R.phrases_mal_prouvees(P(*d), {}, {})]
+    assert n('Regarde le nom de tes mois.', "Mais l'histoire vient de très loin.") == [3]                                  # la réponse, elle, se prouve
+    assert n('Regarde.', 'Regarde encore.', 'Et encore une fois.') == [3, 4]
+    assert 1 in n("On pense que c'est pour l'Épiphanie.") and 1 in n('Cela date de 1564.') and 1 in n("C'est à cause d'une erreur.") and 1 in n('Une phrase bien trop longue pour ne rien affirmer du tout à celui qui écoute.')
+
+
 def test_la_forme_du_texte():
     q = "Pourquoi l'année commence le 1er janvier ?"
     assert R.forme(bon_texte(), q) == [], R.forme(bon_texte(), q)
