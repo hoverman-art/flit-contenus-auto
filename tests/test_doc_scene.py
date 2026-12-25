@@ -57,11 +57,45 @@ def test_le_code_repare_ce_qu_il_sait_reparer():
     assert [x['mot'] for x in d['plans'][1]['lignes']] == ['septembre', 'sept'] and d['plans'][1]['lignes'][0]['b'] == '7 x'
 
 
+def test_un_document_cherche_ce_que_dit_le_texte():
+    assert S.hors_texte("Ordinance de Villers-Cotterêts", T, F) and not S.hors_texte('Charles IX portrait', T, F) and not S.hors_texte('Ancient Roman coin', T, F) and S.hors_texte('Portrait of Napoleon', T, F)
+
+
+def test_commons_qui_refuse_se_redemande():
+    vrai, dodo, n = S.D.http, S.time.sleep, []
+    S.D.http = lambda u: n.append(u) or ('{"error": {"code": "ratelimited"}}' if len(n) < 2 else '{"query": {"pages": []}}'); S.time.sleep = lambda s: None
+    try: S.chercher_documents('x')
+    finally: S.D.http, S.time.sleep = vrai, dodo
+    assert len(n) == 2
+
+
+LIGNES = """AMBIANCE antique
+1 | question | janvier | horloge
+2 | objets | statue / Septième mois / septembre ; livre / Sept / sept
+3 | preuve | doc1 / Charles IX / Charles
+4 | reponse | horloge / cause ; une guerre romaine * / guerre ; un roi de France / roi ; + livre / France
+DESSIN horloge : a large round clock with golden hands
+DESSIN statue : a marble statue of a Roman senator, red toga
+DESSIN livre : an old closed book with a red cover"""
+
+
+def test_un_decoupage_s_ecrit_en_lignes():
+    d = S.lire_plans(LIGNES); assert d['ambiance'] == 'antique' and [p['type'] for p in d['plans']] == ['question', 'objets', 'preuve', 'reponse'] and len(d['dessins']) == 3
+    assert d['plans'][0] == P[0] and d['plans'][2] == P[2] and d['plans'][3]['lignes'] == P[3]['lignes'] and d['plans'][3]['objets'] == [{'dessin': 'livre', 'mot': 'France'}]
+    assert S.reproches(d, T, F, D) == [], S.reproches(d, T, F, D)
+    assert S.lire_plans(S.en_lignes(d)) == d
+    x = S.lire_plans("""```
+2,3 | decor | rue ; roi / Le roi signe / signe / leve
+4 | chiffre | 1564 / Un an / livre / roi
+5 | frise | 153 / Rome / livre / guerre ; 1564 / France / statue / roi
+n'importe quoi | ici""", None)['plans']
+    assert x[0] == {'type': 'decor', 'phrases': [2, 3], 'fond': 'rue', 'objets': [{'dessin': 'roi', 'etiquette': 'Le roi signe', 'mot': 'signe', 'geste': 'leve'}]} and x[1]['nombre'] == '1564' and len(x) == 3
+
+
 def test_une_retouche_ne_change_que_le_plan_en_cause():
-    vrai = S.M.demander; S.M.demander = lambda *a, **k: {'plans': [{'n': 3, 'plan': {**P[2], 'mot': 'roi', 'etiquette': 'Charles IX'}}], 'dessins': []}
-    try: d = S.retoucher(T, D, {'plans': change(2, mot='hiver'), 'dessins': [{'nom': 'horloge', 'prompt': Z['horloge']}]}, ['plan 3'])
-    finally: S.M.demander = vrai
-    assert d['plans'] == change(2, mot='roi') and [x['nom'] for x in d['dessins']] == ['horloge']
+    d = S.lire_plans(LIGNES); n = S.lire_plans('3 | preuve | doc1 / Le roi / roi\nDESSIN livre : a red book', d)
+    assert n['plans'][2]['mot'] == 'roi' and n['plans'][:2] == d['plans'][:2] and n['plans'][3] == d['plans'][3] and {x['nom']: x['prompt'] for x in n['dessins']}['livre'] == 'a red book'
+    n = S.lire_plans('2-3 | mots | septembre / sept / septembre ; sept / 7 / sept', d); assert [p['phrases'] for p in n['plans']] == [[1], [2, 3], [4]]
 
 
 if __name__ == '__main__':

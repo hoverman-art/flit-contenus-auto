@@ -73,7 +73,7 @@ def reproches(d, texte, faits, docs):
     if not P or P[-1]['type'] != 'reponse': mal.append('le dernier plan est « reponse »')
     permis = set().union(*[R.nombres_dits(p['dit']) for p in ph], *[R.nombres_dits(f['fait']) for f in faits.values()]); tous = lu(texte); vus, gens = {}, _personnes(faits, texte)
     for i, p in enumerate(P):
-        nom = f"plan {i + 1} ({p['type']})"; dits = [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; n = sum(len(R.mots(x)) for x in dits)
+        nom = f"ligne « {','.join(map(str, p.get('phrases') or []))} | {p['type']} »"; dits = [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; n = sum(len(R.mots(x)) for x in dits)
         if p['type'] in ('question', 'reponse') and 0 < i < len(P) - 1: mal.append(f'{nom} : ce type ne sert qu’au début ou à la fin')
         if n > 25: mal.append(f'{nom} : {n} mots, trop long pour un seul plan (24 au plus)')
         if i >= 2 and P[i - 1]['type'] == P[i - 2]['type'] == p['type']: mal.append(f'{nom} : trois plans du même type de suite')
@@ -102,7 +102,7 @@ def reproches(d, texte, faits, docs):
         if {normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]+", z)} & gens or re.search(r'\b(portrait of|named|face of)\b', z, re.I): mal.append(f'le dessin « {n} » montre une vraie personne : montre plutôt sa couronne, son sceau, sa main qui écrit')
         if re.search(r'\b(text|word|words|letters|reading|written|inscription|sign with|saying|label|title|number|numbers|roman numeral|date)\b', z, re.I): mal.append(f'le dessin « {n} » demande quelque chose d’écrit, le modèle d’image écrit mal : décris un objet')
         if n not in vus: mal.append(f'le dessin « {n} » ne sert à aucun plan')
-    if len(dessins) > 11: mal.append(f'{len(dessins)} dessins, 11 au plus : réutilise les mêmes noms')
+    if len(dessins) > 12: mal.append(f'{len(dessins)} dessins, 12 au plus : réutilise les mêmes noms')
     if docs and not any(p['type'] == 'preuve' for p in P): mal.append('aucune preuve à l’écran : un plan « preuve » doit montrer un des vrais documents')
     if len({p['type'] for p in P}) < min(4, len(P)): mal.append('pas assez de types différents')
     return list(dict.fromkeys(mal))
@@ -170,8 +170,12 @@ COMMONS = 'https://commons.wikimedia.org/w/api.php?'
 
 def chercher_documents(requete, n=4):
     q = {'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'search', 'gsrsearch': requete + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 14, 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 500}
-    try: P = json.loads(D.http(COMMONS + urllib.parse.urlencode(q))).get('query', {}).get('pages', [])
-    except Exception as x: log('  Commons muet :', type(x).__name__); return []
+    for essai in range(3):                                      # trop de visites : Commons répond « 200 » avec une erreur dedans
+        try: j = json.loads(D.http(COMMONS + urllib.parse.urlencode(q)))
+        except Exception as x: log('  Commons muet :', type(x).__name__); return []
+        if 'error' not in j: break
+        log('  Commons refuse :', j['error'].get('code')); time.sleep(25 * (essai + 1))
+    P = j.get('query', {}).get('pages', []); log(f'  Commons : {len(P)} fichiers', '' if P else str(j)[:160])
     r, net = [], lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t or '')).strip()
     for p in sorted(P, key=lambda p: p.get('index', 99)):
         i = (p.get('imageinfo') or [{}])[0]; m = i.get('extmetadata') or {}; v = lambda k: net((m.get(k) or {}).get('value')); an = re.search(r'\b(1\d{3}|20\d\d)\b', v('DateTimeOriginal') + ' ' + p['title'])
@@ -181,11 +185,18 @@ def chercher_documents(requete, n=4):
     return r
 
 
+def hors_texte(requete, texte, faits):
+    """Une recherche qui nomme quelqu'un ou un lieu dont le texte ne parle pas ne peut pas servir de preuve."""
+    dits = {normaliser(w) for w in re.findall(r'\w+', lu(texte) + ' ' + ' '.join(f['fait'] for f in faits.values()))}
+    return [m for m in re.findall(r"[A-ZÉÈÀÎÔ][\wÀ-ÿ]+", requete)[0 if requete[:1].islower() else 1:] if normaliser(m) not in dits and not re.search(r'(?:man|ish|ch|[ie]an|eek|ese|val|nce|que|ain|ine|ge)$', m)]
+
+
 def trouver_documents(question, texte, faits, dossier):
     r = M.demander(f"""Texte d'un petit documentaire :\n{lu(texte)}\n\nFaits :\n""" + '\n'.join(f['fait'] for f in faits.values()) + """\n
 On veut montrer de VRAIS documents anciens qui prouvent ou montrent ce que dit le texte : portrait d'époque d'une personne nommée, pièce de monnaie, statue, fresque, manuscrit, gravure, texte officiel, vieux calendrier.
-`recherches` : 6 recherches pour Wikimedia Commons, en anglais ou dans la langue de l'objet, 2 à 5 mots, chacune avec `montre` : ce que l'on doit voir (en français, 10 mots). Rien de moderne. Réponds en JSON.""",
+`recherches` : 6 recherches pour Wikimedia Commons, en anglais ou dans la langue de l'objet, 2 à 5 mots, chacune avec `montre` : ce que l'on doit voir (en français, 10 mots). Ne nomme que des personnes, des lieux et des textes nommés ci dessus. Rien de moderne. Réponds en JSON.""",
                    M.objet(recherches=[M.objet(mots='texte', montre='texte')]), temperature=.2, sortie=600)['recherches'][:6]
+    r = [q for q in r if not (hors_texte(q['mots'], texte, faits) and not log('  recherche hors du texte :', q['mots']))]
     gardes = []
     for q in r:
         c = chercher_documents(q['mots']); log('document :', q['mots'], '|', len(c), 'candidats')
@@ -197,10 +208,11 @@ On veut montrer de VRAIS documents anciens qui prouvent ou montrent ce que dit l
         v = M.demander(f"Images jointes, dans l'ordre : " + ' ; '.join(f"{k + 1} = « {x['titre'][:80]} » {x['dit'][:120]}" for k, (x, _) in enumerate(vues)) + f"""\nTexte lu dans la vidéo : {lu(texte)}\n
 Il faut une image ancienne qui montre : {q['montre']}.
 `choix` : le numéro de l'image qui le montre vraiment, belle et lisible sur un téléphone ; 0 si aucune ne convient, si c'est moderne, choquant, nu, religieux au point de gêner, ou sans rapport avec le texte.
+`autre` : vrai si l'image montre une autre personne, une autre loi ou un autre événement que ceux du texte.
 `montre` : ce qu'on voit, en français, 4 à 9 mots, sans rien inventer, en nommant la personne seulement si le titre du fichier la nomme.
 `credit` : le nom français de l'œuvre, court, avec son siècle ou son année si le titre ou la description les donnent.
-Réponds en JSON.""", M.objet(choix='entier', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
-        if not 1 <= v['choix'] <= len(vues): continue
+Réponds en JSON.""", M.objet(choix='entier', autre='vrai', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
+        if not 1 <= v['choix'] <= len(vues) or v['autre']: log('  rien de juste', v); continue
         x = dict(vues[v['choix'] - 1][0])
         if any(g['titre'] == x['titre'] for g in gardes): continue
         nom = f'doc{len(gardes) + 1}'
@@ -221,45 +233,86 @@ def _octets(url):
 
 # ---------- le découpage ----------
 
-def _schema(docs):
-    T, E, O = 'texte', 'entier', M.objet; ph = [E]; k = lambda n: {'type': 'string', 'enum': [n]}
-    types = [O(type=k('question'), phrases=ph, cle=T, dessin=T), O(type=k('objets'), phrases=ph, objets=[O(dessin=T, etiquette=T, mot=T)]), O(type=k('mots'), phrases=ph, lignes=[O(a=T, b=T, mot=T)]),
-             O(type=k('frise'), phrases=ph, dates=[O(an=T, etiquette=T, dessin=T, mot=T)]), O(type=k('decor'), phrases=ph, fond=T, objets=[O(dessin=T, etiquette=T, mot=T, geste=GESTES)]), O(type=k('chiffre'), phrases=ph, nombre=T, etiquette=T, dessin=T, mot=T),
-             O(type=k('idee'), phrases=ph, texte=T, replique=T, dessin=T, mot=T), O(type=k('reponse'), phrases=ph, dessin=T, cle=T, lignes=[O(texte=T, fort='vrai', mot=T)], objets=[O(dessin=T, mot=T)])]
-    if docs: types.append(O(type=k('preuve'), phrases=ph, document=tuple(x['nom'] for x in docs), etiquette=T, mot=T))
-    return O(ambiance=AMBIANCES, plans={'type': 'array', 'items': {'anyOf': types}}, dessins=[O(nom=T, prompt=T)])
+# Un plan = une ligne : quatre fois moins de jetons à écrire que du JSON, donc quatre fois moins d'attente sur une machine gratuite.
+CHAMPS = {'question': 'cle dessin', 'objets': '*objets dessin etiquette mot', 'mots': '*lignes a b mot', 'preuve': 'document etiquette mot', 'frise': '*dates an etiquette dessin mot', 'decor': '*objets dessin etiquette mot geste',
+          'chiffre': 'nombre etiquette dessin mot', 'idee': 'texte replique dessin mot', 'reponse': 'dessin cle'}
+
+
+def _plan(type_, corps):
+    """« statue / Septième mois / septembre ; … » devient les réglages du plan ; ValueError si la ligne n'a pas la bonne forme."""
+    B = [[c.strip(' «»"') for c in re.split(r'\s*[/|]\s*', x.strip())] for x in corps.split(';') if x.strip()]; noms = CHAMPS[type_].split(); r = {}
+    def remplir(cs, ns):
+        if len(cs) != len(ns): raise ValueError(f'{type_} : {ns} attendus, reçu {cs}')
+        return dict(zip(ns, cs))
+    if type_ == 'decor': r['fond'] = B.pop(0)[0]
+    if type_ == 'reponse':
+        r = {**remplir(B[0], noms), 'lignes': [], 'objets': []}
+        for x in B[1:]:
+            if x[0].startswith('+'): r['objets'].append(remplir([x[0].lstrip('+ '), *x[1:]], ['dessin', 'mot']))
+            else: y = remplir(x, ['texte', 'mot']); r['lignes'].append({'texte': y['texte'].strip('* '), 'fort': '*' in y['texte'], 'mot': y['mot']})
+    elif noms[0][0] == '*': r[noms[0][1:]] = [remplir(x, noms[1:]) for x in B]
+    else: r.update(remplir([c for x in B for c in x], noms))
+    return r
+
+
+def lire_plans(sortie, base=None):
+    """Les lignes du modèle, posées sur `base` s'il ne corrige que quelques plans : une ligne remplace les plans qui portent les mêmes phrases."""
+    d = json.loads(json.dumps(base or {'ambiance': 'theatre', 'plans': [], 'dessins': []}))
+    for l in (sortie or '').splitlines():
+        l = l.strip().strip('`').strip('*').strip(); a = re.match(r'AMBIANCE\W+(\w+)', l, re.I); z = re.match(r'DESSIN\s+([^:]+?)\s*:\s*(.+)', l, re.I); m = re.match(r'(\d[\d\s,etàa-]*?)\s*\|\s*(\w+)\s*\|\s*(.+)', l)
+        if a and normaliser(a[1]) in AMBIANCES: d['ambiance'] = normaliser(a[1])
+        elif z: d['dessins'] = [x for x in d['dessins'] if x['nom'] != z[1].strip()] + [{'nom': z[1].strip(), 'prompt': z[2].strip()}]
+        elif m and normaliser(m[2]) in CHAMPS:
+            n = [int(x) for x in re.findall(r'\d+', m[1])]; n = list(range(n[0], n[-1] + 1)); t = normaliser(m[2])
+            try: p = {'type': t, 'phrases': n, **_plan(t, m[3])}
+            except (ValueError, IndexError) as x: log('  ligne illisible :', l[:120], x); continue
+            d['plans'] = sorted([q for q in d['plans'] if not set(q['phrases']) & set(n)] + [p], key=lambda q: q['phrases'][0])
+    return _noms(d)
+
+
+def en_lignes(d):
+    r = [f"AMBIANCE {d['ambiance']}"]
+    for p in d['plans']:
+        noms = CHAMPS[p['type']].split(); j = lambda x, ns: ' / '.join(str(x[k]) for k in ns)
+        if p['type'] == 'reponse': c = [j(p, noms)] + [f"{x['texte']}{' *' if x['fort'] else ''} / {x['mot']}" for x in p['lignes']] + [f"+ {x['dessin']} / {x['mot']}" for x in p['objets']]
+        elif noms[0][0] == '*': c = ([p['fond']] if 'fond' in p else []) + [j(x, noms[1:]) for x in p[noms[0][1:]]]
+        else: c = [j(p, noms).replace(' / ', ' | ') if p['type'] == 'question' else j(p, noms)]
+        r.append(f"{','.join(map(str, p['phrases']))} | {p['type']} | {' ; '.join(c)}")
+    return '\n'.join(r + [f"DESSIN {x['nom']} : {x['prompt']}" for x in d['dessins']])
+
+
+GUIDE = """LES PLANS, un par ligne : numéros des phrases | type | contenu. Les morceaux d'un contenu se séparent par « / », les éléments d'une liste par « ; ».
+1 | question | mot de la question qui devient rouge / dessin                      → le titre et un grand objet qui dit le sujet (phrase 1, toujours)
+2 | objets | dessin / étiquette / mot ; dessin / étiquette / mot                  → 1 à 3 objets suspendus, pour une liste ou une chose à montrer
+3 | mots | ce qu'on lit / ce que ça cache / mot ; … / … / …                      → 2 à 5 étiquettes qui se retournent, pour le sens d'un nom
+4 | preuve | doc1 / étiquette / mot                                               → un des vrais documents
+5 | frise | 153 / étiquette / dessin / mot ; 1564 / étiquette / dessin / mot      → 2 ou 3 dates sur une corde
+6 | decor | dessin du lieu vide ; dessin / étiquette / mot / geste                → un grand lieu où entrent 1 ou 2 choses ; geste : marche, leve ou tombe
+7 | chiffre | nombre / étiquette / dessin / mot                                   → un nombre géant qui surprend
+8 | idee | l'idée fausse / la réplique / dessin / mot                             → une affiche qui se déchire, SEULEMENT si la voix dit qu'une réponse courante est fausse
+9 | reponse | dessin de la question / mot où il se colore ; ligne courte * / mot ; ligne courte / mot ; + dessin déjà vu / mot    → dernière phrase : 2 ou 3 lignes qui écrivent la réponse, une seule avec *
+DESSIN nom : prompt en anglais"""
 
 
 def decouper(question, texte, faits, docs, avant=None, mal=None):
     l = '\n'.join(f"{i + 1}. {p['dit']}" for i, p in enumerate(texte['phrases']))
-    p = f"""Tu mets en scène une vidéo verticale : un théâtre de papier, des gravures anciennes découpées, en noir et blanc, qui prennent leur couleur au mot qui compte.
+    return lire_plans(M.demander(f"""Tu mets en scène une vidéo verticale : un théâtre de papier, des gravures anciennes découpées, en noir et blanc, qui prennent leur couleur au mot qui compte.
 
 LE TEXTE LU, phrase par phrase :
 {l}
 
 LES VRAIS DOCUMENTS trouvés : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'aucun'}
 
-Choisis un plan par phrase (deux phrases très courtes et liées peuvent partager un plan). Types :
-- question (phrase 1) : le titre, un seul grand objet qui dit le sujet ; cle : le mot de la question qui devient rouge.
-- objets : 1 à 3 objets suspendus qui prennent leur couleur quand la voix les nomme. Pour une liste, ou une chose à montrer.
-- mots : 2 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça cache. Pour le sens d'un nom, une équivalence.
-- preuve : un des vrais documents, avec sa date ou son nom sur l'étiquette.
-- frise : 2 ou 3 dates sur une corde, quand la phrase va d'une date à l'autre.
-- decor : un grand lieu (fond) où un ou deux personnages ou objets entrent : geste marche, leve ou tombe. Pour un événement.
-- chiffre : un nombre géant devant un objet, quand le nombre surprend.
-- idee : une affiche qui se déchire, SEULEMENT si la voix dit qu'une réponse courante est fausse.
-- reponse (dernière phrase) : le grand objet de la question, `cle` = le mot où il se colore, 2 ou 3 `lignes` courtes qui écrivent la réponse (une seule avec fort), et 0 à 2 petits objets déjà vus.
+{GUIDE}
 
 RÈGLES
-- `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots repères suivent l'ordre de la voix.
+- Un plan par phrase, toutes les phrases dans l'ordre (deux phrases très courtes et liées peuvent partager un plan : « 3,4 »). Quatre types différents au moins, jamais trois fois le même de suite{', au moins un plan preuve' if docs else ''}.
+- `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots suivent l'ordre de la voix.
 - Ce qu'on voit est ce que la voix dit au même instant. Jamais une image vague.
-- `etiquette` : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
-- `dessins` : la liste des dessins à faire, 5 à 10. nom : un mot français sans accent ; prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit, ni chiffre, ni calendrier avec des dates. Le même nom sert dans plusieurs plans. Le `fond` d'un decor est un dessin à part : un lieu vide.
-- `ambiance` : hiver, antique, campagne, mer ou theatre.
-Réponds en JSON."""
-    if avant: p += '\n\nTON DÉCOUPAGE D’AVANT :\n' + json.dumps(avant, ensure_ascii=False) + '\n\nCE QUI NE VA PAS, corrige le et garde le reste :\n- ' + '\n- '.join(mal[:14])
-    d = M.demander(p, _schema(docs), temperature=.4 if not avant else .25, sortie=3200)
-    return _noms(d)
+- Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
+- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit, ni chiffre, ni calendrier avec des dates. Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
+{('TON DÉCOUPAGE D’AVANT' + chr(10) + en_lignes(avant) + chr(10) + 'CE QUI N’ALLAIT PAS' + chr(10) + '- ' + (chr(10) + '- ').join(mal[:14]) + chr(10)) if avant else ''}
+Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis les lignes DESSIN, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1500, brut=True))
 
 
 def _noms(d):
@@ -275,29 +328,23 @@ def _noms(d):
 
 
 def retoucher(texte, docs, d, mal):
-    """Ne refait que les plans en cause : un découpage entier demande un quart d'heure à la machine."""
+    """Ne refait que les plans en cause."""
     dits = '\n'.join(f"{i + 1}. {p['dit']}" for i, p in enumerate(texte['phrases']))
-    r = M.demander(f"""Une vidéo se découpe en plans, chacun posé sur des phrases lues par une voix.
+    return lire_plans(M.demander(f"""Une vidéo se découpe en plans, chacun posé sur des phrases lues par une voix.
+
+{GUIDE}
 
 LES PHRASES
 {dits}
 
-LES PLANS
-{chr(10).join(f'{i + 1}. ' + json.dumps(p, ensure_ascii=False) for i, p in enumerate(d['plans']))}
-
-LES DESSINS
-{chr(10).join(x['nom'] + ' : ' + x['prompt'] for x in d['dessins'])}
+LE DÉCOUPAGE
+{en_lignes(d)}
 Vrais documents : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'aucun'}
 
 CE QUI NE VA PAS
 - {(chr(10) + '- ').join(mal[:14])}
 
-Rends SEULEMENT ce qui change : `plans` : `n` le numéro du plan et `plan` sa nouvelle version, sur les mêmes phrases ; `dessins` : les dessins nouveaux ou réécrits (nom, prompt en anglais). `mot` est un mot EXACT de la phrase du plan ; une étiquette fait 24 signes au plus. Réponds en JSON.""",
-                   M.objet(plans=[M.objet(n='entier', plan=_schema(docs)['properties']['plans']['items'])], dessins=[M.objet(nom='texte', prompt='texte')]), temperature=.3, sortie=1800)
-    P = list(d['plans']); neufs = {re.sub(r'\W', '', normaliser(x['nom'])) for x in r['dessins']}
-    for x in r['plans']:
-        if 1 <= x['n'] <= len(P): P[x['n'] - 1] = x['plan']
-    return _noms({**d, 'plans': P, 'dessins': [x for x in d['dessins'] if x['nom'] not in neufs] + r['dessins']})
+Écris SEULEMENT les lignes à changer, entières (une ligne remplace le plan des mêmes phrases ; DESSIN pour un dessin nouveau ou réécrit), et rien d'autre. `mot` est un mot EXACT de la phrase du plan ; une étiquette fait 24 signes au plus.""", temperature=.3, sortie=700, brut=True), d)
 
 
 def main(chemin, arret=None):
