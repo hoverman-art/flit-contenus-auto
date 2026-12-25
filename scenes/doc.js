@@ -132,9 +132,9 @@ const TYPES = {
   },
 
   async mots(kit, o, M) {
-    const R = o.lignes, n = R.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), peu = n < 3, haut = peu ? 3.55 : 3.35, pas = peu ? 5.4 / n : Math.min(1.55, 5.2 / n), E = R.map((r, i) => {          // peu de lignes : le mot en grand, ce qu'il cache dessous
-      const a = T.etiquette(r.a, {h: peu ? 1.05 : .86}), b = T.etiquette(r.b, {h: peu ? 1.35 : 1.12, couleur: T.ROUGE}), s = T.groupe(), ka = Math.min(1, (peu ? 3.9 : 2.6) / a.l), kb = Math.min(1, (peu ? 3.6 : 2.08) / b.l); a.scale.setScalar(ka); b.scale.setScalar(kb); const la = a.l * ka, lb = b.l * kb, tot = la + lb + .25, p = T.groupe(b);
-      if (peu) { a.position.set(-.25, 0, 0); p.position.set(.32, -a.h * ka / 2 - b.h * kb / 2 + .06, .16); } else { a.position.x = -tot / 2 + la / 2; p.position.x = tot / 2 - lb / 2; }
+    const R = o.lignes, n = R.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), peu = n < 3, seul = n === 1, haut = seul ? 2.75 : peu ? 3.55 : 3.35, pas = peu ? 5.4 / n : Math.min(1.55, 5.2 / n), E = R.map((r, i) => {          // peu de lignes : le mot en grand, ce qu'il cache dessous
+      const a = T.etiquette(r.a, {h: r.a.length > 9 ? .86 : seul ? 1.5 : peu ? 1.05 : .86}), b = T.etiquette(r.b, {h: r.b.length > 9 ? .95 : seul ? 2 : peu ? 1.35 : 1.12, couleur: T.ROUGE}), s = T.groupe(), ka = Math.min(1, (seul ? 4.2 : peu ? 3.9 : 2.6) / a.l), kb = Math.min(1, (seul ? 4.2 : peu ? 3.6 : 2.08) / b.l); a.scale.setScalar(ka); b.scale.setScalar(kb); const la = a.l * ka, lb = b.l * kb, tot = la + lb + .25, p = T.groupe(b);
+      if (peu) { a.position.set(seul ? -.1 : -.25, 0, 0); p.position.set(seul ? .08 : .32, -a.h * ka / 2 - b.h * kb / 2 + .06, .16); } else { a.position.x = -tot / 2 + la / 2; p.position.x = tot / 2 - lb / 2; }
       s.add(a, p); for (const x of [-.4, .4]) s.add(T.fil(a.position.x + x * la, .3, -.1, i ? pas - .5 : 9)); const y = haut - i * pas - (peu ? .55 : .3); L.pose(s, 0, y, .3 + i * .05); return {s, p, a, y, q: r.quand ?? 1 + i * .8, i}; });
     return (t) => { L.vie(t); E.forEach(({s, p, y, q, i}) => { const c = T.tombe(t, .04 + i * .1, 8, .5), b = M.part(t, q - .08, .34); s.position.y = y + c.y; s.rotation.z = c.r + .012 * Math.sin(t * 1.9 + i * 1.4); p.visible = b > 0; p.rotation.x = -Math.PI / 2 * (1 - M.rebond(b)); p.scale.setScalar(1 + .16 * Math.sin(Math.PI * M.part(t, q + .15, .3))); });
       T.appareil(kit, {x: 0, y: -.05, vue: 9.7 - .14 * t, dx: 1.4 - .5 * t, dy: .3, net: .3}); };
