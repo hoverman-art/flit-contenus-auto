@@ -110,11 +110,11 @@ const TYPES = {
   async idee(kit, o, M) {
     const L = await lieu(kit, o, {lune: null}), g = T.groupe(), q0 = o.dechire ?? 99; L.pose(g, 0, .75, 0); const W = 4.6, H = 6.0;
     const entiere = T.affiche(W, H), M2 = [-1, 1].map((m) => T.affiche(W, H, {moitie: m})); g.add(entiere, ...M2);
-    const c = await objet(o, o.image, {hm: 3.1, lm: 3.3, ancre: .5, gris: 0}); c.position.set(0, -.55, .3); const nom = T.groupe(...lignes(o.texte, 15, 2).map((s, i, a) => { const m = ligne(s.replace(/\u00a0/g, ' '), {h: a.length > 1 ? .56 : .72, large: 4.5, couleur: T.ROUGE}); m.position.y = -(i - (a.length - 1) / 2) * .98; return m; })); nom.position.set(0, 2.2, .42); g.add(c, nom, T.fil(-1.8, 3, 0), T.fil(1.8, 3, 0));
+    const c = await objet(o, o.image, {hm: 3.1, lm: 3.3, ancre: .5, gris: 0}); c.position.set(0, -.55, .3); const nom = T.groupe(...lignes(o.texte, 15, 2).map((s, i, a) => { const m = ligne(s.replace(/\u00a0/g, ' '), {h: a.length > 1 ? .56 : .72, large: 4.5, couleur: T.ROUGE}); m.position.y = -(i - (a.length - 1) / 2) * .98; return m; })); nom.position.set(0, 2.02, .42); g.add(c, nom, T.fil(-1.8, 3, 0), T.fil(1.8, 3, 0));
     const r = titre(o.replique || "C'est faux.", [], 1.3, {h: 1, n: 12, maxi: 2, z: 1.2}); r.forEach((x) => kit.scene.add(x));
     return (t) => { L.vie(t); const k = T.tombe(t, 0, 7.5, .42), q = Math.max(0, t - q0), chute = (v) => -v * q - 13 * q * q; g.position.y = .75 + k.y; g.rotation.z = k.r;
       entiere.visible = q <= 0; M2.forEach((m, i) => { const s = i ? 1 : -1; m.visible = q > 0; m.position.set(s * (.3 * M.sortie(M.part(t, q0, .1)) + 1.7 * q), chute(-.6 + i * .8), .1 + i * .1); m.rotation.z = -s * (.05 + 1.1 * q * q * 2); });
-      c.position.set(.2 * q, -.55 + chute(-1.8), .3 + 1.5 * q); c.rotation.z = -2.2 * q; nom.position.set(-.5 * q, 2.2 + chute(.3), .42 + q); nom.rotation.z = 1.4 * q; nom.visible = q < .4;
+      c.position.set(.2 * q, -.55 + chute(-1.8), .3 + 1.5 * q); c.rotation.z = -2.2 * q; nom.position.set(-.5 * q, 2.02 + chute(.3), .42 + q); nom.rotation.z = 1.4 * q; nom.visible = q < .4;
       r.forEach((x, i) => { const p = M.part(t, q0 + .16 + i * .08, .22); x.visible = p > 0; x.scale.setScalar(1.7 - .7 * M.sortie(p)); x.rotation.z = -.035; });
       const s = .07 * Math.exp(-7 * q) * Math.sin(55 * q); T.appareil(kit, {x: s, y: .05 - s, vue: 10 - .12 * t, dx: 1.2 - .5 * t, dy: .3, net: .2}); };
   },
