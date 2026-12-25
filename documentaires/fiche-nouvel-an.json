@@ -18,6 +18,14 @@
     {
      "url": "https://fr.wikipedia.org/wiki/Calendrier_julien",
      "extrait": "L'année commençait en mars, et les mois de septembre, octobre, novembre et décembre portaient un nom conforme à leur rang (« septième », « huitième », « neuvième » et « dixième »)."
+    },
+    {
+     "url": "https://www.history.com/articles/new-year-march-ancient-rome",
+     "extrait": "When Rome was founded in 753 B.C., according to tradition, each new year would begin in March, rather than January."
+    },
+    {
+     "url": "https://www.webexhibits.org/calendars/calendar-roman.html",
+     "extrait": "The year began in March and consisted of 10 months, six of 30 days and four of 31 days, making a total of 304 days: it ended in December, to be followed by what seems to have been an uncounted winter gap."
     }
    ],
    "doute": false
@@ -33,6 +41,14 @@
     {
      "url": "https://fr.wikipedia.org/wiki/Calendrier_julien",
      "extrait": "L'année commençait en mars, et les mois de septembre, octobre, novembre et décembre portaient un nom conforme à leur rang (« septième », « huitième », « neuvième » et « dixième »)."
+    },
+    {
+     "url": "https://www.history.com/articles/new-year-march-ancient-rome",
+     "extrait": "For example, September and December meant seventh month and 10th month, respectively."
+    },
+    {
+     "url": "https://www.webexhibits.org/calendars/calendar-roman.html",
+     "extrait": "The last six names were taken from the words for five, six, seven, eight, nine, and ten."
     }
    ],
    "doute": false
@@ -94,6 +110,14 @@
     {
      "url": "https://www.herodote.net/9_aout_1564-evenement-15640809.php",
      "extrait": "Auparavant, le début de l'année variait selon les provinces et les pays : à Lyon, c'était le 25 décembre, ailleurs encore le jour de Pâques, mais dans la plus grande partie de la chrétienté médiévale, elle commençait le 25 mars, jour de l'Annonciation, selon une prescription énoncée par quelques moines du VIIIe siècle dans la continuité des travaux de Denis le Petit et Bède le Vénérable."
+    },
+    {
+     "url": "https://www.history.com/articles/new-year-march-ancient-rome",
+     "extrait": "After the fall of Rome, many Christian-dominant societies moved new year to December 25 or March 25."
+    },
+    {
+     "url": "https://icalendrier.fr/feries/nouvel-an",
+     "extrait": "Elle débute généralement soit le 25 décembre avec la Nativité, soit le 25 mars, jour de l’Annonciation, ou à Pâques, dont la date fluctue entre le 22 mars et le 25 avril."
     }
    ],
    "doute": false
@@ -109,6 +133,10 @@
     {
      "url": "https://fr.wikipedia.org/wiki/%C3%89dit_de_Roussillon",
      "extrait": "L’édit de Roussillon est un édit de 1564 qui fait commencer l’année en France le 1er janvier."
+    },
+    {
+     "url": "https://www.history.com/articles/new-year-march-ancient-rome",
+     "extrait": "Germany did so in 1544, followed by Spain and Portugal in 1556 and France in 1564."
     }
    ],
    "doute": false
