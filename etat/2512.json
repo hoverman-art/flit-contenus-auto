@@ -1,6 +1,8 @@
 {
- "manques": [],
- "soir_juge": false,
+ "manques": [
+  "Carrousel : aucune publication"
+ ],
+ "soir_juge": true,
  "passages": [
   {
    "heure": "06 h 49",
@@ -9,5 +11,12 @@
    "dernier": "22 h 23",
    "fois": 17
   }
- ]
+ ],
+ "concept_rapporte": true,
+ "carrousel_absence_signalee": true,
+ "mail": {
+  "par": "bilan",
+  "cause": "Carrousel : aucune publication",
+  "heure": "22 h 31"
+ }
 }
