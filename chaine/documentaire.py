@@ -161,8 +161,13 @@ def verifier(e, plans):
 
 # ---------- les images des plans ----------
 
-def fichiers_de_scene(nom):
-    """Tout ce dont une scène dépend : son module, ceux qu'elle importe, et les images de scenes/pere-noel qu'elle nomme entre guillemets."""
+def _mots_des_reglages(v):
+    return [x for y in (v.values() if isinstance(v, dict) else v if isinstance(v, list) else []) for x in _mots_des_reglages(y)] or ([v] if isinstance(v, str) else [])
+
+
+def fichiers_de_scene(nom, reglages=None):
+    """Tout ce dont une scène dépend : son module, ceux qu'elle importe, les images de scenes/pere-noel qu'elle nomme entre guillemets, et celles de
+    l'épisode que ses réglages nomment (scenes/episodes/<id>/) : une image redessinée fait recalculer son plan, et lui seul."""
     vus, reste = [], ['scenes/moteur.js', 'scenes/moteur.html', f'scenes/{nom}.js']
     while reste:
         f = reste.pop(0)
@@ -173,13 +178,15 @@ def fichiers_de_scene(nom):
         reste += [x for x in re.findall(r"from '/(scenes/[\w/.-]+\.js)'", code)]
         noms = set(re.findall(r"'([\w-]+)'", code)) | ({'c1896', 'c1901', 'c1902', 'c1904', 'c1905'} if "'c' +" in code else set())
         vus += [i for n in sorted(noms) for i in (f'scenes/pere-noel/{n}.webp', f'scenes/pere-noel/{n}-encre.webp') if i not in vus and os.path.exists(os.path.join(RACINE, i))]
+    r = reglages or {}
+    vus += [i for n in sorted(set(_mots_des_reglages(r))) if re.fullmatch(r'\w+', n) for i in (f'scenes/episodes/{r.get("id")}/{n}.webp', f'scenes/episodes/{r.get("id")}/{n}-encre.webp') if os.path.exists(os.path.join(RACINE, i))]
     return vus
 
 
 def dossier_images(p):
     base = os.path.join(dossier(p['episode']), 'images')
     if p['matiere'] == 'scene':
-        cle = _empreinte(_contenu(*fichiers_de_scene(p['scene'])), p['reglages'], p.get('passes', PASSES))
+        cle = _empreinte(_contenu(*fichiers_de_scene(p['scene'], p['reglages'])), p['reglages'], p.get('passes', PASSES))
     else:
         f = p.get('fichier') or source_archive(p)
         s = os.stat(f)

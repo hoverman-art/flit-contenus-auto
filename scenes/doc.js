@@ -10,7 +10,11 @@
 //   reponse  : l'objet du début en couleurs, la réponse qui se pose mot à mot, les objets de l'histoire autour.
 //   fin      : le castor et le nom de l'application.
 // Tous les instants (`quand`, `encre`) sont en secondes depuis le début du plan ; le montage les pose sur les mots de la voix.
-import * as T from '/scenes/theatre.js';
+import * as Th from '/scenes/theatre.js';
+
+const ECRITS = [];                                  // tout ce qui se lit dans le plan : le contrôle vérifie que chaque texte tient à l'écran, hors des sous titres
+const lisible = (m, texte) => { ECRITS.push([texte, m]); return m; };
+const T = {...Th, etiquette: (t, o) => lisible(Th.etiquette(t, o), t), mot: (t, o) => lisible(Th.mot(t, o), t)};
 
 const SOL = -2.55;                                  // le haut du sol : les sous titres se posent dessus, jamais sur un visage
 const TONS = {hiver: ['#FBF6EC', '#777C8C'], antique: ['#E3CFA4', '#8E7F86'], campagne: ['#C9CC9A', '#7F93A0'], theatre: ['#D9C3A0', '#7A6F7C'], mer: ['#A9C4C6', '#6F8596']};
@@ -23,11 +27,11 @@ function ligne(texte, {h = .9, cle = [], large = 4.95, epaisseur = .12, couleur 
   const mots = texte.split(' '), esp = 62, long = mots.map((m) => c0.measureText(m).width), somme = long.reduce((a, b) => a + b, 0) + esp * (mots.length - 1);
   h = Math.min(h, (large - .4) / (somme / 200)); const marge = .05 + .09 * h, l = somme / 200 * h, W0 = l + 2 * marge + .16, H0 = h * 1.32 + 2 * marge, plat = (m) => m.toLowerCase().replace(/[.,!?:;«»"]/g, '');
   const rouges = new Set(cle.map(plat));
-  return T.peinte(W0, H0, (x, W) => {
+  return lisible(T.peinte(W0, H0, (x, W) => {
     const k = W / W0; x.font = `400 ${h * k}px ${police}`; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; const y = (marge + h) * k; let u = (W0 - l) / 2 * k; const pos = long.map((v) => { const r = u; u += (v + esp) / 200 * h * k; return r; });
     x.strokeStyle = x.fillStyle = T.PAPIER; x.lineWidth = 2 * marge * k; mots.forEach((m, i) => { x.strokeText(m, pos[i], y); x.fillText(m, pos[i], y); }); x.fillRect(pos[0], y - h * k * .5, l * k, h * k * .3);
     mots.forEach((m, i) => { x.fillStyle = rouges.has(plat(m)) ? T.ROUGE : couleur; x.fillText(m, pos[i], y); });
-  }, {ppu: Math.min(260, 1900 / W0), epaisseur});
+  }, {ppu: Math.min(260, 1900 / W0), epaisseur}), texte);
 }
 
 /** Coupe un titre en lignes équilibrées de `n` signes au plus. */
@@ -190,5 +194,10 @@ const TYPES = {
 
 export async function creer(kit, o, M) {
   if (!TYPES[o.type]) throw new Error('type de plan inconnu : ' + o.type);
+  window.textes = () => ECRITS.map(([texte, m]) => {
+    let vu = true, opaque = 1; for (let p = m; p; p = p.parent) { vu &&= p.visible; opaque = Math.min(opaque, Math.abs(p.scale.x)); }
+    const X = [], Y = [], v = new kit.THREE.Vector3(); for (const a of [-.5, .5]) for (const b of [-.5, .5]) { v.set(a * m.l, b * m.h, 0).applyMatrix4(m.matrixWorld).project(kit.camera); X.push((v.x + 1) / 2 * kit.largeur); Y.push((1 - v.y) / 2 * kit.hauteur); }
+    return {texte, vu: vu && opaque > .5, x0: Math.min(...X), x1: Math.max(...X), y0: Math.min(...Y), y1: Math.max(...Y)};
+  });
   const maj = await TYPES[o.type](kit, o, M); return {passe: T.cielDeSalle(kit), maj};
 }
