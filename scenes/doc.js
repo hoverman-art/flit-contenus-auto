@@ -132,8 +132,8 @@ const TYPES = {
 
   async mots(kit, o, M) {
     const R = o.lignes, n = R.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), peu = n < 3, haut = peu ? 3.55 : 3.35, pas = peu ? 5.4 / n : Math.min(1.55, 5.2 / n), E = R.map((r, i) => {          // peu de lignes : le mot en grand, ce qu'il cache dessous
-      const a = T.etiquette(r.a, {h: peu ? 1.05 : .86}), b = T.etiquette(r.b, {h: peu ? 1.35 : 1.12, couleur: T.ROUGE}), s = T.groupe(), ka = Math.min(1, (peu ? 4.4 : 3.1) / a.l), kb = Math.min(1, (peu ? 4.2 : 1.75) / b.l); a.scale.setScalar(ka); b.scale.setScalar(kb); const la = a.l * ka, lb = b.l * kb, tot = la + lb + .25, p = T.groupe(b);
-      if (peu) { a.position.set(-.35, 0, 0); p.position.set(.5, -a.h * ka / 2 - b.h * kb / 2 + .06, .16); } else { a.position.x = -tot / 2 + la / 2; p.position.x = tot / 2 - lb / 2; }
+      const a = T.etiquette(r.a, {h: peu ? 1.05 : .86}), b = T.etiquette(r.b, {h: peu ? 1.35 : 1.12, couleur: T.ROUGE}), s = T.groupe(), ka = Math.min(1, (peu ? 3.9 : 2.6) / a.l), kb = Math.min(1, (peu ? 3.6 : 2.08) / b.l); a.scale.setScalar(ka); b.scale.setScalar(kb); const la = a.l * ka, lb = b.l * kb, tot = la + lb + .25, p = T.groupe(b);
+      if (peu) { a.position.set(-.25, 0, 0); p.position.set(.32, -a.h * ka / 2 - b.h * kb / 2 + .06, .16); } else { a.position.x = -tot / 2 + la / 2; p.position.x = tot / 2 - lb / 2; }
       s.add(a, p); for (const x of [-.4, .4]) s.add(T.fil(a.position.x + x * la, .3, -.1, i ? pas - .5 : 9)); const y = haut - i * pas - (peu ? .55 : .3); L.pose(s, 0, y, .3 + i * .05); return {s, p, a, y, q: r.quand ?? 1 + i * .8, i}; });
     return (t) => { L.vie(t); E.forEach(({s, p, y, q, i}) => { const c = T.tombe(t, .04 + i * .1, 8, .5), b = M.part(t, q - .08, .34); s.position.y = y + c.y; s.rotation.z = c.r + .012 * Math.sin(t * 1.9 + i * 1.4); p.visible = b > 0; p.rotation.x = -Math.PI / 2 * (1 - M.rebond(b)); p.scale.setScalar(1 + .16 * Math.sin(Math.PI * M.part(t, q + .15, .3))); });
       T.appareil(kit, {x: 0, y: -.05, vue: 9.7 - .14 * t, dx: 1.4 - .5 * t, dy: .3, net: .3}); };
@@ -188,7 +188,7 @@ const TYPES = {
 
   async chiffre(kit, o, M) {
     const L = await lieu(kit, o, {}), q = o.quand ?? .8, d = o.image ? await objet(o, o.image, {hm: 5.4, lm: 4.8, epaisseur: .14}) : null; if (d) L.pose(d, 0, SOL - .7, 0);
-    const a = ligne(o.nombre, {h: 1.9, large: 4.55, couleur: T.ROUGE, epaisseur: .2}), b = o.texte ? ligne(o.texte, {h: .7, large: 4.4, epaisseur: .14}) : null, g = T.groupe(a); if (b) { b.position.set(.08, -a.h * .5 - b.h * .5 + .08, .12); g.add(b); } L.pose(g, 0, .75, 1.7);
+    const a = ligne(o.nombre, {h: 1.9, large: 4.55, couleur: T.ROUGE, epaisseur: .2}), b = o.texte ? ligne(o.texte, {h: .7, large: 4.4, epaisseur: .14}) : null, g = T.groupe(a); if (b) { b.position.set(.08, -a.h * .5 - b.h * .5 + .08, .12); g.add(b); } L.pose(g, 0, 1.15, 1.7);
     return (t) => { L.vie(t); if (d) { d.encre(t, Math.min(q - .5, 1), 1.2); d.rotation.x = T.releve(t, 0, .5); } const p = M.part(t, q, .2), k = Math.max(0, t - q - .2); g.visible = p > 0; g.scale.setScalar(1.9 - .9 * M.entree(p)); g.rotation.z = -.045 + .012 * Math.sin(t * 2); const s = .06 * Math.exp(-9 * k) * Math.sin(50 * k) * (p >= 1 ? 1 : 0); T.appareil(kit, {x: s, y: -s, vue: 10 - .15 * t, dx: 1.4 - .6 * t, dy: .3, net: .6}); };
   },
 

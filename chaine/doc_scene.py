@@ -95,6 +95,8 @@ def reproches(d, texte, faits, docs):
             if len(t) > (34 if p['type'] in ('reponse', 'idee') else 24): mal.append(f'{nom} : « {t} » est trop long à lire, 24 signes au plus')
             if TIRETS.search(t): mal.append(f'{nom} : un tiret dans « {t} »')
             if R.nombres_dits(t) - permis: mal.append(f'{nom} : le nombre de « {t} » n’est pas dans le texte')
+        for t, n in [(x.get(k) or '', 14) for x in p.get('lignes') or [] for k in ('a', 'b') if p['type'] == 'mots'] + [(p.get('nombre') or '', 8)] * (p['type'] == 'chiffre'):
+            if len(t) > n: mal.append(f'{nom} : « {t} » est trop long pour être grand, {n} signes au plus')
         for q in [p] + _reperes(p):
             for k in ('dessin', 'fond'):
                 if q.get(k):

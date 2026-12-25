@@ -144,6 +144,12 @@ def test_un_dessin_jamais_reussi_laisse_sa_place():
     assert [x['etiquette'] for x in S.echanger(d, 'horloge', 'casque')['plans'][0]['objets']] == ['b']
 
 
+def test_un_mot_qui_se_retourne_et_un_nombre_geant_sont_courts():
+    L = lambda b: change(1, lignes=[{'a': 'septembre', 'b': b, 'mot': 'septembre'}, {'a': 'sept', 'b': '7', 'mot': 'sept'}])
+    assert any('capitale impériale' in x for x in mal(L('capitale impériale'))) and not any('trop long' in x for x in mal(L('septième mois')))
+    assert any('trop long' in x for x in mal(change(1, type='chiffre', nombre='sept millions', etiquette='x', dessin='horloge', mot='sept')))
+
+
 def test_les_dessins_gardent_leur_couleur():
     d = S.lire_plans(LIGNES.replace('a marble statue', 'black and white engraving, a marble statue').replace('red cover"', 'red cover, black and white engraving"')); assert not any('black and white' in x['prompt'] for x in d['dessins'])
     d = S.reparer(S.lire_plans(LIGNES.replace('Charles IX / Charles', 'le roi / Charles')), T); assert d['plans'][2]['etiquette'] == 'Le roi'
