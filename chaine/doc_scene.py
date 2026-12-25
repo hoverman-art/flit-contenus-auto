@@ -1,0 +1,264 @@
+"""Du texte prouvé à l'épisode : les vrais documents (Wikimedia Commons, licence libre), le découpage en plans, les dessins à faire, les reperes
+posés sur les mots de la voix. Le modèle choisit dans la bibliothèque de scenes/doc.js et la remplit ; il n'écrit jamais de code, et ce que
+`reproches` refuse lui revient. Usage : python3 doc_scene.py documentaires/auto/nouvel-an.json"""
+import json, os, re, sys, time, urllib.parse
+import doc_modele as M, doc_recherche as D, doc_regles as R
+from commun import TIRETS, log, normaliser
+from doc_texte import garder, lu
+
+AMBIANCES = ('hiver', 'antique', 'campagne', 'mer', 'theatre')
+GESTES = ('marche', 'leve', 'tombe')
+STYLE = ("Vintage hand coloured engraving from a nineteenth century encyclopedia: {}. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, "
+         "isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters.")
+STYLE_FOND = ("Vintage hand coloured engraving, nineteenth century: {}. Wide view, empty foreground, deep perspective. Fine black ink hatching lines, flat watercolour tints. No people, no text, no letters, no frame.")
+SIGNATURE = ('Tu le savais ? Teste ta culture générale sur Flit.', 'Tu le savais ? Teste ta culture générale sur [[Flit]].')
+IA_DIT = 'Dessins générés par IA'
+
+
+# ---------- des règles sans modèle ----------
+
+def repere(mot, dit):
+    """Le mot de la phrase qui porte l'instant : tel qu'il est écrit, ou None. D'une expression, on garde le mot le plus long."""
+    M_ = [w.strip('.,;:!?…«»"') for w in dit.replace('\u00a0', ' ').split()]; plat = lambda w: normaliser(re.sub(r"^\w{1,2}['’]", '', w))
+    for c in sorted((mot or '').split(), key=len, reverse=True):
+        for w in M_:
+            if plat(c) and plat(w) == plat(c): return w
+    for c in sorted((mot or '').split(), key=len, reverse=True):
+        for w in M_:
+            if len(plat(c)) >= 5 and plat(w)[:max(4, len(plat(c)) - 2)] == plat(c)[:max(4, len(plat(c)) - 2)]: return w
+    return None
+
+
+def _personnes(faits, texte):
+    t = ' . '.join(f['fait'] for f in faits.values()) + ' . ' + lu(texte)
+    n = re.findall(r"\b(?:roi|reine|empereur|impératrice|pape|président|général|consul|consuls|saint|sainte|peintre|dessinateur|inventeur|moine)\s+((?:[A-ZÀ-Ý][\wà-ÿ-]+\s?){1,3})", t) + re.findall(r"\b([A-ZÀ-Ý][a-zà-ÿ]+(?:\s[A-ZÀ-Ý][\wà-ÿ]+)+)", t)
+    return {normaliser(w) for x in n for w in x.split() if len(w) > 3} - {'france', 'rome', 'etats', 'unis', 'jesus', 'christ', 'pere', 'noel', 'europe', 'espagne', 'moyen', 'age', 'nouvel', 'jour'}
+
+
+def _reperes(p):
+    """Tous les objets d'un plan qui portent un `mot`, dans l'ordre où l'écran les montre."""
+    return ([p] if p.get('mot') else []) + [x for k in ('objets', 'lignes', 'dates') for x in p.get(k) or []]
+
+
+def _textes(p):
+    return [x for q in [p] + _reperes(p) for k, x in q.items() if k in ('etiquette', 'a', 'b', 'an', 'texte', 'nombre', 'replique') and x]
+
+
+def reproches(d, texte, faits, docs):
+    """Ce qui ne va pas dans un découpage, dit au modèle ; vide : bon."""
+    P, mal, ph = d.get('plans') or [], [], texte['phrases']; dessins = {x['nom']: x['prompt'] for x in d.get('dessins') or []}
+    ordre = [n for p in P for n in p.get('phrases') or []]
+    if ordre != list(range(1, len(ph) + 1)): mal.append(f'les plans doivent couvrir les phrases 1 à {len(ph)} dans l’ordre, chacune une seule fois (reçu {ordre})')
+    if not P or P[0]['type'] != 'question' or P[0].get('phrases') != [1]: mal.append('le premier plan est « question », sur la phrase 1 seule')
+    if not P or P[-1]['type'] != 'reponse': mal.append('le dernier plan est « reponse »')
+    permis = set().union(*[R.nombres_dits(p['dit']) for p in ph], *[R.nombres_dits(f['fait']) for f in faits.values()]); tous = lu(texte); vus, gens = {}, _personnes(faits, texte)
+    for i, p in enumerate(P):
+        nom = f"plan {i + 1} ({p['type']})"; dits = [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; n = sum(len(R.mots(x)) for x in dits)
+        if p['type'] in ('question', 'reponse') and 0 < i < len(P) - 1: mal.append(f'{nom} : ce type ne sert qu’au début ou à la fin')
+        if n > 25: mal.append(f'{nom} : {n} mots, trop long pour un seul plan (24 au plus)')
+        if i >= 2 and P[i - 1]['type'] == P[i - 2]['type'] == p['type']: mal.append(f'{nom} : trois plans du même type de suite')
+        rangs, der = [], -1
+        for x in _reperes(p):
+            k = next((j for j, s in enumerate(dits) if repere(x.get('mot'), s)), None)
+            if k is None: mal.append(f"{nom} : le mot « {x.get('mot')} » n'est pas dans ses phrases ({' '.join(dits)[:90]})"); continue
+            rangs.append((k, [w.strip('.,;:!?') for w in dits[k].split()].index(repere(x['mot'], dits[k]))))
+        if p['type'] in ('objets', 'frise', 'mots') and (rangs != sorted(rangs) or len(set(rangs)) != len(rangs)): mal.append(f'{nom} : les mots repères doivent être différents et dans l’ordre où la voix les dit')
+        nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 2, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
+        if nb and not nb[1] <= len(nb[0] or []) <= nb[2]: mal.append(f'{nom} : il en faut {nb[1]} à {nb[2]}, pas {len(nb[0] or [])}')
+        if p['type'] == 'preuve' and p.get('document') not in {x['nom'] for x in docs}: mal.append(f"{nom} : document inconnu « {p.get('document')} »")
+        for t in _textes(p):
+            if len(t) > (34 if p['type'] in ('reponse', 'idee') else 24): mal.append(f'{nom} : « {t} » est trop long à lire, 24 signes au plus')
+            if TIRETS.search(t): mal.append(f'{nom} : un tiret dans « {t} »')
+            if R.nombres_dits(t) - permis: mal.append(f'{nom} : le nombre de « {t} » n’est pas dans le texte')
+        for q in [p] + _reperes(p):
+            for k in ('dessin', 'fond'):
+                if q.get(k):
+                    if q[k] not in dessins: mal.append(f'{nom} : le dessin « {q[k]} » n’est pas décrit dans dessins')
+                    vus.setdefault(q[k], set()).add(k)
+        if p['type'] == 'question' and not repere(p.get('cle'), dits[0] if dits else ''): mal.append(f'{nom} : cle doit être un mot de la question')
+        if p['type'] == 'idee' and not re.search(r'faux|pas |non|croi|répond|pens', ' '.join(dits), re.I): mal.append(f'{nom} : « idee » ne sert que si la voix dit qu’une réponse courante est fausse')
+    for n, z in dessins.items():
+        if vus.get(n) == {'dessin', 'fond'}: mal.append(f'« {n} » sert de décor et d’objet : fais en deux dessins')
+        if {normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]+", z)} & gens or re.search(r'\b(portrait of|named|face of)\b', z, re.I): mal.append(f'le dessin « {n} » montre une vraie personne : montre plutôt sa couronne, son sceau, sa main qui écrit')
+        if re.search(r'\b(text|word|words|letters|reading|written|inscription|sign with|saying|label|title|number|numbers|roman numeral|date)\b', z, re.I): mal.append(f'le dessin « {n} » demande quelque chose d’écrit, le modèle d’image écrit mal : décris un objet')
+        if n not in vus: mal.append(f'le dessin « {n} » ne sert à aucun plan')
+    if len(dessins) > 11: mal.append(f'{len(dessins)} dessins, 11 au plus : réutilise les mêmes noms')
+    if docs and not any(p['type'] == 'preuve' for p in P): mal.append('aucune preuve à l’écran : un plan « preuve » doit montrer un des vrais documents')
+    if len({p['type'] for p in P}) < min(4, len(P)): mal.append('pas assez de types différents')
+    return list(dict.fromkeys(mal))
+
+
+SONS = {'question': [('papier', 0, -14)], 'idee': [('souffle', 0, -14), ('papier', .3, -8)], 'objets': [('souffle', .05, -15), ('papier', .5, -12)], 'mots': [('papier', .1, -11)], 'preuve': [('souffle', 0, -13), ('papier', .38, -7)],
+        'frise': [('papier', .1, -12)], 'decor': [('encre', .3, -12)], 'chiffre': [('papier', .1, -12)], 'reponse': [('papier', .15, -9)], 'fin': [('papier', .15, -10)]}
+
+
+def episode(ident, question, texte, d, docs, ambiance):
+    """L'épisode que lit chaine/documentaire.py."""
+    P, phrases, cles, doc = [], [], {}, {x['nom']: x for x in docs}
+    def anc(x, p, plus=0.):
+        for n in p['phrases']:
+            w = repere(x.get('mot') or x.get('cle'), texte['phrases'][n - 1]['dit'])
+            if w: cles.setdefault(n, []).append(w); return {'mot': f'p{n:02d}:{w}', 'plus': plus}
+        raise ValueError(f"repère absent : {x}")
+    for i, p in enumerate(d['plans']):
+        t, r, sons = p['type'], {'type': p['type'], 'id': ident, 'ambiance': ambiance, 'graine': i + 3}, [{'son': a, 'quand': b, 'gain': c} for a, b, c in SONS[p['type']]]; ia = bool(p.get('dessin') or p.get('fond') or any(x.get('dessin') for x in _reperes(p)))
+        bruit = lambda son, q, gain: sons.append({'son': son, 'quand': {**q, 'plus': round(q.get('plus', 0) - .06, 2)}, 'gain': gain})
+        if t == 'question': q = anc(p, p, -.1); r.update(titre=question, cle=[q['mot'].split(':', 1)[1]], image=p['dessin'], encre=q); bruit('encre', q, -9)
+        elif t == 'idee': q = anc(p, p, -.1); r.update(texte=p['texte'], replique=p['replique'], image=p['dessin'], dechire=q); bruit('dechire', q, -6)
+        elif t == 'objets':
+            r['objets'] = [{'image': x['dessin'], 'texte': x['etiquette'], 'quand': anc(x, p, -.05)} for x in p['objets']]
+            for x in r['objets']: bruit('encre', x['quand'], -10)
+        elif t == 'mots':
+            r['lignes'] = [{'a': x['a'], 'b': x['b'], 'quand': anc(x, p, .1)} for x in p['lignes']]
+            for x in r['lignes']: bruit('pose', x['quand'], -9)
+        elif t == 'preuve': q = anc(p, p, 0); r.update(image=p['document'], texte=p['etiquette'], quand=q); bruit('encre', {**q, 'plus': -.3}, -9); bruit('pose', q, -9)
+        elif t == 'frise':
+            r['dates'] = [{'an': x['an'], 'texte': x['etiquette'], 'image': x['dessin'], 'quand': anc(x, p, -.02)} for x in p['dates']]
+            for x in r['dates']: bruit('papier', x['quand'], -9)
+        elif t == 'decor':
+            r.update(fond=p['fond'], encre=.35, objets=[{'image': x['dessin'], 'texte': x['etiquette'], 'geste': x['geste'], 'quand': anc(x, p, 0)} for x in p['objets']])
+            for x in r['objets']: bruit('papier', {**x['quand'], 'plus': -.4}, -9)
+        elif t == 'chiffre': q = anc(p, p, 0); r.update(nombre=p['nombre'], texte=p['etiquette'], image=p['dessin'], quand=q); bruit('pose', {**q, 'plus': .16}, -5)
+        elif t == 'reponse':
+            r.update(image=p['dessin'], encre=anc(p, p, -.1), lignes=[{'texte': x['texte'], **({'fort': 1} if x['fort'] else {}), 'quand': anc(x, p, 0)} for x in p['lignes']], objets=[{'image': x['dessin'], 'quand': anc(x, p, 0)} for x in p.get('objets') or []])
+            bruit('encre', r['encre'], -9)
+            for x in r['lignes']: bruit('papier', x['quand'], -10)
+        n = p['phrases'][0]
+        P.append({'id': f'{i + 1:02d}-{t}', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'reglages': r, 'sons': sons, 'maxi': 9.5, 'mention': doc[p['document']]['credit'] if t == 'preuve' else IA_DIT if ia else '', **({'sans_serie': True} if t in ('question', 'reponse') else {})})
+    n = len(texte['phrases']) + 1
+    P.append({'id': f'{len(P) + 1:02d}-fin', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'sans_serie': True, 'reglages': {'type': 'fin', 'id': ident, 'ambiance': ambiance, 'flit': {'mot': f'p{n:02d}:culture', 'plus': 0}},
+              'sons': [{'son': 'papier', 'quand': .15, 'gain': -10}, {'son': 'papier', 'quand': {'mot': f'p{n:02d}:culture', 'plus': 0}, 'gain': -9}, {'son': 'piece', 'quand': {'mot': f'p{n:02d}:Flit', 'plus': .05}, 'gain': -17}]})
+    for k, x in enumerate(texte['phrases'], 1):
+        s = x['dit']
+        for w in dict.fromkeys(cles.get(k, [])[:3]): s = re.sub(rf'(?<![\w\[]){re.escape(w)}(?!\w)', lambda m: f'[[{m.group(0)}]]', s, count=1)
+        phrases.append({'id': f'p{k:02d}', 'dit': x['dit'], 'sous_titre': s, **({'sans_sous_titre': True} if k == 1 else {}), **({'silence_avant': .5} if x['role'] == 'reponse' and texte['phrases'][k - 2]['role'] != 'reponse' else {})})
+    phrases.append({'id': f'p{n:02d}', 'dit': SIGNATURE[0], 'sous_titre': SIGNATURE[1], 'silence_avant': .45}); rep = f"p{next(k for k, x in enumerate(texte['phrases'], 1) if x['role'] == 'reponse'):02d}"
+    return {'id': ident, 'serie': "D'où ça vient ?", 'titre': question, 'voix': 'Fenrir', 'vitesse': 1.05, 'habit': 'papier', 'phrases': phrases, 'plans': P, 'fin': 2.0, 'planche': 1,
+            'nappes': [{'son': 'boite_mystere', 'de': 0, 'a': {'mot': rep, 'plus': -.35}, 'gain': -10, 'fondu': .3}, {'son': 'boite_joyeuse', 'de': {'mot': rep, 'plus': -.2}, 'gain': -7, 'fondu': .1}]}
+
+
+def images_a_dessiner(d):
+    fonds = {p['fond'] for p in d['plans'] if p.get('fond')}
+    return [{'nom': x['nom'], 'genre': 'decor' if x['nom'] in fonds else 'decoupe', 'l': 768, 'h': 1344 if x['nom'] in fonds else 896, 'graine': 7,
+             'prompt': (STYLE_FOND if x['nom'] in fonds else STYLE).format(x['prompt'].strip(' .'))} for x in d['dessins']]
+
+
+# ---------- les vrais documents ----------
+
+COMMONS = 'https://commons.wikimedia.org/w/api.php?'
+
+
+def chercher_documents(requete, n=4):
+    q = {'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'search', 'gsrsearch': requete + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 14, 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 500}
+    try: P = json.loads(D.http(COMMONS + urllib.parse.urlencode(q))).get('query', {}).get('pages', [])
+    except Exception as x: log('  Commons muet :', type(x).__name__); return []
+    r, net = [], lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t or '')).strip()
+    for p in sorted(P, key=lambda p: p.get('index', 99)):
+        i = (p.get('imageinfo') or [{}])[0]; m = i.get('extmetadata') or {}; v = lambda k: net((m.get(k) or {}).get('value')); an = re.search(r'\b(1\d{3}|20\d\d)\b', v('DateTimeOriginal') + ' ' + p['title'])
+        if i.get('mime') not in ('image/jpeg', 'image/png') or not R.licence_permise(v('LicenseShortName')) or min(i.get('width') or 0, i.get('height') or 0) < 900 or not .4 < i['width'] / i['height'] < 1.7: continue
+        r.append({'titre': p['title'][5:], 'url': i['url'], 'vignette': i.get('thumburl'), 'page': i.get('descriptionurl'), 'licence': v('LicenseShortName'), 'auteur': re.sub(r'\s*\(.*?\)', '', v('Artist'))[:44].strip(' ,;') or 'auteur inconnu', 'dit': v('ImageDescription')[:220]})
+        if len(r) == n: break
+    return r
+
+
+def trouver_documents(question, texte, faits, dossier):
+    r = M.demander(f"""Texte d'un petit documentaire :\n{lu(texte)}\n\nFaits :\n""" + '\n'.join(f['fait'] for f in faits.values()) + """\n
+On veut montrer de VRAIS documents anciens qui prouvent ou montrent ce que dit le texte : portrait d'époque d'une personne nommée, pièce de monnaie, statue, fresque, manuscrit, gravure, texte officiel, vieux calendrier.
+`recherches` : 6 recherches pour Wikimedia Commons, en anglais ou dans la langue de l'objet, 2 à 5 mots, chacune avec `montre` : ce que l'on doit voir (en français, 10 mots). Rien de moderne. Réponds en JSON.""",
+                   M.objet(recherches=[M.objet(mots='texte', montre='texte')]), temperature=.2, sortie=600)['recherches'][:6]
+    gardes = []
+    for q in r:
+        c = chercher_documents(q['mots']); log('document :', q['mots'], '|', len(c), 'candidats')
+        vues = []
+        for x in c:
+            try: vues.append((x, _octets(x['vignette'])))
+            except Exception as e: log('  vignette refusée', type(e).__name__)
+        if not vues: continue
+        v = M.demander(f"Images jointes, dans l'ordre : " + ' ; '.join(f"{k + 1} = « {x['titre'][:80]} » {x['dit'][:120]}" for k, (x, _) in enumerate(vues)) + f"""\nTexte lu dans la vidéo : {lu(texte)}\n
+Il faut une image ancienne qui montre : {q['montre']}.
+`choix` : le numéro de l'image qui le montre vraiment, belle et lisible sur un téléphone ; 0 si aucune ne convient, si c'est moderne, choquant, nu, religieux au point de gêner, ou sans rapport avec le texte.
+`montre` : ce qu'on voit, en français, 4 à 9 mots, sans rien inventer, en nommant la personne seulement si le titre du fichier la nomme.
+`credit` : le nom français de l'œuvre, court, avec son siècle ou son année si le titre ou la description les donnent.
+Réponds en JSON.""", M.objet(choix='entier', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
+        if not 1 <= v['choix'] <= len(vues): continue
+        x = dict(vues[v['choix'] - 1][0])
+        if any(g['titre'] == x['titre'] for g in gardes): continue
+        nom = f'doc{len(gardes) + 1}'
+        try: brut = _octets(re.sub(r'/500px-', '/1920px-', x['vignette']))
+        except Exception: brut = _octets(x['vignette'])
+        os.makedirs(dossier, exist_ok=True); open(os.path.join(dossier, nom + '.jpg'), 'wb').write(brut)
+        nu = TIRETS.sub(' ', v['credit']).strip(' .')[:60]; libre = 'domaine public' if re.search('public|pd|cc0', x['licence'], re.I) else x['licence'].replace('-', ' ')
+        gardes.append({'nom': nom, **{k: x[k] for k in ('titre', 'page', 'licence', 'auteur')}, 'montre': v['montre'], 'credit': f"{nu}, {TIRETS.sub(' ', x['auteur'])}, {libre}"}); log('  gardé :', nom, v['montre'], '|', gardes[-1]['credit'])
+    return gardes
+
+
+def _octets(url):
+    import urllib.request
+    h = 'wikimedia.org'; attente = D._dernier.get(h, 0) + 4 - time.time()
+    if attente > 0: time.sleep(attente)
+    D._dernier[h] = time.time(); return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': D.AGENT}), timeout=60).read()
+
+
+# ---------- le découpage ----------
+
+def _schema(docs):
+    T, E, O = 'texte', 'entier', M.objet; ph = [E]; k = lambda n: {'type': 'string', 'enum': [n]}
+    types = [O(type=k('question'), phrases=ph, cle=T, dessin=T), O(type=k('objets'), phrases=ph, objets=[O(dessin=T, etiquette=T, mot=T)]), O(type=k('mots'), phrases=ph, lignes=[O(a=T, b=T, mot=T)]),
+             O(type=k('frise'), phrases=ph, dates=[O(an=T, etiquette=T, dessin=T, mot=T)]), O(type=k('decor'), phrases=ph, fond=T, objets=[O(dessin=T, etiquette=T, mot=T, geste=GESTES)]), O(type=k('chiffre'), phrases=ph, nombre=T, etiquette=T, dessin=T, mot=T),
+             O(type=k('idee'), phrases=ph, texte=T, replique=T, dessin=T, mot=T), O(type=k('reponse'), phrases=ph, dessin=T, cle=T, lignes=[O(texte=T, fort='vrai', mot=T)], objets=[O(dessin=T, mot=T)])]
+    if docs: types.append(O(type=k('preuve'), phrases=ph, document=tuple(x['nom'] for x in docs), etiquette=T, mot=T))
+    return O(ambiance=AMBIANCES, plans={'type': 'array', 'items': {'anyOf': types}}, dessins=[O(nom=T, prompt=T)])
+
+
+def decouper(question, texte, faits, docs, avant=None, mal=None):
+    l = '\n'.join(f"{i + 1}. {p['dit']}" for i, p in enumerate(texte['phrases']))
+    p = f"""Tu mets en scène une vidéo verticale : un théâtre de papier, des gravures anciennes découpées, en noir et blanc, qui prennent leur couleur au mot qui compte.
+
+LE TEXTE LU, phrase par phrase :
+{l}
+
+LES VRAIS DOCUMENTS trouvés : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'aucun'}
+
+Choisis un plan par phrase (deux phrases très courtes et liées peuvent partager un plan). Types :
+- question (phrase 1) : le titre, un seul grand objet qui dit le sujet ; cle : le mot de la question qui devient rouge.
+- objets : 1 à 3 objets suspendus qui prennent leur couleur quand la voix les nomme. Pour une liste, ou une chose à montrer.
+- mots : 2 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça cache. Pour le sens d'un nom, une équivalence.
+- preuve : un des vrais documents, avec sa date ou son nom sur l'étiquette.
+- frise : 2 ou 3 dates sur une corde, quand la phrase va d'une date à l'autre.
+- decor : un grand lieu (fond) où un ou deux personnages ou objets entrent : geste marche, leve ou tombe. Pour un événement.
+- chiffre : un nombre géant devant un objet, quand le nombre surprend.
+- idee : une affiche qui se déchire, SEULEMENT si la voix dit qu'une réponse courante est fausse.
+- reponse (dernière phrase) : le grand objet de la question, `cle` = le mot où il se colore, 2 ou 3 `lignes` courtes qui écrivent la réponse (une seule avec fort), et 0 à 2 petits objets déjà vus.
+
+RÈGLES
+- `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots repères suivent l'ordre de la voix.
+- Ce qu'on voit est ce que la voix dit au même instant. Jamais une image vague.
+- `etiquette` : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
+- `dessins` : la liste des dessins à faire, 5 à 10. nom : un mot français sans accent ; prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit, ni chiffre, ni calendrier avec des dates. Le même nom sert dans plusieurs plans. Le `fond` d'un decor est un dessin à part : un lieu vide.
+- `ambiance` : hiver, antique, campagne, mer ou theatre.
+Réponds en JSON."""
+    if avant: p += '\n\nTON DÉCOUPAGE D’AVANT :\n' + json.dumps(avant, ensure_ascii=False) + '\n\nCE QUI NE VA PAS, corrige le et garde le reste :\n- ' + '\n- '.join(mal[:14])
+    d = M.demander(p, _schema(docs), temperature=.4 if not avant else .25, sortie=3200)
+    for x in d['dessins']: x['nom'] = re.sub(r'\W', '', normaliser(x['nom']))
+    for q in d['plans']:
+        for y in [q] + _reperes(q):
+            for k in ('dessin', 'fond'):
+                if y.get(k): y[k] = re.sub(r'\W', '', normaliser(y[k]))
+    noms = {y.get(k) for q in d['plans'] for y in [q] + _reperes(q) for k in ('dessin', 'fond')}; d['dessins'] = [x for x in {x['nom']: x for x in d['dessins']}.values() if x['nom'] in noms]
+    return d
+
+
+def main(chemin):
+    d = json.load(open(chemin)); t = time.time(); dossier = os.path.join(os.path.dirname(chemin), d['id'] + '-documents')
+    if 'documents' not in d: d['documents'] = trouver_documents(d['question'], d['texte'], d['faits'], dossier); garder(chemin, d)
+    c, mal = None, None
+    for k in range(6):
+        c = decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
+        if not mal: break
+    d['decoupage'], d['reproches'] = c, mal; d['mesures_scene'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}
+    if not mal:
+        d['images'] = images_a_dessiner(c); e = episode(d['id'], d['question'], d['texte'], c, d['documents'], c['ambiance']); garder(os.path.join(os.path.dirname(chemin), d['id'] + '.episode.json'), e)
+    garder(chemin, d); return 1 if mal else 0
+
+
+if __name__ == '__main__': sys.exit(main(sys.argv[1]))
