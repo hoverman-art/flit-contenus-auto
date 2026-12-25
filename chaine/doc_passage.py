@@ -97,10 +97,10 @@ def juger(recues):
             v = M.demander(f"""Regarde ce dessin. Il illustre, dans une vidéo de culture générale : « {_dit(d, n)} »
 On avait demandé : {sujet_}
 `vu` : ce que tu vois, en une phrase.
-`conforme` : vrai si l'essentiel de la demande est là (le bon objet, la bonne époque) ; un détail différent n'est pas grave.
+`conforme` : vrai si l'essentiel de ce qu'on avait demandé est là (le bon objet, la bonne époque) et si cela ne contredit pas la phrase ; le dessin n'est qu'un des éléments de la scène, il n'a pas à tout montrer ; un détail différent n'est pas grave.
 `defaut` : un défaut qui saute aux yeux sur un téléphone (membre en trop, visage raté, objet coupé, mots ou lettres écrits, objet moderne dans une scène ancienne), sinon vide.
 `ecrit` : vrai si on voit des chiffres, des lettres ou des mots, même faux ou à moitié effacés.
-`celebre` : vrai si on reconnaît le visage d'une vraie personne célèbre.
+`celebre` : vrai si le visage est celui d'une vraie personne connue que tu reconnaîtrais SANS la phrase ; un roi, un moine ou un soldat dessiné de façon générale : faux.
 `prompt` : si quelque chose ne va pas, une meilleure description en anglais, 10 à 25 mots, plus simple ; sinon vide.
 Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
             rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
