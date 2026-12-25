@@ -87,7 +87,7 @@ def reproches(d, texte, faits, docs):
         nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 2, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
         if nb and not nb[1] <= len(nb[0] or []) <= nb[2]: mal.append(f'{nom} : il en faut {nb[1]} à {nb[2]}, pas {len(nb[0] or [])}')
         if p['type'] == 'preuve' and p.get('document') not in {x['nom'] for x in docs}: mal.append(f"{nom} : document inconnu « {p.get('document')} »")
-        if p['type'] == 'chiffre' and not re.search(r'\d', p.get('nombre') or ''): mal.append(f'{nom} : « {p.get("nombre")} » n’est pas un nombre, prends un autre type')
+        if p['type'] == 'chiffre' and not re.search(r'\d', p.get('nombre') or '') and not (len(p.get('nombre') or 'x' * 9) < 9 and any(repere(p['nombre'], x) for x in dits)): mal.append(f'{nom} : « {p.get("nombre")} » n’est pas un nombre, prends un autre type')
         for x in docs:
             m = set(re.findall(r'\b[A-ZÉ]\w{3,}', x['montre'])[0 if x['montre'][:1].islower() else 1:]) & set(re.findall(r'\w+', ' '.join(dits)))
             if m and p['type'] not in ('preuve', 'question', 'reponse') and not any(q['type'] == 'preuve' and q.get('document') == x['nom'] for q in P): mal.append(f"{nom} : la voix nomme {sorted(m)[0]} et {x['nom']} le montre pour de vrai : fais en un plan preuve avec {x['nom']}")
@@ -106,6 +106,7 @@ def reproches(d, texte, faits, docs):
         if vus.get(n) == {'dessin', 'fond'}: mal.append(f'« {n} » sert de décor et d’objet : fais en deux dessins')
         if {normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]+", z)} & gens or re.search(r'\b(portrait of|named|face of)\b', z, re.I): mal.append(f'le dessin « {n} » montre une vraie personne : montre plutôt sa couronne, son sceau, sa main qui écrit')
         if re.search(r'\b(text|word|words|letters|reading|written|inscription|sign with|saying|label|title|number|numbers|roman numeral|date)\b', z, re.I): mal.append(f'le dessin « {n} » demande quelque chose d’écrit, le modèle d’image écrit mal : décris un objet')
+        if re.search(r'\b(calendars?|open book|newspapers?|almanac|pages?|parchment with|clock ?face|ledger|poster)\b', z, re.I): mal.append(f'le dessin « {n} » serait couvert de faux chiffres ou de fausses lettres : dessine autre chose qui dit la même idée (sablier, livre fermé, rouleau noué, statue, soleil et lune)')
         if n not in vus: mal.append(f'le dessin « {n} » ne sert à aucun plan')
     if len(dessins) > 12: mal.append(f'{len(dessins)} dessins, 12 au plus : réutilise les mêmes noms')
     if docs and not any(p['type'] == 'preuve' for p in P): mal.append('aucune preuve à l’écran : un plan « preuve » doit montrer un des vrais documents')
@@ -196,36 +197,55 @@ def hors_texte(requete, texte, faits):
     return [m for m in re.findall(r"[A-ZÉÈÀÎÔ][\wÀ-ÿ]+", requete)[0 if requete[:1].islower() else 1:] if normaliser(m) not in dits and not re.search(r'(?:man|ish|ch|[ie]an|eek|ese|val|nce|que|ain|ine|ge)$', m)]
 
 
-def trouver_documents(question, texte, faits, dossier):
+def confirmer(octets, attendu):
+    """Un second regard sur l'image seule, sans son titre : ce qui passe pour une preuve doit se comprendre d'un coup d'œil."""
+    v = M.demander(f"""Regarde cette image sans rien supposer. Elle passerait trois secondes sur un téléphone, avec la légende : « {attendu} ».
+`vu` : ce que tu vois vraiment, en une phrase.
+`montre` : vrai si quelqu'un qui ne connaît rien au sujet y reconnaît tout de suite cette légende.
+`lisible` : de 0 à 10, le sujet est grand, net, bien éclairé, seul.
+`gene` : vrai si on voit un mort, un gisant, un squelette, des reliques, du sang, une personne nue, une vitrine de musée ou un visiteur.
+Réponds en JSON.""", M.objet(vu='texte', montre='vrai', lisible='entier', gene='vrai'), images=[octets], temperature=0, sortie=160)
+    log('  second regard :', v); return v['montre'] and v['lisible'] >= 7 and not v['gene']
+
+
+def idees(texte, faits, deja):
     r = M.demander(f"""Texte d'un petit documentaire :\n{lu(texte)}\n\nFaits :\n""" + '\n'.join(f['fait'] for f in faits.values()) + """\n
 On veut montrer de VRAIS documents anciens qui prouvent ou montrent ce que dit le texte : portrait d'époque d'une personne nommée, pièce de monnaie, statue, fresque, manuscrit, gravure, texte officiel, vieux calendrier.
-`recherches` : 6 recherches pour Wikimedia Commons, en anglais ou dans la langue de l'objet, 2 à 5 mots, chacune avec `montre` : ce que l'on doit voir (en français, 10 mots). Ne nomme que des personnes, des lieux et des textes nommés ci dessus. Rien de moderne. Réponds en JSON.""",
+`recherches` : 6 recherches pour Wikimedia Commons, en anglais ou dans la langue de l'objet, 2 à 5 mots, chacune avec `montre` : ce que l'on doit voir (en français, 10 mots). Ne nomme que des personnes, des lieux et des textes nommés ci dessus. Rien de moderne. Pense d'abord aux portraits des personnes nommées, puis aux objets célèbres de l'époque. Réponds en JSON.""" + (f"\nDéjà cherché en vain, trouve plus simple et plus célèbre : {', '.join(deja)}." if deja else ''),
                    M.objet(recherches=[M.objet(mots='texte', montre='texte')]), temperature=.2, sortie=600)['recherches'][:6]
-    r = [q for q in r if not (hors_texte(q['mots'], texte, faits) and not log('  recherche hors du texte :', q['mots']))]
-    gardes = []
-    for q in r:
-        c = chercher_documents(q['mots']); log('document :', q['mots'], '|', len(c), 'candidats')
-        vues = []
-        for x in c:
-            try: vues.append((x, _octets(x['vignette'])))
-            except Exception as e: log('  vignette refusée', type(e).__name__)
-        if not vues: continue
-        v = M.demander(f"Images jointes, dans l'ordre : " + ' ; '.join(f"{k + 1} = « {x['titre'][:80]} » {x['dit'][:120]}" for k, (x, _) in enumerate(vues)) + f"""\nTexte lu dans la vidéo : {lu(texte)}\n
+    return [q for q in r if q['mots'] not in deja and not (hors_texte(q['mots'], texte, faits) and not log('  recherche hors du texte :', q['mots']))]
+
+
+def trouver_documents(question, texte, faits, dossier):
+    """Deux à quatre vrais documents ; une deuxième série de recherches si la première ne donne presque rien."""
+    gardes, deja = [], []
+    for tour in range(2):
+        for q in idees(texte, faits, deja):
+            if len(gardes) == 4: break
+            deja.append(q['mots'])
+            c = chercher_documents(q['mots']); log('document :', q['mots'], '|', len(c), 'candidats')
+            vues = []
+            for x in c:
+                try: vues.append((x, _octets(x['vignette'])))
+                except Exception as e: log('  vignette refusée', type(e).__name__)
+            if not vues: continue
+            v = M.demander(f"Images jointes, dans l'ordre : " + ' ; '.join(f"{k + 1} = « {x['titre'][:80]} » {x['dit'][:120]}" for k, (x, _) in enumerate(vues)) + f"""\nTexte lu dans la vidéo : {lu(texte)}\n
 Il faut une image ancienne qui montre : {q['montre']}.
 `choix` : le numéro de l'image qui le montre vraiment, belle et lisible sur un téléphone ; 0 si aucune ne convient, si c'est moderne, choquant, nu, religieux au point de gêner, ou sans rapport avec le texte.
 `autre` : vrai si l'image montre une autre personne, une autre loi ou un autre événement que ceux du texte.
 `montre` : ce qu'on voit, en français, 4 à 9 mots, sans rien inventer, en nommant la personne seulement si le titre du fichier la nomme.
 `credit` : le nom français de l'œuvre, court, avec son siècle ou son année si le titre ou la description les donnent.
 Réponds en JSON.""", M.objet(choix='entier', autre='vrai', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
-        if not 1 <= v['choix'] <= len(vues) or v['autre']: log('  rien de juste', v); continue
-        x = dict(vues[v['choix'] - 1][0])
-        if any(g['titre'] == x['titre'] for g in gardes): continue
-        nom = f'doc{len(gardes) + 1}'
-        try: brut = _octets(re.sub(r'/500px-', '/1920px-', x['vignette']))
-        except Exception: brut = _octets(x['vignette'])
-        os.makedirs(dossier, exist_ok=True); open(os.path.join(dossier, nom + '.jpg'), 'wb').write(brut)
-        nu = TIRETS.sub(' ', v['credit']).strip(' .')[:60]; libre = 'domaine public' if re.search('public|pd|cc0', x['licence'], re.I) else x['licence'].replace('-', ' ')
-        gardes.append({'nom': nom, **{k: x[k] for k in ('titre', 'page', 'licence', 'auteur')}, 'montre': v['montre'], 'credit': f"{nu}, {TIRETS.sub(' ', x['auteur'])}, {libre}"}); log('  gardé :', nom, v['montre'], '|', gardes[-1]['credit'])
+            if not 1 <= v['choix'] <= len(vues) or v['autre']: log('  rien de juste', v); continue
+            x = dict(vues[v['choix'] - 1][0])
+            if any(g['titre'] == x['titre'] for g in gardes) or not confirmer(vues[v['choix'] - 1][1], v['montre']): continue
+            nom = f'doc{len(gardes) + 1}'
+            try: brut = _octets(re.sub(r'/500px-', '/1920px-', x['vignette']))
+            except Exception: brut = _octets(x['vignette'])
+            os.makedirs(dossier, exist_ok=True); open(os.path.join(dossier, nom + '.jpg'), 'wb').write(brut)
+            nu = TIRETS.sub(' ', v['credit']).strip(' .')[:60]; libre = 'domaine public' if re.search('public|pd|cc0', x['licence'], re.I) else x['licence'].replace('-', ' ')
+            gardes.append({'nom': nom, **{k: x[k] for k in ('titre', 'page', 'licence', 'auteur')}, 'montre': v['montre'], 'credit': f"{nu}, {TIRETS.sub(' ', x['auteur'])}, {libre}"}); log('  gardé :', nom, v['montre'], '|', gardes[-1]['credit'])
+        if len(gardes) >= 2: break
     return gardes
 
 
@@ -338,7 +358,7 @@ RÈGLES
 - `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots suivent l'ordre de la voix.
 - Ce qu'on voit est ce que la voix dit au même instant. Jamais une image vague.
 - Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
-- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit, ni chiffre, ni calendrier avec des dates. Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
+- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit : ni chiffre, ni calendrier, ni livre ouvert, ni affiche (prends un sablier, un livre fermé, un rouleau noué, une statue). Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
 {('TON DÉCOUPAGE D’AVANT' + chr(10) + en_lignes(avant) + chr(10) + 'CE QUI N’ALLAIT PAS' + chr(10) + '- ' + (chr(10) + '- ').join(mal[:14]) + chr(10)) if avant else ''}
 Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))
 

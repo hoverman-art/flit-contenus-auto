@@ -99,11 +99,12 @@ On avait demandé : {sujet_}
 `vu` : ce que tu vois, en une phrase.
 `conforme` : vrai si l'essentiel de la demande est là (le bon objet, la bonne époque) ; un détail différent n'est pas grave.
 `defaut` : un défaut qui saute aux yeux sur un téléphone (membre en trop, visage raté, objet coupé, mots ou lettres écrits, objet moderne dans une scène ancienne), sinon vide.
+`ecrit` : vrai si on voit des chiffres, des lettres ou des mots, même faux ou à moitié effacés.
 `celebre` : vrai si on reconnaît le visage d'une vraie personne célèbre.
 `prompt` : si quelque chose ne va pas, une meilleure description en anglais, 10 à 25 mots, plus simple ; sinon vide.
-Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
+Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
             rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
-            mal = 'ne montre pas ce qui est dit' if not v['conforme'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut']
+            mal = 'ne montre pas ce qui est dit' if not v['conforme'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut']
         j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'])
         if mal:
             for g in glob.glob(image_f(d['id'], n) + '*.webp'): os.remove(g)

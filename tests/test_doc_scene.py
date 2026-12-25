@@ -103,9 +103,35 @@ def test_l_exemple_montre_au_modele_est_lisible():
 
 
 def test_un_nombre_geant_est_un_nombre_et_un_portrait_se_montre():
-    assert any('nombre' in x for x in mal(change(1, type='chiffre', nombre='mars', etiquette='x', dessin='horloge', mot='mois')))
+    assert any('nombre' in x for x in mal(change(1, type='chiffre', nombre='printemps', etiquette='x', dessin='horloge', mot='mois')))
     p = change(2, type='objets', objets=[{'dessin': 'horloge', 'etiquette': 'Le roi', 'mot': 'roi'}])
     assert any('doc1' in x and '3 |' in x for x in mal(p)), mal(p)
+
+
+def test_un_mot_court_de_la_phrase_peut_etre_geant():
+    assert not any('n’est pas un nombre' in x for x in mal(change(1, type='chiffre', nombre='sept', etiquette='x', dessin='horloge', mot='sept')))
+
+
+def test_un_calendrier_dessine_est_refuse_il_aurait_de_faux_chiffres():
+    assert any('chiffres' in x for x in mal(z={'horloge': 'a large ancient paper calendar with sun symbols'})) and any('chiffres' in x for x in mal(z={'horloge': 'an open book with pages'}))
+
+
+def test_un_document_choisi_est_regarde_une_deuxieme_fois():
+    vrai = S.M.demander
+    def avec(**k): S.M.demander = lambda *a, **z: {'vu': 'x', 'montre': True, 'lisible': 9, 'gene': False, **k}; return S.confirmer(b'', 'une pièce')
+    try: assert avec() and not avec(montre=False) and not avec(lisible=5) and not avec(gene=True)
+    finally: S.M.demander = vrai
+
+
+def test_peu_de_documents_relance_une_deuxieme_recherche():
+    g = {k: getattr(S, k) for k in ('chercher_documents', '_octets', 'confirmer')}; vrai = S.M.demander; n = []
+    def dit(p, sch=None, **k):
+        if 'recherches' in sch['properties']: n.append(p); return {'recherches': [{'mots': f'roman coin {len(n)}', 'montre': 'une pièce'}]}
+        return {'choix': 1, 'autre': False, 'montre': 'une pièce romaine', 'credit': 'Denier'}
+    S.M.demander = dit; S.chercher_documents = lambda m, k=4: [{'titre': m, 'url': 'u', 'vignette': 'v', 'page': 'p', 'licence': 'Public domain', 'auteur': 'x', 'dit': ''}]; S._octets = lambda u: b'x'; S.confirmer = lambda *a: True
+    try: r = S.trouver_documents('q', T, F, tempfile.mkdtemp())
+    finally: S.M.demander = vrai; [setattr(S, k, v) for k, v in g.items()]
+    assert [x['nom'] for x in r] == ['doc1', 'doc2'] and len(n) == 2 and 'roman coin 1' in n[1]
 
 
 def test_les_dessins_gardent_leur_couleur():
