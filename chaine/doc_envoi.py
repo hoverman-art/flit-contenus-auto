@@ -24,7 +24,7 @@ def diffuser(media, fiche):
     import linkedin, video, youtube
     L, q = fiche['legendes'], fiche['question']; cles = sorted(R.cles(q)); assert linkedin and youtube
     conf = {'title': commun.sans_tirets(q)[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True, 'disclose_your_brand': True, 'disclose_branded_content': False, 'is_ai_generated': fiche.get('ia') is True}
-    return video.diffuser({'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig']}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
+    return video.diffuser({'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig'], 'conf_ig': {'is_ai_generated': fiche.get('ia') is True}}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
 
 
 def publier(dossier=None):

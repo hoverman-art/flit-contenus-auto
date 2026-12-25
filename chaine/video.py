@@ -749,7 +749,7 @@ def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
         media_ig = {'url': media}
         if ig_p:
             media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
-        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
+        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {}), **(serie.get('conf_ig') or {})}}
         quand_ig = heure_utc(*serie['heure_ig'])
         id_ig = tenter(erreurs, 'instagram', lambda: pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig))
     quand_yt, id_yt = (None if a_la_main else Y.heure()), None
