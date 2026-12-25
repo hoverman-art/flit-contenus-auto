@@ -54,6 +54,9 @@ def _grand_mot(t, dits):
     ch = set().union(*[R.nombres_dits(x) for x in dits]); return bool(R.nombres_dits(t)) and R.nombres_dits(t) <= ch or not {w for w in _plat(t).split() if len(w) > 2} - set(_plat(' '.join(dits)).split())
 
 
+ACCORDS = [(r'couronne|sceptre|trone|sceau', r'\broi|reine|royal|prince|empereur'), (r'epee|glaive|casque|bouclier|soldat|legionnaire|lance|bataille|canon', r'guerre|bataille|armee|soldat|conquete'), (r'croix|eglise|cathedrale|cloche|mitre', r'eglise|pape|eveque|chretien|moine')]
+
+
 def reparer(d, texte, docs=(), faits=None):
     """Ce que le code sait réparer sans redemander : la FORME. Le modèle choisit bien ce qu'on voit, et rate toujours les mêmes règles (décor vide, frise d'une seule date, phrase oubliée, repère d'une autre phrase)."""
     ph = texte['phrases']; P = d['plans']; dit = lambda p: [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; long = lambda ns: sum(len(R.mots(ph[n - 1]['dit'])) for n in ns)
@@ -85,6 +88,7 @@ def reparer(d, texte, docs=(), faits=None):
     for p in list(P):                                             # deux phrases dans un plan qui ne montre rien de la seconde : elle a son plan
         if len(p['phrases']) < 2 or p['type'] in ('question', 'reponse'): continue
         vus = [k for k, x in enumerate(dit(p)) if any(repere(y.get('mot'), x) for y in _reperes(p))]; reste = p['phrases'][max(vus) + 1:] if vus else []
+        if vus and vus[0] and long(p['phrases'][:vus[0]]) >= 5: P.insert(P.index(p), simple({'phrases': p['phrases'][:vus[0]]})); p['phrases'] = p['phrases'][vus[0]:]; vus = [k - vus[0] for k in vus]
         if reste and long(reste) >= 5: p['phrases'] = p['phrases'][:max(vus) + 1]; P.insert(P.index(p) + 1, simple({'phrases': reste}))
     for x in [x for x in docs if x.get('phrase')]:                  # une vraie œuvre trouvée se montre, et sur la phrase qu'elle prouve
         ou = [p for p in P if p['type'] == 'preuve' and p.get('document') == x['nom']]
@@ -94,6 +98,9 @@ def reparer(d, texte, docs=(), faits=None):
             if x['phrase'] in p['phrases'] and p['type'] not in ('question', 'reponse', 'preuve') and sum(q['type'] == 'preuve' for q in P) < 3:
                 v = next((y for y in _reperes(p) if y.get('etiquette') and repere(y['mot'], ' '.join(dit(p)))), None) or dict(zip(('etiquette', 'mot'), _parle([ph[x['phrase'] - 1]['dit']])))
                 P[i] = {'type': 'preuve', 'phrases': p['phrases'], 'document': x['nom'], 'etiquette': v['etiquette'], 'mot': v['mot']}
+    O = P[-1].get('objets') or []                                 # la couronne sur « guerre » et l'épée sur « roi » : échangées
+    va = lambda x, m: any(re.search(a, _plat(x['dessin'])) and re.search(b, _plat(m)) for a, b in ACCORDS)
+    if len(O) == 2 and not va(O[0], O[0]['mot']) and not va(O[1], O[1]['mot']) and (va(O[0], O[1]['mot']) or va(O[1], O[0]['mot'])): O[0]['dessin'], O[1]['dessin'] = O[1]['dessin'], O[0]['dessin']
     for p in P if faits else []:                                    # une étiquette qui nomme ce dont le texte ne parle pas : le mot dit à sa place
         for x in _reperes(p):
             if x.get('etiquette') and hors_texte(x['etiquette'], texte, faits): x['etiquette'] = x['mot'][0].upper() + x['mot'][1:]
@@ -226,6 +233,8 @@ def faiblesses(d, texte=None):
         avant = ici
     for p in d['plans'] if texte else []:
         if p['type'] == 'mots' and not re.search(r'veut dire|veulent dire|signifi|vient d|viennent d|appel|nomm|\bnoms?\b|\bmots?\b|tradui|langue', ' '.join(texte['phrases'][n - 1]['dit'] for n in p['phrases']), re.I): mal.append(f"ligne « {','.join(map(str, p['phrases']))} | mots » : « mots » ne sert que pour le sens d'un nom ; montre plutôt la chose (objets ou decor)")
+        dit = ' '.join(texte['phrases'][n - 1]['dit'] for n in p['phrases'] if n <= len(texte['phrases']))
+        if re.search(r',[^,.:]{2,30} (?:et|ou) [^,.:]{2,30}', dit.split(':')[-1]) and p['type'] in ('objets', 'decor', 'chiffre') and len(p.get('objets') or []) < 2: mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : la voix donne une liste (« {dit.split(':')[-1].strip()[:70]} ») et on ne voit qu'une chose : fais « objets » ou « frise » avec un dessin et une étiquette par élément")
     n = sum(p['type'] == 'decor' for p in d['plans'])
     if n < 2 and len(d['plans']) >= 8: mal.append(f"{n} plan « decor », il en faut 2 : montre le LIEU où ça se passe (fond) avec quelqu'un ou quelque chose qui y entre, sur une phrase qui raconte un événement")
     return list(dict.fromkeys(mal))

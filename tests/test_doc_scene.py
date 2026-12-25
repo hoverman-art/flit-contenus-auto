@@ -160,7 +160,7 @@ def test_le_code_repare_la_forme_sans_redemander():
     assert S.reproches(r, DR, F1, []) == [], S.reproches(r, DR, F1, [])
     d2 = copy.deepcopy(d); d2['plans'][3]['dates'] = [{'an': '1794', 'etiquette': 'La Convention', 'dessin': 'sceau', 'mot': '1794'}, {'an': '1794', 'etiquette': 'Les bandes', 'dessin': 'drapeau', 'mot': 'bandes'}]; d2['plans'][3]['type'] = 'frise'
     assert S.reparer({**d2, 'plans': [p for p in d2['plans'] if p]}, DR)['plans'][3]['type'] == 'chiffre'      # deux fois la même date : une seule
-    assert [x['a'] for x in P[3]['lignes']] == ['blanc'] and P[3]['phrases'] == [2, 3], P[3]
+    assert [x['a'] for x in P[3]['lignes']] == ['blanc'] and P[3]['phrases'] == [3] and P[2]['type'] == 'objets', P[3]                 # la phrase oubliée a son plan, elle ne reste pas muette dans celui d'à côté
     assert P[4]['objets'][0]['dessin'] == 'drapeau' and P[4]['objets'][0]['etiquette'] == 'La nouvelle nation' and P[4]['objets'][0]['mot'] == 'nation', P[4]
     assert P[5]['type'] == 'chiffre' and P[5]['nombre'] == '1794' and P[6]['type'] == 'objets' and P[6]['objets'][0]['etiquette'] == 'XIVe siècle', P[6]
 
@@ -289,6 +289,21 @@ def test_un_nombre_geant_n_est_pas_celui_du_premier_janvier():
 def test_un_decoupage_sans_lieu_est_faible():
     assert any('decor' in x for x in S.faiblesses({'plans': P * 3})) and not any('decor' in x for x in S.faiblesses({'plans': P}))
     d = {'plans': [P[0], {'type': 'mots', 'phrases': [2], 'lignes': [{'a': 'poste', 'b': 'mars', 'mot': 'mars'}]}, P[3]]}; assert any('mots' in x for x in S.faiblesses(d, {'phrases': [{'dit': 'x'}, {'dit': 'Ils prennent leur poste en mars.'}]}))
+
+
+def test_la_premiere_phrase_d_un_plan_double_n_est_pas_muette():
+    t = copy.deepcopy(T); t['phrases'].insert(1, {'role': 'fait', 'dit': "Rome est pressée d'y envoyer ses consuls.", 'faits': ['f1']}); p = copy.deepcopy(P); p[1]['phrases'] = [2, 3]; p[2]['phrases'] = [4]; p[3]['phrases'] = [5]
+    n = S.reparer({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, t, D, F); assert [q['phrases'] for q in n['plans']] == [[1], [2], [3], [4], [5]] and n['plans'][2]['type'] == 'mots', n['plans']
+
+
+def test_la_couronne_va_avec_le_roi():
+    p = copy.deepcopy(P); p[3]['objets'] = [{'dessin': 'couronne', 'mot': 'guerre'}, {'dessin': 'epee', 'mot': 'roi'}]; z = [{'nom': k, 'prompt': 'x'} for k in ('horloge', 'couronne', 'epee')]
+    assert [(x['dessin'], x['mot']) for x in S.reparer({'plans': p, 'dessins': z}, T, D, F)['plans'][3]['objets']] == [('epee', 'guerre'), ('couronne', 'roi')]
+
+
+def test_une_liste_montre_plus_d_une_chose():
+    t = {'phrases': [{'dit': "L'année change à Noël, en mars ou à Pâques, selon les endroits."}]}; o = {'dessin': 'cloche', 'etiquette': 'Moyen Âge', 'mot': 'Noël'}
+    assert any('liste' in x for x in S.faiblesses({'plans': [{'type': 'objets', 'phrases': [1], 'objets': [o]}]}, t)) and not S.faiblesses({'plans': [{'type': 'objets', 'phrases': [1], 'objets': [o, {'dessin': 'oeuf', 'etiquette': 'Pâques', 'mot': 'Pâques'}]}]}, t)
 
 
 if __name__ == '__main__':
