@@ -47,6 +47,19 @@ def test_une_date_vue_sur_un_seul_site_se_retire():
     assert T.au_mieux(f, P)['fait'].startswith('Un jour'); assert T.au_mieux({**f, 'sans_date': ''}, P)['fait'] == f['fait']
 
 
+
+def test_la_note_au_bout_de_la_phrase_donne_la_source():
+    page = '''<p id="a">Rien ici.<sup><a href="#cite_note-9">9</a></sup></p><p>En <b>153</b>, le <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Roman_Senate" title="Roman Senate">Roman Senate</a> changed the first day.<sup class="reference"><a href="#cite_note-1">1</a></sup></p>
+    <ol><li about="#x" id="cite_note-1" data-mw="1"><a href="https://web.archive.org/web/2014/https://a.org/b">x</a> <a class="external" href="https://www.livius.org/li/periochae.html#47">Livy</a></li><li id="cite_note-9"><a href="https://autre.org/page">y</a></li></ol>'''
+    assert D.sources_de(page, 'En 153, le Roman Senate changed the first day.') == (['https://www.livius.org/li/periochae.html#47'], ['Roman_Senate'])
+
+
+def test_les_traces_d_autrefois_sortent_des_pages():
+    P = [{'url': 'https://a.fr/x', 'titre': '', 'paragraphes': ["Le mot décembre signifie dixième, car il était le dixième mois de l'année romaine. Il fait souvent froid pendant tout le mois de décembre en Europe."]},
+         {'url': 'https://b.com/y', 'titre': '', 'paragraphes': ["For example, September and December meant seventh month and tenth month, respectively."]}]
+    assert [p['site'] for p in D.traces(P, 'Pourquoi décembre ?')] in (['a.fr', 'b.com'], ['b.com', 'a.fr'])
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

@@ -6,7 +6,7 @@ from commun import log, nombres
 import doc_regles as R
 
 AGENT = 'Mozilla/5.0 (compatible; documentary-research/1.0)'
-SITES_REFUSES = re.compile(r'(?:^|\.)(?:tiktok|youtube|facebook|instagram|x|twitter|pinterest|reddit|quora|amazon|linkedin|wikihow|slideshare|scribd|studylibfr|chatgpt|openai|duckduckgo)\.\w+$')
+SITES_REFUSES = re.compile(r'(?:^|\.)(?:tiktok|youtube|facebook|instagram|x|twitter|pinterest|reddit|quora|amazon|linkedin|wikihow|slideshare|scribd|studylibfr|alertadigital|chatgpt|openai|duckduckgo)\.\w+$')
 _dernier = {}
 
 
@@ -71,6 +71,7 @@ def lire(url):
             return p.get('title', ''), [x.strip() for x in (p.get('extract') or '').split('\n') if len(x.strip()) > 60]
         return texte_html(http(url))
     except (urllib.error.URLError, OSError, ValueError, LookupError) as x:
+        if url.startswith('http://') and not getattr(x, 'code', 0): return lire('https' + url[4:])
         log('  page laissée :', url[:90], type(x).__name__, getattr(x, 'code', '')); return None
 
 
@@ -91,8 +92,8 @@ def phrases(paragraphe):
 # contourne pas. On part de Wikipédia (français et anglais), des sources que ses articles citent, et de la recherche interne de sites culturels
 # ouverts ; puis on suit, sur un site déjà utile, un lien qui parle du sujet. Relevé du 25/12/2026.
 
-INTERNES = {'fr': ['https://www.france-pittoresque.com/spip.php?page=recherche&recherche='],
-            'en': ['https://www.history.com/search?q=', 'https://www.todayifoundout.com/?s=', 'https://daily.jstor.org/?s=', 'https://www.atlasobscura.com/search?q=', 'https://www.mentalfloss.com/search?q=']}
+INTERNES = {'fr': ['https://www.france-pittoresque.com/spip.php?page=recherche&recherche=', 'https://theconversation.com/fr/search?q=', 'https://www.caminteresse.fr/?s=', 'https://www.francetvinfo.fr/recherche/?request='],
+            'en': ['https://www.history.com/search?q=', 'https://www.todayifoundout.com/?s=', 'https://daily.jstor.org/?s=', 'https://www.atlasobscura.com/search?q=', 'https://www.mentalfloss.com/search?q=', 'https://theconversation.com/us/search?q=']}
 BANALS = {R.normaliser(x)[:6] for x in 'origine histoire tradition france commence commencer vient pourquoi start starts begin begins origin history story article articles first many countries world search recherche wiki https index photo image video news comment depuis cette dans with from this that when what why the and des les une page tout savoir jour fete'.split()}
 
 
@@ -174,6 +175,39 @@ def rassembler(requetes_fr, requetes_en, wiki_fr, wiki_en, maxi=16, deja=(), vis
     return pages
 
 
+# ---------- remonter à la source ----------
+
+_plat = lambda t: re.sub(r'[^a-z0-9]', '', R.normaliser(html.unescape(t)))
+
+
+def sources_de(page, phrase):
+    """(adresses citées par CETTE phrase de Wikipédia, articles qu'elle nomme) dans le HTML d'un article. La note au bout de la phrase est la
+    meilleure deuxième source : celle où l'article a pris le fait, parfois un auteur ancien."""
+    notes = {i: [html.unescape(x) for x in re.findall(r'href="((?:https?:)?//[^"]+)"', c)] for i, c in re.findall(r'(?is)<li\b[^>]*? id="(cite_note-[^"]+)"[^>]*>(.*?)</li>', page)}; c = _plat(phrase)
+    for b in re.findall(r'(?is)<(?:p|li|dd|td)\b[^>]*>(.*?)</(?:p|li|dd|td)>', page):
+        if c[:60] not in _plat(re.sub(r'<[^>]+>', '', re.sub(r'(?is)<sup.*?</sup>', '', b))): continue
+        ext = [u if u.startswith('http') else 'https:' + u for n in re.findall(r'href="[^"#]*#(cite_note-[^"]+)"', b) for u in notes.get(n, [])]
+        arts = [(html.unescape(t), urllib.parse.unquote(h)) for h, t in re.findall(r'href="(?:https://\w\w\.wikipedia\.org/wiki/|/wiki/|\./)([^":#?]+)"[^>]*? title="([^"]+)"', b)]
+        return [u for u in dict.fromkeys(ext) if bonne(u) and R.site(u) != 'wikimedia.org'], [h for t, h in dict.fromkeys(arts) if _plat(re.sub(r'\s*\(.*', '', t)) in c]
+    return [], []
+
+
+def remonter(faits_seuls, deja, maxi=8):
+    """Pour des phrases de Wikipédia sans deuxième source : les pages qu'elles citent, et les articles qu'elles nomment."""
+    pages, vus = [], set(deja)
+    for url, phrase in faits_seuls:
+        m = re.match(r'https://(\w\w)\.wikipedia\.org/wiki/', url)
+        if not m or len(pages) >= maxi: continue
+        try: ext, arts = sources_de(http(url), phrase)
+        except Exception as x: log('  article muet :', url[-50:], type(x).__name__); continue
+        for u in ext[:4] + [f'https://{m[1]}.wikipedia.org/wiki/{urllib.parse.quote(a)}' for a in arts[:3]]:
+            u = u.split('#')[0]
+            if u in vus: continue
+            vus.add(u); l = lire(u)
+            if l and sum(map(len, l[1])) > 200: pages.append({'url': u, 'titre': l[0][:140], 'paragraphes': l[1]}); log('  remontée :', R.site(u), '|', l[0][:70])
+    return pages
+
+
 # ---------- garder ce qui compte ----------
 
 def signes(t):
@@ -186,6 +220,22 @@ def toutes(pages):
     """Toutes les phrases lues, numérotées dans l'ordre des pages."""
     r = [(p['url'], ph) for p in pages for par in p['paragraphes'] for ph in phrases(par) if 30 < len(ph) < 480]
     return [{'n': k + 1, 'url': u, 'site': R.site(u), 'dit': ph} for k, (u, ph) in enumerate(r)]
+
+
+# Une trace d'autrefois : un nom, un mot, un usage qui ne s'explique que par l'ancienne façon de faire
+TRACE = re.compile(r"\b(aujourd'hui encore|encore aujourd'hui|signifi(?:e|ent|ait|aient|ant)|(?:veut|veulent|voulait|voulaient) dire|d'où (?:le|son|leur|les|leurs|l')\s?\w*|(?:tire|tirent|tirait) (?:son|leur) nom|portent? (?:encore|un nom|des noms?)|portai(?:en)?t un nom|conformes?|l'expression|to this day|meant|meaning|named (?:after|for|because)|name (?:comes|derives|means)|names (?:come|derive|mean)|hence|leftover|remnant)\b", re.I)
+
+
+def traces(pages, question, mots=(), n=26):
+    """Les phrases qui expliquent un nom ou un usage par l'ancien temps, toutes pages mêlées : ce dont la page parle sans les mots de la question."""
+    c, ou, T = racines(question, *mots), {}, [p for p in toutes(pages) if TRACE.search(p['dit'])]
+    for p in T:
+        for r in racines(p['dit']): ou.setdefault(r, set()).add(p['site'])
+    note = lambda p: (len(c & racines(p['dit'])) + sum(min(3, len(ou[r]) - 1) for r in racines(p['dit']) if len(ou[r]) > 1) * .6) / (1 + len(p['dit']) / 300)
+    r, par = [], {}
+    for p in sorted({R.normaliser(p['dit'])[:90]: p for p in T}.values(), key=lambda p: -note(p)):
+        if par.get(p['url'], 0) < 5 and len(r) < n: par[p['url']] = par.get(p['url'], 0) + 1; r.append(p)
+    return r
 
 
 def trier(pages, question, mots=(), par_page=16, pages_max=11, par_site=3):
