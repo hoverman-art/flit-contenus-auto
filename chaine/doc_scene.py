@@ -242,9 +242,13 @@ def _plan(type_, corps):
     """« statue / Septième mois / septembre ; … » devient les réglages du plan ; ValueError si la ligne n'a pas la bonne forme."""
     B = [[c.strip(' «»"') for c in re.split(r'\s*[/|]\s*', x.strip())] for x in corps.split(';') if x.strip()]; noms = CHAMPS[type_].split(); r = {}
     def remplir(cs, ns):
+        nommes = {normaliser(k): v.strip() for k, _, v in (c.partition('=') for c in cs) if _}
+        if nommes:
+            if set(ns) - set(nommes): raise ValueError(f'{type_} : il manque {sorted(set(ns) - set(nommes))} dans « {" / ".join(cs)} »')
+            return {k: nommes[k] for k in ns}
         if len(cs) != len(ns): raise ValueError(f'{type_} : {ns} attendus, reçu {cs}')
         return dict(zip(ns, cs))
-    if type_ == 'decor': r['fond'] = B.pop(0)[0]
+    if type_ == 'decor': r['fond'] = B.pop(0)[0].split('=')[-1].strip()
     if type_ == 'reponse':
         r = {**remplir(B[0], noms), 'lignes': [], 'objets': []}
         for x in B[1:]:
@@ -273,25 +277,44 @@ def lire_plans(sortie, base=None):
 def en_lignes(d):
     r = [f"AMBIANCE {d['ambiance']}"]
     for p in d['plans']:
-        noms = CHAMPS[p['type']].split(); j = lambda x, ns: ' / '.join(str(x[k]) for k in ns)
-        if p['type'] == 'reponse': c = [j(p, noms)] + [f"{x['texte']}{' *' if x['fort'] else ''} / {x['mot']}" for x in p['lignes']] + [f"+ {x['dessin']} / {x['mot']}" for x in p['objets']]
-        elif noms[0][0] == '*': c = ([p['fond']] if 'fond' in p else []) + [j(x, noms[1:]) for x in p[noms[0][1:]]]
-        else: c = [j(p, noms).replace(' / ', ' | ') if p['type'] == 'question' else j(p, noms)]
+        noms = CHAMPS[p['type']].split(); j = lambda x, ns: ' / '.join(f'{k}={x[k]}' for k in ns)
+        if p['type'] == 'reponse': c = [j(p, noms)] + [f"texte={x['texte']}{' *' if x['fort'] else ''} / mot={x['mot']}" for x in p['lignes']] + [f"+ dessin={x['dessin']} / mot={x['mot']}" for x in p['objets']]
+        elif noms[0][0] == '*': c = ([f"fond={p['fond']}"] if 'fond' in p else []) + [j(x, noms[1:]) for x in p[noms[0][1:]]]
+        else: c = [j(p, noms)]
         r.append(f"{','.join(map(str, p['phrases']))} | {p['type']} | {' ; '.join(c)}")
     return '\n'.join(r + [f"DESSIN {x['nom']} : {x['prompt']}" for x in d['dessins']])
 
 
-GUIDE = """LES PLANS, un par ligne : numéros des phrases | type | contenu. Les morceaux d'un contenu se séparent par « / », les éléments d'une liste par « ; ».
-1 | question | mot de la question qui devient rouge / dessin                      → le titre et un grand objet qui dit le sujet (phrase 1, toujours)
-2 | objets | dessin / étiquette / mot ; dessin / étiquette / mot                  → 1 à 3 objets suspendus, pour une liste ou une chose à montrer
-3 | mots | ce qu'on lit / ce que ça cache / mot ; … / … / …                      → 2 à 5 étiquettes qui se retournent, pour le sens d'un nom
-4 | preuve | doc1 / étiquette / mot                                               → un des vrais documents
-5 | frise | 153 / étiquette / dessin / mot ; 1564 / étiquette / dessin / mot      → 2 ou 3 dates sur une corde
-6 | decor | dessin du lieu vide ; dessin / étiquette / mot / geste                → un grand lieu où entrent 1 ou 2 choses ; geste : marche, leve ou tombe
-7 | chiffre | nombre / étiquette / dessin / mot                                   → un nombre géant qui surprend
-8 | idee | l'idée fausse / la réplique / dessin / mot                             → une affiche qui se déchire, SEULEMENT si la voix dit qu'une réponse courante est fausse
-9 | reponse | dessin de la question / mot où il se colore ; ligne courte * / mot ; ligne courte / mot ; + dessin déjà vu / mot    → dernière phrase : 2 ou 3 lignes qui écrivent la réponse, une seule avec *
-DESSIN nom : prompt en anglais"""
+EXEMPLE = """AMBIANCE hiver
+1 | question | cle=rouge / dessin=perenoel
+2,3 | idee | texte=C'est Coca-Cola ! / replique=Faux / dessin=bouteille / mot=faux
+4 | objets | dessin=manteaumarron / etiquette=Marron / mot=marron ; dessin=manteauvert / etiquette=Vert / mot=vert
+5 | decor | fond=atelier ; dessin=artiste / etiquette=Aux États-Unis / mot=artistes / geste=marche
+6 | preuve | document=doc1 / etiquette=Noël 1896 / mot=magazine
+7 | mots | a=manteau / b=rouge / mot=Manteau ; a=ceinture / b=large / mot=ceinture
+8 | frise | an=1896 / etiquette=Le magazine / dessin=journal / mot=magazine ; an=1931 / etiquette=La publicité / dessin=bouteille / mot=1931
+9 | reponse | dessin=perenoel / cle=rouge ; texte=des artistes américains * / mot=artistes ; texte=puis une publicité / mot=Coca-Cola ; + dessin=bouteille / mot=célèbre
+DESSIN perenoel : an old bearded man in a long red fur trimmed robe holding a small fir tree, golden belt
+DESSIN bouteille : a small glass soda bottle with dark drink, red ribbon around the neck
+DESSIN manteaumarron : an empty long brown winter robe with a hood and white fur trim
+DESSIN manteauvert : an empty long green winter robe with a hood and white fur trim
+DESSIN atelier : an empty nineteenth century drawing studio, tall window, wooden table, lamps
+DESSIN artiste : a nineteenth century illustrator in a waistcoat drawing with a pen, seen from the side, red scarf
+DESSIN journal : a folded old magazine with a plain red cover tied with a string"""
+
+GUIDE = f"""EXEMPLE pour un autre texte, celui du Père Noël rouge (n'en reprends ni les dessins ni les mots, seulement la forme) :
+{EXEMPLE}
+
+LES TYPES
+- question : phrase 1, toujours ; cle = le mot de la question qui devient rouge, dessin = le grand objet qui dit le sujet.
+- objets : 1 à 3 objets suspendus, pour une liste ou une chose à montrer.
+- mots : 2 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça veut dire ; pour le sens d'un nom.
+- preuve : un des vrais documents (doc1, doc2…), nulle part ailleurs.
+- frise : 2 ou 3 dates sur une corde, si la phrase les dit.
+- decor : un lieu vide (fond) où entrent 1 ou 2 choses ; geste = marche, leve ou tombe ; pour un événement.
+- chiffre : nombre=153 / etiquette=avant notre ère / dessin=… / mot=153 ; un nombre géant, seulement si la phrase dit un nombre.
+- idee : une affiche qui se déchire, SEULEMENT si la voix dit qu'une réponse courante est fausse.
+- reponse : dernière phrase ; dessin = celui de la question, cle = le mot où il se colore, puis 2 ou 3 lignes courtes qui écrivent la réponse (une seule avec *), puis 0 à 2 dessins déjà vus avec +."""
 
 
 def decouper(question, texte, faits, docs, avant=None, mal=None):
@@ -312,7 +335,7 @@ RÈGLES
 - Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
 - 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit, ni chiffre, ni calendrier avec des dates. Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
 {('TON DÉCOUPAGE D’AVANT' + chr(10) + en_lignes(avant) + chr(10) + 'CE QUI N’ALLAIT PAS' + chr(10) + '- ' + (chr(10) + '- ').join(mal[:14]) + chr(10)) if avant else ''}
-Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis les lignes DESSIN, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1500, brut=True))
+Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))
 
 
 def _noms(d):
@@ -344,7 +367,7 @@ Vrais documents : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'au
 CE QUI NE VA PAS
 - {(chr(10) + '- ').join(mal[:14])}
 
-Écris SEULEMENT les lignes à changer, entières (une ligne remplace le plan des mêmes phrases ; DESSIN pour un dessin nouveau ou réécrit), et rien d'autre. `mot` est un mot EXACT de la phrase du plan ; une étiquette fait 24 signes au plus.""", temperature=.3, sortie=700, brut=True), d)
+Écris SEULEMENT les lignes à changer ou qui manquent, entières (une ligne remplace le plan des mêmes phrases ; DESSIN pour un dessin nouveau ou réécrit), et rien d'autre. `mot` est un mot EXACT de la phrase du plan ; une étiquette fait 24 signes au plus.""", temperature=.3, sortie=700, brut=True), d)
 
 
 def main(chemin, arret=None):
@@ -353,7 +376,7 @@ def main(chemin, arret=None):
     if arret == 'documents': return 0
     c, mal = None, None
     for k in range(6):
-        entier = c is None or any('couvrir les phrases' in m or 'pas assez de types' in m for m in mal) or len(mal) > 9
+        entier = c is None or len(mal) > 12
         c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
         if not mal: break
     d['decoupage'], d['reproches'] = c, mal; d['mesures_scene'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}

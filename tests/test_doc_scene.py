@@ -92,6 +92,16 @@ n'importe quoi | ici""", None)['plans']
     assert x[0] == {'type': 'decor', 'phrases': [2, 3], 'fond': 'rue', 'objets': [{'dessin': 'roi', 'etiquette': 'Le roi signe', 'mot': 'signe', 'geste': 'leve'}]} and x[1]['nombre'] == '1564' and len(x) == 3
 
 
+def test_les_reglages_nommes_se_lisent_dans_tous_les_ordres():
+    x = S.lire_plans("1 | question | cle=janvier / dessin=horloge\n2 | decor | fond=rue ; dessin=roi / mot=signe / étiquette=Le roi / geste=marche\n4 | reponse | dessin=horloge / cle=cause ; texte=une guerre * / mot=guerre ; + dessin=roi / mot=roi")['plans']
+    assert x[0] == P[0] and x[1]['fond'] == 'rue' and x[1]['objets'] == [{'dessin': 'roi', 'mot': 'signe', 'etiquette': 'Le roi', 'geste': 'marche'}], x
+    assert x[2]['lignes'] == [{'texte': 'une guerre', 'fort': True, 'mot': 'guerre'}] and x[2]['objets'] == [{'dessin': 'roi', 'mot': 'roi'}]
+
+
+def test_l_exemple_montre_au_modele_est_lisible():
+    d = S.lire_plans(S.EXEMPLE); assert [p['type'] for p in d['plans']] == ['question', 'idee', 'objets', 'decor', 'preuve', 'mots', 'frise', 'reponse'] and len(d['dessins']) >= 5
+
+
 def test_une_retouche_ne_change_que_le_plan_en_cause():
     d = S.lire_plans(LIGNES); n = S.lire_plans('3 | preuve | doc1 / Le roi / roi\nDESSIN livre : a red book', d)
     assert n['plans'][2]['mot'] == 'roi' and n['plans'][:2] == d['plans'][:2] and n['plans'][3] == d['plans'][3] and {x['nom']: x['prompt'] for x in n['dessins']}['livre'] == 'a red book'

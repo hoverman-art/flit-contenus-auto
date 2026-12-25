@@ -2,5 +2,6 @@
  "id": "nouvel-an",
  "question": "Pourquoi l'année commence le 1er janvier ?",
  "essai": 8,
- "fiche": "documentaires/fiche-nouvel-an.json"
+ "fiche": "documentaires/fiche-nouvel-an.json",
+ "reprise": 1
 }
