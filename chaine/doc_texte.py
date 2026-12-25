@@ -51,6 +51,13 @@ def propre(texte):
     return {'phrases': P}
 
 
+def citer(texte, faits):
+    """La réponse résume : si le modèle oublie d'écrire ses preuves, ce sont celles des phrases d'avant qui disent la même chose (deux mots longs en commun). Le relecteur la compare ensuite aux faits."""
+    P = texte['phrases']; m = lambda x: {normaliser(w)[:7] for w in re.split(r"[\W_]+", x) if len(w) > 4}
+    if P and P[-1].get('role') == 'reponse' and not P[-1].get('faits'): P[-1]['faits'] = [k for k in dict.fromkeys(k for p in P[:-1] for k in p.get('faits') or []) if k in faits and len(m(faits[k]['fait']) & m(P[-1]['dit'])) >= 2]
+    return texte
+
+
 def critiques(texte, faits, pages, question):
     """Tout ce que les règles reprochent au texte, dit au modèle avec le numéro de la phrase."""
     P = texte['phrases']
@@ -360,7 +367,7 @@ def rediger(question, d, pages):
     for a, angle in enumerate(ANGLES):
         t = ecrire(question, d['reponse'], d['faits'], angle); haut = None
         for k in range(7):
-            mal = critiques(t, d['faits'], plates, question); note = -10.
+            t = citer(t, d['faits']); mal = critiques(t, d['faits'], plates, question); note = -10.
             if not mal: note, mal, rep = relire(question, d['reponse'], t, d['faits']); essais.append({'note': note, 'texte': t, 'reproches': mal, 'auditeur': rep, 'angle': a})
             log(f'angle {a + 1}, essai {k + 1}, note {note:.1f} :', lu(t), '\n   reproches :', mal)
             if not mal or k == 6: break

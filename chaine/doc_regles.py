@@ -94,6 +94,7 @@ def fait_prouve(f, pages):
 def liaison(p):
     """Une phrase qui n'affirme rien (« Regarde le nom de tes mois », « Mais l'histoire vient de loin ») : courte, sans nombre, sans nom propre, sans cause. Le relecteur la juge quand même."""
     d = p.get('dit') or ''
+    if p.get('role') == 'fait' and re.match(r'(?:on|beaucoup de gens) (?:croit|croient|pense|pensent|dit|disent|raconte|racontent) souvent\b', d, re.I): return len(mots(d)) <= 15 and not nombres_dits(d)      # une idée reçue, dite comme telle
     return p.get('role') == 'fait' and len(mots(d)) <= 12 and not nombres_dits(d) and not re.search(r"(?<!^)(?<![.!?] )\b[A-ZÉÈÀÂÎÔ]\w", d) and not re.search(r"\bcause\b|\bcar\b|parce|grâce|puisque|\bafin\b|\bpour (?:que|\w+er)\b|invent|obligé", d, re.I)
 
 
@@ -133,7 +134,7 @@ def forme(texte, question):
     if P[-1].get('role') != 'reponse': mal.append('la dernière phrase doit être la réponse')
     tout = ' '.join(p['dit'] for p in P)
     if re.search(r'[‐‒–—―]|\s-\s', tout): mal.append('un tiret dans le texte')
-    m = re.search(r"\bparties? (?:\d|un|deux|trois)|\bépisode|prochaine? (?:vidéo|fois)|\babonne|\blike[zr]?\b|\bpartage[zr]?\b|\bcommentaires?\b|\bcette vidéo\b", tout, re.I)
+    m = re.search(r"\bparties? (?:\d|un|deux|trois)|\bépisode|prochaine? (?:vidéo|fois)|\babonne|\blike[zr]?\b|\bpartagez\b|\bpartager? (?:cette|la|ma|ta) vid|\bcommentaires?\b|\bcette vidéo\b", tout, re.I)
     if m: mal.append(f'« {m.group(0).lower()} » n’a rien à faire ici')
     for p in P:
         for q in re.split(r'(?<=[.!?:])\s+', p['dit']):

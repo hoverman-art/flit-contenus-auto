@@ -63,8 +63,14 @@ def test_deux_phrases_de_liaison_au_plus_se_passent_de_preuve():
     P = lambda *d: {'phrases': [{'role': 'question', 'dit': 'Pourquoi ?', 'faits': []}] + [{'role': 'fait', 'dit': x, 'faits': []} for x in d] + [{'role': 'reponse', 'dit': 'Donc voilà.', 'faits': []}]}
     n = lambda *d: [i for i, _ in R.phrases_mal_prouvees(P(*d), {}, {})]
     assert n('Regarde le nom de tes mois.', "Mais l'histoire vient de très loin.") == [3]                                  # la réponse, elle, se prouve
+    assert n("On pense souvent que c'est juste pour fêter les Rois mages.", "Mais l'histoire est plus ancienne.") == [3]         # dire une idée reçue n'est pas l'affirmer
     assert n('Regarde.', 'Regarde encore.', 'Et encore une fois.') == [3, 4]
     assert 1 in n("On pense que c'est pour l'Épiphanie.") and 1 in n('Cela date de 1564.') and 1 in n("C'est à cause d'une erreur.") and 1 in n('Une phrase bien trop longue pour ne rien affirmer du tout à celui qui écoute.')
+
+
+def test_partager_une_galette_n_est_pas_demander_de_partager_la_video():
+    m = lambda x: ' '.join(R.forme({'phrases': [{'role': 'question', 'dit': 'Pourquoi ?'}, {'role': 'fait', 'dit': x}, {'role': 'reponse', 'dit': 'Donc voilà.'}]}, 'Pourquoi ?'))
+    assert 'partage' not in m('Au Moyen Âge, on partage une galette.') and 'partage' in m('Partage cette vidéo.') and 'partage' in m('Et partagez la vidéo.')
 
 
 def test_la_forme_du_texte():

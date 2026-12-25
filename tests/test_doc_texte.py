@@ -89,6 +89,12 @@ def test_une_phrase_ajoutee_ne_se_repete_pas():
 
 
 
+def test_la_reponse_sans_preuve_reprend_celles_des_phrases_qu_elle_resume():
+    F = {'f1': {'fait': "L'Église a transformé les Saturnales romaines en fête de l'Épiphanie."}, 'f2': {'fait': 'Les boulangers vendent des galettes.'}}
+    t = {'phrases': [{'role': 'question', 'dit': 'Pourquoi ?', 'faits': []}, {'role': 'fait', 'dit': 'Une fête.', 'faits': ['f1']}, {'role': 'fait', 'dit': 'Un commerce.', 'faits': ['f2']}, {'role': 'reponse', 'dit': "Donc, l'Église a transformé les Saturnales en Épiphanie.", 'faits': []}]}
+    assert T.citer(t, F)['phrases'][-1]['faits'] == ['f1'] and T.citer(t, F)['phrases'][1]['faits'] == ['f1']
+
+
 def test_une_phrase_refusee_s_enleve_sans_le_modele_si_le_texte_reste_assez_long():
     long = 'mot ' * 14; P = [{'dit': 'Pourquoi ?', 'faits': []}] + [{'dit': f'{long}{i}.', 'faits': ['f1']} for i in range(8)] + [{'dit': 'Donc voilà.', 'faits': ['f1']}]
     t = T.roles({'phrases': P}); n = T.elaguer(t, ['phrase 4 (« mot ») : aucune preuve', 'phrase 5 : dit plus que les preuves (x)'])
