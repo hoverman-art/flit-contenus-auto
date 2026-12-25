@@ -195,7 +195,8 @@ const TYPES = {
 
   async reponse(kit, o, M) {
     const L = await lieu(kit, o, {lune: {x: 0, y: .6, r: 4}}), K = o.lignes.map((x, i) => { const m = ligne(x.texte, {h: x.fort ? 1.05 : .62, cle: x.fort ? x.texte.split(' ') : x.cle || []}), g = T.groupe(m); return {g, m, q: x.quand ?? .6 + i * .5}; }); let y = 4.15; K.forEach(({g, m}, i) => { y -= m.h / 2; L.pose(g, 0, y, .75 + i * .06); y -= m.h / 2 - .2 * Math.min(1, m.h / 1.1); });
-    const n = await objet(o, o.image, {hm: Math.min(5.2, y - SOL + 1.35), lm: 4.4, epaisseur: .15}); L.pose(n, 0, SOL - 1.15, .1); const q = o.encre ?? .6, C = []; for (const [i, x] of (o.objets || []).slice(0, 2).entries()) { const s = i ? 1 : -1, d = await objet(o, x.image, {hm: 2.7, lm: 2.1, ancre: .5}); L.pose(d, s * 1.72, SOL + 1.55, 1.0 + i * .1); C.push({d, q: x.quand ?? 1.5 + i, s}); }
+    const hm = Math.min(5.2, y - SOL + 1.35), n = await objet(o, o.image, {hm, lm: 4.4, epaisseur: .15}); L.pose(n, 0, SOL - 1.15 + Math.max(0, Math.min(1.25, hm - n.h)), .1);         // un objet large et bas monte : les sous titres le couvraient
+     const q = o.encre ?? .6, C = []; for (const [i, x] of (o.objets || []).slice(0, 2).entries()) { const s = i ? 1 : -1, d = await objet(o, x.image, {hm: 2.7, lm: 2.1, ancre: .5}); L.pose(d, s * 1.55, SOL + 1.55, 1.0 + i * .1); C.push({d, q: x.quand ?? 1.5 + i, s}); }
     return (t) => { L.vie(t); n.encre(t, q, 1.3); n.rotation.x = T.releve(t, 0, .5); n.rotation.z = .012 * Math.sin(t * 2); K.forEach(({g, q: a}, i) => pop(g, M.part(t, a - .05, .3), .013 * Math.sin(t * 2 + i))); C.forEach(({d, q: a, s}) => { const p = M.part(t, a - .1, .5); d.visible = p > 0; d.position.y = SOL + 1.55 - 6 * (1 - M.rebond(p)); d.rotation.z = -s * .09 + .015 * Math.sin(t * 2.2 + s); d.encre(t, a + .1, .8); });
       T.appareil(kit, {x: 0, y: -.05, vue: 10.3 - .12 * t, dx: 1.5 - .5 * t, dy: .3, net: .15}); };
   },
