@@ -589,6 +589,11 @@ def actus_de_repli():
     return info_du_jour() or actu_culturelle()
 
 
+def documentaire_du_jour():
+    import doc_envoi
+    return au_programme() == 'video_info' and doc_envoi.actif()
+
+
 def main():
     """Le calendrier (commun.au_programme) : le jeudi, l'info du jour montée comme la vidéo de la Lune ; le dimanche, l'événement
     culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien.
@@ -607,7 +612,7 @@ def main():
     deja_ratee = any(p['quoi'] == 'vidéo' for p in e.get('passages') or [])
     if au_programme() == 'video_reserve':
         raison = 'demandée à la main'
-    elif quota_epuise():
+    elif quota_epuise() and not documentaire_du_jour():      # un documentaire déjà prêt n'a plus besoin du modèle
         raison = quota_epuise()
         log('le modèle ne répondra plus aujourd’hui, la vidéo du jour n’est pas tentée :', raison)
     elif deja_ratee and heure >= HEURE_RESERVE_SEULE:
@@ -692,8 +697,8 @@ def video_du_jour():
         import evenement
         evenement.main()
         return
-    import doc_envoi
-    if doc_envoi.actif():      # le jeudi, le documentaire « D'où ça vient ? » prend la place de l'info du jour ; pas prêt : la réserve (main)
+    if documentaire_du_jour():      # le jeudi, le documentaire « D'où ça vient ? » prend la place de l'info du jour ; pas prêt : la réserve (main)
+        import doc_envoi
         doc_envoi.publier()
         return
     actus = info_du_jour()

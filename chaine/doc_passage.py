@@ -21,10 +21,15 @@ def episode_f(): return fiche().replace('.json', '.episode.json')
 def image_f(ident, nom): return os.path.join(RACINE, 'scenes', 'episodes', ident, nom)
 
 
+def demande(d):
+    """La question imposée par documentaires/demande.json, tant qu'elle n'est pas sortie ; ensuite la semaine choisit la sienne."""
+    return {} if d.get('id') in {x['id'] for x in lire(os.path.join(commun.ETAT, 'documentaires.json'), [])} else d
+
+
 def sujet():
     import doc_scene, doc_sujet, doc_texte, semaine
     from doc_texte import garder
-    c, dem, s = lire(COURANT), lire(DEMANDE) or {}, semaine.semaine_iso()
+    c, dem, s = lire(COURANT), demande(lire(DEMANDE) or {}), semaine.semaine_iso()
     if dem.get('id') and (not c or c['id'] != dem['id'] or c.get('essai') != dem.get('essai')):          # un nouvel essai demandé repart de zéro
         for f in glob.glob(os.path.join(AUTO, dem['id'] + '*')): shutil.rmtree(f) if os.path.isdir(f) else os.remove(f)
         c = {'id': dem['id'], 'question': dem['question'], 'semaine': s, 'essai': dem.get('essai')}; garder(COURANT, c)

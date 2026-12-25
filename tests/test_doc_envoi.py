@@ -51,6 +51,20 @@ def test_le_partage_du_calcul():
     assert P.reste({'images': [{'nom': 'b'}], 'jugements': {'b': {'ok': False, 'essais': P.ESSAIS}}}, lambda n: False) == []
 
 
+def test_le_quota_du_modele_n_arrete_pas_un_documentaire_deja_pret():
+    import video as V
+    e = monde({'publier': True, 'seul': True}); d = E.PRET; E.PRET = pret(); garde = V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme; pris = []
+    V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme = lambda: 'quota épuisé', lambda *a: True, lambda: True, lambda *a: pris.append(a), lambda *a: 'video_info'
+    try: V.main()
+    finally: E.PRET = d; V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme = garde
+    assert e == ['media', 'post'] and not pris
+
+
+def test_une_demande_deja_sortie_ne_revient_pas():
+    monde({}); json.dump([{'id': 'a', 'question': 'x', 'jour': '2026-12-31'}], open(os.path.join(commun.ETAT, 'documentaires.json'), 'w'))
+    assert P.demande({'id': 'a', 'question': 'x'}) == {} and P.demande({'id': 'b', 'question': 'y'})['id'] == 'b'
+
+
 if __name__ == '__main__':
     R_ = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R_:
