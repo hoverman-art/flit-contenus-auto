@@ -266,6 +266,7 @@ def elaguer(texte, mal):
     """Les phrases refusées une par une s'enlèvent, sans redemander au modèle, si tout le reproche tient en elles et si le texte reste assez long ; sinon None."""
     P = texte['phrases']; n = {int(m[1]) if (m := re.match(r'phrase (\d+)\b', x)) else 0 for x in mal}
     if not n or n & {0, 1, len(P)}: return None
+    if any(i + 1 not in n and re.match(r"(?:Il|Elle|Ils|Elles|Lui|Cela|Ça|C'est|C'était|Cette?|Ces?)\b", P[i]['dit']) for i in n): return None      # la phrase d'après parle d'elle : l'enlever laisserait un « il » sans nom
     t = roles({'phrases': [dict(p) for i, p in enumerate(P, 1) if i not in n]})
     return t if sum(len(R.mots(p['dit'])) for p in t['phrases']) >= R.MOTS[0] else None
 

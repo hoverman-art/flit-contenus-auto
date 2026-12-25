@@ -109,6 +109,7 @@ def test_un_reproche_se_verifie_dans_les_sources():
 def test_une_phrase_refusee_s_enleve_sans_le_modele_si_le_texte_reste_assez_long():
     long = 'mot ' * 14; P = [{'dit': 'Pourquoi ?', 'faits': []}] + [{'dit': f'{long}{i}.', 'faits': ['f1']} for i in range(8)] + [{'dit': 'Donc voilà.', 'faits': ['f1']}]
     t = T.roles({'phrases': P}); n = T.elaguer(t, ['phrase 4 (« mot ») : aucune preuve', 'phrase 5 : dit plus que les preuves (x)'])
+    P[5]['dit'] = 'Il décide ' + long + '.'; assert T.elaguer(T.roles({'phrases': P}), ['phrase 5 : dit plus que les preuves (x)']) is None      # « Il » perdrait son nom
     assert len(n['phrases']) == 8 and P[3] not in n['phrases'] and n['phrases'][-1]['role'] == 'reponse'
     assert T.elaguer(t, ['phrase 10 : dit plus']) is None and T.elaguer(t, ['pas clair : « x »']) is None and T.elaguer(t, [f'phrase {i} : x' for i in range(2, 7)]) is None
 
