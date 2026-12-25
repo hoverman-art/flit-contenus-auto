@@ -100,6 +100,94 @@ def bougies():
     return _notes([(k * .28, 1) for k in range(10)], 3.2, lambda g: _rendre(.24, lambda t: next(b) * math.sin(math.pi * t / .24) ** 2))
 
 
+# ---------- le théâtre de papier (25/12/2026) ----------
+
+def papier():
+    """Une feuille de carton qui claque en se posant."""
+    b, c = _bruit(21, .8), _bruit(22, .15)
+    return _rendre(.35, lambda t: .7 * next(b) * math.exp(-t * 60) + 1.6 * next(c) * math.exp(-t * 24) + .5 * S(190 - 300 * t, t) * math.exp(-t * 30))
+
+
+def dechire():
+    b, a = _bruit(23, .75), random.Random(24)
+    dents = [a.random() for _ in range(400)]
+    return _rendre(.62, lambda t: next(b) * (.25 + .75 * dents[int(t * 420) % 400] ** 2) * min(1, t * 60) * math.exp(-max(0, t - .34) * 14) * (.6 + t))
+
+
+def encre():
+    """L'encre qui boit le papier : un souffle grave et mouillé, quelques bulles."""
+    b, a = _bruit(25, .05), random.Random(26)
+    corps = _rendre(1.5, lambda t: 3 * next(b) * math.sin(math.pi * min(1, t / 1.5)) ** 1.5)
+    bulles = _notes([(a.random() * 1.1, a.uniform(260, 700)) for _ in range(16)], 1.5, lambda f: _rendre(.07, lambda t: .16 * S(f + 2600 * t, t) * math.sin(math.pi * t / .07)))
+    return [x + y for x, y in zip(corps, bulles)]
+
+
+def pinceau():
+    b = _bruit(27, .35)
+    return _notes([(k * .3, g) for k, g in enumerate((.8, 1, .7, 1, .8, .9, .6))], 2.3, lambda g: _rendre(.27, lambda t: g * next(b) * math.sin(math.pi * t / .27) ** 1.6))
+
+
+def ampoule():
+    """Une rampe qui s'allume : un contact sec, puis un grésillement court."""
+    b = _bruit(28, .9)
+    return _rendre(.5, lambda t: next(b) * math.exp(-t * 220) + .22 * math.tanh(4 * S(100, t)) * math.exp(-t * 9) + .1 * S(3100, t) * math.exp(-t * 30))
+
+
+NOTES = {n: k for k, n in enumerate('C Db D Eb E F Gb G Ab A Bb B'.split())}
+# « Vive le vent » (James Pierpont, 1857, domaine public), le refrain : (note, octave, temps)
+VENT = [('E', 5, 1), ('E', 5, 1), ('E', 5, 2), ('E', 5, 1), ('E', 5, 1), ('E', 5, 2), ('E', 5, 1), ('G', 5, 1), ('C', 5, 1.5), ('D', 5, .5), ('E', 5, 4),
+        ('F', 5, 1), ('F', 5, 1), ('F', 5, 1.5), ('F', 5, .5), ('F', 5, 1), ('E', 5, 1), ('E', 5, 1), ('E', 5, .5), ('E', 5, .5), ('E', 5, 1), ('D', 5, 1), ('D', 5, 1), ('E', 5, 1), ('D', 5, 2), ('G', 5, 2)]
+FIN = VENT[:17] + [('E', 5, 1), ('E', 5, .5), ('E', 5, .5), ('G', 5, 1), ('G', 5, 1), ('F', 5, 1), ('D', 5, 1), ('C', 5, 4)]
+
+
+def _freq(n, o):
+    return 440 * 2 ** ((NOTES[n] - 9) / 12 + o - 4)
+
+
+def _lame(x):
+    """Une lame de boîte à musique."""
+    f, g = x
+    return _rendre(1.5, lambda t: g * min(1, t * 700) * (S(f, t) * math.exp(-t * 3.6) + .32 * S(2 * f, t) * math.exp(-t * 6) + .2 * S(5.4 * f, t) * math.exp(-t * 22)))
+
+
+def _pizz(x):
+    f, g = x
+    return _rendre(.5, lambda t: g * min(1, t * 500) * sum(S(f * k, t) * math.exp(-t * (5 + 4 * k)) / k for k in (1, 2, 3, 4)))
+
+
+def _air(melodie, tempo, mineur, basses, octave=0, accords=True):
+    pas, t, dessus, dessous = 60 / tempo, 0.0, [], []
+    for n, o, d in melodie:
+        n = {'E': 'Eb', 'A': 'Ab', 'B': 'Bb'}.get(n, n) if mineur else n
+        dessus.append((t * pas, (_freq(n, o + octave), .5))); t += d
+    for k, (grave, quinte) in enumerate(basses):
+        for j in range(4):
+            dessous.append(((k * 4 + j) * pas, (_freq(grave if j % 2 == 0 else quinte, 3 if j % 2 == 0 or not accords else 4), .5 if j % 2 == 0 else .3)))
+    duree = t * pas + 1.4
+    return [a + b for a, b in zip(_notes(dessus, duree, _lame), _notes(dessous, duree, _pizz))]
+
+
+def boite_mystere():
+    """Le refrain en mineur, à la boîte à musique et aux cordes pincées : la question. Deux tours, le second plus haut."""
+    basses = [('C', 'G'), ('C', 'G'), ('C', 'G'), ('C', 'Eb'), ('F', 'C'), ('C', 'G'), ('G', 'D'), ('G', 'D')]
+    a, b = _air(VENT, 116, True, basses), _air(VENT, 116, True, basses, octave=1)
+    n = int(32 * 60 / 116 * R)
+    m = a[:n] + [0.0] * len(b)
+    for k, v in enumerate(a[n:]):
+        m[n + k] += v
+    for k, v in enumerate(b):
+        m[n + k] += .85 * v
+    return m
+
+
+def boite_joyeuse():
+    """Le même refrain en majeur, avec des grelots : la réponse."""
+    basses = [('C', 'G'), ('C', 'G'), ('C', 'G'), ('C', 'E'), ('F', 'C'), ('C', 'G'), ('G', 'D'), ('C', 'G')]
+    a, b = _air(FIN, 168, False, basses), _bruit(30, .95)
+    g = _notes([(k * 60 / 336, .5 if k % 2 else 1) for k in range(66)], len(a) / R, lambda v: _rendre(.09, lambda t: v * (next(b) * .5 + S(5200, t) * .3 + S(6900, t) * .3) * math.exp(-t * 45)))
+    return [x + .13 * y for x, y in zip(a, g)]
+
+
 def _lavfi(expression, duree, chemin):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', expression, '-t', str(duree), '-ar', str(R), '-ac', '2', chemin], check=True)
 
@@ -110,7 +198,7 @@ FONDS = {   # longs, faits par ffmpeg : bruit filtré qui respire, ou accord ten
     'tension': ("aevalsrc='(.3*sin(2*PI*55*t)+.22*sin(2*PI*82.4*t+.6*sin(2*PI*.11*t))+.14*sin(2*PI*110.3*t)+.10*sin(2*PI*130.8*t+sin(2*PI*.07*t))+.05*sin(2*PI*261.9*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:90|170:.3|.2", 48),
     'clair': ("aevalsrc='(.24*sin(2*PI*73.4*t)+.18*sin(2*PI*110*t)+.14*sin(2*PI*146.8*t+.5*sin(2*PI*.13*t))+.12*sin(2*PI*185*t)+.08*sin(2*PI*293.7*t+sin(2*PI*.09*t))+.05*sin(2*PI*440.5*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:110|210:.3|.2", 48),
 }
-COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies)}
+COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies, papier, dechire, encre, pinceau, ampoule, boite_mystere, boite_joyeuse)}
 
 
 def chemin(nom):

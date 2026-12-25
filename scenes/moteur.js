@@ -105,14 +105,17 @@ export function ouvrir({largeur = 1080, hauteur = 1920, passes = 16} = {}) {
       void main(){ vec3 s = vec3(0.); for (int a = 0; a < 8; a++) for (int b = 0; b < 8; b++) s += min(max(texture2D(i, vUv + (vec2(float(a), float(b)) - 3.5) / taille).rgb * exposition - .95, 0.), vec3(1.6)); gl_FragColor = vec4(s / 64., 1.); }`});
   const flou = new THREE.ShaderMaterial({uniforms: {i: {value: null}, pas: {value: new THREE.Vector2()}}, vertexShader: PLEIN, depthTest: false, depthWrite: false,
     fragmentShader: `uniform sampler2D i; uniform vec2 pas; varying vec2 vUv; void main(){ vec3 s = vec3(0.); float w = 0.; for (int a = -14; a <= 14; a++) { float x = float(a), g = exp(-x * x / 60.) + .25 * exp(-x * x / 12.); s += texture2D(i, vUv + pas * x).rgb * g; w += g; } gl_FragColor = vec4(s / w, 1.); }`});
-  const developpe = new THREE.ShaderMaterial({uniforms: {i: {value: cumul.texture}, lueur: {value: haloA.texture}, exposition: {value: 1}, halo: {value: .35}, vignette: {value: .28}},
+  const developpe = new THREE.ShaderMaterial({uniforms: {i: {value: cumul.texture}, lueur: {value: haloA.texture}, exposition: {value: 1}, halo: {value: .35}, vignette: {value: .28}, grain: {value: 0}, graine: {value: 0}, chaud: {value: 0}},
     vertexShader: PLEIN, depthTest: false, depthWrite: false,
-    fragmentShader: `uniform sampler2D i, lueur; uniform float exposition, halo, vignette; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D i, lueur; uniform float exposition, halo, vignette, grain, graine, chaud; varying vec2 vUv;
       vec3 courbe(vec3 c){ vec3 d = max(c - .72, 0.); return min(c, vec3(.72)) + .28 * (1. - exp(-d / .28)); }
       vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.)), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
       void main(){ vec3 c = texture2D(i, vUv).rgb * exposition + texture2D(lueur, vUv).rgb * halo * 2.;
         vec2 v = vUv - .5; c *= 1. - vignette * smoothstep(.35, .85, length(v * vec2(.8, 1.)));
-        gl_FragColor = vec4(srgb(courbe(c)), 1.); }`});
+        vec3 f = srgb(courbe(c));
+        if (chaud > 0.) { float l = dot(f, vec3(.3, .59, .11)); f = mix(f, f * mix(vec3(.86, .95, 1.12), vec3(1.05, 1.0, .9), smoothstep(.05, .75, l)), chaud); }   // ombres froides, lumières chaudes
+        if (grain > 0.) { vec2 p = floor(gl_FragCoord.xy / 1.6) + graine * vec2(37., 17.); float n = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) + fract(sin(dot(p, vec2(39.346, 11.135))) * 24634.6345) - 1.; f += n * grain * (1. - .6 * dot(f, vec3(.333))); }
+        gl_FragColor = vec4(f, 1.); }`});
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(24, largeur / hauteur, .5, 400);
@@ -120,7 +123,7 @@ export function ouvrir({largeur = 1080, hauteur = 1920, passes = 16} = {}) {
   for (const l of [soleil, ciel]) { l.castShadow = true; l.shadow.mapSize.set(l === soleil ? 2048 : 1024, l === soleil ? 2048 : 1024); l.shadow.bias = -.0006; l.shadow.normalBias = .03; scene.add(l, l.target); }
   scene.add(ambiance);
   const kit = {THREE, scene, camera, renderer, soleil, ciel, ambiance, largeur, hauteur, developpe: developpe.uniforms,
-    cible: new THREE.Vector3(0, 0, 0), rayon: 12, versSoleil: new THREE.Vector3(-6, 12, 8), douceur: .9, distance: 60,
+    cible: new THREE.Vector3(0, 0, 0), ouverture: 0, mise: 20, rayon: 12, versSoleil: new THREE.Vector3(-6, 12, 8), douceur: .9, distance: 60,
     /** Cadre : l'appareil regarde `cible` depuis l'angle isométrique de Flit (tourné de `tour`, levé de `haut` degrés) à la bonne distance. */
     cadrer({x = 0, y = 0, z = 0, tour = 45, haut = 32, largeurVue = 12, focale = 24} = {}) {
       camera.fov = focale; const d = largeurVue / (2 * Math.tan(THREE.MathUtils.degToRad(focale) / 2) * camera.aspect);
@@ -146,14 +149,20 @@ export function ouvrir({largeur = 1080, hauteur = 1920, passes = 16} = {}) {
       renderer.setRenderTarget(cumul); renderer.setClearColor('#000', 0); renderer.clear();
       for (let k = 0; k < passes; k++) {
         courante.maj(t + (passes > 1 ? (van(k + 1, 2) - .5) * .5 / ips : 0));
-        lumieres(k, passes);
+        lumieres(k, passes); courante.passe?.(k, passes);
         camera.setViewOffset(largeur, hauteur, van(k + 1, 2) - .5, van(k + 1, 3) - .5, largeur, hauteur); camera.updateProjectionMatrix();
-        renderer.setRenderTarget(passe); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera);
+        const net = camera.position.clone();
+        if (kit.ouverture) {    // profondeur de champ : l'appareil glisse sur un disque, le plan de mise au point ne bouge pas
+          const r = Math.sqrt((k + .5) / passes) * kit.ouverture, g = k * 2.39996 + .7, dx = r * Math.cos(g), dy = r * Math.sin(g), e = camera.projectionMatrix.elements;
+          camera.updateMatrixWorld(); camera.position.add(v.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(dx)).add(v.setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar(dy));
+          e[8] -= dx * e[0] / kit.mise; e[9] -= dy * e[5] / kit.mise; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+        }
+        renderer.setRenderTarget(passe); renderer.setClearColor('#000', 1); renderer.clear(); renderer.render(scene, camera); camera.position.copy(net);
         ajoute.uniforms.k.value = 1 / passes; plan.material = ajoute; renderer.setRenderTarget(cumul); renderer.autoClear = false; renderer.render(scenePlan, ortho); renderer.autoClear = true;
       }
       const passer = (m, cible) => { plan.material = m; renderer.setRenderTarget(cible); renderer.render(scenePlan, ortho); };
       clair.uniforms.exposition.value = developpe.uniforms.exposition.value; passer(clair, haloA);
       for (let k = 0; k < 2; k++) { flou.uniforms.i.value = haloA.texture; flou.uniforms.pas.value.set(8 / largeur, 0); passer(flou, haloB); flou.uniforms.i.value = haloB.texture; flou.uniforms.pas.value.set(0, 8 / hauteur); passer(flou, haloA); }
-      plan.material = developpe; renderer.setRenderTarget(null); renderer.render(scenePlan, ortho);
+      developpe.uniforms.graine.value = Math.round(t * ips) % 97; plan.material = developpe; renderer.setRenderTarget(null); renderer.render(scenePlan, ortho);
     }};
 }

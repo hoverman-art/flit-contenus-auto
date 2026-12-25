@@ -170,6 +170,33 @@ def test_un_plan_trop_long_ou_un_tiret_est_refuse():
     refuse(lambda: D.verifier(e, D.derouler(e, MINUTAGE)), 'tiret')
 
 
+def test_une_annee_dure_le_temps_de_la_dire():
+    m = {'debut': 0, 'fin': 3, 'segments': [[0, 3]]}
+    court, long = D.G.temps_des_mots(['Noël', '1896', 'fin'], m), D.temps_des_mots(['Noël', '1896', 'fin'], m)
+    assert long[1] < court[1] and long[2] > court[2]
+
+
+def test_une_serie_sans_numero_et_l_habit_de_papier():
+    """« D'où ça vient ? » : une question par vidéo, jamais « épisode 1 sur 6 » (fondateur, 25/12/2026)."""
+    e = episode(habit='papier'); del e['numero'], e['sur']
+    e['phrases'][0]['sans_sous_titre'] = True; e['plans'][0]['sans_serie'] = True
+    plans = D.derouler(e, MINUTAGE); un, deux = D.page(e, plans[0], MINUTAGE), D.page(e, plans[1], MINUTAGE)
+    assert 'None' not in deux and 'class="serie"' in deux and '<b>' not in deux and 'class="serie"' not in un
+    assert 'effacé' not in un and 'encreR' in deux and 'épisode' not in D.legende(e, plans)
+    assert '<b>1/6</b>' in D.page(episode(), D.derouler(episode(), MINUTAGE)[0], MINUTAGE)
+
+
+def test_l_empreinte_d_une_scene_suit_ses_modules_et_ses_images():
+    f = D.fichiers_de_scene('noel_couleurs')
+    assert 'scenes/theatre.js' in f and 'scenes/pere-noel/vert.webp' in f and 'scenes/pere-noel/vert-encre.webp' in f
+    assert D.fichiers_de_scene('calendrier')[:3] == ['scenes/moteur.js', 'scenes/moteur.html', 'scenes/calendrier.js']
+
+
+def test_les_textes_a_l_ecran_des_scenes_n_ont_pas_de_tiret_long():
+    for f in glob.glob(os.path.join(RACINE, 'scenes', 'noel_*.js')) + [os.path.join(RACINE, 'documentaires', 'pere-noel-rouge.json')]:
+        assert not re.search('[\u2013\u2014]', open(f, encoding='utf-8').read()), f
+
+
 def test_les_episodes_ecrits_tiennent():
     """Chaque phrase de fait garde deux sources de deux sites différents ; chaque scène et chaque archive citée existe."""
     for f in sorted(glob.glob(os.path.join(RACINE, 'documentaires', 'ep[0-9][0-9].json'))):

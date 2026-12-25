@@ -1,0 +1,628 @@
+{
+ "id": "pere-noel-rouge",
+ "serie": "D'où ça vient ?",
+ "titre": "Pourquoi le Père Noël est rouge ?",
+ "voix": "Fenrir",
+ "vitesse": 1.05,
+ "habit": "papier",
+ "phrases": [
+  {
+   "id": "p01",
+   "dit": "Pourquoi le Père Noël est rouge ?",
+   "sous_titre": "Pourquoi le Père Noël est [[rouge]] ?",
+   "sans_sous_titre": true
+  },
+  {
+   "id": "p02",
+   "dit": "Beaucoup de gens répondent : à cause de Coca-Cola.",
+   "sous_titre": "Beaucoup de gens répondent : à cause de [[Coca-Cola]]."
+  },
+  {
+   "id": "p03",
+   "dit": "C'est faux.",
+   "sous_titre": "C'est [[faux]].",
+   "silence_avant": 0.75,
+   "sans_sous_titre": true
+  },
+  {
+   "id": "p04",
+   "dit": "Autrefois, sur les dessins, son manteau changeait de couleur.",
+   "sous_titre": "Autrefois, sur les dessins, son manteau [[changeait]] de couleur.",
+   "silence_avant": 0.5
+  },
+  {
+   "id": "p05",
+   "dit": "Parfois marron. Parfois vert. Et même violet !",
+   "sous_titre": "Parfois [[marron]]. Parfois [[vert]]. Et même [[violet]] !"
+  },
+  {
+   "id": "p06",
+   "dit": "Mais aux États-Unis, des artistes se mettent à le dessiner en rouge.",
+   "sous_titre": "Mais aux États-Unis, des artistes se mettent à le dessiner en [[rouge]]."
+  },
+  {
+   "id": "p07",
+   "dit": "La preuve : ce magazine américain de Noël 1896.",
+   "sous_titre": "La preuve : ce magazine américain de Noël [[1896]]."
+  },
+  {
+   "id": "p08",
+   "dit": "Manteau rouge, fourrure blanche, grosse ceinture : tout est déjà là.",
+   "sous_titre": "[[Manteau]] rouge, [[fourrure]] blanche, grosse [[ceinture]] : tout est déjà là."
+  },
+  {
+   "id": "p09",
+   "dit": "Et le célèbre Père Noël de Coca-Cola ? Il arrive en 1931. Trente-cinq ans plus tard !",
+   "sous_titre": "Et le célèbre Père Noël de Coca-Cola ? Il arrive en [[1931]]. [[Trente-cinq]] ans plus tard !"
+  },
+  {
+   "id": "p10",
+   "dit": "La marque n'a pas inventé ce costume. Elle l'a montré dans ses publicités, pendant plus de trente ans.",
+   "sous_titre": "La marque n'a [[pas]] inventé ce costume. Elle l'a [[montré]] dans ses publicités, pendant plus de trente ans."
+  },
+  {
+   "id": "p11",
+   "dit": "Donc, si son manteau est rouge, c'est grâce à des artistes américains. Et Coca-Cola a rendu ce costume célèbre.",
+   "sous_titre": "Donc, si son manteau est [[rouge]], c'est grâce à des [[artistes]] américains. Et Coca-Cola a rendu ce costume [[célèbre]].",
+   "silence_avant": 0.5
+  },
+  {
+   "id": "p12",
+   "dit": "Tu le savais ? Teste ta culture générale sur Flit.",
+   "sous_titre": "Tu le savais ? Teste ta culture générale sur [[Flit]].",
+   "silence_avant": 0.45
+  }
+ ],
+ "plans": [
+  {
+   "id": "question",
+   "a": "p01",
+   "matiere": "scene",
+   "scene": "noel_question",
+   "reglages": {
+    "encre": {
+     "mot": "p01:rouge",
+     "plus": -0.1
+    }
+   },
+   "sans_serie": true,
+   "mention": "Dessin de Thomas Nast, 1881, colorié pour cette vidéo",
+   "sons": [
+    {
+     "son": "papier",
+     "quand": 0,
+     "gain": -14
+    },
+    {
+     "son": "encre",
+     "quand": {
+      "mot": "p01:rouge",
+      "plus": -0.1
+     },
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "idee",
+   "a": {
+    "mot": "p02:à",
+    "plus": -0.12
+   },
+   "matiere": "scene",
+   "scene": "noel_affiche",
+   "reglages": {
+    "dechire": {
+     "mot": "p03:C'est",
+     "plus": -0.12
+    }
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": 0,
+     "gain": -14
+    },
+    {
+     "son": "papier",
+     "quand": 0.3,
+     "gain": -8
+    },
+    {
+     "son": "dechire",
+     "quand": {
+      "mot": "p03:C'est",
+      "plus": -0.16
+     },
+     "gain": -6
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p03:C'est",
+      "plus": 0.2
+     },
+     "gain": -6
+    }
+   ],
+   "mention": "Affiche dessinée pour cette vidéo"
+  },
+  {
+   "id": "couleurs",
+   "a": {
+    "mot": "p04",
+    "plus": -0.1
+   },
+   "matiere": "scene",
+   "scene": "noel_couleurs",
+   "maxi": 8.5,
+   "reglages": {
+    "couleurs": [
+     {
+      "mot": "p05:marron",
+      "plus": -0.05
+     },
+     {
+      "mot": "p05:vert",
+      "plus": -0.05
+     },
+     {
+      "mot": "p05:violet",
+      "plus": -0.05
+     }
+    ]
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": 0.05,
+     "gain": -15
+    },
+    {
+     "son": "papier",
+     "quand": 0.5,
+     "gain": -12
+    },
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p05:marron",
+      "plus": -0.6
+     },
+     "gain": -17
+    },
+    {
+     "son": "encre",
+     "quand": {
+      "mot": "p05:marron",
+      "plus": -0.15
+     },
+     "gain": -10
+    },
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p05:vert",
+      "plus": -0.6
+     },
+     "gain": -17
+    },
+    {
+     "son": "encre",
+     "quand": {
+      "mot": "p05:vert",
+      "plus": -0.15
+     },
+     "gain": -10
+    },
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p05:violet",
+      "plus": -0.6
+     },
+     "gain": -17
+    },
+    {
+     "son": "encre",
+     "quand": {
+      "mot": "p05:violet",
+      "plus": -0.15
+     },
+     "gain": -10
+    }
+   ],
+   "mention": "Gravure de Thomas Nast, cartes postales anciennes"
+  },
+  {
+   "id": "pinceau",
+   "a": {
+    "mot": "p06",
+    "plus": -0.1
+   },
+   "matiere": "scene",
+   "scene": "noel_pinceau",
+   "reglages": {
+    "encre": {
+     "mot": "p06:artistes",
+     "plus": -0.1
+    },
+    "peindre": 1.9
+   },
+   "sons": [
+    {
+     "son": "papier",
+     "quand": 0,
+     "gain": -13
+    },
+    {
+     "son": "pinceau",
+     "quand": {
+      "mot": "p06:artistes",
+      "plus": -0.1
+     },
+     "gain": -10
+    }
+   ],
+   "mention": "Couverture du magazine Puck, 1901"
+  },
+  {
+   "id": "preuve",
+   "a": {
+    "mot": "p07",
+    "plus": -0.1
+   },
+   "matiere": "scene",
+   "scene": "noel_preuve",
+   "reglages": {
+    "annee": {
+     "mot": "p07:1896",
+     "plus": 0.05
+    }
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": 0,
+     "gain": -13
+    },
+    {
+     "son": "papier",
+     "quand": 0.38,
+     "gain": -7
+    },
+    {
+     "son": "encre",
+     "quand": {
+      "mot": "p07:1896",
+      "plus": -0.35
+     },
+     "gain": -9
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p07:1896",
+      "plus": 0.05
+     },
+     "gain": -9
+    }
+   ],
+   "mention": "Puck, Noël 1896, dessin de C. J. Taylor"
+  },
+  {
+   "id": "detail",
+   "a": {
+    "mot": "p08",
+    "plus": -0.12
+   },
+   "matiere": "scene",
+   "scene": "noel_preuve",
+   "reglages": {
+    "detail": 1,
+    "quand": [
+     {
+      "mot": "p08:Manteau",
+      "plus": 0.05
+     },
+     {
+      "mot": "p08:fourrure",
+      "plus": 0
+     },
+     {
+      "mot": "p08:ceinture",
+      "plus": 0
+     }
+    ]
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": 0,
+     "gain": -16
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p08:Manteau",
+      "plus": 0.05
+     },
+     "gain": -9
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p08:fourrure",
+      "plus": 0.05
+     },
+     "gain": -9
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p08:ceinture",
+      "plus": 0.05
+     },
+     "gain": -9
+    }
+   ],
+   "mention": "Puck, Noël 1896, dessin de C. J. Taylor"
+  },
+  {
+   "id": "ans",
+   "a": {
+    "mot": "p09",
+    "plus": -0.12
+   },
+   "matiere": "scene",
+   "scene": "noel_ans",
+   "reglages": {
+    "annee": {
+     "mot": "p09:1931",
+     "plus": -0.02
+    },
+    "ecart": {
+     "mot": "p09:Trente-cinq",
+     "plus": 0.02
+    }
+   },
+   "sons": [
+    {
+     "son": "palettes",
+     "quand": 0.7,
+     "gain": -15
+    },
+    {
+     "son": "palettes",
+     "quand": 1.6,
+     "gain": -15
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p09:1931",
+      "plus": -0.1
+     },
+     "gain": -7
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p09:Trente-cinq",
+      "plus": 0.2
+     },
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "id": "pubs",
+   "a": {
+    "mot": "p10",
+    "plus": -0.12
+   },
+   "matiere": "scene",
+   "scene": "noel_pubs",
+   "reglages": {
+    "pas": {
+     "mot": "p10:pas",
+     "plus": 0
+    },
+    "montre": {
+     "mot": "p10:montré",
+     "plus": -0.1
+    },
+    "trente": {
+     "mot": "p10:trente",
+     "plus": 0.25
+    }
+   },
+   "sons": [
+    {
+     "son": "ampoule",
+     "quand": 0.15,
+     "gain": -9
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p10:pas",
+      "plus": 0.18
+     },
+     "gain": -7
+    },
+    {
+     "son": "ampoule",
+     "quand": {
+      "mot": "p10:montré",
+      "plus": 0.31999999999999995
+     },
+     "gain": -11
+    },
+    {
+     "son": "ampoule",
+     "quand": {
+      "mot": "p10:montré",
+      "plus": 0.74
+     },
+     "gain": -11
+    },
+    {
+     "son": "ampoule",
+     "quand": {
+      "mot": "p10:montré",
+      "plus": 1.16
+     },
+     "gain": -11
+    },
+    {
+     "son": "palettes",
+     "quand": {
+      "mot": "p10:montré",
+      "plus": 0
+     },
+     "gain": -16
+    },
+    {
+     "son": "palettes",
+     "quand": {
+      "mot": "p10:montré",
+      "plus": 0.95
+     },
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "reponse",
+   "a": {
+    "mot": "p11",
+    "plus": -0.3
+   },
+   "matiere": "scene",
+   "scene": "noel_reponse",
+   "mention": "Dessin de Thomas Nast, 1881, colorié pour cette vidéo",
+   "reglages": {
+    "rouge": {
+     "mot": "p11:rouge",
+     "plus": -0.1
+    },
+    "artistes": {
+     "mot": "p11:artistes",
+     "plus": -0.1
+    },
+    "marque": {
+     "mot": "p11:Coca-Cola",
+     "plus": -0.1
+    }
+   },
+   "sons": [
+    {
+     "son": "papier",
+     "quand": 0.15,
+     "gain": -9
+    },
+    {
+     "son": "encre",
+     "quand": {
+      "mot": "p11:rouge",
+      "plus": -0.1
+     },
+     "gain": -9
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p11:artistes",
+      "plus": 0
+     },
+     "gain": -10
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p11:Coca-Cola",
+      "plus": 0.1
+     },
+     "gain": -10
+    }
+   ],
+   "sans_serie": true
+  },
+  {
+   "id": "fin",
+   "a": {
+    "mot": "p12",
+    "plus": -0.12
+   },
+   "matiere": "scene",
+   "scene": "noel_fin",
+   "reglages": {
+    "flit": {
+     "mot": "p12:culture",
+     "plus": 0
+    }
+   },
+   "sons": [
+    {
+     "son": "papier",
+     "quand": 0.15,
+     "gain": -10
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p12:culture",
+      "plus": 0
+     },
+     "gain": -9
+    },
+    {
+     "son": "piece",
+     "quand": {
+      "mot": "p12:Flit",
+      "plus": 0.05
+     },
+     "gain": -17
+    }
+   ],
+   "sans_serie": true
+  }
+ ],
+ "fin": 2.0,
+ "planche": 1,
+ "nappes": [
+  {
+   "son": "boite_mystere",
+   "de": 0,
+   "a": {
+    "mot": "p03",
+    "plus": -0.62
+   },
+   "gain": -9,
+   "fondu": 0.12
+  },
+  {
+   "son": "boite_mystere",
+   "de": {
+    "mot": "p04",
+    "plus": -0.1
+   },
+   "a": {
+    "mot": "p11",
+    "plus": -0.35
+   },
+   "gain": -10,
+   "fondu": 0.3
+  },
+  {
+   "son": "boite_joyeuse",
+   "de": {
+    "mot": "p11",
+    "plus": -0.2
+   },
+   "gain": -7,
+   "fondu": 0.1
+  }
+ ]
+}

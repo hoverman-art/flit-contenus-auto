@@ -50,6 +50,11 @@ def _contenu(*chemins):
 
 # ---------- le temps ----------
 
+def temps_des_mots(mots, m):
+    """L'instant de chaque mot, au prorata des lettres DITES : « 1896 » s'écrit en quatre signes et se dit en vingt cinq lettres."""
+    return G.temps_des_mots([re.sub(r'\d{4}', 'x' * 24, w) for w in mots], m)
+
+
 def temps_du_mot(e, minutage, repere):
     """« p04:Minuit » : l'instant où la voix dit ce mot. Un mot absent de la phrase est une faute de l'épisode, jamais une approximation."""
     id_, _, mot = repere.partition(':')
@@ -59,7 +64,7 @@ def temps_du_mot(e, minutage, repere):
     if not mot:
         return minutage[rang]['debut']
     mots = G.mots_de(e['phrases'][rang]['sous_titre'])
-    t = G.instant_du_mot(mot, mots, G.temps_des_mots([w for w, _ in mots], minutage[rang]), None)
+    t = G.instant_du_mot(mot, mots, temps_des_mots([w for w, _ in mots], minutage[rang]), None)
     if t is None:
         raise ValueError(f'mot « {mot} » absent de la phrase {id_}')
     return t
@@ -156,10 +161,25 @@ def verifier(e, plans):
 
 # ---------- les images des plans ----------
 
+def fichiers_de_scene(nom):
+    """Tout ce dont une scène dépend : son module, ceux qu'elle importe, et les images de scenes/pere-noel qu'elle nomme entre guillemets."""
+    vus, reste = [], ['scenes/moteur.js', 'scenes/moteur.html', f'scenes/{nom}.js']
+    while reste:
+        f = reste.pop(0)
+        if f in vus:
+            continue
+        vus.append(f)
+        code = open(os.path.join(RACINE, f), encoding='utf-8').read()
+        reste += [x for x in re.findall(r"from '/(scenes/[\w/.-]+\.js)'", code)]
+        noms = set(re.findall(r"'([\w-]+)'", code)) | ({'c1896', 'c1901', 'c1902', 'c1904', 'c1905'} if "'c' +" in code else set())
+        vus += [i for n in sorted(noms) for i in (f'scenes/pere-noel/{n}.webp', f'scenes/pere-noel/{n}-encre.webp') if i not in vus and os.path.exists(os.path.join(RACINE, i))]
+    return vus
+
+
 def dossier_images(p):
     base = os.path.join(dossier(p['episode']), 'images')
     if p['matiere'] == 'scene':
-        cle = _empreinte(_contenu('scenes/moteur.js', 'scenes/moteur.html', f'scenes/{p["scene"]}.js'), p['reglages'], p.get('passes', PASSES))
+        cle = _empreinte(_contenu(*fichiers_de_scene(p['scene'])), p['reglages'], p.get('passes', PASSES))
     else:
         f = p.get('fichier') or source_archive(p)
         s = os.stat(f)
@@ -259,6 +279,16 @@ CSS = f"""
 """
 
 
+# L'habit « papier » : des bandes de papier crème coupées aux ciseaux, chaque mot imprimé quand la voix le dit, le mot clé en rouge.
+POLICE_PAPIER = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;display=block">'
+CSS_PAPIER = f"""
+.st{{top:1392px}} .st .b{{background:#FAF0DB;color:rgba(28,25,23,.3);-webkit-text-stroke:0;font-size:70px;line-height:1.16;letter-spacing:-.5px;padding:18px 34px 22px;border-radius:0;box-shadow:0 3px 0 #B9A68A,0 16px 30px rgba(0,0,0,.5);clip-path:none;transform:rotate(-.6deg)}}
+.serie span{{background:#FAF0DB;color:#1C1917;border-radius:0;letter-spacing:1px;font-family:"Abril Fatface",serif;font-weight:400;font-size:33px;padding:9px 20px 11px;box-shadow:0 2px 0 #B9A68A,0 8px 18px rgba(0,0,0,.45);transform:rotate(-1deg)}}
+.mention{{top:auto;bottom:336px;font-size:27px;border-radius:0;background:rgba(20,17,16,.66)}}
+@keyframes encre{{from{{color:rgba(28,25,23,.3)}}to{{color:#1C1917}}}} @keyframes encreR{{from{{color:rgba(28,25,23,.3)}}to{{color:#C4161C}}}}
+"""
+
+
 def _texte(x):
     t, y, taille = x.get('quand', 0) + x['_origine'], x.get('y', 760), x.get('taille')
     genre = x.get('type', 'date')
@@ -283,15 +313,19 @@ def page(e, p, minutage):
     """La page d'un plan : ses images au fond, les textes et les sous titres dits pendant ce plan, l'étiquette de la série, la mention, le crédit."""
     st = []
     for ph, m in zip(e['phrases'], minutage):
-        if m['fin'] + .4 < p['debut'] or m['debut'] - .1 > p['fin']:
+        if ph.get('sans_sous_titre') or m['fin'] + .4 < p['debut'] or m['debut'] - .1 > p['fin']:
             continue
         mots = G.mots_de(ph['sous_titre'])
-        st.append(G.sous_titres(mots, G.temps_des_mots([w for w, _ in mots], m), m['fin'] + .16))
+        st.append(G.sous_titres(mots, temps_des_mots([w for w, _ in mots], m), m['fin'] + .16))
+    papier = e.get('habit') == 'papier'
+    if papier:
+        st = [x.replace('animation:allumeJ', 'animation:encreR').replace('animation:allume', 'animation:encre') for x in st]
+    numero = f'<b>{e["numero"]}/{e["sur"]}</b>' if e.get('sur') else ''
     pied = ' · '.join(x for x in (mention(p), credit(p)) if x)
     textes = ''.join(_texte({**x, '_origine': p['debut']}) for x in p.get('textes', []))
-    return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{G.E(p["id"])}</title>{G.POLICES}<style>{G.CSS}{CSS}</style></head><body><div id="v">'
+    return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{G.E(p["id"])}</title>{G.POLICES}{POLICE_PAPIER if papier else ""}<style>{G.CSS}{CSS}{CSS_PAPIER if papier else ""}</style></head><body><div id="v">'
             f'<img id="fond" style="position:absolute;inset:0;width:{L}px;height:{H}px">{textes}'
-            f'<div class="serie"><b>{e["numero"]}/{e["sur"]}</b><span>{G.E(e["serie"].upper())}</span></div>'
+            +             ('' if p.get('sans_serie') else f'<div class="serie">{numero}<span>{G.E(e["serie"] if papier else e["serie"].upper())}</span></div>')
             + (f'<div class="mention">{G.E(pied)}</div>' if pied else '') + ('' if p.get('sans_sous_titres') else ''.join(st)) + '</div></body></html>')
 
 
@@ -318,7 +352,7 @@ def habiller(e, p, minutage, rendre=moteur, minutes=None, depart=None):
 
 def legende(e, plans):
     films = {p['archive']: fiche_archive(p['archive']) for p in plans if p['matiere'] == 'archive'}
-    lignes = [f'{e["titre"]} ({e["serie"]}, épisode {e["numero"]} sur {e["sur"]})']
+    lignes = [f'{e["titre"]} ({e["serie"]}' + (f', épisode {e["numero"]} sur {e["sur"]})' if e.get('sur') else ')')]
     if any(p['matiere'] == 'clip' for p in plans):
         lignes.append('Des images marquées « Reconstitution » ont été créées par IA.')
     departs = sorted({p['source_image'] for p in plans if p['matiere'] == 'clip' and p.get('source_image')})
@@ -408,11 +442,11 @@ def monter(e, minutes=None):
         f.writelines(f"file '{image(x, k)}'\nduration {1 / IPS:.6f}\n" for x, p in zip(dossiers, plans) for k in range(nombre_d_images(p)))
     son, mp4 = os.path.join(d, 'son.wav'), os.path.join(d, f'{e["id"]}-maquette.mp4')
     mixer(e, plans, minutage, son)
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-i', son, '-r', str(IPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-i', son, '-r', str(IPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '13M', '-bufsize', '26M',
                     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], check=True)
     planche = os.path.join(d, f'{e["id"]}-planche.jpg')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp4, '-vf', f'fps=1/2:start_time=0,scale=270:-2,tile=8x{math.ceil(plans[-1]["fin"] / 16)}:padding=6', '-frames:v', '1', '-q:v', '3', planche], check=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp4, '-vf', f'fps={e.get('planche', .5)}:start_time=0,scale=270:-2,tile=8x{math.ceil(plans[-1]["fin"] * e.get('planche', .5) / 8)}:padding=6', '-frames:v', '1', '-q:v', '3', planche], check=True)
     open(os.path.join(d, 'legende.txt'), 'w').write(legende(e, plans))
     return mp4, planche, controle.mesurer(mp4)
 
