@@ -1,0 +1,38 @@
+name: Essai d'images gratuites
+on: {push: {branches: [essai-images]}}
+jobs:
+  cloudflare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/essai_cf.py
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with: {name: cloudflare, path: sortie, retention-days: 3}
+  libre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          nproc; free -g | head -2; df -h / | tail -1; lscpu | grep 'Model name'
+          mkdir -p m sortie outil && cd m
+          wget -q https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_K.gguf
+          wget -q https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+          wget -q https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors
+          ls -la; cd ..
+          wget -q -O sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1307-0a45f1e/sd-master-0a45f1e-bin-Linux-Ubuntu-24.04-x86_64.zip
+          unzip -q sd.zip -d outil; B=$(find outil -type f -name 'sd*' ! -name '*.so*' | head -1); chmod +x "$B"; echo "$B"
+          export LD_LIBRARY_PATH=$(dirname "$B")
+          for n in theatre galette; do
+            P=$(python3 -c "import json;print(json.load(open('outils/scenes.json'))['$n'])")
+            S=$(date +%s)
+            "$B" --diffusion-model m/z_image_turbo-Q4_K.gguf --vae m/ae.safetensors --llm m/Qwen3-4B-Instruct-2507-Q4_K_M.gguf -p "$P" --cfg-scale 1.0 --steps 8 -W 720 -H 1280 --seed 7 -t 4 --diffusion-fa --vae-tiling -o sortie/libre-$n.png 2>&1 | tail -12
+            echo "$n : $(( $(date +%s) - S )) s"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: libre, path: sortie, retention-days: 3}
