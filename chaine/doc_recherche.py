@@ -100,6 +100,12 @@ def racines(*textes):
     return {R.normaliser(x)[:6] for t in textes for x in re.findall(r'[A-Za-zÀ-ÿ]{4,}|new|\d{3,4}', urllib.parse.unquote(t or '').replace('-', ' ').replace('_', ' '))} - BANALS
 
 
+VIDES = re.compile(r"\b(?:pourquoi|comment|est ce que|d'où vient|d'où viennent|quelle est l'origine|origine|why|how|where|when|what|does|do|did|is|are|was|were|the|a|an|on|in|of|from|come|comes|we|it|le|la|les|l'|un|une|des|du|de|d'|se|s'|on|il|elle|ils|elles|c'est|est|sont|a|ont|t|en|au|aux|à|qu'|que)(?=\s|$|\b)", re.I)
+
+
+def essentiel(question): return re.sub(r'\s+', ' ', re.sub(r"[?!.,«»'’-]", ' ', VIDES.sub(' ', question.replace('’', "'")))).strip()
+
+
 def articles(requete, langue='fr', n=3):
     try: r = wiki(langue, list='search', srsearch=requete, srlimit=n)['query']['search']
     except Exception as x: log('  Wikipédia muet :', type(x).__name__); return []
@@ -130,7 +136,7 @@ def bonne(u):
     p = urllib.parse.urlsplit(u); return bool(p.scheme.startswith('http') and p.hostname and not SITES_REFUSES.search(p.hostname) and not LOURD.search(u) and 'archive' not in p.hostname and len(p.path) > 3)
 
 
-def rassembler(requetes_fr, requetes_en, wiki_fr, wiki_en, maxi=16, deja=(), visites=34):
+def rassembler(requetes_fr, requetes_en, wiki_fr, wiki_en, maxi=16, deja=(), visites=34, question=None):
     """Les pages lues : [{url, titre, paragraphes}]. Wikipédia ne compte que pour UN site : le reste des visites cherche ailleurs."""
     cles = racines(*requetes_fr, *requetes_en, *wiki_fr, *wiki_en); pages, vus, par_site, reste = [], set(deja), {}, visites
     def garder(u, l):
@@ -138,14 +144,15 @@ def rassembler(requetes_fr, requetes_en, wiki_fr, wiki_en, maxi=16, deja=(), vis
         meilleures = sorted((len(cles & racines(x)) for par in l[1] for x in phrases(par)), reverse=True)[:3]
         if sum(meilleures) < 6 or any(l[1][:3] == p['paragraphes'][:3] for p in pages): return False      # une page qui parle d'autre chose, ou la même deux fois
         s = R.site(u); par_site[s] = par_site.get(s, 0) + 1; pages.append({'url': u, 'titre': l[0][:140], 'paragraphes': l[1]}); log('  lue :', s, '|', l[0][:70]); return True
-    W = [u for t in wiki_fr for u in articles(t, 'fr', 1)] + [u for t in wiki_en for u in articles(t, 'en', 1)]
+    W = [u for q, l in zip(question or (), ('fr', 'en')) for u in articles(essentiel(q), l, 2)]            # les mots de la question, tels quels
+    W += [u for t in wiki_fr for u in articles(t, 'fr', 1)] + [u for t in wiki_en for u in articles(t, 'en', 1)]
     W = list(dict.fromkeys(W + [u for q in requetes_fr[:2] for u in articles(q, 'fr', 2)] + [u for q in requetes_en[:1] for u in articles(q, 'en', 2)]))
     C = {}
     def proposer(u, texte, plus=0.):
         if bonne(u) and u not in vus:
             n = len(cles & racines(texte, urllib.parse.urlsplit(u).path))
             if n: C[u] = max(C.get(u, 0), n + plus)
-    for u in W[:7]:
+    for u in W[:11 if question else 7]:
         vus.add(u)
         if garder(u, lire(u)):
             for c in citees(u): proposer(c, '', .5)
@@ -181,24 +188,31 @@ def toutes(pages):
     return [{'n': k + 1, 'url': u, 'site': R.site(u), 'dit': ph} for k, (u, ph) in enumerate(r)]
 
 
-def trier(pages, question, mots=(), total=105, par_page=13, par_site=30):
-    """Les phrases qui portent la question, numérotées : [{n, url, site, dit}]. Un nom ou un nombre cité par plusieurs sites pèse plus."""
+def trier(pages, question, mots=(), par_page=16, pages_max=11, par_site=3):
+    """Les passages qui portent la question, page par page et numérotés : [[{n, url, site, dit}]], la page la plus parlante d'abord. Un nom ou un
+    nombre que plusieurs sites donnent pèse plus ; les mots de la question comptent double, et entraînent la phrase d'après (la cause suit la date)."""
     toutes = [(i, j, ph) for i, p in enumerate(pages) for j, ph in enumerate(x for par in p['paragraphes'] for x in phrases(par)) if 45 < len(ph) < 480]
-    ou, c, note = {}, racines(question, *mots), {}
+    ou, forts, c, note = {}, racines(question) - {'nouvea'}, racines(question, *mots), {}
     for i, _, ph in toutes:
         nb, noms, _ = signes(ph)
         for s in nb | noms: ou.setdefault(s, set()).add(R.site(pages[i]['url']))
     for i, j, ph in toutes:
-        nb, noms, _ = signes(ph); commun = len(c & racines(ph))
-        if commun < 2: continue
-        note[i, j] = (commun ** 1.4 + min(2.5, sum(min(3, len(ou[s]) - 1) * .5 for s in nb | noms if len(ou[s]) > 1))
+        nb, noms, _ = signes(ph); r = racines(ph)
+        note[i, j] = (2 * len(forts & r) + .5 * len((c - forts) & r) + min(2.5, sum(min(3, len(ou[s]) - 1) * .5 for s in nb | noms if len(ou[s]) > 1))
                       + (1.5 if re.search(r'\b(parce que|car|afin|pour que|cause|raison|because|so that|due to|reason|in order to|pourquoi|en effet|donc)\b', ph, re.I) else 0)) / (1 + len(ph) / 600)
-    par_i, sites, garde, texte, vues = {}, {}, [], {(i, j): ph for i, j, ph in toutes}, set()
-    for k in sorted(note, key=lambda k: -note[k]):
-        s, cle = R.site(pages[k[0]]['url']), R.normaliser(texte[k])[:90]
-        if len(garde) >= total or par_i.get(k[0], 0) >= par_page or sites.get(s, 0) >= par_site or cle in vues: continue
-        vues.add(cle); par_i[k[0]] = par_i.get(k[0], 0) + 1; sites[s] = sites.get(s, 0) + 1; garde.append(k)
-    return [{'n': n + 1, 'url': pages[i]['url'], 'site': R.site(pages[i]['url']), 'dit': texte[i, j]} for n, (i, j) in enumerate(sorted(garde))]
+    note = {k: v + .35 * note.get((k[0], k[1] - 1), 0) for k, v in note.items()}; texte = {(i, j): ph for i, j, ph in toutes}; lots, vues, sites = [], set(), {}
+    for i in range(len(pages)):
+        g = []
+        for k in sorted((k for k in note if k[0] == i), key=lambda k: -note[k]):
+            cle = R.normaliser(texte[k])[:90]
+            if len(g) < par_page and cle not in vues and note[k] > 2: vues.add(cle); g.append(k)
+        if len(g) >= 2: lots.append((sum(sorted((note[k] for k in g), reverse=True)[:6]), i, sorted(g)))
+    r, n = [], 0
+    for _, i, g in sorted(lots, reverse=True):
+        s = R.site(pages[i]['url'])
+        if len(r) >= pages_max or sites.get(s, 0) >= par_site + 2 * (s == 'wikimedia.org'): continue
+        sites[s] = sites.get(s, 0) + 1; r.append([{'n': (n := n + 1), 'url': pages[i]['url'], 'site': s, 'dit': texte[k]} for k in g])
+    return r
 
 
 def en_liste(ph):

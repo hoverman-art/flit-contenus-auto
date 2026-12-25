@@ -36,6 +36,17 @@ def test_un_texte_nettoye_garde_ses_mots():
     assert t['phrases'][0] == {'role': 'fait', 'dit': 'Rome attend, déjà, la guerre.', 'faits': ['f1', 'f2']}
 
 
+def test_le_numero_d_une_preuve_n_est_pas_un_nombre_du_fait():
+    assert T.CROCHETS.sub('', "L'année commençait en mars [2, 41].") == "L'année commençait en mars."
+    assert T.CROCHETS.sub('', 'Le roi décide (1564).') == 'Le roi décide (1564).'
+
+
+def test_une_date_vue_sur_un_seul_site_se_retire():
+    P = {'https://a.fr/x': 'En 1564, le roi Charles IX choisit le 1er janvier.', 'https://b.fr/y': 'Le roi Charles IX choisit le 1er janvier pour tout le royaume.'}
+    f = {'id': 'f1', 'fait': 'En 1564, Charles IX choisit le 1er janvier.', 'sans_date': 'Un jour, le roi Charles IX choisit le 1er janvier.', 'sources': [{'url': u, 'extrait': t} for u, t in P.items()]}
+    assert T.au_mieux(f, P)['fait'].startswith('Un jour'); assert T.au_mieux({**f, 'sans_date': ''}, P)['fait'] == f['fait']
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

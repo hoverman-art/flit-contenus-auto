@@ -25,14 +25,16 @@ def sujet():
     import doc_scene, doc_sujet, doc_texte, semaine
     from doc_texte import garder
     c, dem, s = lire(COURANT), lire(DEMANDE) or {}, semaine.semaine_iso()
-    if dem.get('id') and (not c or c['id'] != dem['id']): c = {'id': dem['id'], 'question': dem['question'], 'semaine': s}
+    if dem.get('id') and (not c or c['id'] != dem['id'] or c.get('essai') != dem.get('essai')):          # un nouvel essai demandé repart de zéro
+        for f in glob.glob(os.path.join(AUTO, dem['id'] + '*')): shutil.rmtree(f) if os.path.isdir(f) else os.remove(f)
+        c = {'id': dem['id'], 'question': dem['question'], 'semaine': s, 'essai': dem.get('essai')}; garder(COURANT, c)
     if not c or (c['semaine'] != s and not dem.get('id')):
         f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)
         if not os.path.exists(f): doc_sujet.main(f)
         L = lire(f)['choix']
     else: L = [c]
     for x in L:                                      # une question sans réponse prouvée, ou sans texte clair, laisse sa place à la suivante
-        c = {'id': x['id'], 'question': x['question'], 'semaine': s}
+        c = {'id': x['id'], 'question': x['question'], 'semaine': s, 'essai': dem.get('essai')}
         if doc_texte.main(c['question'], c['id'], fiche(c)): log('question abandonnée :', c['question']); continue
         garder(COURANT, c)
         if os.path.exists(episode_f()): return 0
