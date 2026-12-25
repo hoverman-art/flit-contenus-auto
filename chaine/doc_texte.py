@@ -208,7 +208,7 @@ def lignes(sortie):
     for l in (sortie or '').splitlines():
         l = l.strip().strip('*`- ').strip()
         m = LIGNE.match(l)
-        if l and m and (m[3] or m[1]): r.append((int(m[1]) if m[1] else None, bool(m[2]), m[3].strip().strip('"« »').strip(), re.findall(r'f\d+', (m[4] or '').lower())))
+        if l and m and (m[3] or m[1]): r.append((int(m[1]) if m[1] else None, bool(m[2]), re.sub(r'\s*[\[(][^\])]{0,12}[\])]\s*$', '', m[3]).strip().strip('"« »').strip(), re.findall(r'f\d+', (m[4] or '').lower())))
     return r
 
 
