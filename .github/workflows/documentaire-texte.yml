@@ -1,30 +1,44 @@
-# Essai des documents et du découpage seuls, sur la branche de travail : trois textes déjà prouvés à la fois. À supprimer avant la fusion.
-name: Documentaire, essai du texte
+# Essai du calcul des images et du film seuls, en brouillon (une passe par image), sur l'épisode d'un passage précédent. À supprimer avant la fusion.
+name: Documentaire, essai du film
 on: {push: {branches: [travail-documentaire], paths: [documentaires/essai-texte.json]}}
 permissions: {contents: read, actions: read}
+env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_DOCUMENTAIRES: '${{ github.workspace }}/medias', FLIT_CHROME: /usr/bin/google-chrome, ID: nouvel-an}
 jobs:
-  scene:
+  images:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {id: galette, depot: texte-galette, run: '51837073408'}
-          - {id: drapeau, depot: texte-drapeau, run: '51830451477'}
-          - {id: nouvel-an, depot: etat-texte, run: '51833448404'}
-    env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_LLAMA: 'http://127.0.0.1:8080', ID: '${{ matrix.id }}'}
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {lot: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - &etat
+        uses: actions/cache/restore@v4
+        with: {path: "documentaires/auto\nscenes/episodes\nmedias/*/voix", key: doc-etat-51833448404-1-3, fail-on-cache-miss: true}
+      - &brouillon
+        run: python3 -c "import json; f='documentaires/auto/$ID.episode.json'; e=json.load(open(f)); [p.update(passes=1) for p in e['plans']]; json.dump(e,open(f,'w'))"
+      - run: python3 chaine/documentaire.py calculer "documentaires/auto/$ID.episode.json" --lot "${{ matrix.lot }}/10" --minutes 80 --logiciel
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lot-${{ matrix.lot }}', path: 'medias/nouvel-an/images', retention-days: 2, compression-level: 0, overwrite: true}
+  film:
+    needs: images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - *etat
+      - *brouillon
       - uses: actions/download-artifact@v4
-        with: {name: '${{ matrix.depot }}', path: documentaires/auto, run-id: '${{ matrix.run }}', github-token: '${{ github.token }}'}
-      - run: |
-          python3 -c "import json,os; f='documentaires/auto/$ID.json'; d=json.load(open(f)); [d.pop(k,0) for k in ('documents','decoupage','reproches','images')]; json.dump(d,open(f,'w'))"; rm -rf documentaires/auto/*-documents
-      - run: |
-          set -o pipefail; outils/llama.sh vision; python3 -c "import sys; sys.path.insert(0,'chaine'); import doc_scene; doc_scene.main('documentaires/auto/$ID.json','documents')" 2>&1 | tee documentaires/auto/journal-documents.txt; outils/llama.sh
-      - run: set -o pipefail; python3 chaine/doc_scene.py "documentaires/auto/$ID.json" 2>&1 | tee documentaires/auto/journal-scene.txt
+        with: {pattern: lot-*, path: 'medias/nouvel-an/images', merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper
+      - run: python3 chaine/doc_passage.py finir
+        env: {GOOGLE_TTS_CLE: '${{ secrets.GOOGLE_TTS_CLE }}'}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'scene-${{ matrix.id }}', path: documentaires/auto, retention-days: 7}
+        with: {name: film, path: medias/pret, retention-days: 7, compression-level: 0, overwrite: true}
