@@ -170,6 +170,11 @@ def test_un_dessin_ne_demande_pas_un_mouvement():
     assert n('a roman soldier with a shield and spear, falling down') == 'a roman soldier with a shield and spear' and n('a golden sun rising over a horizon') == 'a golden sun rising over a horizon' and n('a man in a toga, walking profile view') == 'a man in a toga, walking profile view'
 
 
+def test_un_objet_dont_le_mot_n_est_pas_dit_garde_son_dessin():
+    r = S.reparer({'ambiance': 'theatre', 'dessins': [{'nom': k, 'prompt': 'a red ' + k} for k in ('horloge', 'casque')], 'plans': [P[0], P[1], {'type': 'objets', 'phrases': [3], 'objets': [{'dessin': 'casque', 'etiquette': 'Consuls', 'mot': 'consuls'}]}, P[3]]}, T)
+    assert r['plans'][2]['objets'] == [{'dessin': 'casque', 'etiquette': 'Un texte', 'mot': 'texte'}], r['plans'][2]
+
+
 def test_un_plan_jamais_juste_devient_un_objet_simple():
     d = {'ambiance': 'theatre', 'dessins': [{'nom': 'horloge', 'prompt': Z['horloge']}], 'plans': [P[0], {'type': 'frise', 'phrases': [2], 'dates': [{'an': '1789', 'etiquette': 'x', 'dessin': 'livre', 'mot': 'demain'}, {'an': '1790', 'etiquette': 'y', 'dessin': 'livre', 'mot': 'hier'}]}, P[2], P[3]]}
     r = S.simplifier(copy.deepcopy(d), T, F, D); assert r['plans'][1]['type'] == 'objets' and r['plans'][1]['objets'][0]['dessin'] == 'horloge' and S.reproches(r, T, F, D) == [], S.reproches(r, T, F, D)

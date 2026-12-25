@@ -68,6 +68,7 @@ def reparer(d, texte, docs=()):
             if not p.get(k): continue
             bons = [x for x in p[k] if any(repere(x.get('mot'), s) for s in D_) and (p['type'] != 'mots' or _grand_mot(x['a'], D_) and _grand_mot(x['b'], D_))]
             if len(bons) >= (2 if p['type'] == 'reponse' and k == 'lignes' else 0 if p['type'] == 'reponse' else 1): p[k] = bons
+            elif k == 'objets': p[k] = [{**p[k][0], **{a: b for a, b in simple(p)['objets'][0].items() if a != 'dessin'}}]
         if p['type'] == 'frise': p['dates'] = list({_plat(x['an']): x for x in reversed(p.get('dates') or [])}.values())[::-1]      # deux fois la même date : la première
         if p['type'] == 'frise' and len(p.get('dates') or []) == 1:
             x = p['dates'][0]
@@ -315,15 +316,15 @@ def hors_texte(requete, texte, faits):
     return [m for m in re.findall(r"[A-ZÉÈÀÎÔ][\wÀ-ÿ]+", requete)[0 if requete[:1].islower() else 1:] if normaliser(m) not in dits and not re.search(r'(?:man|ish|ch|[ie]an|eek|ese|val|nce|que|ain|ine|ge)$', m)]
 
 
-def confirmer(octets, attendu):
-    """Un second regard sur l'image seule, sans son titre : ce qui passe pour une preuve doit se comprendre d'un coup d'œil."""
+def confirmer(octets, attendu, sur=False):
+    """Un second regard sur l'image seule, sans son titre : ce qui passe pour une preuve doit se comprendre d'un coup d'œil. `sur` : la page Wikipédia dit déjà qui c'est."""
     v = M.demander(f"""Regarde cette image sans rien supposer. Elle passerait trois secondes sur un téléphone, avec la légende : « {attendu} ».
 `vu` : ce que tu vois vraiment, en une phrase.
 `montre` : vrai si quelqu'un qui ne connaît rien au sujet y reconnaît tout de suite cette légende.
 `lisible` : de 0 à 10, le sujet est grand, net, bien éclairé, seul.
 `gene` : vrai si on voit un mort, un gisant, un squelette, des reliques, du sang, une personne nue, une vitrine de musée ou un visiteur.
 Réponds en JSON.""", M.objet(vu='texte', montre='vrai', lisible='entier', gene='vrai'), images=[octets], temperature=0, sortie=160)
-    log('  second regard :', v); return v['montre'] and v['lisible'] >= 7 and not v['gene']
+    log('  second regard :', v); return (sur or v['montre']) and v['lisible'] >= 7 and not v['gene']
 
 
 def idees(texte, faits, deja):
@@ -359,7 +360,7 @@ Il faut une image ancienne qui montre : {q['montre']}.
 Réponds en JSON.""", M.objet(choix='entier', autre='vrai', phrase='entier', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
             if not 1 <= v['choix'] <= len(vues) or v['autre'] or not 1 < v['phrase'] <= len(texte['phrases']): log('  rien de juste', v); continue
             x = dict(vues[v['choix'] - 1][0])
-            if any(g['titre'] == x['titre'] for g in gardes) or not confirmer(vues[v['choix'] - 1][1], v['montre']): continue
+            if any(g['titre'] == x['titre'] for g in gardes) or not confirmer(vues[v['choix'] - 1][1], v['montre'], 'candidats' in q): continue
             nom = f'doc{len(gardes) + 1}'
             try: brut = _octets(re.sub(r'/500px-', '/1920px-', x['vignette']))
             except Exception: brut = _octets(x['vignette'])
