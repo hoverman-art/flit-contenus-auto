@@ -44,8 +44,70 @@ def _textes(p):
     return [x for q in [p] + _reperes(p) for k, x in q.items() if k in ('etiquette', 'a', 'b', 'an', 'texte', 'nombre', 'replique') and x]
 
 
-def reparer(d, texte):
-    """Ce que le code sait réparer sans redemander : un repère absent pris dans l'étiquette, des repères dits dans un autre ordre, un tiret."""
+def _parle(dits):
+    """(étiquette, repère) tirés de la phrase elle même : son dernier groupe de mots, « la nouvelle nation »."""
+    M_ = re.findall(r"[\w'’-]+", dits[-1]); k = next((i for i in range(len(M_) - 1) if re.fullmatch(r"(?:le|la|les|un|une|des|du|au|aux|ce|cette|ces|son|sa|ses|leur|leurs|nos|notre)", M_[i], re.I) and len(' '.join(M_[i:])) <= 24), max(0, len(M_) - 1))
+    e = ' '.join(M_[k:]); return e[0].upper() + e[1:], repere(M_[-1], dits[-1])
+
+
+def _grand_mot(t, dits):
+    ch = set().union(*[R.nombres_dits(x) for x in dits]); return bool(R.nombres_dits(t)) and R.nombres_dits(t) <= ch or not {w for w in _plat(t).split() if len(w) > 2} - set(_plat(' '.join(dits)).split())
+
+
+def reparer(d, texte, docs=()):
+    """Ce que le code sait réparer sans redemander : la FORME. Le modèle choisit bien ce qu'on voit, et rate toujours les mêmes règles (décor vide, frise d'une seule date, phrase oubliée, repère d'une autre phrase)."""
+    ph = texte['phrases']; P = d['plans']; dit = lambda p: [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; long = lambda ns: sum(len(R.mots(ph[n - 1]['dit'])) for n in ns)
+    sujet = next((p['dessin'] for p in P if p['type'] == 'question' and p.get('dessin')), None); fond = next((p['fond'] for p in P if p.get('fond')), None)
+    def simple(p, **k):
+        e, m = _parle(dit(p)); return {'type': 'objets', 'phrases': p['phrases'], 'objets': [{'dessin': sujet, 'etiquette': e, 'mot': m, **{a: b for a, b in k.items() if b}}]}
+    d = _reparer_mots(d, texte)
+    if not sujet or P[-1]['type'] != 'reponse': return d
+    for i, p in enumerate(P):
+        D_ = dit(p)
+        for k in ('objets', 'lignes', 'dates'):
+            if not p.get(k): continue
+            bons = [x for x in p[k] if any(repere(x.get('mot'), s) for s in D_) and (p['type'] != 'mots' or _grand_mot(x['a'], D_) and _grand_mot(x['b'], D_))]
+            if len(bons) >= (2 if p['type'] == 'reponse' and k == 'lignes' else 0 if p['type'] == 'reponse' else 1): p[k] = bons
+        if p['type'] == 'frise': p['dates'] = list({_plat(x['an']): x for x in reversed(p.get('dates') or [])}.values())[::-1]      # deux fois la même date : la première
+        if p['type'] == 'frise' and len(p.get('dates') or []) == 1:
+            x = p['dates'][0]
+            P[i] = {'type': 'chiffre', 'phrases': p['phrases'], 'nombre': x['an'], 'etiquette': x['etiquette'], 'dessin': x['dessin'], 'mot': x['mot']} if re.fullmatch(r'\d{1,8}', x['an']) else simple(p, dessin=x['dessin'], etiquette=x['an'][0].upper() + x['an'][1:], mot=x['mot'])
+        elif p['type'] == 'decor' and not p.get('objets'): p['objets'] = [{**simple(p)['objets'][0], 'geste': 'leve'}]
+        elif p['type'] in ('objets', 'frise', 'mots') and not (p.get('objets') or p.get('dates') or p.get('lignes')): P[i] = simple(p)
+    for n in range(2, len(ph)):                                  # une phrase oubliée rejoint le plan d'à côté
+        if any(n in p['phrases'] for p in P): continue
+        av = next((p for p in reversed(P) if p['phrases'][-1] == n - 1), None); ap = next((p for p in P if p['phrases'][0] > n), None)
+        if av and av['type'] != 'question' and long(av['phrases'] + [n]) <= 24: av['phrases'].append(n)
+        elif ap and ap['type'] != 'reponse' and ap['phrases'][0] == n + 1 and long([n] + ap['phrases']) <= 24: ap['phrases'].insert(0, n)
+        else: P.append(simple({'phrases': [n]})); P.sort(key=lambda p: p['phrases'][0])
+    for x in [x for x in docs if x.get('phrase')]:                  # une vraie œuvre trouvée se montre, et sur la phrase qu'elle prouve
+        ou = [p for p in P if p['type'] == 'preuve' and p.get('document') == x['nom']]
+        if any(x['phrase'] in p['phrases'] for p in ou): continue
+        for p in ou: P[P.index(p)] = simple(p)
+        for i, p in enumerate(P):
+            if x['phrase'] in p['phrases'] and p['type'] not in ('question', 'reponse', 'preuve') and sum(q['type'] == 'preuve' for q in P) < 3:
+                v = next((y for y in _reperes(p) if y.get('etiquette') and repere(y['mot'], ' '.join(dit(p)))), None) or dict(zip(('etiquette', 'mot'), _parle([ph[x['phrase'] - 1]['dit']])))
+                P[i] = {'type': 'preuve', 'phrases': p['phrases'], 'document': x['nom'], 'etiquette': v['etiquette'], 'mot': v['mot']}
+    for i, p in enumerate(P):
+        vues = set()
+        for x in (p.get('dates') or []) + (p.get('objets') or [] if p['type'] != 'reponse' else []):
+            if _plat(x.get('etiquette') or '') in vues: x['etiquette'] = x['mot'][0].upper() + x['mot'][1:]
+            vues.add(_plat(x.get('etiquette') or ''))
+        if i > 1 and P[i - 1]['type'] == P[i - 2]['type'] == p['type'] == 'objets' and fond and len(p['objets']) == 1 and p['objets'][0]['dessin'] != fond: P[i] = {'type': 'decor', 'phrases': p['phrases'], 'fond': fond, 'objets': [{**p['objets'][0], 'geste': 'leve'}]}
+    return _noms(d)
+
+
+def simplifier(d, texte, faits, docs):
+    """Après plusieurs essais, un plan toujours refusé devient un seul objet, le grand dessin du sujet, sur la fin de sa phrase : simple et juste."""
+    d = json.loads(json.dumps(d)); mal = reproches(d, texte, faits, docs); sujet = next((p['dessin'] for p in d['plans'] if p['type'] == 'question'), None)
+    for i, p in enumerate(d['plans']):
+        if p['type'] in ('question', 'reponse', 'preuve') or not any(m.startswith(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} »") for m in mal): continue
+        e, m = _parle([texte['phrases'][n - 1]['dit'] for n in p['phrases']]); d['plans'][i] = {'type': 'objets', 'phrases': p['phrases'], 'objets': [{'dessin': sujet, 'etiquette': e, 'mot': m}]}
+    return reparer(d, texte, docs)
+
+
+def _reparer_mots(d, texte):
+    """Un repère absent pris dans l'étiquette, des repères dits dans un autre ordre, un tiret."""
     ph = texte['phrases']
     for p in d['plans']:
         dits = [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]
@@ -90,13 +152,12 @@ def reproches(d, texte, faits, docs):
             if k is None: mal.append(f"{nom} : le mot « {x.get('mot')} » n'est pas dans ses phrases ({' '.join(dits)[:90]})"); continue
             rangs.append((k, [w.strip('.,;:!?') for w in dits[k].split()].index(repere(x['mot'], dits[k]))))
         if p['type'] in ('objets', 'frise', 'mots') and (rangs != sorted(rangs) or len(set(rangs)) != len(rangs)): mal.append(f'{nom} : les mots repères doivent être différents et dans l’ordre où la voix les dit')
-        nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 2, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
+        nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 1, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
         if nb and not nb[1] <= len(nb[0] or []) <= nb[2]: mal.append(f'{nom} : il en faut {nb[1]} à {nb[2]}, pas {len(nb[0] or [])}')
         if p['type'] == 'preuve' and p.get('document') not in {x['nom'] for x in docs}: mal.append(f"{nom} : document inconnu « {p.get('document')} »")
         if p['type'] == 'mots':
-            mots = set(_plat(' '.join(dits)).split()); ch = set().union(*[R.nombres_dits(x) for x in dits])
             for t in [x.get(k) or '' for x in p.get('lignes') or [] for k in ('a', 'b')]:
-                if not (R.nombres_dits(t) and R.nombres_dits(t) <= ch) and {w for w in _plat(t).split() if len(w) > 2} - mots: mal.append(f'{nom} : le grand mot « {t} » n’est pas dit dans cette phrase ; « mots » ne sert que si la voix dit les deux côtés, sinon prends un autre type')
+                if not _grand_mot(t, dits): mal.append(f'{nom} : le grand mot « {t} » n’est pas dit dans cette phrase ; « mots » ne sert que si la voix dit les deux côtés, sinon prends un autre type')
         if p['type'] == 'frise':
             for x in p.get('dates') or []:
                 if not re.search(r'\d', x.get('an') or '') and not DATES.search(_plat(x.get('an') or '')): mal.append(f"{nom} : « {x.get('an')} » n’est ni une date ni une époque ; prends « objets » ou « decor »")
@@ -393,7 +454,7 @@ GUIDE = f"""EXEMPLE pour un autre texte, celui du Père Noël rouge (n'en repren
 LES TYPES
 - question : phrase 1, toujours ; cle = le mot de la question qui devient rouge, dessin = le grand objet qui dit le sujet.
 - objets : 1 à 3 objets suspendus, pour une liste ou une chose à montrer.
-- mots : 2 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça veut dire, tous les deux DITS dans la phrase ; seulement pour le sens d'un nom.
+- mots : 1 à 5 étiquettes qui se retournent, a = ce qu'on lit, b = ce que ça veut dire, tous les deux DITS dans la phrase ; seulement pour le sens d'un nom.
 - preuve : un des vrais documents (doc1, doc2…), nulle part ailleurs.
 - frise : 2 ou 3 dates ou époques sur une corde, si la phrase les dit ; chaque étiquette dit ce qui se passe ce jour là, jamais deux fois la même.
 - decor : un lieu vide (fond) où entrent 1 ou 2 choses ; geste = marche, leve ou tombe ; pour un événement.
@@ -465,7 +526,8 @@ def main(chemin, arret=None):
     c, mal = None, None
     for k in range(6):
         entier = c is None or len(mal) > 12
-        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
+        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte'], d['documents']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
+        if mal and k >= 2 and not reproches(s := simplifier(c, d['texte'], d['faits'], d['documents']), d['texte'], d['faits'], d['documents']): c, mal = s, []; log('   simplifié par le code :', json.dumps(c['plans'], ensure_ascii=False))
         if not mal: break
     d['decoupage'], d['reproches'] = c, mal; d['mesures_scene'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}
     if not mal:

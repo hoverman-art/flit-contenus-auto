@@ -53,7 +53,7 @@ def test_l_episode_a_ses_reperes_ses_mentions_et_sa_signature():
 
 
 def test_le_code_repare_ce_qu_il_sait_reparer():
-    p = change(1, lignes=[{'a': 'octobre', 'b': 'sept', 'mot': 'octobre'}, {'a': 'septembre', 'b': '7 – x', 'mot': 'septembre'}]); d = S.reparer({'plans': p, 'dessins': []}, T)
+    p = change(1, lignes=[{'a': 'nom', 'b': 'sept', 'mot': 'octobre'}, {'a': 'septembre', 'b': '7 – x', 'mot': 'septembre'}]); d = S.reparer({'plans': p, 'dessins': []}, T)
     assert [x['mot'] for x in d['plans'][1]['lignes']] == ['septembre', 'sept'] and d['plans'][1]['lignes'][0]['b'] == '7 x'
 
 
@@ -142,6 +142,38 @@ def test_un_grand_mot_est_un_mot_que_la_voix_dit():
 def test_une_frise_porte_des_dates_et_des_etiquettes_differentes():
     f = lambda *l: mal(change(1, type='frise', lignes=[], dates=[{'an': a, 'etiquette': e, 'dessin': 'horloge', 'mot': m} for (a, e), m in zip(l, ('mois', 'septembre'))]))
     assert any('France' in x for x in f(('1564', 'Le roi'), ('France', 'Partout'))) and any('deux fois' in x for x in f(('Moyen Âge', 'Changement'), ('Noël', 'Changement'))) and f(('Moyen Âge', 'Le roi'), ('Noël', 'La fête')) == []
+
+
+DR = {'phrases': [{'role': 'question', 'dit': 'Pourquoi le drapeau français est bleu blanc rouge ?', 'faits': []}] + [{'role': 'fait', 'dit': x, 'faits': ['f1']} for x in (
+    'Regarde bien les couleurs de ce drapeau.', "À l'époque, le blanc est la couleur de la monarchie.", 'Cette union symbolise la nouvelle nation.', 'En 1794, la Convention instaure officiellement les bandes verticales.', 'Depuis le XIVe siècle, on partage cette galette en France.')]
+    + [{'role': 'reponse', 'dit': 'Donc, le tricolore réunit le blanc du roi et le bleu de Paris.', 'faits': ['f1']}]}
+
+
+def test_le_code_repare_la_forme_sans_redemander():
+    """Relevé le 25/12/2026 : six essais du modèle, toujours les mêmes défauts de forme (décor vide, frise d'une date, phrase oubliée, repère d'une autre phrase)."""
+    d = {'ambiance': 'theatre', 'dessins': [{'nom': k, 'prompt': 'a red ' + k} for k in ('drapeau', 'rue', 'sceau', 'rouleau')], 'plans': [
+        {'type': 'question', 'phrases': [1], 'cle': 'bleu', 'dessin': 'drapeau'}, {'type': 'mots', 'phrases': [3], 'lignes': [{'a': 'blanc', 'b': 'monarchie', 'mot': 'blanc'}, {'a': 'rouge', 'b': 'Paris', 'mot': 'rouge'}]},
+        {'type': 'decor', 'phrases': [4], 'fond': 'rue', 'objets': []}, {'type': 'frise', 'phrases': [5], 'dates': [{'an': '1794', 'etiquette': 'La Convention', 'dessin': 'sceau', 'mot': '1794'}]},
+        {'type': 'frise', 'phrases': [6], 'dates': [{'an': 'XIVe siècle', 'etiquette': 'Partage', 'dessin': 'rouleau', 'mot': 'XIVe'}, {'an': '1789', 'etiquette': 'Révolution', 'dessin': 'sceau', 'mot': 'révolutionnaires'}]},
+        {'type': 'reponse', 'phrases': [7], 'dessin': 'drapeau', 'cle': 'bleu', 'lignes': [{'texte': 'le blanc du roi', 'fort': True, 'mot': 'blanc'}, {'texte': 'le bleu de Paris', 'fort': False, 'mot': 'Paris'}], 'objets': []}]}
+    F1 = {'f1': {'fait': 'x', 'sources': []}}; r = S.reparer(d, DR); P = {p['phrases'][-1]: p for p in r['plans']}
+    assert S.reproches(r, DR, F1, []) == [], S.reproches(r, DR, F1, [])
+    d2 = copy.deepcopy(d); d2['plans'][3]['dates'] = [{'an': '1794', 'etiquette': 'La Convention', 'dessin': 'sceau', 'mot': '1794'}, {'an': '1794', 'etiquette': 'Les bandes', 'dessin': 'drapeau', 'mot': 'bandes'}]; d2['plans'][3]['type'] = 'frise'
+    assert S.reparer({**d2, 'plans': [p for p in d2['plans'] if p]}, DR)['plans'][3]['type'] == 'chiffre'      # deux fois la même date : une seule
+    assert [x['a'] for x in P[3]['lignes']] == ['blanc'] and P[3]['phrases'] == [2, 3], P[3]
+    assert P[4]['objets'][0]['dessin'] == 'drapeau' and P[4]['objets'][0]['etiquette'] == 'La nouvelle nation' and P[4]['objets'][0]['mot'] == 'nation', P[4]
+    assert P[5]['type'] == 'chiffre' and P[5]['nombre'] == '1794' and P[6]['type'] == 'objets' and P[6]['objets'][0]['etiquette'] == 'XIVe siècle', P[6]
+
+
+def test_un_plan_jamais_juste_devient_un_objet_simple():
+    d = {'ambiance': 'theatre', 'dessins': [{'nom': 'horloge', 'prompt': Z['horloge']}], 'plans': [P[0], {'type': 'frise', 'phrases': [2], 'dates': [{'an': '1789', 'etiquette': 'x', 'dessin': 'livre', 'mot': 'demain'}, {'an': '1790', 'etiquette': 'y', 'dessin': 'livre', 'mot': 'hier'}]}, P[2], P[3]]}
+    r = S.simplifier(copy.deepcopy(d), T, F, D); assert r['plans'][1]['type'] == 'objets' and r['plans'][1]['objets'][0]['dessin'] == 'horloge' and S.reproches(r, T, F, D) == [], S.reproches(r, T, F, D)
+
+
+def test_un_vrai_document_trouve_se_montre_sur_sa_phrase():
+    d = {'ambiance': 'theatre', 'dessins': [{'nom': 'horloge', 'prompt': Z['horloge']}], 'plans': [P[0], {'type': 'preuve', 'phrases': [2], 'document': 'doc1', 'etiquette': 'Sept', 'mot': 'sept'}, {'type': 'objets', 'phrases': [3], 'objets': [{'dessin': 'horloge', 'etiquette': 'Le roi signe', 'mot': 'roi'}]}, P[3]]}
+    r = S.reparer(copy.deepcopy(d), T, [{**D[0], 'phrase': 3}])
+    assert [p['type'] for p in r['plans']] == ['question', 'objets', 'preuve', 'reponse'] and r['plans'][2]['etiquette'] == 'Le roi signe' and r['plans'][2]['mot'] == 'roi', r['plans']
 
 
 def test_un_document_se_montre_sur_la_phrase_qu_il_prouve():
