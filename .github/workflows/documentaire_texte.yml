@@ -1,0 +1,20 @@
+name: Documentaire, le texte prouvé (essai, rien n'est publié)
+on: {push: {branches: [travail-documentaire], paths: ['documentaires/demande.json']}}
+permissions: {contents: read}
+jobs:
+  texte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: outils/llama.sh
+      - name: Chercher, prouver, écrire, relire
+        env: {FLIT_LLAMA: 'http://127.0.0.1:8080', FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1'}
+        run: |
+          ID=$(jq -r .id documentaires/demande.json); mkdir -p documentaires/auto
+          python3 chaine/doc_texte.py "$(jq -r .question documentaires/demande.json)" "$ID" "documentaires/auto/$ID.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: texte, path: documentaires/auto, retention-days: 5}

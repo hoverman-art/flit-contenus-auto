@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 etat_local/
 analyse/
+documentaires/auto/*.pages.json
