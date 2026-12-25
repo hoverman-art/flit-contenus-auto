@@ -270,7 +270,7 @@ def elaguer(texte, mal):
     return t if sum(len(R.mots(p['dit'])) for p in t['phrases']) >= R.MOTS[0] else None
 
 
-def corriger(question, reponse, texte, faits, reproches):
+def corriger(question, reponse, texte, faits, reproches, chaleur=.45):
     """Ne réécrit QUE les phrases en cause : le reste, déjà bon, ne bouge pas (et le modèle écrit cinq fois moins)."""
     n = sum(len(R.mots(p['dit'])) for p in texte['phrases']); pris = {k for p in texte['phrases'] for k in p['faits']}; libres = [k for k in faits if k not in pris]
     court = (f"\nIl manque {R.MOTS[0] + 12 - n} mots : AJOUTE {max(1, round((R.MOTS[0] + 12 - n) / 9))} phrases aux bons endroits, tirées de préférence de ces faits pas encore dits : {', '.join(libres) or 'tous dits, explique mieux ceux qui comptent'}." if n < R.MOTS[0] + 5 else
@@ -290,10 +290,31 @@ CE QUI NE VA PAS :
 Écris SEULEMENT les lignes qui changent, 5 au plus, et rien d'autre :
 3 : la phrase 3 réécrite. [f1]
 4+ : une phrase nouvelle, dite après la phrase 4. [f2, f5]
-6 : SUPPRIMER""", temperature=.45, sortie=350, brut=True)))
+6 : SUPPRIMER""", temperature=chaleur, sortie=350, brut=True)))
 
 
 AJOUTS = ('cause', 'date', 'nombre', 'personne', 'lieu', 'evenement', 'nuance')
+
+
+VIDES = set('dans pour avec plus sont mais donc alors cette leur leurs tout tous toute elle elles nous vous comme aussi même meme encore pendant avant apres quand puis très tres sans sous entre était etait étaient etaient être etre avait avaient fait faire peut'.split())
+
+
+def _sens(t): return [normaliser(w) for w in re.split(r"[\W_]+", t) if len(w) > 3 and w.lower() not in VIDES and normaliser(w) not in VIDES]
+
+
+def _dit(mots, source):
+    """La part des mots qui se retrouvent dans la source, à la terminaison près (« durent », « duraient »)."""
+    S = set(source); return sum(any(s.startswith(w[:max(3, len(w) - 3)]) for s in S) for w in mots) / max(1, len(mots))
+
+
+def invente(x, p, faits, reponse):
+    """Le relecteur accuse une phrase d'inventer : vrai seulement si aucun fait n'a, dans ses sources, tous les mots de sens de la phrase, ou si une cause est ajoutée. La dernière phrase se compare à la réponse prouvée."""
+    if x['ajout'] == 'nuance': return False
+    m = _sens(p['dit'])
+    if p.get('role') == 'reponse': return _dit(m, _sens(reponse)) < .75
+    if not p.get('faits'): return False
+    if x['ajout'] == 'cause' and re.search(r"\bcar\b|parce|grâce|à cause|puisque|\bpour que\b", p['dit'], re.I): return True
+    return max(_dit(m, [w for t in [f['fait']] + [s['extrait'] for s in f['sources']] for w in _sens(t)]) for f in faits.values()) < 1      # tout dans UN même fait : des mots pris ici et là ne prouvent pas leur lien
 
 
 def relire(question, reponse, texte, faits):
@@ -311,7 +332,8 @@ Réponds en JSON.""", M.objet(reponse='texte', flou=['texte'], clarte='entier', 
 `trop` : les phrases qui affirment quelque chose que la liste ENTIÈRE des faits ne dit pas (une cause ajoutée, une date déplacée, un « tous », un « toujours », une exagération). Une chose dite par un autre fait de la liste, ou une explication banale (« les consuls, les chefs de Rome »), est permise. Pour chacune : `n` son numéro, `ajout` ce qu'elle invente (cause, date, nombre, personne, lieu, evenement ; ou nuance si seule la façon de le dire change), `raison` en dix mots.
 `meme` : la réponse « {a['reponse']} » donne t elle, en gros, la même cause que « {reponse} » ? Un détail ou une date en moins n'est pas grave.
 Une tournure plus simple qui garde le sens est permise ; « au XVIIIe siècle » pour 1714 aussi. Réponds en JSON.""", M.objet(trop=[M.objet(n='entier', ajout=AJOUTS, raison='texte')], meme='vrai'), temperature=0, sortie=500)
-    b['trop'] = [x for x in b['trop'] if x['ajout'] != 'nuance' and 1 < x['n'] <= len(texte['phrases'])]          # « peu de mois » pour « dix mois » : ce n'est pas une invention
+    b['trop'] = [x for x in b['trop'] if 1 < x['n'] <= len(texte['phrases']) and invente(x, texte['phrases'][x['n'] - 1], faits, reponse)]
+    b['meme'] = b['meme'] or min(_dit(_sens(a['reponse']), _sens(reponse)), _dit(_sens(reponse), _sens(a['reponse']))) >= .7          # « peu de mois » pour « dix mois » : ce n'est pas une invention
     mal = [f"pas clair : « {x[:90]} »" for x in a['flou'][:4]] + [f"phrase {x['n']} : dit plus que les preuves ({x['raison']})" for x in b['trop']]
     if not b['meme']: mal.append(f"un auditeur répond « {a['reponse']} » : la vraie réponse n'est pas passée ({reponse})")
     return (a['clarte'] + a['envie']) / 2 - 2 * len(b['trop']) - (0 if b['meme'] else 5) - .5 * len(a['flou']), mal, a['reponse']
@@ -374,7 +396,7 @@ def rediger(question, d, pages):
             court = elaguer(t, mal)                                                        # d'abord ce que le code sait faire seul
             if court: t = court; continue
             if haut is None or note >= haut[0]: haut = (note, t, mal)
-            t = corriger(question, d['reponse'], haut[1], d['faits'], haut[2])                    # toujours depuis la meilleure version : une correction ratée ne se corrige pas
+            t = corriger(question, d['reponse'], haut[1], d['faits'], haut[2], .4 + .08 * k)                    # toujours depuis la meilleure version : une correction ratée ne se corrige pas
         if any(not e['reproches'] and e['note'] >= 8 for e in essais): break                 # un texte propre et clair : on ne cherche pas plus loin
     essais.sort(key=lambda e: (bool(e['reproches']), -e['note']))
     if essais and not essais[0]['reproches']: d['texte'] = essais[0]['texte']; d['auditeur'] = essais[0]['auditeur']; d['note'] = essais[0]['note']

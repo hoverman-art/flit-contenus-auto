@@ -95,6 +95,17 @@ def test_la_reponse_sans_preuve_reprend_celles_des_phrases_qu_elle_resume():
     assert T.citer(t, F)['phrases'][-1]['faits'] == ['f1'] and T.citer(t, F)['phrases'][1]['faits'] == ['f1']
 
 
+def test_un_reproche_se_verifie_dans_les_sources():
+    F = {'f2': {'fait': 'Lors de ces fêtes, une fève permettait d’élire le maître des Saturnales.', 'sources': [{'extrait': "ces fêtes qui duraient sept jours et où tout était autorisé, ils élisaient le roi du festin au moyen d'une fève."}]},
+         'f3': {'fait': "L'Église catholique a transformé cette coutume païenne en fête de l'Épiphanie.", 'sources': []}}
+    rep = "On mange la galette car l'Église a transformé la coutume romaine des Saturnales en fête de l'Épiphanie."
+    v = lambda dit, ajout='cause', faits=('f2',), role='fait': T.invente({'ajout': ajout}, {'dit': dit, 'faits': list(faits), 'role': role}, F, rep)
+    assert not v('Ces fêtes duraient sept jours.', 'nombre') and not v('Pendant ces fêtes, tout était autorisé.', 'evenement')          # c'est dans la source, le relecteur ne l'a pas vu
+    assert not v('Regarde la fève cachée dans ton gâteau.', 'personne', ())                                                            # une accroche n'affirme rien
+    assert not v("Donc, on mange la galette car l'Église a transformé les Saturnales romaines en fête de l'Épiphanie.", role='reponse')      # c'est la réponse prouvée elle même
+    assert v('Ces fêtes duraient neuf jours.', 'nombre') and v('Le pape Jules invente la galette.', 'personne') and v('Ces fêtes duraient sept jours parce que le roi était au festin.') and v('Donc, on mange la galette pour rendre fous les boulangers parisiens.', role='reponse')
+
+
 def test_une_phrase_refusee_s_enleve_sans_le_modele_si_le_texte_reste_assez_long():
     long = 'mot ' * 14; P = [{'dit': 'Pourquoi ?', 'faits': []}] + [{'dit': f'{long}{i}.', 'faits': ['f1']} for i in range(8)] + [{'dit': 'Donc voilà.', 'faits': ['f1']}]
     t = T.roles({'phrases': P}); n = T.elaguer(t, ['phrase 4 (« mot ») : aucune preuve', 'phrase 5 : dit plus que les preuves (x)'])
