@@ -92,10 +92,11 @@ def reproches(d, texte, faits, docs):
             m = set(re.findall(r'\b[A-ZÉ]\w{3,}', x['montre'])[0 if x['montre'][:1].islower() else 1:]) & set(re.findall(r'\w+', ' '.join(dits)))
             if m and p['type'] not in ('preuve', 'question', 'reponse') and not any(q['type'] == 'preuve' and q.get('document') == x['nom'] for q in P): mal.append(f"{nom} : la voix nomme {sorted(m)[0]} et {x['nom']} le montre pour de vrai : fais en un plan preuve avec {x['nom']}")
         for t in _textes(p):
-            if len(t) > (34 if p['type'] in ('reponse', 'idee') else 24): mal.append(f'{nom} : « {t} » est trop long à lire, 24 signes au plus')
+            m = 28 if p['type'] in ('reponse', 'idee') else 16 if len(p.get('objets') or []) > 1 else 24
+            if len(t) > m: mal.append(f'{nom} : « {t} » est trop long à lire, {m} signes au plus')
             if TIRETS.search(t): mal.append(f'{nom} : un tiret dans « {t} »')
             if R.nombres_dits(t) - permis: mal.append(f'{nom} : le nombre de « {t} » n’est pas dans le texte')
-        for t, n in [(x.get(k) or '', 14) for x in p.get('lignes') or [] for k in ('a', 'b') if p['type'] == 'mots'] + [(p.get('nombre') or '', 8)] * (p['type'] == 'chiffre'):
+        for t, n in [(x.get(k) or '', 14) for x in p.get('lignes') or [] for k in ('a', 'b') if p['type'] == 'mots'] + [(p.get('nombre') or '', 8)] * (p['type'] == 'chiffre') + [(p.get('replique') or '', 11)] * (p['type'] == 'idee'):
             if len(t) > n: mal.append(f'{nom} : « {t} » est trop long pour être grand, {n} signes au plus')
         for q in [p] + _reperes(p):
             for k in ('dessin', 'fond'):

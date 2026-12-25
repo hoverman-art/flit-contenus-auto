@@ -110,23 +110,24 @@ const TYPES = {
   async idee(kit, o, M) {
     const L = await lieu(kit, o, {lune: null}), g = T.groupe(), q0 = o.dechire ?? 99; L.pose(g, 0, .75, 0); const W = 4.6, H = 6.0;
     const entiere = T.affiche(W, H), M2 = [-1, 1].map((m) => T.affiche(W, H, {moitie: m})); g.add(entiere, ...M2);
-    const c = await objet(o, o.image, {hm: 3.1, lm: 3.3, ancre: .5, gris: 0}); c.position.set(0, -.55, .3); const nom = T.groupe(...lignes(o.texte, 15, 2).map((s, i, a) => { const m = ligne(s.replace(/\u00a0/g, ' '), {h: a.length > 1 ? .56 : .72, large: 4.5, couleur: T.ROUGE}); m.position.y = -(i - (a.length - 1) / 2) * .74; return m; })); nom.position.set(0, 2.2, .42); g.add(c, nom, T.fil(-1.8, 3, 0), T.fil(1.8, 3, 0));
-    const r = titre(o.replique || "C'est faux.", [], 1.0, {h: 1, n: 12, maxi: 3, z: 1.2}); r.forEach((x) => kit.scene.add(x));
+    const c = await objet(o, o.image, {hm: 3.1, lm: 3.3, ancre: .5, gris: 0}); c.position.set(0, -.55, .3); const nom = T.groupe(...lignes(o.texte, 15, 2).map((s, i, a) => { const m = ligne(s.replace(/\u00a0/g, ' '), {h: a.length > 1 ? .56 : .72, large: 4.5, couleur: T.ROUGE}); m.position.y = -(i - (a.length - 1) / 2) * .98; return m; })); nom.position.set(0, 2.2, .42); g.add(c, nom, T.fil(-1.8, 3, 0), T.fil(1.8, 3, 0));
+    const r = titre(o.replique || "C'est faux.", [], 1.3, {h: 1, n: 12, maxi: 2, z: 1.2}); r.forEach((x) => kit.scene.add(x));
     return (t) => { L.vie(t); const k = T.tombe(t, 0, 7.5, .42), q = Math.max(0, t - q0), chute = (v) => -v * q - 13 * q * q; g.position.y = .75 + k.y; g.rotation.z = k.r;
       entiere.visible = q <= 0; M2.forEach((m, i) => { const s = i ? 1 : -1; m.visible = q > 0; m.position.set(s * (.3 * M.sortie(M.part(t, q0, .1)) + 1.7 * q), chute(-.6 + i * .8), .1 + i * .1); m.rotation.z = -s * (.05 + 1.1 * q * q * 2); });
-      c.position.set(.2 * q, -.55 + chute(-1.8), .3 + 1.5 * q); c.rotation.z = -2.2 * q; nom.position.set(-.5 * q, 2.2 + chute(.3), .42 + q); nom.rotation.z = 1.4 * q;
+      c.position.set(.2 * q, -.55 + chute(-1.8), .3 + 1.5 * q); c.rotation.z = -2.2 * q; nom.position.set(-.5 * q, 2.2 + chute(.3), .42 + q); nom.rotation.z = 1.4 * q; nom.visible = q < .4;
       r.forEach((x, i) => { const p = M.part(t, q0 + .16 + i * .08, .22); x.visible = p > 0; x.scale.setScalar(1.7 - .7 * M.sortie(p)); x.rotation.z = -.035; });
       const s = .07 * Math.exp(-7 * q) * Math.sin(55 * q); T.appareil(kit, {x: s, y: .05 - s, vue: 10 - .12 * t, dx: 1.2 - .5 * t, dy: .3, net: .2}); };
   },
 
   async objets(kit, o, M) {
-    const O = o.objets, n = O.length, PAS = 4.75, long = (n - 1) * PAS, L = await lieu(kit, o, {long, lune: {x: long / 2, y: 1.1, r: 3.9 + long * .1}}), Q = O.map((x, i) => x.quand ?? 1 + i * 1.5), E = [];
+    const O = o.objets, n = O.length, Q = O.map((x, i) => x.quand ?? 1 + i * 1.5), E = [], serre = Q.some((q, i) => i && q - Q[i - 1] < 1.3);      // des mots trop proches : la caméra n'aurait pas le temps d'aller de l'un à l'autre, tout se pend en quinconce
+    const PAS = serre ? 0 : 4.75, long = (n - 1) * PAS, taille = serre ? (n > 2 ? .46 : .58) : 1, X = (i) => serre ? (i % 2 ? 1.18 : -1.18) : i * PAS, L = await lieu(kit, o, {long, lune: {x: long / 2, y: 1.1, r: 3.9 + long * .1}});
     for (const [i, x] of O.entries()) {
-      const d = await objet(o, x.image, {hm: 4.7, lm: 4.35, ancre: .5, epaisseur: .13}), g = T.groupe(d); for (const s of [-1, 1]) g.add(T.fil(s * d.l * .16, d.h * .28, -.14)); const y = SOL + .45 + d.h / 2 + (4.7 - d.h) * .35; L.pose(g, i * PAS, y, 0);
-      const e = x.texte ? T.etiquette(x.texte, {h: .62, couleur: T.ROUGE}) : null; if (e) { const k = Math.min(1, 4.6 / e.l), h = T.groupe(e); e.scale.setScalar(k); L.pose(h, i * PAS + (i % 2 ? .12 : -.12), Math.min(3.75, y + d.h / 2 + .5), .75); h.y0 = h.position.y; E.push({d, g, y, e: h, i}); } else E.push({d, g, y, i}); }
+      const d = await objet(o, x.image, {hm: 4.7, lm: 4.35, ancre: .5, epaisseur: .13}), g = T.groupe(d); for (const s of [-1, 1]) g.add(T.fil(s * d.l * .16, d.h * .28, -.14)); g.scale.setScalar(taille); const y = serre ? 2.0 - i * (n > 2 ? 2.05 : 2.5) - (n > 2 ? 0 : .35) : SOL + .45 + d.h / 2 + (4.7 - d.h) * .35; L.pose(g, X(i), y, serre ? i * .3 : 0);
+      const e = x.texte ? T.etiquette(x.texte, {h: .62, couleur: T.ROUGE}) : null; if (e) { const k = Math.min(1, (serre ? 2.55 : 4.35) / e.l), h = T.groupe(e); e.scale.setScalar(k); L.pose(h, X(i) + (serre ? 0 : i % 2 ? .12 : -.12), Math.min(serre ? 3.2 : 3.62, y + d.h * taille / 2 + (serre ? .2 : .5)), .75 + i * .3); h.y0 = h.position.y; E.push({d, g, y, e: h, i}); } else E.push({d, g, y, i}); }
     return (t) => { L.vie(t); for (const {d, g, y, e, i} of E) { const c = T.tombe(t, .02 + i * .13, 8, .55), b = Math.max(0, t - Q[i]); g.position.y = y + c.y + .13 * Math.sin(Math.PI * M.borne(b / .4)); g.rotation.z = c.r + .018 * Math.sin(t * 1.7 + i * 2); const v = Q[i] > 1.5 ? M.part(t, Q[i] - .55, .5) : 0, tour = v <= 0 || v >= 1 ? 0 : v < .5 ? Math.PI * v : Math.PI * (v - 1);      // la carte pivote sans jamais montrer son dos
        g.rotation.y = .1 * Math.sin(t * 1.2 + i) + tour; d.encre(t, Q[i], 1); if (e) pop(e, M.part(t, Q[i] + .05, .3), (i % 2 ? .035 : -.035) + .012 * Math.sin(t * 2.2 + i)); }
-      let x = n > 1 && Q[0] > 1.4 ? long / 2 : 0, v = n > 1 && Q[0] > 1.4 ? 10 + long * .55 : 10, vit = 0; Q.forEach((q, i) => { const p = M.part(t, q - .6, .55); x = M.mele(x, i * PAS, M.doux(p)); v = M.mele(v, 9.5, M.doux(p)); vit = Math.max(vit, i ? Math.sin(Math.PI * p) : 0); });
+      let x = n > 1 && !serre && Q[0] > 1.4 ? long / 2 : 0, v = n > 1 && !serre && Q[0] > 1.4 ? 10 + long * .55 : 10, vit = 0; if (!serre) Q.forEach((q, i) => { const p = M.part(t, q - .6, .55); x = M.mele(x, i * PAS, M.doux(p)); v = M.mele(v, 9.5, M.doux(p)); vit = Math.max(vit, i ? Math.sin(Math.PI * p) : 0); });
       T.appareil(kit, {x, y: -.05, vue: v + .5 * vit - .06 * t, dx: 1.3 * Math.sin(t * .75 + .6), dy: .25, net: .1, roule: -.02 * vit}); };
   },
 
@@ -176,7 +177,7 @@ const TYPES = {
 
   async decor(kit, o, M) {
     const L = await lieu(kit, o, {nu: true, lune: null}), f = await T.decoupe(`${o.id}/${o.fond}`, {h: 14, ancre: .5, encre: true, gris: 1, epaisseur: 0, teinte: '#E9E4DA'}); L.pose(f, 0, .9, -4.2); f.feuille.castShadow = false; const q = o.encre ?? .5, E = [], O = o.objets || [];
-    for (const [i, x] of O.entries()) { const seul = O.length === 1, d = await objet(o, x.image, {hm: seul ? 4.9 : 3.9, lm: seul ? 4.6 : 2.7, epaisseur: .14}), a = T.groupe(d); L.pose(a, seul ? 0 : (i - (O.length - 1) / 2) * 2.5, SOL - .55, .2 + i * .5); let e = null; if (x.texte) { const s = T.etiquette(x.texte, {h: .58, couleur: T.ROUGE}), k = Math.min(1, (seul ? 4.6 : 2.6) / s.l); s.scale.setScalar(k); e = T.groupe(s); L.pose(e, a.position.x, Math.min(3.9, SOL - .55 + d.h + .5), 1.0 + i * .5); } E.push({a, d, e, x0: a.position.x, q: x.quand ?? 1 + i * .8, geste: x.geste || 'leve', i}); }
+    for (const [i, x] of O.entries()) { const seul = O.length === 1, d = await objet(o, x.image, {hm: seul ? 4.9 : 3.9, lm: seul ? 4.6 : 2.7, epaisseur: .14}), a = T.groupe(d); L.pose(a, seul ? 0 : (i - (O.length - 1) / 2) * 2.44, SOL - .55, .2 + i * .5); let e = null; if (x.texte) { const s = T.etiquette(x.texte, {h: .58, couleur: T.ROUGE}), k = Math.min(1, (seul ? 4.5 : 2.4) / s.l); s.scale.setScalar(k); e = T.groupe(s); L.pose(e, a.position.x, Math.min(3.9, SOL - .55 + d.h + .5), 1.0 + i * .5); } E.push({a, d, e, x0: a.position.x, q: x.quand ?? 1 + i * .8, geste: x.geste || 'leve', i}); }
     return (t) => { L.vie(t); f.u.avance.value = M.sortie(M.part(t, q - .1, 1.7)); f.u.reste.value = .9 * M.part(t, q + .9, .8);
       for (const {a, d, e, x0, q: s, geste, i} of E) { const y0 = SOL - .55, p = M.part(t, s - .75, .85); a.visible = p > 0; a.rotation.set(0, 0, .012 * Math.sin(t * 2 + i));
         if (geste === 'marche') { const u = M.sortie(M.part(t, s - 1.2, 1.7)); a.visible = u > 0; const pas = t * 9 * (1 - u * .9); a.position.x = x0 - 6.4 * (1 - u); a.position.y = y0 + .13 * Math.abs(Math.sin(pas)) * (1 - .8 * u); a.rotation.z = .035 * Math.sin(pas) * (1 - .7 * u); }
@@ -193,7 +194,7 @@ const TYPES = {
   },
 
   async reponse(kit, o, M) {
-    const L = await lieu(kit, o, {lune: {x: 0, y: .6, r: 4}}), K = o.lignes.map((x, i) => { const m = ligne(x.texte, {h: x.fort ? 1.05 : .62, cle: x.fort ? x.texte.split(' ') : x.cle || []}), g = T.groupe(m); return {g, m, q: x.quand ?? .6 + i * .5}; }); let y = 4.15; K.forEach(({g, m}, i) => { y -= m.h / 2; L.pose(g, 0, y, .75 + i * .06); y -= m.h / 2 - .2; });
+    const L = await lieu(kit, o, {lune: {x: 0, y: .6, r: 4}}), K = o.lignes.map((x, i) => { const m = ligne(x.texte, {h: x.fort ? 1.05 : .62, cle: x.fort ? x.texte.split(' ') : x.cle || []}), g = T.groupe(m); return {g, m, q: x.quand ?? .6 + i * .5}; }); let y = 4.15; K.forEach(({g, m}, i) => { y -= m.h / 2; L.pose(g, 0, y, .75 + i * .06); y -= m.h / 2 - .2 * Math.min(1, m.h / 1.1); });
     const n = await objet(o, o.image, {hm: Math.min(5.2, y - SOL + 1.35), lm: 4.4, epaisseur: .15}); L.pose(n, 0, SOL - 1.15, .1); const q = o.encre ?? .6, C = []; for (const [i, x] of (o.objets || []).slice(0, 2).entries()) { const s = i ? 1 : -1, d = await objet(o, x.image, {hm: 2.7, lm: 2.1, ancre: .5}); L.pose(d, s * 1.72, SOL + 1.55, 1.0 + i * .1); C.push({d, q: x.quand ?? 1.5 + i, s}); }
     return (t) => { L.vie(t); n.encre(t, q, 1.3); n.rotation.x = T.releve(t, 0, .5); n.rotation.z = .012 * Math.sin(t * 2); K.forEach(({g, q: a}, i) => pop(g, M.part(t, a - .05, .3), .013 * Math.sin(t * 2 + i))); C.forEach(({d, q: a, s}) => { const p = M.part(t, a - .1, .5); d.visible = p > 0; d.position.y = SOL + 1.55 - 6 * (1 - M.rebond(p)); d.rotation.z = -s * .09 + .015 * Math.sin(t * 2.2 + s); d.encre(t, a + .1, .8); });
       T.appareil(kit, {x: 0, y: -.05, vue: 10.3 - .12 * t, dx: 1.5 - .5 * t, dy: .3, net: .15}); };

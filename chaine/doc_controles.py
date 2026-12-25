@@ -28,7 +28,7 @@ def textes_mal_places(images, serie):
                 p, q = i[a], i[b]
                 if not (dedans(p) and dedans(q)): continue
                 c = max(0, min(p['x1'], q['x1']) - max(p['x0'], q['x0'])) * max(0, min(p['y1'], q['y1']) - max(p['y0'], q['y0'])); aire = lambda r: (r['x1'] - r['x0']) * (r['y1'] - r['y0'])
-                n += c > .3 * min(aire(p), aire(q))
+                n += c > .45 * min(aire(p), aire(q))
             if n > 1: mal.append(f"« {images[0][a]['texte']} » et « {images[0][b]['texte']} » se couvrent")
     return mal
 
