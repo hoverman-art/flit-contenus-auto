@@ -102,6 +102,17 @@ def test_l_exemple_montre_au_modele_est_lisible():
     d = S.lire_plans(S.EXEMPLE); assert [p['type'] for p in d['plans']] == ['question', 'idee', 'objets', 'decor', 'preuve', 'mots', 'frise', 'reponse'] and len(d['dessins']) >= 5
 
 
+def test_un_nombre_geant_est_un_nombre_et_un_portrait_se_montre():
+    assert any('nombre' in x for x in mal(change(1, type='chiffre', nombre='mars', etiquette='x', dessin='horloge', mot='mois')))
+    p = change(2, type='objets', objets=[{'dessin': 'horloge', 'etiquette': 'Le roi', 'mot': 'roi'}])
+    assert any('doc1' in x and '3 |' in x for x in mal(p)), mal(p)
+
+
+def test_les_dessins_gardent_leur_couleur():
+    d = S.lire_plans(LIGNES.replace('a marble statue', 'black and white engraving, a marble statue').replace('red cover"', 'red cover, black and white engraving"')); assert not any('black and white' in x['prompt'] for x in d['dessins'])
+    d = S.reparer(S.lire_plans(LIGNES.replace('Charles IX / Charles', 'le roi / Charles')), T); assert d['plans'][2]['etiquette'] == 'Le roi'
+
+
 def test_une_retouche_ne_change_que_le_plan_en_cause():
     d = S.lire_plans(LIGNES); n = S.lire_plans('3 | preuve | doc1 / Le roi / roi\nDESSIN livre : a red book', d)
     assert n['plans'][2]['mot'] == 'roi' and n['plans'][:2] == d['plans'][:2] and n['plans'][3] == d['plans'][3] and {x['nom']: x['prompt'] for x in n['dessins']}['livre'] == 'a red book'

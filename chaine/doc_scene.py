@@ -56,6 +56,7 @@ def reparer(d, texte):
         for x in _reperes(p):
             for k in ('etiquette', 'a', 'b', 'an', 'texte', 'replique'):
                 if x.get(k): x[k] = re.sub(r'\s+', ' ', TIRETS.sub(' ', x[k])).strip()
+            if x.get('etiquette'): x['etiquette'] = x['etiquette'][0].upper() + x['etiquette'][1:]
             if rang(x['mot']) is None:
                 w = next((x[k] for k in ('etiquette', 'b', 'a', 'texte', 'an') if x.get(k) and rang(x[k])), None)
                 if w: x['mot'] = next(repere(w, s) for s in dits if repere(w, s))
@@ -86,6 +87,10 @@ def reproches(d, texte, faits, docs):
         nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 2, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
         if nb and not nb[1] <= len(nb[0] or []) <= nb[2]: mal.append(f'{nom} : il en faut {nb[1]} à {nb[2]}, pas {len(nb[0] or [])}')
         if p['type'] == 'preuve' and p.get('document') not in {x['nom'] for x in docs}: mal.append(f"{nom} : document inconnu « {p.get('document')} »")
+        if p['type'] == 'chiffre' and not re.search(r'\d', p.get('nombre') or ''): mal.append(f'{nom} : « {p.get("nombre")} » n’est pas un nombre, prends un autre type')
+        for x in docs:
+            m = set(re.findall(r'\b[A-ZÉ]\w{3,}', x['montre'])[0 if x['montre'][:1].islower() else 1:]) & set(re.findall(r'\w+', ' '.join(dits)))
+            if m and p['type'] not in ('preuve', 'question', 'reponse') and not any(q['type'] == 'preuve' and q.get('document') == x['nom'] for q in P): mal.append(f"{nom} : la voix nomme {sorted(m)[0]} et {x['nom']} le montre pour de vrai : fais en un plan preuve avec {x['nom']}")
         for t in _textes(p):
             if len(t) > (34 if p['type'] in ('reponse', 'idee') else 24): mal.append(f'{nom} : « {t} » est trop long à lire, 24 signes au plus')
             if TIRETS.search(t): mal.append(f'{nom} : un tiret dans « {t} »')
@@ -341,7 +346,7 @@ RÈGLES
 def _noms(d):
     """Des noms de dessins sans accent ni espace, et seulement ceux qui servent."""
     net = lambda x: re.sub(r'\W', '', normaliser(x)); noms = set()
-    for x in d['dessins']: x['nom'] = net(x['nom'])
+    for x in d['dessins']: x['nom'] = net(x['nom']); x['prompt'] = re.sub(r'\s*,\s*(?=,|$)', '', re.sub(r',?\s*\b(?:in )?(?:black[ -]and[ -]white|monochrome|engraving|paper cutout)(?: (?:engraving|style|illustration))*', '', x['prompt'], flags=re.I)).strip(' ,.')   # le style vient du code, et la couleur doit rester
     for q in d['plans']:
         for y in [q] + _reperes(q):
             for k in ('dessin', 'fond'):
