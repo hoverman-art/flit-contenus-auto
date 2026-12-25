@@ -73,7 +73,7 @@ def reparer(d, texte, docs=(), faits=None):
         if p['type'] == 'frise' and len(p.get('dates') or []) == 1:
             x = p['dates'][0]
             P[i] = {'type': 'chiffre', 'phrases': p['phrases'], 'nombre': x['an'], 'etiquette': x['etiquette'], 'dessin': x['dessin'], 'mot': x['mot']} if re.fullmatch(r'\d{1,8}', x['an']) else simple(p, dessin=x['dessin'], etiquette=x['an'][0].upper() + x['an'][1:], mot=x['mot'])
-        elif p['type'] == 'chiffre' and _chiffre_seul(p, D_): P[i] = simple(p, dessin=p.get('dessin'))
+        elif p['type'] == 'chiffre' and _chiffre_seul(p, D_): P[i] = simple(p, dessin=p.get('dessin'), **({'etiquette': p.get('etiquette'), 'mot': p['mot']} if any(repere(p.get('mot'), x) for x in D_) else {}))
         elif p['type'] == 'decor' and not p.get('objets'): p['objets'] = [{**simple(p)['objets'][0], 'geste': 'leve'}]
         elif p['type'] in ('objets', 'frise', 'mots') and not (p.get('objets') or p.get('dates') or p.get('lignes')): P[i] = simple(p)
     for n in range(2, len(ph)):                                  # une phrase oubliée rejoint le plan d'à côté
