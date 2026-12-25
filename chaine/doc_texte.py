@@ -145,7 +145,7 @@ def accorder(question, E, phrases):
 
 {_elements(E)}
 
-1. `reponse` : la réponse en une ou deux phrases simples, avec la VRAIE cause : qui, quand, et surtout l'ÉVÉNEMENT qui les a obligés à changer (une guerre, une crise, une erreur, une invention), si un élément en parle, même un seul. « Pour faciliter » ou « pour s'aligner » n'est pas une cause : cherche ce qui pressait.
+1. `reponse` : la réponse en une ou deux phrases simples, avec la VRAIE cause : qui, quand, et surtout l'ÉVÉNEMENT qui les a obligés à changer (une guerre, une crise, une erreur, une invention), si un élément en parle, même un seul. « Pour faciliter » ou « pour s'aligner » n'est pas une cause : cherche ce qui pressait. Si tout le monde connaît déjà la première réponse (une fête, une religion, une habitude), va plus loin : dis d'où cela vient AVANT, l'origine que les gens ignorent.
 2. `faits` : 8 à 11 faits qui, mis bout à bout, racontent cette réponse à quelqu'un qui ne sait rien : comment c'était avant ; la trace qu'on en voit encore aujourd'hui ; l'événement qui a tout changé et pourquoi ; les retours en arrière ; comment c'est devenu la règle en France. Laisse de côté ce qui n'aide pas à répondre (détails techniques, autres pays).
 `fait` : UNE idée, en français, 18 mots au plus, sans rien ajouter aux éléments. `elements` : TOUS les numéros des éléments qui disent ce fait, sur le plus de sites différents possible. L'événement déclencheur, la trace d'aujourd'hui et l'étape française y sont toujours s'ils existent, même vus sur un seul site : on ira chercher la deuxième preuve.
 Réponds en JSON.""", M.objet(reponse='texte', faits=[M.objet(fait='texte', elements=['texte'])]), temperature=.2, sortie=2000)
