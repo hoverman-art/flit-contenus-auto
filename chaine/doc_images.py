@@ -12,7 +12,7 @@ def detourer(i, tolerance=26):
     h, w = i.shape[:2]; lab = cv2.cvtColor(cv2.GaussianBlur(i, (0, 0), 1.0), cv2.COLOR_BGR2LAB).astype(np.int32); b = max(3, min(h, w) // 60)
     bord = np.concatenate([lab[:b].reshape(-1, 3), lab[-b:].reshape(-1, 3), lab[:, :b].reshape(-1, 3), lab[:, -b:].reshape(-1, 3)]); fond = np.median(bord, 0)
     if fond[0] < 195: return np.full((h, w), 255, np.uint8), 'le fond n’est pas blanc'
-    proche = (np.abs(lab - fond).max(2) < tolerance).astype(np.uint8); _, l = cv2.connectedComponents(proche, connectivity=4)
+    e = np.abs(lab - fond); proche = ((e[..., 0] < tolerance) & (e[..., 1:].max(2) < 9)).astype(np.uint8); _, l = cv2.connectedComponents(proche, connectivity=4)      # une ombre est grise, un vieux papier est crème : la teinte les sépare
     dehors = np.isin(l, [k for k in np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]])) if k]) & (proche > 0)
     m = cv2.morphologyEx((~dehors).astype(np.uint8) * 255, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, l, s, _ = cv2.connectedComponentsWithStats(m); m = np.where(np.isin(l, [k for k in range(1, n) if s[k, 4] > .003 * h * w]), 255, 0).astype(np.uint8)
@@ -25,9 +25,9 @@ def detourer(i, tolerance=26):
 
 def vides(i, m):
     """Le fond qu'on voit ENTRE les jambes ou sous une anse : exactement la couleur du fond, sans un trait, et assez grand. Un blanc dessiné (une tunique,
-    une barbe) porte toujours des hachures ou une autre teinte."""
+    une barbe) porte des hachures ou une autre teinte ; un reflet ou un pli reste, il est petit : un trou dans une toge se voit bien plus qu'un blanc entre deux jambes."""
     lab = cv2.cvtColor(i, cv2.COLOR_BGR2LAB).astype(np.int32); fond = np.median(lab[m == 0], 0); pur = ((np.abs(lab - fond).max(2) <= 3) & (m > 0)).astype(np.uint8)
-    dur = cv2.erode(pur, np.ones((5, 5), np.uint8)); n, l, s, _ = cv2.connectedComponentsWithStats(dur); t = np.isin(l, [k for k in range(1, n) if s[k, 4] > .0012 * m.size]).astype(np.uint8)
+    dur = cv2.erode(pur, np.ones((5, 5), np.uint8)); n, l, s, _ = cv2.connectedComponentsWithStats(dur); t = np.isin(l, [k for k in range(1, n) if s[k, 4] > .02 * m.size]).astype(np.uint8)
     return (cv2.dilate(t, np.ones((7, 7), np.uint8)) & pur) > 0
 
 

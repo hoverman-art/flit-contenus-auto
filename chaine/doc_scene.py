@@ -482,7 +482,7 @@ RÈGLES
 - `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots suivent l'ordre de la voix.
 - Ce qu'on voit est ce que la voix dit au même instant. Jamais une image vague.
 - Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
-- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais rien d'écrit : ni chiffre, ni calendrier, ni livre ouvert, ni affiche (prends un sablier, un livre fermé, un rouleau noué, une statue). Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
+- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais un mouvement (« falling », « running » : le geste du plan s'en charge), jamais rien d'écrit : ni chiffre, ni calendrier, ni livre ouvert, ni affiche (prends un sablier, un livre fermé, un rouleau noué, une statue). Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
 {('TON DÉCOUPAGE D’AVANT' + chr(10) + en_lignes(avant) + chr(10) + 'CE QUI N’ALLAIT PAS' + chr(10) + '- ' + (chr(10) + '- ').join(mal[:14]) + chr(10)) if avant else ''}
 Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))
 
@@ -490,7 +490,7 @@ RÈGLES
 def _noms(d):
     """Des noms de dessins sans accent ni espace, et seulement ceux qui servent."""
     net = lambda x: re.sub(r'\W', '', normaliser(x)); noms = set()
-    for x in d['dessins']: x['nom'] = net(x['nom']); x['prompt'] = re.sub(r'\s*,\s*(?=,|$)', '', re.sub(r',?\s*\b(?:in )?(?:black[ -]and[ -]white|monochrome|engraving|paper cutout)(?: (?:engraving|style|illustration))*', '', x['prompt'], flags=re.I)).strip(' ,.')   # le style vient du code, et la couleur doit rester
+    for x in d['dessins']: x['nom'] = net(x['nom']); x['prompt'] = re.sub(r'\s*,\s*(?=,|$)', '', re.sub(r',?\s*\b(?:falling|collapsing|fighting|running|jumping|crumbling|breaking|exploding|flying)(?: (?:down|away|over|apart|off))?(?=\s*(?:,|$))|,?\s*\b(?:in )?(?:black[ -]and[ -]white|monochrome|engraving|paper cutout)(?: (?:engraving|style|illustration))*', '', x['prompt'], flags=re.I)).strip(' ,.')   # le style vient du code, et la couleur doit rester
     for q in d['plans']:
         for y in [q] + _reperes(q):
             for k in ('dessin', 'fond'):

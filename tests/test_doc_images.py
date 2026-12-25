@@ -20,7 +20,13 @@ def test_un_sujet_coupe_par_le_bord_ou_absent_est_refuse():
 
 
 def test_le_fond_vu_entre_les_jambes_part_aussi():
-    i = dessin(); cv2.circle(i, (150, 270), 26, (238, 244, 246), -1); t = I.vides(i, I.detourer(i)[0]); assert t[270, 150] and not t[200, 150] and not t[200, 80]
+    i = dessin(); cv2.ellipse(i, (150, 275), (45, 38), 0, 0, 360, (238, 244, 246), -1); t = I.vides(i, I.detourer(i)[0]); assert t[270, 150] and not t[200, 150] and not t[200, 80]
+
+
+def test_un_reflet_reste_et_un_vieux_papier_creme_ne_se_troue_pas():
+    i = dessin(); cv2.circle(i, (150, 270), 18, (238, 244, 246), -1); assert not I.vides(i, I.detourer(i)[0]).any()
+    i = dessin(); i[:] = (252, 252, 252); cv2.rectangle(i, (60, 80), (240, 320), (20, 20, 20), 3); i[84:318, 64:238] = (222, 242, 250); i[200:206, 55:70] = (222, 242, 250)      # un parchemin dont le trait s'interrompt, le 25/12/2026
+    m, mal = I.detourer(i); assert not mal and m[200, 150] == 255 and m[5, 5] == 0
 
 
 def test_la_decoupe_et_son_encre_ont_la_meme_taille():

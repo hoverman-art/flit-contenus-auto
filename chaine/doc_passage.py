@@ -97,7 +97,7 @@ def juger(recues):
             v = M.demander(f"""Regarde ce dessin. Il illustre, dans une vidéo de culture générale : « {_dit(d, n)} »
 On avait demandé : {sujet_}
 `vu` : ce que tu vois, en une phrase.
-`conforme` : vrai si l'essentiel de ce qu'on avait demandé est là (le bon objet, la bonne époque) et si cela ne contredit pas la phrase ; le dessin n'est qu'un des éléments de la scène, il n'a pas à tout montrer ; un détail différent n'est pas grave.
+`conforme` : vrai si l'essentiel de ce qu'on avait demandé est là (le bon objet, la bonne époque) et si cela ne contredit pas la phrase ; le dessin n'est qu'un des éléments de la scène, il n'a pas à tout montrer ; la pose, le geste, le cadrage ou un détail différents ne comptent pas : un soldat debout au lieu d'un soldat qui tombe reste conforme.
 `defaut` : un défaut qui saute aux yeux sur un téléphone (membre en trop, visage raté, objet coupé, mots ou lettres écrits, objet moderne dans une scène ancienne), sinon vide.
 `ecrit` : vrai si on voit des chiffres, des lettres ou des mots, même faux ou à moitié effacés.
 `celebre` : vrai si le visage est celui d'une vraie personne connue que tu reconnaîtrais SANS la phrase ; un roi, un moine ou un soldat dessiné de façon générale : faux.

@@ -165,6 +165,11 @@ def test_le_code_repare_la_forme_sans_redemander():
     assert P[5]['type'] == 'chiffre' and P[5]['nombre'] == '1794' and P[6]['type'] == 'objets' and P[6]['objets'][0]['etiquette'] == 'XIVe siècle', P[6]
 
 
+def test_un_dessin_ne_demande_pas_un_mouvement():
+    n = lambda z: S._noms({'plans': [{'type': 'question', 'phrases': [1], 'dessin': 'x'}], 'dessins': [{'nom': 'x', 'prompt': z}]})['dessins'][0]['prompt']      # le 25/12/2026, un soldat debout, parfait, refusé deux fois : « falling down »
+    assert n('a roman soldier with a shield and spear, falling down') == 'a roman soldier with a shield and spear' and n('a golden sun rising over a horizon') == 'a golden sun rising over a horizon' and n('a man in a toga, walking profile view') == 'a man in a toga, walking profile view'
+
+
 def test_un_plan_jamais_juste_devient_un_objet_simple():
     d = {'ambiance': 'theatre', 'dessins': [{'nom': 'horloge', 'prompt': Z['horloge']}], 'plans': [P[0], {'type': 'frise', 'phrases': [2], 'dates': [{'an': '1789', 'etiquette': 'x', 'dessin': 'livre', 'mot': 'demain'}, {'an': '1790', 'etiquette': 'y', 'dessin': 'livre', 'mot': 'hier'}]}, P[2], P[3]]}
     r = S.simplifier(copy.deepcopy(d), T, F, D); assert r['plans'][1]['type'] == 'objets' and r['plans'][1]['objets'][0]['dessin'] == 'horloge' and S.reproches(r, T, F, D) == [], S.reproches(r, T, F, D)
