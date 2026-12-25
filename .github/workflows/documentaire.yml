@@ -31,7 +31,7 @@ jobs:
       - &reprendre
         uses: actions/cache/restore@v4
         with: {path: &etat "documentaires/auto\nscenes/episodes\nmedias/*/voix", key: doc-etat-aucun, restore-keys: doc-etat-}
-      - run: outils/llama.sh vision
+      - run: outils/llama.sh
       # Trois temps, et le journal se lit entre chacun (artefact « journal-… ») : les faits prouvés, le texte, le découpage en plans
       - run: set -o pipefail; python3 chaine/doc_passage.py sujet faits 2>&1 | tee documentaires/journal-faits.txt
       - uses: actions/upload-artifact@v4
@@ -41,6 +41,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: journal-texte, path: "documentaires/journal-*.txt\ndocumentaires/auto/*.json", retention-days: 7, overwrite: true}
+      - run: outils/llama.sh vision          # le découpage regarde les œuvres trouvées
       - run: set -o pipefail; python3 chaine/doc_passage.py sujet 2>&1 | tee documentaires/journal-scene.txt
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 chaine/doc_passage.py voix
         env: {GOOGLE_TTS_CLE: '${{ secrets.GOOGLE_TTS_CLE }}'}

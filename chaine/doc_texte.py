@@ -113,8 +113,8 @@ def creuser(question, E):
 
 Il manque de quoi raconter une vraie histoire. Écris trois questions précises (avec les noms et les dates d'ici) dont on ira chercher la réponse :
 - cause : quel ÉVÉNEMENT précis (une guerre, une loi, une invention, une erreur, une personne) a poussé les gens à faire ce changement, à ce moment là ? Choisis le changement qui répond le mieux à la question.
-- trace : quelle chose de tous les jours (un mot, un nom, un objet, un geste) garde encore la trace de ce qui se faisait AVANT ? Propose ton idée dans la question.
-- france : qui a rendu cela officiel ou habituel en France, et quand ?
+- trace : ce qui se faisait AVANT ce changement a laissé une trace dans la vie de tous les jours, et elle paraît bizarre aujourd'hui. Exemple d'un autre sujet : on dit encore « raccrocher » au téléphone, parce qu'avant on accrochait le combiné au mur. Trouve la même chose ici : un mot, un nom, un nombre ou un objet qui ne s'explique QUE par l'ancienne façon de faire. Dis laquelle dans la question.
+- france : quel roi, quelle loi, quelle personne ou quel commerce a fait que les Français font aujourd'hui exactement cela (l'objet même de « {question} », pas un sujet voisin), et quand ?
 Pour chacune : `question` en français ; `cherche_fr` et `cherche_en` : 3 à 6 mots clés pour trouver l'article ; `mots` : 6 mots, en français et en anglais, qu'une bonne phrase contiendra.
 Réponds en JSON.""", M.objet(cause=q(), trace=q(), france=q()), temperature=.3, sortie=800)
     return [r['cause'], r['trace'], r['france']]
@@ -126,9 +126,9 @@ def accorder(question, E, phrases):
 
 {_elements(E)}
 
-1. `reponse` : la réponse en une ou deux phrases simples, avec la VRAIE cause : qui, quand, et l'événement qui les a poussés. Pas « pour s'aligner sur une réforme ».
+1. `reponse` : la réponse en une ou deux phrases simples, avec la VRAIE cause : qui, quand, et surtout l'ÉVÉNEMENT qui les a obligés à changer (une guerre, une crise, une erreur, une invention), si un élément en parle, même un seul. « Pour faciliter » ou « pour s'aligner » n'est pas une cause : cherche ce qui pressait.
 2. `faits` : 8 à 11 faits qui, mis bout à bout, racontent cette réponse à quelqu'un qui ne sait rien : comment c'était avant ; la trace qu'on en voit encore aujourd'hui ; l'événement qui a tout changé et pourquoi ; les retours en arrière ; comment c'est devenu la règle en France. Laisse de côté ce qui n'aide pas à répondre (détails techniques, autres pays).
-`fait` : UNE idée, en français, 18 mots au plus, sans rien ajouter aux éléments. `elements` : TOUS les numéros des éléments qui disent ce fait, sur le plus de sites différents possible (un fait vu sur un seul site sera sans doute jeté).
+`fait` : UNE idée, en français, 18 mots au plus, sans rien ajouter aux éléments. `elements` : TOUS les numéros des éléments qui disent ce fait, sur le plus de sites différents possible. L'événement déclencheur, la trace d'aujourd'hui et l'étape française y sont toujours s'ils existent, même vus sur un seul site : on ira chercher la deuxième preuve.
 Réponds en JSON.""", M.objet(reponse='texte', faits=[M.objet(fait='texte', elements=['texte'])]), temperature=.2, sortie=2000)
     F = []
     for f in r['faits']:
@@ -255,9 +255,11 @@ def prouver(question, d, chemin):
         d['recherche'] = q; pages = D.rassembler(q['fr'], q['en'], q['wiki_fr'], q['wiki_en'], question=(question, q['question_en'])); json.dump(pages, open(pages_f, 'w'), ensure_ascii=False); garder(chemin, d)
     pages = json.load(open(pages_f)); q = d['recherche']
     if not d.get('elements'):
-        phrases, vues = [], [p['url'] for p in pages]; E = lire_tout(question, D.trier(pages, question + ' ' + q['question_en'], q['mots'] + q['fr'] + q['en'], pages_max=8), phrases)
+        phrases = []; d['elements'] = lire_tout(question, D.trier(pages, question + ' ' + q['question_en'], q['mots'] + q['fr'] + q['en'], pages_max=8), phrases); d['lues'] = phrases; garder(chemin, d)
+    if not d.get('creuse'):
+        E, phrases, vues = d['elements'], d['lues'], [p['url'] for p in pages]; d['creuse'] = []
         for x in creuser(question, E):
-            log('CREUSER', x); plus = D.rassembler([x['cherche_fr']], [x['cherche_en']], [], [], maxi=5, visites=8, deja=vues, question=(x['cherche_fr'], x['cherche_en'])); pages += plus; vues += [p['url'] for p in plus]
+            log('CREUSER', x); d['creuse'].append(x); plus = D.rassembler([x['cherche_fr']], [x['cherche_en']], [], [], maxi=5, visites=8, deja=vues, question=(x['cherche_fr'], x['cherche_en'])); pages += plus; vues += [p['url'] for p in plus]
             E += lire_tout(x['question'], D.trier(pages, f"{x['question']} {x['cherche_en']}", x['mots'], par_page=9, pages_max=5, par_site=2), phrases)
         d['elements'], d['lues'] = E, phrases; json.dump(pages, open(pages_f, 'w'), ensure_ascii=False); garder(chemin, d)
     d['reponse'], faits = accorder(question, d['elements'], d['lues'])
