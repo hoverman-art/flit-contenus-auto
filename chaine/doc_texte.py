@@ -90,19 +90,44 @@ Réponds en JSON.""", M.objet(elements=[M.objet(fait='texte', preuves=['entier']
     return r['elements']
 
 
-def proposer_faits(question, lots):
-    """Chaque page est lue seule, puis les pages sont mises d'accord : un fait garde les phrases de toutes celles qui le disent."""
-    E, phrases = [], [p for l in lots for p in l]; par = {p['n']: p for p in phrases}
+def lire_tout(question, lots, phrases):
+    """Lit chaque page seule ; `phrases` reçoit les passages lus, numérotés à la suite. [{fait, preuves, site}]"""
+    E = []
     for l in lots:
+        l = [{**p, 'n': len(phrases) + k + 1} for k, p in enumerate(l)]; phrases += l; ici = {p['n'] for p in l}
         for e in lire_page(question, l):
-            pr = [n for n in dict.fromkeys(e['preuves']) if n in par and par[n]['url'] == l[0]['url']]
+            pr = [n for n in dict.fromkeys(e['preuves']) if n in ici]
             if pr: E.append({'fait': CROCHETS.sub('', e['fait']).strip(), 'preuves': pr, 'site': l[0]['site']}); log('   ', l[0]['site'], '|', E[-1]['fait'])
+    return E
+
+
+def _elements(E): return '\n'.join(f"e{k + 1} ({e['site']}) {e['fait']}" for k, e in enumerate(E))
+
+
+def creuser(question, E):
+    """Les trois questions qui font la différence entre « c'est comme ça depuis César » et une histoire."""
+    q = lambda: M.objet(question='texte', cherche_fr='texte', cherche_en='texte', mots=['texte'])
+    r = M.demander(f"""Voici ce que plusieurs sites répondent à « {question} ».
+
+{_elements(E)}
+
+Il manque de quoi raconter une vraie histoire. Écris trois questions précises (avec les noms et les dates d'ici) dont on ira chercher la réponse :
+- cause : quel ÉVÉNEMENT précis (une guerre, une loi, une invention, une erreur, une personne) a poussé les gens à faire ce changement, à ce moment là ? Choisis le changement qui répond le mieux à la question.
+- trace : quelle chose de tous les jours (un mot, un nom, un objet, un geste) garde encore la trace de ce qui se faisait AVANT ? Propose ton idée dans la question.
+- france : qui a rendu cela officiel ou habituel en France, et quand ?
+Pour chacune : `question` en français ; `cherche_fr` et `cherche_en` : 3 à 6 mots clés pour trouver l'article ; `mots` : 6 mots, en français et en anglais, qu'une bonne phrase contiendra.
+Réponds en JSON.""", M.objet(cause=q(), trace=q(), france=q()), temperature=.3, sortie=800)
+    return [r['cause'], r['trace'], r['france']]
+
+
+def accorder(question, E, phrases):
+    """Les pages mises d'accord : la réponse, et des faits qui gardent les phrases de tous les sites qui les disent."""
     r = M.demander(f"""Voici ce que plusieurs sites répondent à la question « {question} ».
 
-{chr(10).join(f"e{k + 1} ({e['site']}) {e['fait']}" for k, e in enumerate(E))}
+{_elements(E)}
 
-1. `reponse` : la réponse en une ou deux phrases simples, avec la VRAIE cause : qui, quand, à cause de quoi. Pas « à cause d'une réforme » : ce qui a poussé à la faire.
-2. `faits` : 8 à 11 faits qui, mis bout à bout, racontent cette réponse à quelqu'un qui ne sait rien : comment c'était avant ; une trace qu'on voit encore aujourd'hui dans la vie de tous les jours ; ce qui a tout changé et pourquoi ; les retours en arrière ; comment c'est devenu la règle en France. Rien qui sorte de cette histoire.
+1. `reponse` : la réponse en une ou deux phrases simples, avec la VRAIE cause : qui, quand, et l'événement qui les a poussés. Pas « pour s'aligner sur une réforme ».
+2. `faits` : 8 à 11 faits qui, mis bout à bout, racontent cette réponse à quelqu'un qui ne sait rien : comment c'était avant ; la trace qu'on en voit encore aujourd'hui ; l'événement qui a tout changé et pourquoi ; les retours en arrière ; comment c'est devenu la règle en France. Laisse de côté ce qui n'aide pas à répondre (détails techniques, autres pays).
 `fait` : UNE idée, en français, 18 mots au plus, sans rien ajouter aux éléments. `elements` : TOUS les numéros des éléments qui disent ce fait, sur le plus de sites différents possible (un fait vu sur un seul site sera sans doute jeté).
 Réponds en JSON.""", M.objet(reponse='texte', faits=[M.objet(fait='texte', elements=['texte'])]), temperature=.2, sortie=2000)
     F = []
@@ -140,29 +165,61 @@ def seconde_recherche(question, faits):
                       M.objet(fr=['texte'], en=['texte'], wiki_fr=['texte'], wiki_en=['texte']), temperature=.2, sortie=400)
 
 
-def ecrire(question, reponse, faits, angle, avant=None, reproches=None):
-    F = '\n'.join(f"{k} : {f['fait']}" + ('  (DISCUTÉ : dis « sans doute »)' if f.get('doute') else '') for k, f in faits.items())
-    p = f"""Tu écris le texte d'une vidéo de 45 secondes, lue à voix haute, pour des gens de 15 à 40 ans qui font défiler TikTok. Une seule question, une réponse complète.
+def _faits(faits): return '\n'.join(f"{k} : {f['fait']}" + ('  (DISCUTÉ : dis « sans doute »)' if f.get('doute') else '') for k, f in faits.items())
+
+
+REGLES = """- Des phrases de 4 à 15 mots, simples, au présent, comme on parle à un ami. Une idée par phrase.
+- Chaque phrase mène à la suivante : si on enlève une phrase, l'histoire a un trou. Explique tout nom inconnu en trois mots (« les consuls, les deux chefs de Rome »).
+- N'ajoute aucun fait, aucun chiffre, aucune cause, aucun sentiment qui ne soit pas dans la liste. Pas de tiret, pas de guillemets compliqués, pas de « saviez vous », pas d'appel à s'abonner.
+- `faits` : les identifiants (f1, f2…) de TOUS les faits sur lesquels la phrase s'appuie. Seule la question n'en a pas."""
+
+
+def ecrire(question, reponse, faits, angle):
+    return propre(roles(M.demander(f"""Tu écris le texte d'une vidéo de 45 secondes, lue à voix haute, pour des gens de 15 à 40 ans qui font défiler TikTok. Une seule question, une réponse complète.
 
 EXEMPLE du niveau attendu (autre sujet) :
 {chr(10).join(MODELE)}
 
 QUESTION : {question}
 LA RÉPONSE : {reponse}
-LES FAITS PROUVÉS, les seuls que tu as le droit d'utiliser :
-{F}
+LES FAITS PROUVÉS, les seuls que tu as le droit d'utiliser (prends les 6 ou 7 qui font la meilleure histoire) :
+{_faits(faits)}
 
 RÈGLES
-- 100 à 125 mots en tout. Des phrases de 4 à 15 mots, simples, au présent, comme on parle à un ami. Une idée par phrase.
-- La première phrase est exactement la question. La dernière (role « reponse ») commence par « Donc » et répond à la question en entier : elle nomme la cause.
-- Chaque phrase mène à la suivante : si on enlève une phrase, l'histoire a un trou. Explique tout nom inconnu en trois mots (« les consuls, les deux chefs de Rome »).
+- 100 à 125 mots en tout.
+- La première phrase est exactement la question. La dernière commence par « Donc », en 20 mots au plus, et répond à la question en entier : elle nomme l'événement et la cause, sans rien répéter d'inutile.
 - Deux dates au plus : celles qui comptent. Une chose concrète que l'on peut voir ou vérifier soi même.
-- N'ajoute aucun fait, aucun chiffre, aucune cause, aucun sentiment qui ne soit pas dans la liste. Pas de tiret, pas de guillemets compliqués, pas de « saviez vous », pas d'appel à s'abonner.
-- `faits` : pour chaque phrase, les identifiants (f1, f2…) qui la prouvent. Seule la question n'en a pas.
+{REGLES}
 - {angle}
-Réponds en JSON : phrases, chacune avec role (question, fait ou reponse), dit, faits."""
-    if avant: p += "\n\nTON TEXTE D'AVANT :\n" + '\n'.join(f"{i + 1}. {x['dit']} {x['faits']}" for i, x in enumerate(avant['phrases'])) + "\n\nCE QUI NE VA PAS, corrige le et garde le reste :\n- " + '\n- '.join(reproches[:12])
-    return propre(M.demander(p, M.objet(phrases=[M.objet(role=('question', 'fait', 'reponse'), dit='texte', faits=['texte'])]), temperature=.6 if not avant else .35, sortie=1500))
+Réponds en JSON : phrases, dans l'ordre.""", M.objet(phrases=[M.objet(dit='texte', faits=['texte'])]), temperature=.5, sortie=1300)))
+
+
+def roles(t):
+    """La première phrase est la question, la dernière la réponse."""
+    P = t.get('phrases') or []
+    for i, p in enumerate(P): p['role'] = 'question' if i == 0 else 'reponse' if i == len(P) - 1 else 'fait'
+    return t
+
+
+def corriger(question, reponse, texte, faits, reproches):
+    """Ne réécrit QUE les phrases en cause : le reste, déjà bon, ne bouge pas (et le modèle écrit cinq fois moins)."""
+    r = M.demander(f"""Le texte d'une courte vidéo qui répond à : « {question} » (la réponse : {reponse})
+
+{chr(10).join(f"{i + 1}. {p['dit']} {p['faits']}" for i, p in enumerate(texte['phrases']))}
+
+LES FAITS PROUVÉS, les seuls permis :
+{_faits(faits)}
+
+CE QUI NE VA PAS :
+- {(chr(10) + '- ').join(reproches[:8])}
+
+Rends SEULEMENT les phrases à changer : `n` leur numéro, `dit` la nouvelle version, `faits`. Une phrase trop longue se coupe en deux phrases dans le même `dit`. Une phrase sans preuve, ou hors de l'histoire, se supprime (`dit` vide). S'il manque des mots, ajoute dans `dit` une phrase tirée d'un fait encore inutilisé qui aide à comprendre ; s'il y en a trop, supprime la moins utile.
+{REGLES}
+Réponds en JSON.""", M.objet(changements=[M.objet(n='entier', dit='texte', faits=['texte'])]), temperature=.45, sortie=900)
+    P = [dict(p) for p in texte['phrases']]
+    for c in r['changements']:
+        if 1 < c['n'] <= len(P): P[c['n'] - 1] = {'dit': c['dit'], 'faits': c['faits']}
+    return propre(roles({'phrases': [p for p in P if p['dit'].strip()]}))
 
 
 def relire(question, reponse, texte, faits):
@@ -175,10 +232,10 @@ def relire(question, reponse, texte, faits):
 `flou` : les phrases (recopiées) que tu ne comprends pas, qui n'ont pas de lien avec la précédente, ou qui parlent de quelque chose qui n'a pas été présenté. Vide si tout est clair.
 `clarte` : de 0 à 10. `envie` : de 0 à 10, est ce que tu regardes jusqu'au bout ?
 Réponds en JSON.""", M.objet(reponse='texte', flou=['texte'], clarte='entier', envie='entier'), temperature=.1, sortie=500)
-    b = M.demander("Des faits prouvés, puis des phrases qui s'appuient dessus.\n\nFAITS\n" + '\n'.join(f"{k} : {f['fait']}" for k, f in faits.items()) + '\n\nPHRASES\n' + '\n'.join(f"{i + 1}. {p['dit']} {p['faits']}" for i, p in enumerate(texte['phrases'])) + f"""
+    b = M.demander("Des faits prouvés, puis des phrases.\n\nFAITS\n" + '\n'.join(f"{k} : {f['fait']}" for k, f in faits.items()) + '\n\nPHRASES\n' + '\n'.join(f"{i + 1}. {p['dit']} {p['faits']}" for i, p in enumerate(texte['phrases'])) + f"""
 
-`trop` : les phrases qui affirment PLUS que leurs faits, ou autre chose (une cause ajoutée, une date déplacée, un « tous », un « toujours », une exagération). Pour chacune : `n` son numéro, `raison` en dix mots.
-`meme` : la réponse « {a['reponse']} » dit elle la même cause que « {reponse} » ?
+`trop` : les phrases qui affirment quelque chose que la liste ENTIÈRE des faits ne dit pas (une cause ajoutée, une date déplacée, un « tous », un « toujours », une exagération). Une chose dite par un autre fait de la liste, ou une explication banale (« les consuls, les chefs de Rome »), est permise. Pour chacune : `n` son numéro, `raison` en dix mots.
+`meme` : la réponse « {a['reponse']} » donne t elle, en gros, la même cause que « {reponse} » ? Un détail ou une date en moins n'est pas grave.
 Une tournure plus simple qui garde le sens est permise. Réponds en JSON.""", M.objet(trop=[M.objet(n='entier', raison='texte')], meme='vrai'), temperature=0, sortie=500)
     mal = [f"pas clair : « {x[:90]} »" for x in a['flou'][:4]] + [f"phrase {x['n']} : dit plus que les preuves ({x['raison']})" for x in b['trop'] if 1 < x['n'] <= len(texte['phrases'])]
     if not b['meme']: mal.append(f"un auditeur répond « {a['reponse']} » : la vraie réponse n'est pas passée ({reponse})")
@@ -197,8 +254,13 @@ def prouver(question, d, chemin):
         q = requetes(question); log(q)
         d['recherche'] = q; pages = D.rassembler(q['fr'], q['en'], q['wiki_fr'], q['wiki_en'], question=(question, q['question_en'])); json.dump(pages, open(pages_f, 'w'), ensure_ascii=False); garder(chemin, d)
     pages = json.load(open(pages_f)); q = d['recherche']
-    garde = D.trier(pages, question + ' ' + q['question_en'], q['mots'] + q['fr'] + q['en']); log(len(pages), 'pages,', len(garde), 'lues de près')
-    d['reponse'], faits = proposer_faits(question, garde)
+    if not d.get('elements'):
+        phrases, vues = [], [p['url'] for p in pages]; E = lire_tout(question, D.trier(pages, question + ' ' + q['question_en'], q['mots'] + q['fr'] + q['en'], pages_max=8), phrases)
+        for x in creuser(question, E):
+            log('CREUSER', x); plus = D.rassembler([x['cherche_fr']], [x['cherche_en']], [], [], maxi=5, visites=8, deja=vues, question=(x['cherche_fr'], x['cherche_en'])); pages += plus; vues += [p['url'] for p in plus]
+            E += lire_tout(x['question'], D.trier(pages, f"{x['question']} {x['cherche_en']}", x['mots'], par_page=9, pages_max=5, par_site=2), phrases)
+        d['elements'], d['lues'] = E, phrases; json.dump(pages, open(pages_f, 'w'), ensure_ascii=False); garder(chemin, d)
+    d['reponse'], faits = accorder(question, d['elements'], d['lues'])
     log('réponse :', d['reponse']); tout = D.toutes(pages)
     for tour in range(2):
         for k, f in faits.items():
@@ -215,17 +277,17 @@ def prouver(question, d, chemin):
 
 
 def rediger(question, d, pages):
-    plates, essais = pages_plates(pages), []
+    plates, essais = pages_plates(pages), d.setdefault('essais', [])
     for a, angle in enumerate(ANGLES):
-        t, mal = None, None
-        for k in range(4):
-            t = ecrire(question, d['reponse'], d['faits'], angle, t, mal); mal = critiques(t, d['faits'], plates, question); note = -10.
-            if not mal:
-                note, mal, rep = relire(question, d['reponse'], t, d['faits'])
-                essais.append({'note': note, 'texte': t, 'reproches': mal, 'auditeur': rep, 'angle': a})
+        t = ecrire(question, d['reponse'], d['faits'], angle)
+        for k in range(5):
+            mal = critiques(t, d['faits'], plates, question); note = -10.
+            if not mal: note, mal, rep = relire(question, d['reponse'], t, d['faits']); essais.append({'note': note, 'texte': t, 'reproches': mal, 'auditeur': rep, 'angle': a})
             log(f'angle {a + 1}, essai {k + 1}, note {note:.1f} :', lu(t), '\n   reproches :', mal)
-            if not mal: break
-    essais.sort(key=lambda e: (bool(e['reproches']), -e['note'])); d['essais'] = essais
+            if not mal or k == 4: break
+            t = corriger(question, d['reponse'], t, d['faits'], mal)
+        if any(not e['reproches'] and e['note'] >= 8 for e in essais): break                 # un texte propre et clair : on ne cherche pas plus loin
+    essais.sort(key=lambda e: (bool(e['reproches']), -e['note']))
     if essais and not essais[0]['reproches']: d['texte'] = essais[0]['texte']; d['auditeur'] = essais[0]['auditeur']; d['note'] = essais[0]['note']
     return bool(d.get('texte'))
 
