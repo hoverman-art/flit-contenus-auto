@@ -1,6 +1,6 @@
 """Le pilote du documentaire de la semaine. Chaque étape reprend ce qui est déjà fait (documentaires/auto, scenes/episodes, medias) : un passage coupé,
 ou le passage du lendemain, continue. Rien ici ne publie (doc_envoi.py s'en charge le jeudi).
-  sujet    la question de la semaine (documentaires/demande.json l'impose), son texte prouvé, ses documents, son découpage
+  sujet [faits|texte]    la question de la semaine (documentaires/demande.json l'impose), son texte prouvé, ses documents, son découpage
   voix     la voix gratuite et son minutage
   reste    les dessins à calculer, pour la matrice de GitHub : images=["a","b"]
   juger    <dossier des images reçues> : découpe, encre, et un regard du modèle ; ce qui est refusé repart avec un autre tirage
@@ -26,22 +26,23 @@ def demande(d):
     return {} if d.get('id') in {x['id'] for x in lire(os.path.join(commun.ETAT, 'documentaires.json'), [])} else d
 
 
-def sujet():
+def sujet(arret=None):
     import doc_scene, doc_sujet, doc_texte, semaine
     from doc_texte import garder
     c, dem, s = lire(COURANT), demande(lire(DEMANDE) or {}), semaine.semaine_iso()
     if dem.get('id') and (not c or c['id'] != dem['id'] or c.get('essai') != dem.get('essai')):          # un nouvel essai demandé repart de zéro
         for f in glob.glob(os.path.join(AUTO, dem['id'] + '*')): shutil.rmtree(f) if os.path.isdir(f) else os.remove(f)
         c = {'id': dem['id'], 'question': dem['question'], 'semaine': s, 'essai': dem.get('essai')}; garder(COURANT, c)
-    if not c or (c['semaine'] != s and not dem.get('id')):
+    L = [c] if c and (dem.get('id') or c['semaine'] == s) else []
+    if not dem.get('id'):
         f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)
         if not os.path.exists(f): doc_sujet.main(f)
-        L = lire(f)['choix']
-    else: L = [c]
+        L += [x for x in lire(f)['choix'] if x['id'] not in {y['id'] for y in L}]
     for x in L:                                      # une question sans réponse prouvée, ou sans texte clair, laisse sa place à la suivante
         c = {'id': x['id'], 'question': x['question'], 'semaine': s, 'essai': dem.get('essai')}
-        if doc_texte.main(c['question'], c['id'], fiche(c)): log('question abandonnée :', c['question']); continue
+        if doc_texte.main(c['question'], c['id'], fiche(c), arret): log('question abandonnée :', c['question']); continue
         garder(COURANT, c)
+        if arret: return 0
         if os.path.exists(episode_f()): return 0
         if not doc_scene.main(fiche()): return 0
         log('découpage impossible :', lire(fiche())['reproches'])
@@ -134,4 +135,5 @@ if __name__ == '__main__':
     a = sys.argv[1]
     if a == 'reste':
         d = lire(fiche()); r = reste(d, lambda n: False); print('images=' + json.dumps(r)); print('id=' + d['id']); sys.exit(0)
-    sys.exit({'sujet': sujet, 'voix': voix, 'ecran': ecran, 'finir': finir}[a]() if a != 'juger' else juger(sys.argv[2]))
+    if a == 'sujet': sys.exit(sujet(sys.argv[2] if len(sys.argv) > 2 else None))
+    sys.exit({ 'voix': voix, 'ecran': ecran, 'finir': finir}[a]() if a != 'juger' else juger(sys.argv[2]))

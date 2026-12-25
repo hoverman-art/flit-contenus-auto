@@ -292,13 +292,19 @@ def rediger(question, d, pages):
     return bool(d.get('texte'))
 
 
-def main(question, ident, chemin):
+def main(question, ident, chemin, arret=None):
+    """0 : le texte est là (ou l'étape `arret` est finie) ; 1 : la question est abandonnée, faute de preuves ou d'un texte clair."""
     d = json.load(open(chemin)) if os.path.exists(chemin) else {'id': ident, 'question': question}
     if d.get('texte'): return log('texte déjà écrit') or 0
-    t = time.time(); pages = prouver(question, d, chemin); garder(chemin, d)
-    if len(d['faits']) < 4: log('pas assez de faits prouvés :', len(d['faits'])); return 1
-    ok = rediger(question, d, pages); d['mesures'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}; garder(chemin, d)
-    log('TEXTE :' if ok else 'AUCUN TEXTE NE PASSE', lu(d['texte']) if ok else '', d['mesures']); return 0 if ok else 1
+    if d.get('abandon'): return log('question déjà abandonnée :', d['abandon']) or 1
+    t = time.time()
+    if d.get('faits'): pages = json.load(open(chemin.replace('.json', '.pages.json')))
+    else: pages = prouver(question, d, chemin); garder(chemin, d)
+    if len(d['faits']) < 5: d['abandon'] = f"{len(d['faits'])} faits prouvés seulement"; garder(chemin, d); return log(d['abandon']) or 1
+    if arret == 'faits': d['minutes_faits'] = round((time.time() - t) / 60, 1); garder(chemin, d); return 0
+    ok = rediger(question, d, pages); d['mesures'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1) + d.get('minutes_faits', 0)}
+    if not ok: d['abandon'] = 'aucun texte ne passe'
+    garder(chemin, d); log('TEXTE :' if ok else 'AUCUN TEXTE NE PASSE', lu(d['texte']) if ok else '', d['mesures']); return 0 if ok else 1
 
 
 if __name__ == '__main__': sys.exit(main(*sys.argv[1:4]))
