@@ -1,8 +1,89 @@
 {
- "appels_ia": 23,
+ "appels_ia": 36,
  "modeles": {
-  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 22,
+  "@cf/aisingapore/gemma-sea-lion-v4-27b-it": 35,
   "@cf/google/gemma-4-26b-a4b-it": 1
  },
- "neurones": 2498.79
+ "neurones": 3900.38,
+ "video_envoi": "Noël",
+ "video_envoi_a": "2026-12-24T14:03:45.010678+00:00",
+ "video_envoi_reserve": "01-boule-de-noel",
+ "video": {
+  "format": "video",
+  "tiktok": "sp_yOeAtGvEGDp5YrG2bfiQq",
+  "instagram": "sp_ugSimeMxXipOGPXJns3o1",
+  "youtube": "sp_j5Mg6n0yk1DkHITripu1",
+  "linkedin": "sp_ME6FCcHziRhxWvAg5f3xW",
+  "erreurs": {},
+  "legende_linkedin": "Ta boule de Noël remplace une pomme\n\nEn 1858, la sécheresse prive de fruits les sapins des Vosges du Nord. On raconte qu'un souffleur de verre de Goetzenbruck, en Moselle, les remplace par des boules en verre. À Meisenthal, le village voisin, on les souffle de nouveau à la bouche depuis 1998.\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Noël » dans Flit.\n\nSources : France.fr, Aleteia, Routard, Wikipédia\n\n#culture #patrimoine #soireequiz",
+  "heures": {
+   "tiktok": "2026-12-24T17:49:00Z",
+   "instagram": "2026-12-24T18:15:00Z",
+   "youtube": "2026-12-24T18:30:00Z",
+   "linkedin": "2026-12-24T16:30:00Z"
+  },
+  "youtube_titre": "Ta boule de Noël remplace une pomme #Shorts",
+  "youtube_description": "Ta boule de Noël remplace une pomme 🍎 En 1858, la sécheresse vide les vergers des Vosges du Nord. On raconte qu'un verrier de Moselle souffle alors des boules en verre. Envoie ça à la personne qui décore le sapin 🎄 Ta plus vieille boule vient d'où ? Réponds en commentaire 👇\n\nTape « Noël » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis.\n\nAbonne toi pour une histoire vraie et sourcée à chaque Short.\nTikTok : https://www.tiktok.com/@flitquiz1\nInstagram : https://www.instagram.com/quiz_flit_app\n\nFlit Quiz, le quiz de culture territoriale sourcé, sur l'App Store : https://apps.apple.com/app/id6765675381\nSur Google Play : https://play.google.com/store/apps/details?id=com.flitnco.app\nSoirée quiz sur la télé avec tes amis : https://flitnco.com/soiree-quiz\nLe site : https://flitnco.com\n\nSources : France.fr, Aleteia, Routard, Wikipédia\nImages : Luca Florio, CC BY‑SA 2.0 ; Roman Eisele, CC BY‑SA 4.0 ; Johann Jaritz, CC BY‑SA 4.0 ; Feist, Michael, FunnyFence, catchthefuture, CC BY‑SA 2.0 ; Valerie Everett, CC BY‑SA 2.0 ; Speculos, CC BY‑SA 4.0 ; Flocci Nivis, CC BY‑SA 4.0 ; Sebring12Hrs, CC BY‑SA 4.0\n\n#Shorts #noel #moselle #vosges #bouledenoel #patrimoine",
+  "youtube_mots_cles": [
+   "Noël",
+   "noel",
+   "moselle",
+   "vosges",
+   "bouledenoel",
+   "patrimoine",
+   "Flit",
+   "quiz",
+   "culture",
+   "soirée quiz",
+   "Shorts"
+  ],
+  "tiktok_raison": "18 h 49",
+  "actu": "Noël",
+  "duree": 48.85,
+  "son": {
+   "id": "7429355940480239617",
+   "titre": "All Yours - Instrumental",
+   "artiste": "Tyler Herwig",
+   "genres": [
+    "POP"
+   ]
+  },
+  "comptes": {},
+  "texte": [
+   "Regarde ton sapin : ta boule de Noël remplace une pomme.",
+   "Avant elle, on accrochait de vrais fruits aux branches.",
+   "Mais en 1858, la sécheresse vide les vergers des Vosges du Nord.",
+   "On raconte qu'un souffleur de verre de Goetzenbruck, en Moselle, a une idée.",
+   "Il remplace les pommes par des boules en verre.",
+   "Personne n'a retenu son nom, mais son idée a fait le tour du monde.",
+   "En 1964, le plastique gagne : la verrerie arrête ses boules.",
+   "Depuis 1998, on les souffle de nouveau à la bouche, à Meisenthal, le village voisin.",
+   "À raconter à table : une boule rouge, c'est une pomme en verre.",
+   "Tape « Noël » dans Flit et joue seul ou en soirée quiz sur la télé.",
+   "Et toi, ta plus vieille boule de Noël, elle vient d'où ?"
+  ],
+  "legende_tiktok": "Ta boule de Noël remplace une pomme 🍎 En 1858, la sécheresse vide les vergers des Vosges du Nord. On raconte qu'un verrier de Moselle souffle alors des boules en verre. Envoie ça à la personne qui décore le sapin 🎄 Ta plus vieille boule vient d'où ? Réponds en commentaire 👇\n\nSources : France.fr, Aleteia, Routard, Wikipédia\nImages : Luca Florio, CC BY‑SA 2.0 ; Roman Eisele, CC BY‑SA 4.0 ; Johann Jaritz, CC BY‑SA 4.0 ; Feist, Michael, FunnyFence, catchthefuture, CC BY‑SA 2.0 ; Valerie Everett, CC BY‑SA 2.0 ; Speculos, CC BY‑SA 4.0 ; Flocci Nivis, CC BY‑SA 4.0 ; Sebring12Hrs, CC BY‑SA 4.0\n\n#noel #moselle #vosges #bouledenoel #patrimoine",
+  "legende_instagram": "🍎 Avant la boule de Noël, on accrochait de vrais fruits au sapin.\n☀️ En 1858, la sécheresse vide les vergers des Vosges du Nord.\n🔥 On raconte qu'un souffleur de verre de Goetzenbruck, en Moselle, les remplace par des boules en verre.\n🎄 Depuis 1998, on les souffle de nouveau à la bouche, à Meisenthal.\n\nEt toi, ta plus vieille boule de Noël, elle vient d'où ?\n\nTape « Noël » dans Flit (iPhone et Android) et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : France.fr, Aleteia, Routard, Wikipédia\nImages : Luca Florio, CC BY‑SA 2.0 ; Roman Eisele, CC BY‑SA 4.0 ; Johann Jaritz, CC BY‑SA 4.0 ; Feist, Michael, FunnyFence, catchthefuture, CC BY‑SA 2.0 ; Valerie Everett, CC BY‑SA 2.0 ; Speculos, CC BY‑SA 4.0 ; Flocci Nivis, CC BY‑SA 4.0 ; Sebring12Hrs, CC BY‑SA 4.0\n\n#noel #moselle #vosges #bouledenoel #patrimoine",
+  "fichier": "sortie/2412/video_reserve/flit_video_reserve_2412.mp4",
+  "controle": {
+   "bloquants": [],
+   "avis": {}
+  },
+  "plans": [],
+  "reserve": "01-boule-de-noel",
+  "reserve_raison": "aucune photo libre pour les actus de la vidéo",
+  "rapporte": true,
+  "tiktok_url": "https://www.tiktok.com/@flitquiz1/video/7722929339037403175",
+  "tiktok_ok": true,
+  "instagram_url": "https://www.instagram.com/reel/DhV04w3NsS4/",
+  "instagram_ok": true,
+  "youtube_url": "https://www.youtube.com/watch?v=HO-ouazkCDg",
+  "youtube_ok": true,
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541903448963833856",
+  "linkedin_ok": true
+ },
+ "manques": [],
+ "concept_rapporte": true,
+ "reserve_signalee": true,
+ "soir_juge": true
 }
