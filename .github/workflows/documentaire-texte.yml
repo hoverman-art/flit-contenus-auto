@@ -4,38 +4,22 @@ on: {push: {branches: [travail-documentaire], paths: [documentaires/essai-texte.
 permissions: {contents: read, actions: read}
 env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_DOCUMENTAIRES: '${{ github.workspace }}/medias', FLIT_CHROME: /usr/bin/google-chrome, ID: nouvel-an}
 jobs:
-  images:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy: {fail-fast: false, matrix: {lot: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - &etat
-        uses: actions/cache/restore@v4
-        with: {path: "documentaires/auto\nscenes/episodes\nmedias/*/voix", key: doc-etat-51833448404-1-3, fail-on-cache-miss: true}
-      - &brouillon
-        run: python3 -c "import json; f='documentaires/auto/$ID.episode.json'; e=json.load(open(f)); [p.update(passes=1) for p in e['plans']]; json.dump(e,open(f,'w'))"
-      - run: python3 chaine/documentaire.py calculer "documentaires/auto/$ID.episode.json" --lot "${{ matrix.lot }}/10" --minutes 80 --logiciel
-      - uses: actions/upload-artifact@v4
-        with: {name: 'lot-${{ matrix.lot }}', path: 'medias/nouvel-an/images', retention-days: 2, compression-level: 0, overwrite: true}
   film:
-    needs: images
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: git checkout 1bb2b51e655efb5b19e5cc5ec547d44f588f5569 -- scenes            # les images déjà calculées portent l'empreinte de ces scènes
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - *etat
-      - *brouillon
+      - uses: actions/cache/restore@v4
+        with: {path: "documentaires/auto\nscenes/episodes\nmedias/*/voix", key: doc-etat-51833448404-1-3, fail-on-cache-miss: true}
+      - run: python3 -c "import json; f='documentaires/auto/$ID.episode.json'; e=json.load(open(f)); [p.update(passes=1) for p in e['plans']]; json.dump(e,open(f,'w'))"
       - uses: actions/download-artifact@v4
-        with: {pattern: lot-*, path: 'medias/nouvel-an/images', merge-multiple: true}
+        with: {pattern: lot-*, path: 'medias/nouvel-an/images', merge-multiple: true, run-id: '51846359366', github-token: '${{ github.token }}'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper
       - run: python3 chaine/doc_passage.py finir
         env: {GOOGLE_TTS_CLE: '${{ secrets.GOOGLE_TTS_CLE }}'}

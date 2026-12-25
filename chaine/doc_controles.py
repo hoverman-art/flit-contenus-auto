@@ -70,8 +70,10 @@ def film(mp4):
 
 def entendre(fichier):
     """La voix du film, transcrite sur la machine par un modèle libre (Whisper small, MIT)."""
+    import numpy as np                                                     # le son est lu par ffmpeg : la lecture de faster_whisper casse à chaque nouvelle version de sa bibliothèque « av » (25/12/2026)
     from faster_whisper import WhisperModel
-    s, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(fichier, language='fr', beam_size=5, initial_prompt='Flit, quiz de culture générale.')
+    son = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', fichier, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout, np.float32)
+    s, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(son, language='fr', beam_size=5, initial_prompt='Flit, quiz de culture générale.')
     return ' '.join(x.text.strip() for x in s)
 
 
