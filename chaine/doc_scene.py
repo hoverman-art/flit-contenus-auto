@@ -87,6 +87,9 @@ def reproches(d, texte, faits, docs):
         nb = {'objets': (p.get('objets'), 1, 3), 'mots': (p.get('lignes'), 2, 5), 'frise': (p.get('dates'), 2, 3), 'decor': (p.get('objets'), 1, 2), 'reponse': (p.get('lignes'), 2, 3)}.get(p['type'])
         if nb and not nb[1] <= len(nb[0] or []) <= nb[2]: mal.append(f'{nom} : il en faut {nb[1]} à {nb[2]}, pas {len(nb[0] or [])}')
         if p['type'] == 'preuve' and p.get('document') not in {x['nom'] for x in docs}: mal.append(f"{nom} : document inconnu « {p.get('document')} »")
+        doc = next((x for x in docs if x['nom'] == p.get('document')), {})
+        if p['type'] == 'preuve' and doc.get('phrase') and doc['phrase'] not in (p.get('phrases') or []): mal.append(f"{nom} : {doc['nom']} ({doc['montre']}) se montre sur la phrase {doc['phrase']}, pas ici ; prends un autre type pour cette ligne")
+        if p['type'] == 'chiffre' and R.nombres_dits(p.get('nombre') or '') - set().union(*[R.nombres_dits(x) for x in dits]): mal.append(f"{nom} : le nombre géant « {p['nombre']} » n’est pas dit dans cette phrase")
         if p['type'] == 'chiffre' and not re.search(r'\d', p.get('nombre') or '') and not (len(p.get('nombre') or 'x' * 9) < 9 and any(repere(p['nombre'], x) for x in dits)): mal.append(f'{nom} : « {p.get("nombre")} » n’est pas un nombre, prends un autre type')
         for x in docs:
             m = set(re.findall(r'\b[A-ZÉ]\w{3,}', x['montre'])[0 if x['montre'][:1].islower() else 1:]) & set(re.findall(r'\w+', ' '.join(dits)))
@@ -192,13 +195,15 @@ def echanger(d, nom, par):
 COMMONS = 'https://commons.wikimedia.org/w/api.php?'
 
 
-def chercher_documents(requete, n=4):
-    q = {'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'search', 'gsrsearch': requete + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 14, 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 500}
+def chercher_documents(requete, n=4, fichiers=None):
+    """Des œuvres libres et assez grandes ; None si Commons refuse de répondre (à redemander plus tard)."""
+    q = {'action': 'query', 'format': 'json', 'formatversion': 2, **({'titles': '|'.join('File:' + f for f in fichiers)} if fichiers else {'generator': 'search', 'gsrsearch': requete + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 14}), 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 500}
     for essai in range(3):                                      # trop de visites : Commons répond « 200 » avec une erreur dedans
         try: j = json.loads(D.http(COMMONS + urllib.parse.urlencode(q)))
         except Exception as x: log('  Commons muet :', type(x).__name__); return []
         if 'error' not in j: break
         log('  Commons refuse :', j['error'].get('code')); time.sleep(25 * (essai + 1))
+    else: return None
     P = j.get('query', {}).get('pages', []); log(f'  Commons : {len(P)} fichiers', '' if P else str(j)[:160])
     r, net = [], lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t or '')).strip()
     for p in sorted(P, key=lambda p: p.get('index', 99)):
@@ -206,6 +211,25 @@ def chercher_documents(requete, n=4):
         if i.get('mime') not in ('image/jpeg', 'image/png') or not R.licence_permise(v('LicenseShortName')) or min(i.get('width') or 0, i.get('height') or 0) < 900 or not .4 < i['width'] / i['height'] < 1.7: continue
         r.append({'titre': p['title'][5:], 'url': i['url'], 'vignette': i.get('thumburl'), 'page': i.get('descriptionurl'), 'licence': v('LicenseShortName'), 'auteur': re.sub(r'\s*\(.*?\)', '', v('Artist'))[:44].strip(' ,;') or 'auteur inconnu', 'dit': v('ImageDescription')[:220]})
         if len(r) == n: break
+    return r
+
+
+def portraits(texte):
+    """[{mots, montre, candidats}] : pour chaque personne que la voix nomme, l'image de sa page Wikipédia ; c'est la bonne personne, là où une recherche d'images hésite."""
+    t = lu(texte); r = []
+    noms = re.findall(r"\b(?:roi|reine|empereur|impératrice|pape|président|général|consul|saint|sainte|peintre|dessinateur|inventeur|moine)\s+((?:[A-ZÀ-Ý][\wà-ÿ-]*\s?){1,3})", t) + re.findall(r"(?<=[a-zà-ÿ,] )([A-ZÀ-Ý][a-zà-ÿ]+(?:\s[A-ZÀ-Ý][\wà-ÿ]+)+)", t)
+    for n in list(dict.fromkeys(x.strip() for x in noms if not re.search(r'Moyen|Âge|Noël|États|Jésus|Nouvel|Révolution|Église', x)))[:3]:
+        try: P = json.loads(D.http('https://fr.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'formatversion': 2, 'generator': 'prefixsearch', 'gpssearch': n, 'gpslimit': 4, 'prop': 'pageimages|description|images', 'piprop': 'name', 'pilimit': 4, 'imlimit': 200}))).get('query', {}).get('pages', [])
+        except Exception as x: log('  Wikipédia muette :', type(x).__name__); continue
+        dit, mots = {}, [normaliser(w) for w in n.split() if len(w) > 3] or [normaliser(n)]
+        for p in sorted(P, key=lambda p: p.get('index', 9)):
+            if not normaliser(p['title']).startswith(normaliser(n)) or not p.get('pageimage'): continue
+            F = [p['pageimage']] + [x['title'].split(':', 1)[1] for x in p.get('images', [])]      # l'image d'en tête est souvent petite : les autres portraits de la page aussi
+            for k in [x for x in F if x == p['pageimage'] or re.search(r'\.(?:jpe?g|png)$', x, re.I) and any(w in normaliser(x) for w in mots) and not re.search(r'blason|arms|signature|autograph|tomb|funéra|mort|logo|carte|map', x, re.I)][:6]:
+                dit.setdefault(k.replace('_', ' '), f"{p['title']}, {p.get('description', '')}")
+        c = chercher_documents(n, n=6, fichiers=list(dit)[:12]) if dit else []
+        for x in c or []: x['dit'] = (dit.get(x['titre'].replace('_', ' '), '') + ' ; ' + x['dit'])[:220]
+        if c: r.append({'mots': n, 'montre': f'le portrait de {n}', 'candidats': c})
     return r
 
 
@@ -236,25 +260,28 @@ On veut montrer de VRAIS documents anciens qui prouvent ou montrent ce que dit l
 
 def trouver_documents(question, texte, faits, dossier):
     """Deux à quatre vrais documents ; une deuxième série de recherches si la première ne donne presque rien."""
-    gardes, deja = [], []
+    gardes, deja, dits = [], [], '\n'.join(f"{i + 1}. {p['dit']}" for i, p in enumerate(texte['phrases']))
     for tour in range(2):
-        for q in idees(texte, faits, deja):
-            if len(gardes) == 4: break
-            deja.append(q['mots'])
-            c = chercher_documents(q['mots']); log('document :', q['mots'], '|', len(c), 'candidats')
+        file = (portraits(texte) if not tour else []) + idees(texte, faits, deja)
+        while file and len(gardes) < 4:
+            q = file.pop(0); deja.append(q['mots'])
+            c = q.get('candidats') or chercher_documents(q['mots'])
+            if c is None: file += [{**q, 'encore': 1}] if not q.get('encore') else []; continue                # Commons débordé : on y revient après les autres
+            log('document :', q['mots'], '|', len(c), 'candidats')
             vues = []
             for x in c:
                 try: vues.append((x, _octets(x['vignette'])))
                 except Exception as e: log('  vignette refusée', type(e).__name__)
             if not vues: continue
-            v = M.demander(f"Images jointes, dans l'ordre : " + ' ; '.join(f"{k + 1} = « {x['titre'][:80]} » {x['dit'][:120]}" for k, (x, _) in enumerate(vues)) + f"""\nTexte lu dans la vidéo : {lu(texte)}\n
+            v = M.demander(f"Images jointes, dans l'ordre : " + ' ; '.join(f"{k + 1} = « {x['titre'][:80]} » {x['dit'][:120]}" for k, (x, _) in enumerate(vues)) + f"""\nTexte lu dans la vidéo, phrase par phrase :\n{dits}\n
 Il faut une image ancienne qui montre : {q['montre']}.
 `choix` : le numéro de l'image qui le montre vraiment, belle et lisible sur un téléphone ; 0 si aucune ne convient, si c'est moderne, choquant, nu, religieux au point de gêner, ou sans rapport avec le texte.
 `autre` : vrai si l'image montre une autre personne, une autre loi ou un autre événement que ceux du texte.
+`phrase` : le numéro de la phrase qui NOMME ce que l'image montre (cette personne, cet objet, ce lieu, ce texte de loi) ; 0 si aucune phrase n'en parle : une statue d'un autre siècle ou un empereur jamais cité, c'est 0.
 `montre` : ce qu'on voit, en français, 4 à 9 mots, sans rien inventer, en nommant la personne seulement si le titre du fichier la nomme.
 `credit` : le nom français de l'œuvre, court, avec son siècle ou son année si le titre ou la description les donnent.
-Réponds en JSON.""", M.objet(choix='entier', autre='vrai', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
-            if not 1 <= v['choix'] <= len(vues) or v['autre']: log('  rien de juste', v); continue
+Réponds en JSON.""", M.objet(choix='entier', autre='vrai', phrase='entier', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
+            if not 1 <= v['choix'] <= len(vues) or v['autre'] or not 1 < v['phrase'] <= len(texte['phrases']): log('  rien de juste', v); continue
             x = dict(vues[v['choix'] - 1][0])
             if any(g['titre'] == x['titre'] for g in gardes) or not confirmer(vues[v['choix'] - 1][1], v['montre']): continue
             nom = f'doc{len(gardes) + 1}'
@@ -262,7 +289,7 @@ Réponds en JSON.""", M.objet(choix='entier', autre='vrai', montre='texte', cred
             except Exception: brut = _octets(x['vignette'])
             os.makedirs(dossier, exist_ok=True); open(os.path.join(dossier, nom + '.jpg'), 'wb').write(brut)
             nu = TIRETS.sub(' ', v['credit']).strip(' .')[:60]; libre = 'domaine public' if re.search('public|pd|cc0', x['licence'], re.I) else x['licence'].replace('-', ' ')
-            gardes.append({'nom': nom, **{k: x[k] for k in ('titre', 'page', 'licence', 'auteur')}, 'montre': v['montre'], 'credit': f"{nu}, {TIRETS.sub(' ', x['auteur'])}, {libre}"}); log('  gardé :', nom, v['montre'], '|', gardes[-1]['credit'])
+            gardes.append({'nom': nom, **{k: x[k] for k in ('titre', 'page', 'licence', 'auteur')}, 'montre': v['montre'], 'phrase': v['phrase'], 'credit': f"{nu}, {TIRETS.sub(' ', x['auteur'])}, {libre}"}); log('  gardé :', nom, v['montre'], '|', gardes[-1]['credit'])
         if len(gardes) >= 2: break
     return gardes
 
@@ -360,6 +387,9 @@ LES TYPES
 - reponse : dernière phrase ; dessin = celui de la question, cle = le mot où il se colore, puis 2 ou 3 lignes courtes qui écrivent la réponse (une seule avec *), puis 0 à 2 dessins déjà vus avec +."""
 
 
+def _docs(docs): return ' ; '.join(f"{x['nom']} = {x['montre']}" + (f", pour un plan preuve sur la phrase {x['phrase']}" if x.get('phrase') else '') for x in docs) or 'aucun'
+
+
 def decouper(question, texte, faits, docs, avant=None, mal=None):
     l = '\n'.join(f"{i + 1}. {p['dit']}" for i, p in enumerate(texte['phrases']))
     return lire_plans(M.demander(f"""Tu mets en scène une vidéo verticale : un théâtre de papier, des gravures anciennes découpées, en noir et blanc, qui prennent leur couleur au mot qui compte.
@@ -367,7 +397,7 @@ def decouper(question, texte, faits, docs, avant=None, mal=None):
 LE TEXTE LU, phrase par phrase :
 {l}
 
-LES VRAIS DOCUMENTS trouvés : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'aucun'}
+LES VRAIS DOCUMENTS trouvés : {_docs(docs)}
 
 {GUIDE}
 
@@ -405,7 +435,7 @@ LES PHRASES
 
 LE DÉCOUPAGE
 {en_lignes(d)}
-Vrais documents : {'; '.join(f"{x['nom']} = {x['montre']}" for x in docs) or 'aucun'}
+Vrais documents : {_docs(docs)}
 
 CE QUI NE VA PAS
 - {(chr(10) + '- ').join(mal[:14])}

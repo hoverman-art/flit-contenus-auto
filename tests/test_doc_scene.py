@@ -124,14 +124,34 @@ def test_un_document_choisi_est_regarde_une_deuxieme_fois():
 
 
 def test_peu_de_documents_relance_une_deuxieme_recherche():
-    g = {k: getattr(S, k) for k in ('chercher_documents', '_octets', 'confirmer')}; vrai = S.M.demander; n = []
+    g = {k: getattr(S, k) for k in ('chercher_documents', '_octets', 'confirmer', 'portraits')}; S.portraits = lambda t: []; vrai = S.M.demander; n = []
     def dit(p, sch=None, **k):
         if 'recherches' in sch['properties']: n.append(p); return {'recherches': [{'mots': f'roman coin {len(n)}', 'montre': 'une pièce'}]}
-        return {'choix': 1, 'autre': False, 'montre': 'une pièce romaine', 'credit': 'Denier'}
+        return {'choix': 1, 'autre': False, 'montre': 'une pièce romaine', 'credit': 'Denier', 'phrase': 3}
     S.M.demander = dit; S.chercher_documents = lambda m, k=4: [{'titre': m, 'url': 'u', 'vignette': 'v', 'page': 'p', 'licence': 'Public domain', 'auteur': 'x', 'dit': ''}]; S._octets = lambda u: b'x'; S.confirmer = lambda *a: True
     try: r = S.trouver_documents('q', T, F, tempfile.mkdtemp())
     finally: S.M.demander = vrai; [setattr(S, k, v) for k, v in g.items()]
-    assert [x['nom'] for x in r] == ['doc1', 'doc2'] and len(n) == 2 and 'roman coin 1' in n[1]
+    assert [x['phrase'] for x in r] == [3, 3] and [x['nom'] for x in r] == ['doc1', 'doc2'] and len(n) == 2 and 'roman coin 1' in n[1]
+
+
+def test_un_document_se_montre_sur_la_phrase_qu_il_prouve():
+    d = [{**D[0], 'nom': 'doc1', 'montre': 'une statue romaine', 'phrase': 2}]; m = lambda p: S.reproches({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, T, F, d)
+    assert any('phrase 2' in x for x in m(P)) and not any('phrase 2' in x for x in m([P[0], {'type': 'preuve', 'phrases': [2], 'document': 'doc1', 'etiquette': 'Rome', 'mot': 'septembre'}, *P[2:]][:2]))
+
+
+def test_le_nombre_geant_est_celui_que_dit_la_phrase():
+    assert any('1564' in x and 'phrase' in x for x in mal(change(1, type='chiffre', nombre='1564', etiquette='x', dessin='horloge', mot='mois')))
+
+
+def test_les_personnes_nommees_ont_leur_portrait_par_wikipedia():
+    vrai, u = S.D.http, []
+    def http(x):
+        u.append(S.urllib.parse.unquote_plus(x))
+        return '{"query": {"pages": [{"index": 2, "title": "Charles IX (roi de France)", "description": "roi", "pageimage": "CharlesIX.jpg", "images": [{"title": "Fichier:Blason Charles.svg"}, {"title": "Fichier:Leonardo self.jpg"}, {"title": "Fichier:Portrait de Charles IX.jpg"}, {"title": "Fichier:Funérailles de Charles IX.jpg"}]}, {"index": 1, "title": "Charles IX"}, {"index": 5, "title": "Charles de Gaulle", "pageimage": "De_Gaulle.jpg"}]}}' if 'wikipedia' in x else '{"query": {"pages": [{"title": "File:CharlesIX.jpg", "imageinfo": [{"mime": "image/jpeg", "width": 2000, "height": 2600, "url": "u", "thumburl": "v", "extmetadata": {"LicenseShortName": {"value": "Public domain"}, "Artist": {"value": "Clouet"}}}]}]}}'
+    S.D.http = http
+    try: r = S.portraits(T)
+    finally: S.D.http = vrai
+    assert len(r) == 1 and 'Charles IX' in r[0]['montre'] and r[0]['candidats'][0]['titre'] == 'CharlesIX.jpg' and 'roi' in r[0]['candidats'][0]['dit'] and 'File:CharlesIX.jpg' in u[1] and 'File:Portrait de Charles IX.jpg' in u[1] and not any(w in u[1] for w in ('Blason', 'Leonardo', 'Funérailles', 'Gaulle')), (r, u)
 
 
 def test_un_dessin_jamais_reussi_laisse_sa_place():
