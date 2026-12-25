@@ -23,6 +23,14 @@ def detourer(i, tolerance=26):
     return m, 'le sujet est coupé par le bord' if max(touche) > .12 else ''
 
 
+def vides(i, m):
+    """Le fond qu'on voit ENTRE les jambes ou sous une anse : exactement la couleur du fond, sans un trait, et assez grand. Un blanc dessiné (une tunique,
+    une barbe) porte toujours des hachures ou une autre teinte."""
+    lab = cv2.cvtColor(i, cv2.COLOR_BGR2LAB).astype(np.int32); fond = np.median(lab[m == 0], 0); pur = ((np.abs(lab - fond).max(2) <= 3) & (m > 0)).astype(np.uint8)
+    dur = cv2.erode(pur, np.ones((5, 5), np.uint8)); n, l, s, _ = cv2.connectedComponentsWithStats(dur); t = np.isin(l, [k for k in range(1, n) if s[k, 4] > .0012 * m.size]).astype(np.uint8)
+    return (cv2.dilate(t, np.ones((7, 7), np.uint8)) & pur) > 0
+
+
 def _bruit(h, w, rng):
     s = np.zeros((h, w), np.float32)
     for o, p in zip((6, 14, 34, 80), (1, .6, .35, .2)): s += p * cv2.resize(rng.random((max(3, h * o // max(h, w) + 3), max(3, w * o // max(h, w) + 3))).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
@@ -55,8 +63,9 @@ def fabriquer(i, sortie, genre, haut=1400, graine=7):
     if genre == 'decoupe':
         m, mal = detourer(i)
         if mal: return mal
-        i = i.astype(np.float32); k = min(1.6, haut / i.shape[0]); i = cv2.resize(i, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC if k > 1 else cv2.INTER_AREA); m = cv2.resize(m, (i.shape[1], i.shape[0]), interpolation=cv2.INTER_LINEAR)
+        trou = vides(i, m).astype(np.uint8) * 255; i = i.astype(np.float32); k = min(1.6, haut / i.shape[0]); i = cv2.resize(i, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC if k > 1 else cv2.INTER_AREA); m = cv2.resize(m, (i.shape[1], i.shape[0]), interpolation=cv2.INTER_LINEAR)
         marge = round(.012 * max(i.shape[:2])); p = marge + 8; i = cv2.copyMakeBorder(i, p, p, p, p, cv2.BORDER_REPLICATE); b = _boucher((cv2.copyMakeBorder(m, p, p, p, p, cv2.BORDER_CONSTANT, value=0) > 120).astype(np.uint8))
+        b[cv2.copyMakeBorder(cv2.resize(trou, (m.shape[1], m.shape[0]), interpolation=cv2.INTER_LINEAR), p, p, p, p, cv2.BORDER_CONSTANT, value=0) > 120] = 0
         a = cv2.GaussianBlur(cv2.dilate(b, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * marge + 1,) * 2)).astype(np.float32), (0, 0), marge * .45 + .6); a = np.clip((a - .5) * 3 + .5, 0, 1)
         dans = np.clip((cv2.GaussianBlur(b.astype(np.float32), (0, 0), 2.) - .35) / .4, 0, 1)[..., None]; c = np.clip(i, 0, 255) * dans + CREME * (1 - dans); y, x = np.where(a > .1); z = slice(y.min(), y.max() + 1), slice(x.min(), x.max() + 1)
         c, a, zone = c[z], a[z], cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.6)[z]; H, W = zone.shape; yy, xx = np.where(zone > .9); o = [(xx[j] / W, yy[j] / H) for j in rng.choice(len(yy), 3, replace=False)]

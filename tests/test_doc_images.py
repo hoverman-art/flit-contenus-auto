@@ -19,6 +19,10 @@ def test_un_sujet_coupe_par_le_bord_ou_absent_est_refuse():
     assert 'bord' in I.detourer(dessin(True))[1] and I.detourer(np.full((400, 300, 3), 245, np.uint8))[1]
 
 
+def test_le_fond_vu_entre_les_jambes_part_aussi():
+    i = dessin(); cv2.circle(i, (150, 270), 26, (238, 244, 246), -1); t = I.vides(i, I.detourer(i)[0]); assert t[270, 150] and not t[200, 150] and not t[200, 80]
+
+
 def test_la_decoupe_et_son_encre_ont_la_meme_taille():
     d = tempfile.mkdtemp(); I.fabriquer(dessin(), os.path.join(d, 'x'), 'decoupe')
     a, e = cv2.imread(d + '/x.webp', cv2.IMREAD_UNCHANGED), cv2.imread(d + '/x-encre.webp', cv2.IMREAD_UNCHANGED)
