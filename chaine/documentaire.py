@@ -291,7 +291,7 @@ POLICE_PAPIER = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?
 CSS_PAPIER = f"""
 .st{{top:1328px;align-items:flex-start}} .st .b{{background:#FAF0DB;color:rgba(28,25,23,.3);-webkit-text-stroke:0;font-size:70px;line-height:1.16;letter-spacing:-.5px;padding:18px 34px 22px;border-radius:0;box-shadow:0 3px 0 #B9A68A,0 16px 30px rgba(0,0,0,.5);clip-path:none;transform:rotate(-.6deg)}}
 .serie span{{background:#FAF0DB;color:#1C1917;border-radius:0;letter-spacing:1px;font-family:"Abril Fatface",serif;font-weight:400;font-size:33px;padding:9px 20px 11px;box-shadow:0 2px 0 #B9A68A,0 8px 18px rgba(0,0,0,.45);transform:rotate(-1deg)}}
-.mention{{top:auto;bottom:326px;font-size:27px;border-radius:0;background:rgba(20,17,16,.66)}}
+.mention{{top:1541px;right:54px;width:fit-content;font-size:27px;line-height:1.3;border-radius:0;background:rgba(20,17,16,.66)}}
 @keyframes encre{{from{{color:rgba(28,25,23,.3)}}to{{color:#1C1917}}}} @keyframes encreR{{from{{color:rgba(28,25,23,.3)}}to{{color:#C4161C}}}}
 """
 
@@ -333,7 +333,7 @@ def page(e, p, minutage):
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{G.E(p["id"])}</title>{G.POLICES}{POLICE_PAPIER if papier else ""}<style>{G.CSS}{CSS}{CSS_PAPIER if papier else ""}</style></head><body><div id="v">'
             f'<img id="fond" style="position:absolute;inset:0;width:{L}px;height:{H}px">{textes}'
             +             ('' if p.get('sans_serie') else f'<div class="serie">{numero}<span>{G.E(e["serie"] if papier else e["serie"].upper())}</span></div>')
-            + (f'<div class="mention">{G.E(pied)}</div>' if pied else '') + ('' if p.get('sans_sous_titres') else ''.join(st)) + '</div></body></html>')
+            + (f'<div class="mention"{" style=font-size:22px" if len(pied) > 58 else ""}>{G.E(pied)}</div>' if pied else '') + ('' if p.get('sans_sous_titres') else ''.join(st)) + '</div></body></html>')
 
 
 def habiller(e, p, minutage, rendre=moteur, minutes=None, depart=None):
