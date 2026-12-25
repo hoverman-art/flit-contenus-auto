@@ -22,7 +22,7 @@ def test_deux_textes_ne_se_couvrent_pas():
 
 
 def test_un_sous_titre_tient_dans_sa_bande():
-    assert C.bandes_mauvaises([{'texte': 'a', 'l': 900, 'h': 121}], True) == [] and C.bandes_mauvaises([{'texte': 'a', 'l': 1000, 'h': 121}], True) and C.bandes_mauvaises([{'texte': 'a', 'l': 900, 'h': 203}], True)
+    assert C.bandes_mauvaises([{'texte': 'a', 'l': 900, 'h': 202}]) == [] and C.bandes_mauvaises([{'texte': 'a', 'l': 1000, 'h': 121}]) and C.bandes_mauvaises([{'texte': 'a', 'l': 900, 'h': 283}])          # trois lignes : la mention serait couverte
 
 
 def test_les_legendes_ne_disent_rien_de_plus_que_le_texte():

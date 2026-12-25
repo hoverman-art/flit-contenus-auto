@@ -5,7 +5,7 @@ from commun import RACINE, TIRETS, log
 from doc_texte import critiques, lu, pages_plates
 
 DUREE = (35.0, 62.0)
-SOUS_TITRES, SERIE, BORD = 1392, 212, 8        # pixels : le haut des sous titres, le bas du nom de la série, la marge des côtés
+SOUS_TITRES, SERIE, BORD = 1322, 212, 8        # pixels : le haut des sous titres, le bas du nom de la série, la marge des côtés
 
 
 def _rend(mal): return {'ok': not mal, 'dit': ' ; '.join(mal)[:900]}
@@ -47,7 +47,7 @@ def relever(plans, moteur, dossier, logiciel=True):
 def ecran(releve): return _rend([f'{k} : {m}' for k, v in releve.items() for m in textes_mal_places(v['images'], v['serie'])])
 
 
-def bandes_mauvaises(bandes, mention): return [f"sous titre trop grand : « {b['texte'][:40]} » {b['l']}x{b['h']}" for b in bandes if b['l'] > 980 or b['h'] > (145 if mention else 210)]
+def bandes_mauvaises(bandes): return [f"sous titre trop grand : « {b['texte'][:40]} » {b['l']}x{b['h']}" for b in bandes if b['l'] > 980 or b['h'] > 206]
 
 
 # ---------- le film fini ----------

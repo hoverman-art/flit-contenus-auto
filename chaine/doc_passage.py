@@ -119,12 +119,12 @@ def finir():
     D_, e, m, plans = _plans(); d = lire(fiche()); pages = lire(fiche().replace('.json', '.pages.json')); bandes = {}
     def moteur(q):
         r = D.moteur(q)
-        if r.get('bandes') is not None: bandes[os.path.basename(q['dossier'])] = (r.pop('bandes'), 'class="mention"' in open(q['page']).read())
+        if r.get('bandes') is not None: bandes[os.path.basename(q['dossier'])] = r.pop('bandes')
         return r
     t = time.time(); mp4, planche, _ = D.monter(e, rendre=moteur); log(f'montage : {time.time() - t:.0f} s')
     son = os.path.join(D.dossier(e['id']), 'son.wav'); ia = any('IA' in (p.get('mention') or '') for p in plans); L = C.legendes(d['question'], d['texte'], d['faits'], [x for x in d['documents'] if any(p.get('mention') == x['credit'] for p in plans)], ia)
     c = {**C.film(mp4), **C.fond(d, pages, d['question']), 'voix': C.voix(e, son), 'legendes': C._rend(C.legendes_mauvaises(L, d['texte'])), 'sous_titres': C._rend([] if d['ecran']['ok'] else [d['ecran']['dit']])}
-    c['sous_titres'] = C._rend(([c['sous_titres']['dit']] if not c['sous_titres']['ok'] else []) + [x for b, men in bandes.values() for x in C.bandes_mauvaises(b, men)])
+    c['sous_titres'] = C._rend(([c['sous_titres']['dit']] if not c['sous_titres']['ok'] else []) + [x for b in bandes.values() for x in C.bandes_mauvaises(b)])
     out = os.path.join(D.MEDIAS, 'pret', e['id']); os.makedirs(out, exist_ok=True); shutil.copy(mp4, os.path.join(out, 'video.mp4')); shutil.copy(planche, os.path.join(out, 'planche.jpg'))
     garder(os.path.join(out, 'fiche.json'), {'id': e['id'], 'question': d['question'], 'texte': [p['dit'] for p in e['phrases']], 'duree': plans[-1]['fin'], 'ia': ia, 'controles': c, 'legendes': L, 'faits': d['faits'], 'documents': d['documents'], 'mesures': {k: d.get(k) for k in ('mesures', 'mesures_scene')}})
     rate = {k: v['dit'] for k, v in c.items() if not v['ok']}; log('CONTRÔLES :', 'tous bons' if not rate else json.dumps(rate, ensure_ascii=False, indent=1)); log(lu(d['texte'])); return 0

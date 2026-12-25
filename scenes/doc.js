@@ -131,8 +131,8 @@ const TYPES = {
   },
 
   async mots(kit, o, M) {
-    const R = o.lignes, n = R.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), peu = n < 3, haut = peu ? 3.55 : 3.35, pas = peu ? 6 / n : Math.min(1.55, 5.2 / n), E = R.map((r, i) => {          // peu de lignes : le mot en grand, ce qu'il cache dessous
-      const a = T.etiquette(r.a, {h: peu ? 1.15 : .86}), b = T.etiquette(r.b, {h: peu ? 1.5 : 1.12, couleur: T.ROUGE}), s = T.groupe(), ka = Math.min(1, (peu ? 4.4 : 3.1) / a.l), kb = Math.min(1, (peu ? 4.2 : 1.75) / b.l); a.scale.setScalar(ka); b.scale.setScalar(kb); const la = a.l * ka, lb = b.l * kb, tot = la + lb + .25, p = T.groupe(b);
+    const R = o.lignes, n = R.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), peu = n < 3, haut = peu ? 3.55 : 3.35, pas = peu ? 5.4 / n : Math.min(1.55, 5.2 / n), E = R.map((r, i) => {          // peu de lignes : le mot en grand, ce qu'il cache dessous
+      const a = T.etiquette(r.a, {h: peu ? 1.05 : .86}), b = T.etiquette(r.b, {h: peu ? 1.35 : 1.12, couleur: T.ROUGE}), s = T.groupe(), ka = Math.min(1, (peu ? 4.4 : 3.1) / a.l), kb = Math.min(1, (peu ? 4.2 : 1.75) / b.l); a.scale.setScalar(ka); b.scale.setScalar(kb); const la = a.l * ka, lb = b.l * kb, tot = la + lb + .25, p = T.groupe(b);
       if (peu) { a.position.set(-.35, 0, 0); p.position.set(.5, -a.h * ka / 2 - b.h * kb / 2 + .06, .16); } else { a.position.x = -tot / 2 + la / 2; p.position.x = tot / 2 - lb / 2; }
       s.add(a, p); for (const x of [-.4, .4]) s.add(T.fil(a.position.x + x * la, .3, -.1, i ? pas - .5 : 9)); const y = haut - i * pas - (peu ? .55 : .3); L.pose(s, 0, y, .3 + i * .05); return {s, p, a, y, q: r.quand ?? 1 + i * .8, i}; });
     return (t) => { L.vie(t); E.forEach(({s, p, y, q, i}) => { const c = T.tombe(t, .04 + i * .1, 8, .5), b = M.part(t, q - .08, .34); s.position.y = y + c.y; s.rotation.z = c.r + .012 * Math.sin(t * 1.9 + i * 1.4); p.visible = b > 0; p.rotation.x = -Math.PI / 2 * (1 - M.rebond(b)); p.scale.setScalar(1 + .16 * Math.sin(Math.PI * M.part(t, q + .15, .3))); });
@@ -142,7 +142,7 @@ const TYPES = {
   async preuve(kit, o, M) {
     const L = await lieu(kit, o, {lune: {x: -.5, y: 1.3, r: 3.6}}), an = o.quand ?? 1.4, g = T.groupe(), c = await objet(o, o.image, {hm: 5.6, lm: 4.5, ancre: .5}); g.add(c); const Y = 3.55 - c.h / 2; L.pose(g, 0, Y, .1);
     for (const s of [-1, 1]) { const p = new kit.THREE.Mesh(new kit.THREE.SphereGeometry(.1, 20, 16), new kit.THREE.MeshStandardMaterial({color: T.ROUGE, roughness: .3})); p.position.set(s * (c.l / 2 - .18), c.h / 2 - .18, .1); p.castShadow = true; g.add(p); }
-    const e = o.texte ? T.groupe(T.etiquette(o.texte, {h: .84, couleur: T.ROUGE})) : null; if (e) { const k = Math.min(1, 4.2 / e.children[0].l); e.children[0].scale.setScalar(k); L.pose(e, .35, Math.max(SOL + 1.2, Y - c.h / 2 + .15), .8); }
+    const e = o.texte ? T.groupe(T.etiquette(o.texte, {h: .84, couleur: T.ROUGE})) : null; if (e) { const k = Math.min(1, 4.2 / e.children[0].l); e.children[0].scale.setScalar(k); L.pose(e, .35, Math.max(SOL + 1.55, Y - c.h / 2 + .15), .8); }
     const zoom = o.loupe, z0 = o.loupe?.quand ?? 99;
     return (t) => { L.vie(t); const q = T.tombe(t, 0, 9, .5), z = M.doux(M.part(t, z0 - .2, .9)); g.position.y = Y + q.y; g.rotation.z = q.r * .8 - .015; g.rotation.y = .15 * Math.sin(t * .9 - .7) * (1 - z); c.encre(t, an, 1.3); if (e) pop(e, M.part(t, an, .3) * (1 - z), -.05 + .02 * Math.sin(t * 2));
       T.appareil(kit, {x: M.mele(0, zoom ? (zoom.x - .5) * c.l : 0, z), y: M.mele(0, zoom ? Y + (.5 - zoom.y) * c.h - .5 : 0, z), vue: M.mele(10.1 - .2 * t, 6.4, z), dx: 1.5 - .55 * t, dy: .3, net: .1}); };
@@ -164,7 +164,7 @@ const TYPES = {
 
   /** Des dates dites coup sur coup : l'une sous l'autre, chacune arrive à son mot. */
   async liste(kit, o, M) {
-    const D = o.dates, n = D.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), haut = 3.75, pas = Math.min(2.3, (haut - SOL - .55) / n), P = [];
+    const D = o.dates, n = D.length, L = await lieu(kit, o, {lune: {x: 0, y: 1.1, r: 4}}), haut = 3.75, pas = Math.min(2.3, (haut - SOL - .8) / n), P = [];
     for (const [i, d] of D.entries()) {
       const g = T.groupe(), f = T.groupe(), s = i % 2 ? 1 : -1, c = d.image ? await objet(o, d.image, {hm: pas * .98, lm: 2.05, ancre: .5}) : null, x = c ? -s * 1.12 : 0; if (c) { c.position.set(s * 1.5, 0, 0); g.add(c); }
       const e = T.etiquette(d.an, {h: Math.min(.95, pas * .46), couleur: T.ROUGE}); e.scale.setScalar(Math.min(1, (c ? 2.6 : 4.4) / e.l)); e.position.set(x, d.texte ? pas * .17 : 0, .3); f.add(e);
