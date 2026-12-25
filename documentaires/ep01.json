@@ -401,6 +401,7 @@
    },
    "matiere": "clip",
    "clip": "W03",
+   "depuis": 2.7,
    "ambiance": "nuit",
    "ambiance_gain": -14,
    "sons": [
