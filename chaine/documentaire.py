@@ -321,6 +321,9 @@ def legende(e, plans):
     lignes = [f'{e["titre"]} ({e["serie"]}, épisode {e["numero"]} sur {e["sur"]})']
     if any(p['matiere'] == 'clip' for p in plans):
         lignes.append('Des images marquées « Reconstitution » ont été créées par IA.')
+    departs = sorted({p['source_image'] for p in plans if p['matiere'] == 'clip' and p.get('source_image')})
+    if departs:
+        lignes.append("D'après la photo : " + ' ; '.join(departs))
     if films:
         lignes.append('Archives : ' + ' ; '.join(f'{f["titre"].rsplit(".", 1)[0]}, {f["auteur"]}, {f["licence"]}' for f in films.values()))
     return commun.sans_tirets('\n'.join(lignes))

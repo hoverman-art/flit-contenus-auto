@@ -138,6 +138,13 @@ def test_un_mouvement_vif_ne_recoit_aucune_image_inventee():
     assert D.dossier_images(p) != D.dossier_images(dict(p, mouvement='vif'))          # changer la cadence refait les images
 
 
+def test_la_legende_credite_la_photo_d_ou_part_un_clip():
+    e = episode(titre='T', serie='S', numero=1, sur=6)
+    c = {'id': 'x', 'matiere': 'clip', 'source_image': 'Photo, Auteur, CC BY 2.0, image modifiée'}
+    t = D.legende(e, [c, dict(c, id='y')]); assert t.count('Auteur, CC BY 2.0') == 1 and 'créées par IA' in t
+    assert 'Auteur' not in D.legende(e, [dict(c, matiere='scene')])          # le repli calculé ne doit rien à cette photo
+
+
 def test_le_trou_de_2011_ne_se_referme_pas():
     """Aux Samoa, le 31 décembre 2011 est resté un samedi : refermer le trou montrerait un vendredi 31. En 1582, la semaine a continué."""
     for f in glob.glob(os.path.join(RACINE, 'documentaires', 'ep[0-9][0-9].json')):

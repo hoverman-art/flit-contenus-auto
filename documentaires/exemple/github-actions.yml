@@ -1,3 +1,5 @@
+# EXEMPLE, hors de .github exprès : GitHub ne le voit pas. Pour s'en servir, le copier dans .github/workflows/documentaire.yml et exempter ce nom dans
+# tests/test_calendrier.py, qui exige les clés Cloudflare dans chaque workflow ; celui ci n'en a besoin d'aucune.
 # Le mini documentaire (25/12/2026) : ses plans calculés, partagés entre des machines gratuites. JAMAIS lancé à ce jour, aucun horaire, aucune clé :
 # il ne publie rien, n'écrit rien dans le dépôt et rend seulement des images. Le montage (voix, archives, son) se fait ensuite sur le Mac.
 # Arrêté à l'heure dite, un lot garde ses images : relancer avec le même épisode reprend où il s'est arrêté (cache par lot).
