@@ -2,44 +2,21 @@ name: Mesures du documentaire (essai, rien n'est publié)
 on: {push: {branches: [travail-documentaire], paths: ['.github/workflows/mesures.yml']}}
 permissions: {contents: read}
 jobs:
-  rendu:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+  rendu-mac:
+    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-14]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: |
-          nproc; free -g | head -2
-          for s in 'noel_preuve {"detail":1} 16' 'noel_preuve {"detail":1} 8' 'noel_couleurs {} 16'; do set -- $s
-            echo "{\"scene\":\"$1\",\"reglages\":$2,\"passes\":$3,\"images\":[60,61,62,63],\"dossier\":\"/tmp/i-$1-$3\",\"logiciel\":true}" > /tmp/d.json
-            echo "MESURE $s"; FLIT_CHROME=/usr/bin/google-chrome node gabarits/capture_scene.mjs /tmp/d.json || true; done
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; system_profiler SPDisplaysDataType | head -20
+          C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; ls "$C"; which ffmpeg || true
+          for s in 'noel_preuve {"detail":1} 16' 'noel_couleurs {} 16'; do set -- $s
+            echo "{\"scene\":\"$1\",\"reglages\":$2,\"passes\":$3,\"images\":[60,61,62,63,64,65,66,67,68,69],\"dossier\":\"/tmp/i-$1-$3\"}" > /tmp/d.json
+            echo "MESURE $s"; FLIT_CHROME="$C" node gabarits/capture_scene.mjs /tmp/d.json || true; done
           mkdir -p s; for d in /tmp/i-*; do cp $d/c0061.jpg s/$(basename $d).jpg || true; done
       - uses: actions/upload-artifact@v4
-        with: {name: rendu, path: s, retention-days: 3}
-  reseau:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - run: |
-          for u in 'https://www.tiktok.com/api/search/general/sug/?keyword=pourquoi%20on&aid=1988&app_language=fr&region=FR' 'https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=fr&q=pourquoi+on' 'https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=fr&gl=fr&q=pourquoi+on' 'https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=janus' 'https://api.artic.edu/api/v1/artworks/search?q=janus&limit=2' 'https://openaccess-api.clevelandart.org/api/artworks/?q=janus&has_image=1&limit=1' 'https://www.britannica.com/story/why-does-the-new-year-start-on-january-1' 'https://www.larousse.fr/encyclopedie/divers/calendrier/30503' 'https://www.herodote.net/' 'https://fr.wikipedia.org/wiki/Jour_de_l%27an' 'https://essentiels.bnf.fr/'; do
-            echo "$(curl -s -L -m 25 -o r -w '%{http_code} %{size_download}' -A 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140 Safari/537.36' "$u") $u"; head -c 160 r | tr '\n' ' '; echo; done
-  ecrivain:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {nom: gemma4-26b, url: unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf}
-          - {nom: gemma4-26b-iq4, url: unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf}
-          - {nom: ministral14b, url: unsloth/Ministral-3-14B-Instruct-2512-GGUF/resolve/main/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf}
-          - {nom: gemma3-12b, url: unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf}
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          curl -sL https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-x64.tar.gz | tar xz; B=$(find . -name llama-server -type f | head -1); echo "$B"
-          S=$(date +%s); curl -sL -o m.gguf "https://huggingface.co/${{ matrix.url }}"; ls -la m.gguf; echo "TELECHARGEMENT $(( $(date +%s) - S )) s"
-          LD_LIBRARY_PATH=$(dirname "$B") "$B" -m m.gguf -c 12288 -t 4 --port 8080 --jinja --no-warmup > j.txt 2>&1 &
-          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 3; done
-          python3 outils/mesure_modele.py 8080 || tail -30 j.txt; free -m | head -2
+        if: always()
+        with: {name: 'rendu-${{ matrix.os }}', path: s, retention-days: 3}
