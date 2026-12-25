@@ -1,4 +1,5 @@
-// De 1896 à 1931 : une corde à linge de vraies couvertures, l'appareil la longe jusqu'à l'affiche de 1931.
+// De 1896 à 1931 : une corde à linge de vraies couvertures. L'appareil S'ARRÊTE sur 1901 puis sur 1904 (net, on lit l'année et on voit le manteau rouge),
+// puis file jusqu'à l'affiche de 1931.
 import * as T from '/scenes/theatre.js';
 export async function creer(kit, o, M) {
   const {scene, THREE} = kit, an = o.annee ?? 3, ecart = o.ecart ?? 5, pose = (g, x, y, z) => { g.position.set(x, y, z); scene.add(g); return g; };
@@ -13,10 +14,11 @@ export async function creer(kit, o, M) {
   pose(T.neige(34, 2.4, 25), 11, -5.7, -2); pose(T.neige(32, 1.4, 26), 11, -5.6, 1.4);
   const f = T.flocons(300, {l: 34, graine: 21}), fg = T.groupe(f); fg.position.x = 11; scene.add(fg);
   return {passe: T.cielDeSalle(kit), maj(t) {
-    f.maj(t); p.forEach(({g: q, i}) => { q.rotation.z = .03 * Math.sin(t * 2.2 + i * 1.3); q.rotation.y = .12 * Math.sin(t * 1.3 + i); });
-    const u = M.part(t, .35, an - .35), v = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, x = M.mele(0, fin, v), vit = Math.sin(Math.PI * M.borne(u));
+    f.maj(t); p.forEach(({g: q, i}) => { q.rotation.z = .012 * Math.sin(t * 2.2 + i * 1.3); q.rotation.y = .05 * Math.sin(t * 1.3 + i); });
+    const pas = [[.2, .4, PAS], [an - 1.95, .45, 3 * PAS], [an - .7, .45, fin]]; let x = 0, vit = 0; for (const [q, d, la] of pas) { const u = M.part(t, q, d); x = M.mele(x, la, M.doux(u)); vit = Math.max(vit, Math.sin(Math.PI * u)); }
+    const v = x / fin;
     const c = T.tombe(t, an - .45, 8, .5); g.position.y = .3 + c.y; g.rotation.z = c.r; e31.scale.setScalar(Math.max(.01, M.rebond(M.part(t, an, .3))));
     const a = M.part(t, ecart, .2); tt.visible = a > 0; tt.scale.setScalar(1.9 - .9 * M.entree(a)); tt.rotation.z = -.05;
-    T.appareil(kit, {x, y: .05, vue: 10 + 1.6 * vit - .25 * M.part(t, an, 3), dx: M.mele(.9, -1.4, v), dy: .25, net: .1, roule: -.03 * vit});
+    T.appareil(kit, {x, y: .05, vue: 9.7 + 1.2 * vit - .25 * M.part(t, an, 3), dx: M.mele(.9, -1.4, v), dy: .25, net: .1, roule: -.03 * vit});
   }};
 }

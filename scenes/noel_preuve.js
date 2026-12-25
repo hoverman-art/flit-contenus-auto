@@ -21,7 +21,7 @@ export async function creer(kit, o, M) {
   c.u.reste.value = 1; c.u.avance.value = 1; c.feuille.material.color.set('#8F8A84');
   const n = await T.decoupe('p1896', {h: H, ancre: .5, gris: 0, epaisseur: .1}); g.add(n);
   const Q = o.quand || [.2, 1.1, 2.0], P = [['manteau rouge', .40, .43, .28, -.62], ['fourrure blanche', .235, .192, .08, 2.72], ['grosse ceinture', .262, .318, -1.05, -.95]].map(([t, u, v, ex, ey], i) => {
-    const e = T.etiquette(t, {h: .45, couleur: i ? T.NOIR : T.ROUGE}), a = at(u, v, .62), b = new THREE.Vector3(ex, ey, 1.05); e.position.copy(b);
+    const e = T.etiquette(t, {h: .45, couleur: i ? T.NOIR : T.ROUGE}), a = at(u, v, .62), b = new THREE.Vector3(ex, ey, .8); e.position.set(ex, ey, 1.05);  // le fil s'arrête DERRIÈRE l'étiquette, jamais sur ses lettres
     const trait = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 8).translate(0, .5, 0), new THREE.MeshStandardMaterial({color: T.PAPIER, roughness: .9})); trait.castShadow = true; trait.position.copy(a); trait.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
     const pt = new THREE.Mesh(new THREE.SphereGeometry(.09, 20, 16), new THREE.MeshStandardMaterial({color: T.ROUGE, roughness: .3})); pt.position.copy(a); pt.castShadow = true;
     g.add(e, trait, pt); return {e, trait, pt, q: Q[i], long: b.clone().sub(a).length(), cible: a}; });

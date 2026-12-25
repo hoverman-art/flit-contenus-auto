@@ -389,12 +389,17 @@
    "sons": [
     {
      "son": "palettes",
-     "quand": 0.7,
+     "quand": 0.2,
      "gain": -15
     },
     {
      "son": "palettes",
      "quand": 1.6,
+     "gain": -15
+    },
+    {
+     "son": "palettes",
+     "quand": 2.86,
      "gain": -15
     },
     {
