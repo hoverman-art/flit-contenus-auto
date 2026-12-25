@@ -1,0 +1,200 @@
+{
+ "id": "nouvel-an",
+ "question": "Pourquoi l'année commence le 1er janvier ?",
+ "reponse": "Donc, si l'année commence en janvier, c'est à cause d'une guerre romaine et d'un roi de France.",
+ "faits": {
+  "f1": {
+   "id": "f1",
+   "fait": "Chez les premiers Romains, l'année commençait en mars.",
+   "sources": [
+    {
+     "url": "https://www.herodote.net/1er_janvier_45_av_J_C_-evenement--450101.php",
+     "extrait": "Jusqu'en 153 av. J.-C., l'année débutait donc le 1er mars, d'où les noms de septembre, octobre, novembre et décembre que portent encore les anciens mois de rang 7, 8, 9 et 10."
+    },
+    {
+     "url": "https://www.antiquitatem.com/en/?p=4711",
+     "extrait": "We must remember how at first the calendar, closely related to agricultural work, was lunar, began in March and had only ten months."
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Calendrier_julien",
+     "extrait": "L'année commençait en mars, et les mois de septembre, octobre, novembre et décembre portaient un nom conforme à leur rang (« septième », « huitième », « neuvième » et « dixième »)."
+    }
+   ],
+   "doute": false
+  },
+  "f2": {
+   "id": "f2",
+   "fait": "Septembre veut dire septième et décembre veut dire dixième.",
+   "sources": [
+    {
+     "url": "https://www.herodote.net/1er_janvier_45_av_J_C_-evenement--450101.php",
+     "extrait": "Jusqu'en 153 av. J.-C., l'année débutait donc le 1er mars, d'où les noms de septembre, octobre, novembre et décembre que portent encore les anciens mois de rang 7, 8, 9 et 10."
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Calendrier_julien",
+     "extrait": "L'année commençait en mars, et les mois de septembre, octobre, novembre et décembre portaient un nom conforme à leur rang (« septième », « huitième », « neuvième » et « dixième »)."
+    }
+   ],
+   "doute": false
+  },
+  "f3": {
+   "id": "f3",
+   "fait": "Une guerre en Espagne oblige Rome à avancer l'année des consuls au 1er janvier, en 153 avant notre ère.",
+   "sources": [
+    {
+     "url": "https://corvinus.nl/2018/04/28/the-annalist-the-year-153-bce/",
+     "extrait": "Because of the seriousness of the Lusitanian and Celtiberian Wars, it was decided to bring the start of the new consular year forward to 1 January."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Roman_consul",
+     "extrait": "The date the consuls took office varied: from 222 BC to 153 BC they took office 15 March, and due to the Second Celtiberian War, from 153 BC onwards the consuls took office on 1 January."
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/Segeda",
+     "extrait": "C'est pour ce motif que la date d'élection des consuls est avancée au 1er janvier à partir de cette année, cette date devient ainsi le premier jour de l'année."
+    },
+    {
+     "url": "https://www.attalus.org/bc2/year153.html",
+     "extrait": "ROM {1 January -R} The consuls enter office early because of the fighting in Spain."
+    },
+    {
+     "url": "https://www.antiquitatem.com/en/?p=4711",
+     "extrait": "So, from the year 153 B.C., the beginning of the consular year was established or set on the first of January, the day of the Kalends of January (Kalendis Ianuariis)."
+    }
+   ],
+   "doute": false
+  },
+  "f4": {
+   "id": "f4",
+   "fait": "Avant, les consuls prenaient leur poste au mois de mars.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Roman_consul",
+     "extrait": "The date the consuls took office varied: from 222 BC to 153 BC they took office 15 March, and due to the Second Celtiberian War, from 153 BC onwards the consuls took office on 1 January."
+    },
+    {
+     "url": "https://corvinus.nl/2018/04/28/the-annalist-the-year-153-bce/",
+     "extrait": "The Roman consular year traditionally started on 15 March, the ides of the month of Mars."
+    },
+    {
+     "url": "https://www.antiquitatem.com/en/?p=4711",
+     "extrait": "We must remember how at first the calendar, closely related to agricultural work, was lunar, began in March and had only ten months."
+    }
+   ],
+   "doute": false
+  },
+  "f5": {
+   "id": "f5",
+   "fait": "Au Moyen Âge, l'année commence à une autre date selon les endroits : Noël, mars ou Pâques.",
+   "sources": [
+    {
+     "url": "https://fr.wikipedia.org/wiki/%C3%89dit_de_Roussillon",
+     "extrait": "Lors de son grand tour de France organisé par sa mère Catherine de Médicis, le jeune roi de France Charles IX constata que, selon les diocèses, l’année débutait soit à Noël, soit le 25 mars (à Vienne par exemple), soit le 1er mars ou encore à Pâques, ce qui provoquait des confusions."
+    },
+    {
+     "url": "https://www.herodote.net/9_aout_1564-evenement-15640809.php",
+     "extrait": "Auparavant, le début de l'année variait selon les provinces et les pays : à Lyon, c'était le 25 décembre, ailleurs encore le jour de Pâques, mais dans la plus grande partie de la chrétienté médiévale, elle commençait le 25 mars, jour de l'Annonciation, selon une prescription énoncée par quelques moines du VIIIe siècle dans la continuité des travaux de Denis le Petit et Bède le Vénérable."
+    }
+   ],
+   "doute": false
+  },
+  "f6": {
+   "id": "f6",
+   "fait": "En 1564, le roi Charles IX fixe le début de l'année au 1er janvier en France.",
+   "sources": [
+    {
+     "url": "https://www.herodote.net/9_aout_1564-evenement-15640809.php",
+     "extrait": "Le 9 août 1564, dans le château de Roussillon, près de Vienne, sur le Rhône, le roi Charles IX signe en présence de sa mère, la régente Catherine de Médicis, un édit préparé par le chancelier Michel de L'Hospital et le ministre Sébastien de L'Aubespine."
+    },
+    {
+     "url": "https://fr.wikipedia.org/wiki/%C3%89dit_de_Roussillon",
+     "extrait": "L’édit de Roussillon est un édit de 1564 qui fait commencer l’année en France le 1er janvier."
+    }
+   ],
+   "doute": false
+  }
+ },
+ "texte": {
+  "phrases": [
+   {
+    "role": "question",
+    "dit": "Pourquoi l'année commence le 1er janvier ?",
+    "faits": []
+   },
+   {
+    "role": "fait",
+    "dit": "Au début, chez les Romains, elle commence en mars.",
+    "faits": [
+     "f1"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "La preuve se cache dans nos mois : septembre veut dire septième, et décembre veut dire dixième.",
+    "faits": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "Compte à partir de mars : ça tombe juste !",
+    "faits": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "Mais une guerre éclate en Espagne.",
+    "faits": [
+     "f3"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "Rome est pressée d'y envoyer ses consuls, les chefs de l'armée.",
+    "faits": [
+     "f3"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "Problème : ils prennent leur poste en mars.",
+    "faits": [
+     "f4"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "Alors, en 153 avant notre ère, on avance la date au 1er janvier.",
+    "faits": [
+     "f3"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "Au Moyen Âge, l'habitude se perd : l'année change à Noël, en mars ou à Pâques, selon les endroits.",
+    "faits": [
+     "f5"
+    ]
+   },
+   {
+    "role": "fait",
+    "dit": "En 1564, le roi Charles IX tranche : ce sera le 1er janvier dans toute la France.",
+    "faits": [
+     "f6"
+    ]
+   },
+   {
+    "role": "reponse",
+    "dit": "Donc, si l'année commence en janvier, c'est à cause d'une guerre romaine et d'un roi de France.",
+    "faits": [
+     "f3",
+     "f6"
+    ]
+   }
+  ]
+ },
+ "ecrit_par": "main"
+}

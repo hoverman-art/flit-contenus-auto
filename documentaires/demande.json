@@ -1,6 +1,6 @@
 {
  "id": "nouvel-an",
  "question": "Pourquoi l'année commence le 1er janvier ?",
- "essai": 5,
- "reprise": 2
+ "essai": 6,
+ "fiche": "documentaires/fiche-nouvel-an.json"
 }

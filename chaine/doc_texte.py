@@ -193,24 +193,39 @@ REGLES = """- Des phrases de 4 à 15 mots, simples, au présent, comme on parle 
 - `faits` : les identifiants (f1, f2…) de TOUS les faits sur lesquels la phrase s'appuie. Seule la question n'en a pas."""
 
 
+LIGNE = re.compile(r"^\s*(?:(\d{1,2})\s*(\+)?\s*[.:)]\s*)?(.*?)\s*(?:[\[(]\s*((?:f\d+[\s,;et]*)*)[\])]\s*[.]?)?\s*$", re.I)
+
+
+def lignes(sortie):
+    """Ce que le modèle écrit en lignes simples, « 3 : La phrase. [f1, f2] » : [(numéro ou None, ajout ?, phrase, faits)]."""
+    r = []
+    for l in (sortie or '').splitlines():
+        l = l.strip().strip('*`- ').strip()
+        m = LIGNE.match(l)
+        if l and m and (m[3] or m[1]): r.append((int(m[1]) if m[1] else None, bool(m[2]), m[3].strip().strip('"« »').strip(), re.findall(r'f\d+', (m[4] or '').lower())))
+    return r
+
+
 def ecrire(question, reponse, faits, angle):
-    return propre(roles(M.demander(f"""Tu écris le texte d'une vidéo de 45 secondes, lue à voix haute, pour des gens de 15 à 40 ans qui font défiler TikTok. Une seule question, une réponse complète.
+    L = lignes(M.demander(f"""Tu écris le texte d'une vidéo de 45 secondes, lue à voix haute, pour des gens de 15 à 40 ans qui font défiler TikTok. Une seule question, une réponse complète.
 
 EXEMPLE du niveau attendu (autre sujet) :
 {chr(10).join(MODELE)}
 
 QUESTION : {question}
 LA RÉPONSE : {reponse}
-LES FAITS PROUVÉS, les seuls que tu as le droit d'utiliser (prends les 6 ou 7 qui font la meilleure histoire) :
+LES FAITS PROUVÉS, les seuls que tu as le droit d'utiliser (prends les 7 ou 8 qui font la meilleure histoire) :
 {_faits(faits)}
 
 RÈGLES
-- 100 à 125 mots en tout.
+- 105 à 125 mots en tout : 11 à 14 phrases.
 - La première phrase est exactement la question. La dernière commence par « Donc », en 20 mots au plus, et répond à la question en entier : elle nomme l'événement et la cause, sans rien répéter d'inutile.
 - Deux dates au plus : celles qui comptent. Une chose concrète que l'on peut voir ou vérifier soi même.
 {REGLES}
 - {angle}
-Réponds en JSON : phrases, dans l'ordre.""", M.objet(phrases=[M.objet(dit='texte', faits=['texte'])]), temperature=.5, sortie=1300)))
+Écris UNE phrase par ligne, avec ses faits entre crochets à la fin, et rien d'autre :
+La phrase. [f1, f3]""", temperature=.5, sortie=700, brut=True))
+    return propre(roles({'phrases': [{'dit': d, 'faits': f} for _, _, d, f in L if d]}))
 
 
 def roles(t):
@@ -220,25 +235,38 @@ def roles(t):
     return t
 
 
+def appliquer(texte, L):
+    """Les changements « 3 : phrase [f1] », « 3 : SUPPRIMER », « 3+ : phrase ajoutée après la 3 [f2] » ; la question ne bouge jamais, la réponse reste la dernière."""
+    P = [[dict(p)] for p in texte['phrases']]; n = len(P)
+    for k, plus, dit, faits in L:
+        if not k or not 1 <= k <= n: continue
+        if plus: P[min(k, n - 1) - 1].append({'dit': dit, 'faits': faits}) if dit else None
+        elif k > 1 and (not dit or re.match(r'supprim', dit, re.I)): P[k - 1] = P[k - 1][1:] if k < n else P[k - 1]
+        elif k > 1: P[k - 1][0] = {'dit': dit, 'faits': faits or P[k - 1][0].get('faits', [])}
+    return propre(roles({'phrases': [p for g in P for p in g if p['dit'].strip()]}))
+
+
 def corriger(question, reponse, texte, faits, reproches):
     """Ne réécrit QUE les phrases en cause : le reste, déjà bon, ne bouge pas (et le modèle écrit cinq fois moins)."""
-    r = M.demander(f"""Le texte d'une courte vidéo qui répond à : « {question} » (la réponse : {reponse})
+    n = sum(len(R.mots(p['dit'])) for p in texte['phrases']); pris = {k for p in texte['phrases'] for k in p['faits']}; libres = [k for k in faits if k not in pris]
+    court = (f"\nIl manque {R.MOTS[0] + 12 - n} mots : AJOUTE {max(1, round((R.MOTS[0] + 12 - n) / 9))} phrases aux bons endroits, tirées de préférence de ces faits pas encore dits : {', '.join(libres) or 'tous dits, explique mieux ceux qui comptent'}." if n < R.MOTS[0] + 5 else
+             f"\nIl y a {n - R.MOTS[1] + 5} mots de trop : supprime la phrase la moins utile, ou raccourcis." if n > R.MOTS[1] - 3 else '')
+    return appliquer(texte, lignes(M.demander(f"""Le texte d'une courte vidéo qui répond à : « {question} » (la réponse : {reponse})
 
-{chr(10).join(f"{i + 1}. {p['dit']} {p['faits']}" for i, p in enumerate(texte['phrases']))}
+{chr(10).join(f"{i + 1} : {p['dit']} [{', '.join(p['faits'])}]" for i, p in enumerate(texte['phrases']))}
 
 LES FAITS PROUVÉS, les seuls permis :
 {_faits(faits)}
 
 CE QUI NE VA PAS :
-- {(chr(10) + '- ').join(reproches[:8])}
+- {(chr(10) + '- ').join(reproches[:8])}{court}
 
-Rends SEULEMENT les phrases à changer : `n` leur numéro, `dit` la nouvelle version, `faits`. Une phrase trop longue se coupe en deux phrases dans le même `dit`. Une phrase sans preuve, ou hors de l'histoire, se supprime (`dit` vide). S'il manque des mots, ajoute dans `dit` une phrase tirée d'un fait encore inutilisé qui aide à comprendre ; s'il y en a trop, supprime la moins utile.
 {REGLES}
-Réponds en JSON.""", M.objet(changements=[M.objet(n='entier', dit='texte', faits=['texte'])]), temperature=.45, sortie=900)
-    P = [dict(p) for p in texte['phrases']]
-    for c in r['changements']:
-        if 1 < c['n'] <= len(P): P[c['n'] - 1] = {'dit': c['dit'], 'faits': c['faits']}
-    return propre(roles({'phrases': [p for p in P if p['dit'].strip()]}))
+
+Écris SEULEMENT les lignes qui changent, 5 au plus, et rien d'autre :
+3 : la phrase 3 réécrite. [f1]
+4+ : une phrase nouvelle, dite après la phrase 4. [f2, f5]
+6 : SUPPRIMER""", temperature=.45, sortie=350, brut=True)))
 
 
 def relire(question, reponse, texte, faits):

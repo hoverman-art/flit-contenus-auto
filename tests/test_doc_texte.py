@@ -60,6 +60,17 @@ def test_les_traces_d_autrefois_sortent_des_pages():
     assert [p['site'] for p in D.traces(P, 'Pourquoi décembre ?')] in (['a.fr', 'b.com'], ['b.com', 'a.fr'])
 
 
+
+def test_des_lignes_simples_changent_le_texte():
+    t = {'phrases': [{'dit': 'Pourquoi ?', 'faits': []}, {'dit': 'Avant, en mars.', 'faits': ['f1']}, {'dit': 'Inutile.', 'faits': ['f2']}, {'dit': 'Donc voilà.', 'faits': ['f1']}]}
+    L = T.lignes("2 : Avant, l'année commence en mars. [f1, f3]\n2+ : Décembre veut dire dixième. [f4]\n3 : SUPPRIMER\n1 : Autre question ?\n4+ : Une phrase de plus. [f5]\n\nVoilà.")
+    P = T.appliquer(t, L)['phrases']
+    assert [p['dit'] for p in P] == ['Pourquoi ?', "Avant, l'année commence en mars.", 'Décembre veut dire dixième.', 'Une phrase de plus.', 'Donc voilà.'], P
+    assert P[1]['faits'] == ['f1', 'f3'] and P[-1]['role'] == 'reponse'
+    assert T.lignes('Rome décide.') == [(None, False, 'Rome décide.', [])]
+    assert T.lignes('En 153 av. J.-C., Rome décide. [f2 et f3]') == [(None, False, 'En 153 av. J.-C., Rome décide.', ['f2', 'f3'])]
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

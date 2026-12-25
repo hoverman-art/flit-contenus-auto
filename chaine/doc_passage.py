@@ -26,6 +26,16 @@ def demande(d):
     return {} if d.get('id') in {x['id'] for x in lire(os.path.join(commun.ETAT, 'documentaires.json'), [])} else d
 
 
+def fiche_ecrite(f):
+    """Un texte repris à la main (« fiche » dans demande.json) : le robot l'illustre, mais relit lui même les pages citées et refait tous les contrôles."""
+    import doc_recherche as D, doc_texte as T
+    d = lire(f); pages = [{'url': u, 'titre': l[0], 'paragraphes': l[1]} for u, l in ((u, D.lire(u)) for u in dict.fromkeys(s['url'] for x in d['faits'].values() for s in x['sources'])) if l]; plates = T.pages_plates(pages)
+    for x in d['faits'].values(): x['sources'] = [s for s in x['sources'] if R.retrouve(s['extrait'], plates.get(s['url'], ''))]        # une page muette aujourd'hui ne prouve rien aujourd'hui
+    mal = T.critiques(d['texte'], d['faits'], plates, d['question'])
+    if mal: raise SystemExit('fiche refusée : ' + ' ; '.join(mal))
+    d['note'], mal, d['auditeur'] = T.relire(d['question'], d['reponse'], d['texte'], d['faits']); log('fiche relue, note', d['note'], mal, '|', d['auditeur']); return d, pages
+
+
 def sujet(arret=None):
     import doc_scene, doc_sujet, doc_texte, semaine
     from doc_texte import garder
@@ -33,6 +43,7 @@ def sujet(arret=None):
     if dem.get('id') and (not c or c['id'] != dem['id'] or c.get('essai') != dem.get('essai')):          # un nouvel essai demandé repart de zéro
         for f in glob.glob(os.path.join(AUTO, dem['id'] + '*')): shutil.rmtree(f) if os.path.isdir(f) else os.remove(f)
         c = {'id': dem['id'], 'question': dem['question'], 'semaine': s, 'essai': dem.get('essai')}; garder(COURANT, c)
+        if dem.get('fiche'): d, pages = fiche_ecrite(os.path.join(RACINE, dem['fiche'])); garder(fiche(c).replace('.json', '.pages.json'), pages); garder(fiche(c), d)
     L = [c] if c and (dem.get('id') or c['semaine'] == s) else []
     if not dem.get('id'):
         f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)
