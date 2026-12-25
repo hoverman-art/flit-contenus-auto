@@ -5,13 +5,13 @@
 import * as THREE from 'three';
 import {hasard, borne, doux, sortie, rebond, part} from '/scenes/moteur.js';
 
-const DOSSIER = '/scenes/pere-noel/';
+const DOSSIER = '/scenes/pere-noel/', EPISODES = '/scenes/episodes/';      // un nom avec une barre (« nouvel-an/consul ») vient du dossier de son épisode
 export const PAPIER = '#FBF4E6', NOIR = '#1C1917', ROUGE = '#C4161C';
 export const VUE = 10;                       // hauteur vue dans le plan z = 0
 
 const textures = new Map();
 function charger(nom, couleur) {
-  if (!textures.has(nom)) textures.set(nom, new THREE.TextureLoader().loadAsync(DOSSIER + nom + '.webp').then((t) => {
+  if (!textures.has(nom)) textures.set(nom, new THREE.TextureLoader().loadAsync((nom.includes('/') ? EPISODES : DOSSIER) + nom + '.webp').then((t) => {
     t.colorSpace = couleur ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }));
   return textures.get(nom);
 }
@@ -200,7 +200,7 @@ export function tombe(t, quand, haut = 7, duree = .55) {
 }
 /** L'arrivée d'une feuille couchée qui se relève sur son pied, comme dans un livre animé. */
 export const releve = (t, quand, duree = .6) => -Math.PI / 2 * (1 - rebond(part(t, quand, duree)));
-export {borne};
+export {borne, sortie, part, rebond, hasard as alea};
 
 // ---------- les objets dessinés pour l'histoire : rien d'une marque, une affiche et une bouteille à nous ----------
 
