@@ -1,35 +1,30 @@
-# Essai du texte seul, sur la branche de travail : deux questions à la fois. À supprimer avant la fusion.
+# Essai des documents et du découpage seuls, sur la branche de travail : trois textes déjà prouvés à la fois. À supprimer avant la fusion.
 name: Documentaire, essai du texte
 on: {push: {branches: [travail-documentaire], paths: [documentaires/essai-texte.json]}}
 permissions: {contents: read, actions: read}
 jobs:
-  texte:
+  scene:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: galette, question: "Pourquoi on mange la galette des rois ?"}
-    env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_LLAMA: 'http://127.0.0.1:8080'}
+          - {id: galette, depot: texte-galette, run: '51837073408'}
+          - {id: drapeau, depot: texte-drapeau, run: '51830451477'}
+          - {id: nouvel-an, depot: etat-texte, run: '51833448404'}
+    env: {FLIT_PUBLIER: 'non', PYTHONUNBUFFERED: '1', FLIT_LLAMA: 'http://127.0.0.1:8080', ID: '${{ matrix.id }}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - uses: actions/download-artifact@v4                     # les faits déjà prouvés d'un essai précédent
-        continue-on-error: true
-        with: {name: 'faits-${{ matrix.id }}', path: documentaires/auto, run-id: '51830451477', github-token: '${{ github.token }}'}
-      - run: outils/llama.sh; mkdir -p documentaires/auto
-      - run: |                                                    # les pages lues restent, l'accord entre elles se refait
-          python3 -c "import json,os; f='documentaires/auto/$ID.json'; d=json.load(open(f)) if os.path.exists(f) else {}; [d.pop(k,0) for k in ('texte','abandon','essais')]; d and json.dump(d,open(f,'w'))"
-        env: {ID: '${{ matrix.id }}'}
-      - run: set -o pipefail; python3 chaine/doc_texte.py "$Q" "$ID" "documentaires/auto/$ID.json" faits 2>&1 | tee documentaires/auto/journal-faits.txt
-        env: &q {Q: '${{ matrix.question }}', ID: '${{ matrix.id }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: '${{ matrix.depot }}', path: documentaires/auto, run-id: '${{ matrix.run }}', github-token: '${{ github.token }}'}
+      - run: |
+          python3 -c "import json,os; f='documentaires/auto/$ID.json'; d=json.load(open(f)); [d.pop(k,0) for k in ('documents','decoupage','reproches','images')]; json.dump(d,open(f,'w'))"; rm -rf documentaires/auto/*-documents
+      - run: |
+          set -o pipefail; outils/llama.sh vision; python3 -c "import sys; sys.path.insert(0,'chaine'); import doc_scene; doc_scene.main('documentaires/auto/$ID.json','documents')" 2>&1 | tee documentaires/auto/journal-documents.txt; outils/llama.sh
+      - run: set -o pipefail; python3 chaine/doc_scene.py "documentaires/auto/$ID.json" 2>&1 | tee documentaires/auto/journal-scene.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'faits-${{ matrix.id }}', path: documentaires/auto, retention-days: 7}
-      - run: set -o pipefail; python3 chaine/doc_texte.py "$Q" "$ID" "documentaires/auto/$ID.json" 2>&1 | tee documentaires/auto/journal-texte.txt
-        env: *q
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'texte-${{ matrix.id }}', path: documentaires/auto, retention-days: 7}
+        with: {name: 'scene-${{ matrix.id }}', path: documentaires/auto, retention-days: 7}
