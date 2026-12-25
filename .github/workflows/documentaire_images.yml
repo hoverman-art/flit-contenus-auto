@@ -1,0 +1,21 @@
+name: Documentaire, les images dessinées (essai, rien n'est publié)
+on: {push: {branches: [travail-documentaire], paths: ['documentaires/images_demande.json']}}
+permissions: {contents: read}
+jobs:
+  liste:
+    runs-on: ubuntu-24.04
+    outputs: {rangs: '${{ steps.l.outputs.rangs }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "rangs=$(jq -c '[range(.images|length)]' documentaires/images_demande.json)" >> "$GITHUB_OUTPUT"
+  image:
+    needs: liste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {rang: '${{ fromJson(needs.liste.outputs.rangs) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: outils/images.sh documentaires/images_demande.json ${{ matrix.rang }} sortie/images
+      - uses: actions/upload-artifact@v4
+        with: {name: 'image-${{ matrix.rang }}', path: sortie/images, retention-days: 5}
