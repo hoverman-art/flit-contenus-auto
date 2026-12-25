@@ -54,14 +54,14 @@ def _grand_mot(t, dits):
     ch = set().union(*[R.nombres_dits(x) for x in dits]); return bool(R.nombres_dits(t)) and R.nombres_dits(t) <= ch or not {w for w in _plat(t).split() if len(w) > 2} - set(_plat(' '.join(dits)).split())
 
 
-def reparer(d, texte, docs=()):
+def reparer(d, texte, docs=(), faits=None):
     """Ce que le code sait réparer sans redemander : la FORME. Le modèle choisit bien ce qu'on voit, et rate toujours les mêmes règles (décor vide, frise d'une seule date, phrase oubliée, repère d'une autre phrase)."""
     ph = texte['phrases']; P = d['plans']; dit = lambda p: [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; long = lambda ns: sum(len(R.mots(ph[n - 1]['dit'])) for n in ns)
     sujet = next((p['dessin'] for p in P if p['type'] == 'question' and p.get('dessin')), None); fond = next((p['fond'] for p in P if p.get('fond')), None)
     def simple(p, **k):
         e, m = _parle(dit(p)); return {'type': 'objets', 'phrases': p['phrases'], 'objets': [{'dessin': sujet, 'etiquette': e, 'mot': m, **{a: b for a, b in k.items() if b}}]}
     d = _reparer_mots(d, texte)
-    if not sujet or P[-1]['type'] != 'reponse': return d
+    if not sujet or P[-1]['type'] != 'reponse': return _sans_faux_ecrits(d)
     for i, p in enumerate(P):
         D_ = dit(p)
         for k in ('objets', 'lignes', 'dates'):
@@ -89,13 +89,16 @@ def reparer(d, texte, docs=()):
             if x['phrase'] in p['phrases'] and p['type'] not in ('question', 'reponse', 'preuve') and sum(q['type'] == 'preuve' for q in P) < 3:
                 v = next((y for y in _reperes(p) if y.get('etiquette') and repere(y['mot'], ' '.join(dit(p)))), None) or dict(zip(('etiquette', 'mot'), _parle([ph[x['phrase'] - 1]['dit']])))
                 P[i] = {'type': 'preuve', 'phrases': p['phrases'], 'document': x['nom'], 'etiquette': v['etiquette'], 'mot': v['mot']}
+    for p in P if faits else []:                                    # une étiquette qui nomme ce dont le texte ne parle pas : le mot dit à sa place
+        for x in _reperes(p):
+            if x.get('etiquette') and hors_texte(x['etiquette'], texte, faits): x['etiquette'] = x['mot'][0].upper() + x['mot'][1:]
     for i, p in enumerate(P):
         vues = set()
         for x in (p.get('dates') or []) + (p.get('objets') or [] if p['type'] != 'reponse' else []):
             if _plat(x.get('etiquette') or '') in vues: x['etiquette'] = x['mot'][0].upper() + x['mot'][1:]
             vues.add(_plat(x.get('etiquette') or ''))
         if i > 1 and P[i - 1]['type'] == P[i - 2]['type'] == p['type'] == 'objets' and fond and len(p['objets']) == 1 and p['objets'][0]['dessin'] != fond: P[i] = {'type': 'decor', 'phrases': p['phrases'], 'fond': fond, 'objets': [{**p['objets'][0], 'geste': 'leve'}]}
-    return _noms(d)
+    return _sans_faux_ecrits(_noms(d))
 
 
 def simplifier(d, texte, faits, docs):
@@ -104,7 +107,7 @@ def simplifier(d, texte, faits, docs):
     for i, p in enumerate(d['plans']):
         if p['type'] in ('question', 'reponse', 'preuve') or not any(m.startswith(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} »") for m in mal): continue
         e, m = _parle([texte['phrases'][n - 1]['dit'] for n in p['phrases']]); d['plans'][i] = {'type': 'objets', 'phrases': p['phrases'], 'objets': [{'dessin': sujet, 'etiquette': e, 'mot': m}]}
-    return reparer(d, texte, docs)
+    return reparer(d, texte, docs, faits)
 
 
 def _reparer_mots(d, texte):
@@ -174,6 +177,7 @@ def reproches(d, texte, faits, docs):
         for t in _textes(p):
             m = 28 if p['type'] in ('reponse', 'idee') else 16 if len(p.get('objets') or []) > 1 else 24
             if len(t) > m: mal.append(f'{nom} : « {t} » est trop long à lire, {m} signes au plus')
+            if hors_texte(t, texte, faits): mal.append(f'{nom} : « {t} » nomme {hors_texte(t, texte, faits)[0]}, dont le texte ne parle pas')
             if TIRETS.search(t): mal.append(f'{nom} : un tiret dans « {t} »')
             if R.nombres_dits(t) - permis: mal.append(f'{nom} : le nombre de « {t} » n’est pas dans le texte')
         for t, n in [(x.get(k) or '', 14) for x in p.get('lignes') or [] for k in ('a', 'b') if p['type'] == 'mots'] + [(p.get('nombre') or '', 8)] * (p['type'] == 'chiffre') + [(p.get('replique') or '', 11)] * (p['type'] == 'idee'):
@@ -189,11 +193,26 @@ def reproches(d, texte, faits, docs):
         if vus.get(n) == {'dessin', 'fond'}: mal.append(f'« {n} » sert de décor et d’objet : fais en deux dessins')
         if {normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]+", z)} & gens or re.search(r'\b(portrait of|named|face of)\b', z, re.I): mal.append(f'le dessin « {n} » montre une vraie personne : montre plutôt sa couronne, son sceau, sa main qui écrit')
         if re.search(r'\b(text|word|words|letters|reading|written|inscription|sign with|saying|label|title|number|numbers|roman numeral|date)\b', z, re.I): mal.append(f'le dessin « {n} » demande quelque chose d’écrit, le modèle d’image écrit mal : décris un objet')
-        if re.search(r'\b(calendars?|open book|newspapers?|almanac|pages?|parchment with|clock ?face|ledger|poster)\b', z, re.I): mal.append(f'le dessin « {n} » serait couvert de faux chiffres ou de fausses lettres : dessine autre chose qui dit la même idée (sablier, livre fermé, rouleau noué, statue, soleil et lune)')
+        if FAUX_ECRITS.search(z): mal.append(f'le dessin « {n} » serait couvert de faux chiffres ou de fausses lettres : dessine autre chose qui dit la même idée (sablier, livre fermé, rouleau noué, statue, soleil et lune)')
         if n not in vus: mal.append(f'le dessin « {n} » ne sert à aucun plan')
     if len(dessins) > 12: mal.append(f'{len(dessins)} dessins, 12 au plus : réutilise les mêmes noms')
     if docs and not any(p['type'] == 'preuve' for p in P): mal.append('aucune preuve à l’écran : un plan « preuve » doit montrer un des vrais documents')
     if len({p['type'] for p in P}) < min(4, len(P)): mal.append('pas assez de types différents')
+    return list(dict.fromkeys(mal))
+
+
+def faiblesses(d):
+    """Ce qui est permis mais affaiblit l'image : demandé au modèle deux fois, jamais bloquant."""
+    noms, mal, avant = {}, [], set()
+    for p in d['plans']:
+        ici = {x['dessin'] for x in p.get('objets') or [] if x.get('dessin')} if p['type'] in ('objets', 'decor') else set()
+        for x in (p.get('objets') or [] if p['type'] in ('objets', 'decor') else []) + (p.get('dates') or []):
+            e = x.get('etiquette')
+            if e and x.get('dessin'):
+                v = noms.setdefault(x['dessin'], e)
+                if _plat(v) != _plat(e): mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : le dessin « {x['dessin']} » s'appelle déjà « {v} », il ne peut pas montrer aussi « {e} » : fais un nouveau dessin qui montre vraiment « {e} »")
+        for n in ici & avant: mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : « {n} » est déjà dans le plan juste avant, montre autre chose")
+        avant = ici
     return list(dict.fromkeys(mal))
 
 
@@ -316,6 +335,13 @@ def hors_texte(requete, texte, faits):
     return [m for m in re.findall(r"[A-ZÉÈÀÎÔ][\wÀ-ÿ]+", requete)[0 if requete[:1].islower() else 1:] if normaliser(m) not in dits and not re.search(r'(?:man|ish|ch|[ie]an|eek|ese|val|nce|que|ain|ine|ge)$', m)]
 
 
+def document_juste(x, texte, faits):
+    """Un document qui nomme quelqu'un, un lieu ou une loi dont le texte ne parle pas, ou une loi d'une autre année, serait une fausse preuve : le modèle qui voit laisse passer (l'édit de Moulins, 1566, pour le texte de 1564)."""
+    credit = x['credit'].split(',')[0]; ici = R.nombres_dits(texte['phrases'][x['phrase'] - 1]['dit']); ans = set(re.findall(r'\b1\d{3}\b|\b20\d\d\b', x['credit'] + ' ' + x['montre']))
+    if hors_texte(x['montre'], texte, faits) or hors_texte(credit, texte, faits): return False
+    return not (re.search(r'\b(?:édit|loi|décret|ordonnance|traité|charte|bulle|lettre|page de titre)\b', x['montre'] + ' ' + credit, re.I) and ans and not {str(n) for n in ici} & ans)
+
+
 def confirmer(octets, attendu, sur=False):
     """Un second regard sur l'image seule, sans son titre : ce qui passe pour une preuve doit se comprendre d'un coup d'œil. `sur` : la page Wikipédia dit déjà qui c'est."""
     v = M.demander(f"""Regarde cette image sans rien supposer. Elle passerait trois secondes sur un téléphone, avec la légende : « {attendu} ».
@@ -359,6 +385,7 @@ Il faut une image ancienne qui montre : {q['montre']}.
 `credit` : le nom français de l'œuvre, court, avec son siècle ou son année si le titre ou la description les donnent.
 Réponds en JSON.""", M.objet(choix='entier', autre='vrai', phrase='entier', montre='texte', credit='texte'), images=[b for _, b in vues], temperature=0, sortie=250)
             if not 1 <= v['choix'] <= len(vues) or v['autre'] or not 1 < v['phrase'] <= len(texte['phrases']): log('  rien de juste', v); continue
+            if not document_juste(v, texte, faits): log('  autre chose que le texte :', v['montre'], '|', v['credit']); continue
             x = dict(vues[v['choix'] - 1][0])
             if any(g['titre'] == x['titre'] for g in gardes) or not confirmer(vues[v['choix'] - 1][1], v['montre'], 'candidats' in q): continue
             nom = f'doc{len(gardes) + 1}'
@@ -488,6 +515,27 @@ RÈGLES
 Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))
 
 
+FAUX_ECRITS = re.compile(r'\b(calendars?|open book|newspapers?|almanac|pages?|parchment with|clock ?face|ledger|poster)\b', re.I)
+LEURS_PLACES = {'temps': [('soleil', 'a radiant golden sun with a calm face rising above still water'), ('sablier', 'an antique wooden hourglass with golden sand'), ('lune', 'a silver crescent moon with three golden stars')],
+                'livre': [('livre', 'one thick closed book bound in red leather with a brass clasp'), ('rouleau', 'one rolled parchment tied with a red ribbon'), ('plume', 'a goose feather quill standing in a glass inkwell')]}
+
+
+def _sans_faux_ecrits(d):
+    """Un calendrier, un cadran, une page : le modèle d'image les couvre de faux chiffres. Dit six fois au modèle qui découpe, il ne change rien : le code met à la place un objet qui dit la même idée."""
+    pris = {x['nom'] for x in d['dessins']}; mieux = {}
+    for x in d['dessins']:
+        if not FAUX_ECRITS.search(x['prompt']): continue
+        L = LEURS_PLACES['temps' if re.search(r'calendar|almanac|clock', x['prompt'], re.I) else 'livre']; n, z = next((y for y in L if y[0] not in pris), L[0]); mieux[x['nom']] = n
+        if n in pris: x['prompt'] = next(y['prompt'] for y in d['dessins'] if y['nom'] == n)
+        else: x['prompt'] = z
+        x['nom'] = n; pris.add(n)
+    for q in d['plans']:
+        for y in [q] + _reperes(q):
+            for k in ('dessin', 'fond'):
+                if y.get(k) in mieux: y[k] = mieux[y[k]]
+    return d
+
+
 def _noms(d):
     """Des noms de dessins sans accent ni espace, et seulement ceux qui servent."""
     net = lambda x: re.sub(r'\W', '', normaliser(x)); noms = set()
@@ -523,13 +571,19 @@ CE QUI NE VA PAS
 def main(chemin, arret=None):
     d = json.load(open(chemin)); t = time.time(); dossier = os.path.join(os.path.dirname(chemin), d['id'] + '-documents')
     if 'documents' not in d: d['documents'] = trouver_documents(d['question'], d['texte'], d['faits'], dossier); garder(chemin, d)
+    d['documents'] = [x for x in d['documents'] if not x.get('phrase') or document_juste(x, d['texte'], d['faits'])]
     if arret == 'documents': return 0
-    c, mal = None, None
+    c, mal, bon = None, None, None
     for k in range(6):
         entier = c is None or len(mal) > 12
-        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte'], d['documents']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
+        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte'], d['documents'], d['faits']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
         if mal and k >= 2 and not reproches(s := simplifier(c, d['texte'], d['faits'], d['documents']), d['texte'], d['faits'], d['documents']): c, mal = s, []; log('   simplifié par le code :', json.dumps(c['plans'], ensure_ascii=False))
-        if not mal: break
+        if not mal:
+            f = faiblesses(c)
+            if bon is None or len(f) < len(faiblesses(bon)): bon = json.loads(json.dumps(c))
+            if not f or k >= 3: break
+            mal = f; log('   permis, à améliorer :', f)
+    if bon: c, mal = bon, []
     d['decoupage'], d['reproches'] = c, mal; d['mesures_scene'] = {**M.MESURES, 'minutes': round((time.time() - t) / 60, 1)}
     if not mal:
         d['images'] = images_a_dessiner(c); e = episode(d['id'], d['question'], d['texte'], c, d['documents'], c['ambiance']); garder(os.path.join(os.path.dirname(chemin), d['id'] + '.episode.json'), e)

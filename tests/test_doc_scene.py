@@ -233,6 +233,38 @@ def test_une_retouche_ne_change_que_le_plan_en_cause():
     n = S.lire_plans('2-3 | mots | septembre / sept / septembre ; sept / 7 / sept', d); assert [p['phrases'] for p in n['plans']] == [[1], [2, 3], [4]]
 
 
+def test_un_dessin_a_faux_chiffres_est_remplace_par_le_code():
+    # 25/12/2026 : six découpages de suite refusés pour « calendrier », que le modèle n'a jamais su changer
+    d = {'plans': copy.deepcopy(P), 'dessins': [{'nom': 'calendrier', 'prompt': 'an old paper calendar with empty squares, black inks'}, {'nom': 'registre', 'prompt': 'an open book on a table'}]}
+    d['plans'][0]['dessin'] = d['plans'][3]['dessin'] = 'calendrier'; d['plans'][3]['objets'] = [{'dessin': 'registre', 'mot': 'roi'}]
+    n = S.reparer(d, T, D); z = {x['nom']: x['prompt'] for x in n['dessins']}
+    assert 'calendrier' not in z and n['plans'][0]['dessin'] == n['plans'][3]['dessin'] and n['plans'][0]['dessin'] in z and len(z) == 2, z
+    assert not any('faux chiffres' in x or 'pas décrit' in x for x in S.reproches(n, T, F, D)), S.reproches(n, T, F, D)
+
+
+def test_un_remplacant_deja_pris_laisse_la_place_au_suivant():
+    d = {'plans': copy.deepcopy(P), 'dessins': [{'nom': 'horloge', 'prompt': 'an almanac'}, {'nom': 'soleil', 'prompt': 'a sun'}]}; d['plans'][3]['objets'] = [{'dessin': 'soleil', 'mot': 'roi'}]
+    n = S.reparer(d, T, D); assert n['plans'][0]['dessin'] not in ('horloge', 'soleil') and {x['nom']: x['prompt'] for x in n['dessins']}['soleil'] == 'a sun', n
+
+
+def test_un_document_qui_nomme_autre_chose_que_le_texte_n_est_pas_une_preuve():
+    # 25/12/2026 : l'édit de Moulins (1566) gardé pour la phrase qui parle du texte de 1564
+    j = lambda montre, credit: S.document_juste({'montre': montre, 'credit': credit, 'phrase': 3}, T, F)
+    assert not j("page de titre de l'Édit de Moulins", 'Édit de Moulins, 1566, auteur inconnu') and not j("statue de l'empereur Marc Aurèle", 'Statue, IIe siècle')
+    assert not j('texte de loi imprimé', 'Édit royal, 1566, auteur inconnu')
+    assert j('Portrait de Charles IX de France', 'Portrait de Charles IX, 1572, François Clouet') and j('texte de loi imprimé', 'Édit royal, 1564') and j('pièce de monnaie romaine en argent', 'Denier romain, Ier siècle')
+
+
+def test_une_etiquette_ne_nomme_rien_hors_du_texte():
+    p = change(2, etiquette='Édit de Moulins'); assert any('Moulins' in x for x in mal(p)), mal(p)
+    n = S.reparer({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, T, D, F); assert 'Moulins' not in n['plans'][2]['etiquette'] and n['plans'][2]['etiquette'], n['plans'][2]
+
+
+def test_un_dessin_ne_porte_pas_deux_noms():
+    p = copy.deepcopy(P); p[1] = {'type': 'objets', 'phrases': [2], 'objets': [{'dessin': 'soleil', 'etiquette': 'Mars', 'mot': 'mois'}]}; p[2] = {'type': 'objets', 'phrases': [3], 'objets': [{'dessin': 'soleil', 'etiquette': 'Espagne', 'mot': 'roi'}]}
+    assert any('soleil' in x and 'Espagne' in x for x in S.faiblesses({'plans': p})) and not S.faiblesses({'plans': P}), S.faiblesses({'plans': P})
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:
