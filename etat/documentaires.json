@@ -8,5 +8,15 @@
    "rouge"
   ],
   "jour": "2026-12-25"
+ },
+ {
+  "id": "nouvel-an",
+  "question": "Pourquoi l'année commence le 1er janvier ?",
+  "mots": [
+   "annee",
+   "commence",
+   "janvier"
+  ],
+  "jour": "2026-12-31"
  }
 ]
