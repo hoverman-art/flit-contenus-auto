@@ -1,5 +1,6 @@
 // Calcule les images d'une scène procédurale (scenes/) : Chrome sans tête ouvre moteur.html et rend l'instant exact de chaque image.
 // Usage : node capture_scene.mjs demande.json     {scene, reglages, passes, ips, images: [numéros], dossier, logiciel}
+// `rythme` : l'horloge de la scène, tant de fois plus lente que le film (1.25 par défaut dans documentaire.py) ; le flou de bougé suit.
 // Une image déjà dans le dossier n'est pas recalculée ; elle est écrite sous un autre nom puis renommée : une coupure n'en laisse jamais une
 // à moitié. Avec `page` (un HTML) et `fond` (un dossier d'images) au lieu de `scene` : pose l'habillage, l'instant de chaque animation CSS fixé.
 // `logiciel` : rendu sur processeur (SwiftShader), celui d'une machine sans carte graphique (GitHub Actions).
@@ -54,7 +55,7 @@ const POSE = `window.pret = null; (async () => {
   for (const a of document.getAnimations({subtree: true})) a.pause();
   window.pret = 'ok page';
 })().catch((e) => { window.pret = 'erreur ' + e.message; })`;
-const reglage = encodeURIComponent(JSON.stringify({scene: d.scene, reglages: d.reglages, passes: d.passes, largeur: d.largeur, hauteur: d.hauteur}));
+const reglage = encodeURIComponent(JSON.stringify({scene: d.scene, reglages: d.reglages, passes: d.passes, largeur: d.largeur, hauteur: d.hauteur, ips: d.ips * (d.rythme || 1)}));
 await env('Page.navigate', {url: `http://127.0.0.1:${serveur.address().port}${d.page ? '/page.html' : '/scenes/moteur.html#' + reglage}`});
 if (d.page) { await new Promise((r) => setTimeout(r, 600)); for (let i = 0; i < 80 && !(await evaluer("document.readyState === 'complete' && !!document.getElementById('v')").catch(() => false)); i++) await new Promise((r) => setTimeout(r, 250)); await evaluer(POSE + '; 1'); }
 let pret = null;
@@ -65,7 +66,7 @@ const bandes = d.page ? await evaluer(`[...document.querySelectorAll('.st .b')].
 try {
   for (const k of restent) {
     if (d.page) await evaluer(`rendre(${k})`);
-    const data = d.page ? (await env('Page.captureScreenshot', {format: 'jpeg', quality: 93, optimizeForSpeed: true})).data : await evaluer(`(rendre(${k / d.ips}), document.querySelector('canvas').toDataURL('image/jpeg', .94).slice(23))`);
+    const data = d.page ? (await env('Page.captureScreenshot', {format: 'jpeg', quality: 93, optimizeForSpeed: true})).data : await evaluer(`(rendre(${k / d.ips / (d.rythme || 1)}), document.querySelector('canvas').toDataURL('image/jpeg', .94).slice(23))`);
     if (d.textes) { textes.push(await evaluer('window.textes ? textes() : []')); choses.push(await evaluer('window.choses ? choses() : []')); }
     fs.writeFileSync(nom(k) + '.tmp', Buffer.from(data, 'base64')); fs.renameSync(nom(k) + '.tmp', nom(k));
     premiere ||= Date.now() - debut;

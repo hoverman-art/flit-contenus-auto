@@ -64,6 +64,12 @@ def test_les_suggestions_sont_triees_par_les_regles():
     assert J.retenir(S, [], [{'question': 'Pourquoi on mange une galette des rois ?'}]) == []
 
 
+def test_une_scene_entiere_n_est_jamais_dite_vide():
+    # porte, ville, roue : leurs textes sont peints à une place fixe, réglée à la main ; elles ne déclarent ni textes ni choses
+    P = [{'id': 'a', 'matiere': 'scene', 'scene': n, 'debut': 0, 'fin': 4, 'reglages': {}} for n in ('doc_porte', 'doc')]; m = lambda q: {'textes': [[]] * 9, 'choses': [[]] * 9}
+    assert C.ecran(C.relever(P[:1], m, tempfile.mkdtemp()))['ok'] and not C.ecran(C.relever(P[1:], m, tempfile.mkdtemp()))['ok']
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

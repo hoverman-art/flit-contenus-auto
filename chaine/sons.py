@@ -1,9 +1,10 @@
 """Les sons des documentaires, calculés par du code (aucun fichier pris ailleurs) : cloche, tic, éclat, palettes, klaxon, pièces, souffle, mer, nuit, nappes.
 Chaque son est fabriqué une fois, puis gardé dans FLIT_DOCUMENTAIRES/sons."""
-import array, math, os, random, subprocess, wave
+import array, json, math, os, random, subprocess, wave
+import medias
 from commun import RACINE
 
-DOSSIER = os.path.join(os.environ.get('FLIT_DOCUMENTAIRES') or os.path.join(RACINE, 'sortie', 'documentaires'), 'sons')
+DOSSIER = os.path.join(medias.dossier('sortie/documentaires'), 'sons')
 R = 48000
 S = lambda f, t: math.sin(2 * math.pi * f * t)
 
@@ -155,6 +156,9 @@ def _pizz(x):
     return _rendre(.5, lambda t: g * min(1, t * 500) * sum(S(f * k, t) * math.exp(-t * (5 + 4 * k)) / k for k in (1, 2, 3, 4)))
 
 
+RESONANCE = 1.4             # secondes : la dernière note d'une boîte à musique s'éteint après la mesure
+
+
 def _air(melodie, tempo, mineur, basses, octave=0, accords=True):
     pas, t, dessus, dessous = 60 / tempo, 0.0, [], []
     for n, o, d in melodie:
@@ -163,7 +167,7 @@ def _air(melodie, tempo, mineur, basses, octave=0, accords=True):
     for k, (grave, quinte) in enumerate(basses):
         for j in range(4):
             dessous.append(((k * 4 + j) * pas, (_freq(grave if j % 2 == 0 else quinte, 3 if j % 2 == 0 or not accords else 4), .5 if j % 2 == 0 else .3)))
-    duree = t * pas + 1.4
+    duree = t * pas + RESONANCE
     return [a + b for a, b in zip(_notes(dessus, duree, _lame), _notes(dessous, duree, _pizz))]
 
 
@@ -302,7 +306,40 @@ def bouquet():
 COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies, papier, dechire, encre, pinceau, ampoule, boite_mystere, boite_joyeuse, armes, brasier, meule, coup_de_pierre, burin, etoffe, foule, eboulis, jeton, chaine, sceau, galop, pouf, bouquet)}
 
 
+# ---------- les bruitages : de vrais enregistrements libres (bruitages/), rangés avec leur auteur, leur page et leur licence ----------
+
+BANQUE = os.path.join(RACINE, 'bruitages')
+SOUS_LA_VOIX = 9            # décibels : un bruitage s'entend sans jamais disputer la phrase
+
+
+def banque():
+    return json.load(open(os.path.join(BANQUE, 'fiches.json'), encoding='utf-8'))
+
+
+def _fenetres(f, taux=16000):
+    """Le niveau du fichier toutes les 50 ms, en décibels."""
+    x = array.array('f', subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(taux), '-f', 'f32le', '-'], capture_output=True, check=True).stdout); w = taux // 20
+    return [10 * math.log10(sum(v * v for v in x[i:i + w]) / w + 1e-12) for i in range(0, max(1, len(x) - w + 1), w // 5 if len(x) < 4 * taux else w)]
+
+
+def niveau(f):
+    """Le moment le plus fort d'un bruitage."""
+    return max(_fenetres(f))
+
+
+def niveau_parle(f):
+    """Le niveau moyen d'une voix quand elle parle : les silences ne comptent pas."""
+    e = [x for x in _fenetres(f) if x > -42]
+    return 10 * math.log10(sum(10 ** (x / 10) for x in e) / len(e)) if e else -20.0
+
+
+def gain_du_son(nom, niveau_voix, ecart=0):
+    return round(niveau_voix - SOUS_LA_VOIX + ecart - niveau(chemin(nom)), 2)
+
+
 def chemin(nom):
+    if os.path.exists(os.path.join(BANQUE, nom + '.flac')):
+        return os.path.join(BANQUE, nom + '.flac')
     f = os.path.join(DOSSIER, nom + '.wav')
     if os.path.exists(f):
         return f

@@ -16,16 +16,21 @@ Chaque image calculée est rangée sous l'empreinte de sa scène (code, réglage
 l'image près, changer un plan ne touche pas les autres, et `--lot i/n` partage le calcul entre n machines."""
 import glob, hashlib, json, math, os, re, subprocess, sys, tempfile, time
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits')]
-import commun, controle, gabarit_video as G, google_tts, sons
+import commun, controle, gabarit_video as G, google_tts, medias, sons
 from commun import RACINE, TIRETS, log
 from images import LIBRES
 
 IPS, L, H = 30, 1080, 1920
 PASSES = 16                 # passes par image : bords, ombres douces, flou de mouvement
-PLAN_MAXI = 7.0             # secondes : au delà, le plan traîne
-PAUSE = .34                 # silence entre deux phrases, sauf `silence_avant`
+PLAN_MAXI = 9.0             # secondes : au delà, le plan traîne
+# Le rythme validé (fondateur, 26/12/2026 : « un peu trop rapide dans les animation ») : les gestes prennent un quart de temps de plus que leurs réglages
+# ne le disent, et la voix, jamais ralentie, laisse de l'air. Un épisode ou un plan peut porter son `rythme` ; 1 rend l'ancien, sans ralenti.
+RYTHME = 1.25
+AVANCE = .4                 # l'image s'ouvre un peu avant la phrase : son premier geste, et son bruit, tombent dans le silence (jamais plus de la moitié du silence)
+PAUSE = .85                 # silence entre deux phrases, sauf `silence_avant` : le geste d'avant se repose, celui d'après commence
+AIR, PAUSE_VRAIE = .2, .2  # l'air ajouté (secondes) à chaque pause que la voix fait déjà dans une phrase, à partir d'un cinquième de seconde ; `air` sur la phrase le change
 PAQUET = 30                 # images demandées d'un coup au moteur : l'heure est regardée entre deux paquets
-MEDIAS = os.environ.get('FLIT_DOCUMENTAIRES') or os.path.join(RACINE, 'sortie', 'documentaires')
+MEDIAS = medias.dossier('sortie/documentaires')
 
 
 def dossier(id_):
@@ -52,6 +57,9 @@ def _contenu(*chemins):
 
 def temps_des_mots(mots, m):
     """L'instant de chaque mot, au prorata des lettres DITES : « 1896 » s'écrit en quatre signes et se dit en vingt cinq lettres."""
+    seg, g = m.get('segments') or [], [x for x in re.split(r'(?<=[,;:.!?…]) ', ' '.join(mots)) if x]
+    if len(seg) == len(g) > 1 and any(len(x) > 45 * (b - a) for x, (a, b) in zip(g, seg)):          # plus de 45 lettres par seconde : la voix a respiré ailleurs qu'aux virgules
+        m = {**m, 'segments': [[seg[0][0], seg[-1][1]]]}
     return G.temps_des_mots([re.sub(r'\d+', lambda c: 'x' * {1: 3, 2: 9, 3: 19}.get(len(c[0]), 24), w) for w in mots], m)
 
 
@@ -67,8 +75,19 @@ def dates_entieres(mots):
     return r
 
 
-def temps_du_mot(e, minutage, repere):
-    """« p04:Minuit » : l'instant où la voix dit ce mot. Un mot absent de la phrase est une faute de l'épisode, jamais une approximation."""
+def mots_dits(e, minutage):
+    """Chaque mot du film : (mot, début, fin, important). Un mot finit où commence le suivant, ou à la pause qui le suit."""
+    r = []
+    for p, m in zip(e['phrases'], minutage):
+        mots = G.mots_de(p['sous_titre']); t = temps_des_mots([w for w, _ in mots], m); seg = m.get('segments') or [[m['debut'], m['fin']]]
+        for k, ((w, cle), a) in enumerate(zip(mots, t)):
+            fin = next((s[1] for s in seg if s[0] - .02 <= a < s[1]), m['fin'])
+            r.append((w, a, min(fin, t[k + 1]) if k + 1 < len(t) else fin, bool(cle)))
+    return r
+
+
+def temps_du_mot(e, minutage, repere, fin=False):
+    """« p04:Minuit » : l'instant où la voix dit ce mot (où elle finit de le dire, avec `fin`). Un mot absent de la phrase est une faute de l'épisode, jamais une approximation."""
     id_, _, mot = repere.partition(':')
     rang = next((k for k, p in enumerate(e['phrases']) if p['id'] == id_), None)
     if rang is None:
@@ -81,25 +100,27 @@ def temps_du_mot(e, minutage, repere):
     t = exact if exact is not None else G.instant_du_mot(mot, mots, temps, None)
     if t is None:
         raise ValueError(f'mot « {mot} » absent de la phrase {id_}')
-    return t
+    return next(x[2] for x in mots_dits(e, minutage) if abs(x[1] - t) < .002) if fin else t
 
 
-def _instants(v, e, minutage, origine):
-    """Remplace chaque {"mot": …} des réglages par des secondes depuis `origine`."""
+def _instants(v, e, minutage, origine, rythme=1):
+    """Remplace chaque {"mot": …} des réglages par des secondes depuis `origine`, comptées sur l'horloge de la scène (`rythme` fois plus lente)."""
     if isinstance(v, dict):
-        if 'mot' in v and set(v) <= {'mot', 'plus'}:
-            return round(temps_du_mot(e, minutage, v['mot']) + v.get('plus', 0) - origine, 3)
-        return {k: _instants(x, e, minutage, origine) for k, x in v.items()}
-    return [_instants(x, e, minutage, origine) for x in v] if isinstance(v, list) else v
+        if 'mot' in v and set(v) <= {'mot', 'plus', 'fin'}:
+            return round((temps_du_mot(e, minutage, v['mot'], v.get('fin')) - origine) / rythme + v.get('plus', 0), 3)
+        return {k: _instants(x, e, minutage, origine, rythme) for k, x in v.items()}
+    return [_instants(x, e, minutage, origine, rythme) for x in v] if isinstance(v, list) else v
 
 
 def derouler(e, minutage):
     """Les plans de l'épisode avec leur début, leur fin (calés sur une image) et leur matière réelle : un clip absent laisse sa place au repli."""
     cale = lambda t: round(round(t * IPS) / IPS, 4)
-    debuts = []
+    debuts, rangs = [], {p['id']: k for k, p in enumerate(e['phrases'])}
+    def avance(a):
+        k = rangs.get(a, 0); return min(e.get('avance', AVANCE), (minutage[k]['debut'] - minutage[k - 1]['fin']) / 2) if k else 0
     for k, p in enumerate(e['plans']):
         a = p['a']
-        t = temps_du_mot(e, minutage, a['mot']) + a.get('plus', 0) if isinstance(a, dict) else temps_du_mot(e, minutage, a) - (0 if ':' in a else .08)
+        t = temps_du_mot(e, minutage, a['mot']) + a.get('plus', 0) if isinstance(a, dict) else temps_du_mot(e, minutage, a) - (0 if ':' in a else avance(a))
         debuts.append(0.0 if k == 0 else cale(max(0, t)))
     fin = cale(minutage[-1]['fin'] + e.get('fin', 3.0))
     sortie = []
@@ -116,11 +137,14 @@ def derouler(e, minutage):
             else:
                 raise ValueError(f'plan {p["id"]} : clip {p["clip"]} absent et sans repli')
         q.update(debut=debut, fin=terme, episode=e['id'])
+        if q['matiere'] == 'scene': q['rythme'] = r = p.get('rythme', e.get('rythme', RYTHME))
+        else: r = 1
         for champ in ('reglages', 'textes', 'sons', 'depuis'):
             if champ in q:
-                q[champ] = _instants(q[champ], e, minutage, debut)
+                q[champ] = _instants(q[champ], e, minutage, debut, r if champ in ('reglages', 'sons') else 1)
+        for s in q.get('sons', []): s['quand'] = round(s.get('quand', 0) * r, 3)          # un son se pose à l'instant du geste, donc sur l'horloge de la scène
         if q['matiere'] == 'scene':
-            q['reglages'] = {'duree': round(terme - debut, 3), **q.get('reglages', {})}
+            q['reglages'] = {'duree': round((terme - debut) / r, 3), **q.get('reglages', {})}
         sortie.append(q)
     return sortie
 
@@ -173,6 +197,30 @@ def verifier(e, plans):
         raise ValueError('tiret dans : ' + ' | '.join(fautes))
 
 
+def sons_mauvais(e, plans, minutage):
+    """Peu de sons, propres : un enregistrement libre de la banque, un par geste, jamais deux à la fois, jamais sous un mot important, jamais lancé sur la voix."""
+    B, mal, mots = sons.banque(), [], mots_dits(e, minutage); parle = [s for m in minutage for s in m.get('segments') or [[m['debut'], m['fin']]]]
+    tous = sorted((p['debut'] + s.get('quand', 0), s['son'], p['id']) for p in plans for s in p.get('sons', []))
+    for t, n, p in tous:
+        if n not in B: mal.append(f'{p} : « {n} » n’est pas un enregistrement libre de la banque'); continue
+        if any(a + .04 < t + .02 and t + .05 < b - .04 for a, b in parle): mal.append(f'{p} : « {n} » à {t:.2f} s commence sous la voix')
+        for w, a, b, cle in mots:
+            if cle and t < b - .04 and t + B[n]['utile'] > a + .04: mal.append(f'{p} : « {n} » à {t:.2f} s sous le mot « {w} »')
+    for (t, n, p), (u, m, _) in zip(tous, tous[1:]):
+        if u < t + B.get(n, {'duree': 1})['duree'] + .1: mal.append(f'{p} : « {n} » et « {m} » en même temps ({t:.2f} s)')
+    if len(tous) > max(2, plans[-1]['fin'] / 4.5): mal.append(f'trop de sons : {len(tous)} pour {plans[-1]["fin"]:.0f} s')
+    return mal
+
+
+def trier_les_sons(e, plans, minutage):
+    """Le robot propose un son par plan ; ceux qui tomberaient mal (sous la voix, l'un sur l'autre, trop nombreux) se retirent, les autres restent."""
+    for _ in range(sum(len(p.get('sons', [])) for p in plans)):
+        if not sons_mauvais(e, plans, minutage): break
+        def sans(p, x): return [{**q, 'sons': [y for y in q['sons'] if y is not x]} if q is p else q for q in plans]
+        p, x = min(((p, x) for p in plans for x in p.get('sons', [])), key=lambda c: (len(sons_mauvais(e, sans(*c), minutage)), -(c[0]['debut'] + c[1].get('quand', 0)) if c[1]['son'] != 'cloche' else 1))
+        p['sons'] = [y for y in p['sons'] if y is not x]
+
+
 # ---------- les images des plans ----------
 
 def _mots_des_reglages(v):
@@ -200,7 +248,7 @@ def fichiers_de_scene(nom, reglages=None):
 def dossier_images(p):
     base = os.path.join(dossier(p['episode']), 'images')
     if p['matiere'] == 'scene':
-        cle = _empreinte(_contenu(*fichiers_de_scene(p['scene'], p['reglages'])), p['reglages'], p.get('passes', PASSES))
+        cle = _empreinte(_contenu(*fichiers_de_scene(p['scene'], p['reglages'])), p['reglages'], p.get('passes', PASSES), *([p['rythme']] if p.get('rythme', 1) != 1 else []))
     else:
         f = p.get('fichier') or source_archive(p)
         s = os.stat(f)
@@ -235,7 +283,7 @@ def calculer(plans, rendre=moteur, lot=(1, 1), minutes=None, maintenant=time.tim
                 log('arrêt à l’heure : il reste des images, relancer la même commande')
                 return False
             paquet = manquent[j:j + PAQUET]
-            r = rendre({'scene': p['scene'], 'reglages': p['reglages'], 'passes': p.get('passes', PASSES), 'ips': IPS, 'largeur': L, 'hauteur': H,
+            r = rendre({'scene': p['scene'], 'reglages': p['reglages'], 'passes': p.get('passes', PASSES), 'ips': IPS, 'rythme': p.get('rythme', 1), 'largeur': L, 'hauteur': H,
                         'images': paquet, 'dossier': d, 'logiciel': logiciel})
             log(p['id'], f'{j + len(paquet)}/{len(manquent)}', r or '')
     return True
@@ -397,6 +445,30 @@ def _sans_blancs(brut):
     return f
 
 
+def aerer(segments, air):
+    """L'air ajouté dans une phrase, là où la voix marque déjà une vraie pause : [(où couper, durée)], et les morceaux parlés, intacts, à leur nouvelle place."""
+    coupes, neufs, plus = [], [], 0.0
+    for k, (a, b) in enumerate(segments):
+        if air and k and a - segments[k - 1][1] >= PAUSE_VRAIE:
+            coupes.append((round((a + segments[k - 1][1]) / 2, 3), air)); plus += air
+        neufs.append([round(a + plus, 3), round(b + plus, 3)] if plus else [a, b])
+    return coupes, neufs
+
+
+def _aeree(f, coupes):
+    """La phrase avec ses silences allongés, au millième ; la voix elle même n'est ni ralentie ni refaite."""
+    if not coupes: return f
+    g = f'{f[:-4]}-{_empreinte(coupes)}.wav'
+    if not os.path.exists(g):
+        bornes = [0] + [c for c, _ in coupes] + [None]; n = len(coupes) + 1
+        fil = [f'[0:a]asplit={n}' + ''.join(f'[e{k}]' for k in range(n))]
+        for k in range(n):
+            fin, silence = f':end={bornes[k + 1]}' if bornes[k + 1] else '', f',apad=pad_dur={coupes[k][1]}' if k < n - 1 else ''
+            fil.append(f'[e{k}]atrim=start={bornes[k]}{fin},asetpts=PTS-STARTPTS{silence}[m{k}]')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-filter_complex', ';'.join(fil) + ';' + ''.join(f'[m{k}]' for k in range(n)) + f'concat=n={n}:v=0:a=1[s]', '-map', '[s]', g], check=True)
+    return g
+
+
 def faire_voix(e, dire=None):
     """La voix gratuite, une phrase à la fois : une phrase déjà dite (même texte, même voix, même vitesse) n'est pas redemandée."""
     d = os.path.join(dossier(e['id']), 'voix')
@@ -410,54 +482,71 @@ def faire_voix(e, dire=None):
             son = (dire or google_tts.dire)(p.get('lu', p['dit']), voix, e['vitesse'], cle)
             open(brut, 'wb').write(son)
         f = _sans_blancs(brut)
-        duree = google_tts.duree(f)
-        t += p.get('silence_avant', PAUSE if minutage else 0)
-        minutage.append({'id': p['id'], 'debut': round(t, 3), 'fin': round(t + duree, 3), 'segments': [[round(t + a, 3), round(t + b, 3)] for a, b in google_tts.morceaux_de_voix(f, duree)]})
+        coupes, parle = aerer(google_tts.morceaux_de_voix(f, google_tts.duree(f)), p.get('air', e.get('air', AIR)))
+        f = _aeree(f, coupes); duree = google_tts.duree(f)
+        t += p.get('silence_avant', e.get('pause', PAUSE) if minutage else 0)
+        minutage.append({'id': p['id'], 'debut': round(t, 3), 'fin': round(t + duree, 3), 'segments': [[round(t + a, 3), round(t + b, 3)] for a, b in parle]})
         morceaux.append((round(t, 3), f))
         t += duree
     json.dump(minutage, open(os.path.join(d, 'minutage.json'), 'w'), indent=1)
     return minutage, morceaux
 
 
+# La boîte à musique s'éteint entre deux notes (jusqu'à 30 dB) : un peu de salle et une main qui retient les attaques la rendent basse ET continue.
+TENUE = 'aecho=.9:.8:170|340|510|760:.5|.38|.28|.2,acompressor=threshold=-34dB:ratio=3:attack=25:release=350:knee=6,volume=3dB'
+
+
 def mixer(e, plans, minutage, sortie):
-    """Voix, bruitages posés à l'instant du mot, ambiance de chaque plan et nappe ; la nappe et l'ambiance s'effacent sous la voix. Niveau : 14 LUFS négatifs."""
+    """Voix, bruitages de la banque, ambiance de chaque plan et nappe. Les bruitages se règlent sur la voix mesurée (sons.SOUS_LA_VOIX) ; la nappe reste
+    basse et continue, à peine plus douce sous la voix. Tout le film est monté du même gain jusqu'à 14 LUFS négatifs : rien ne pompe."""
     total = plans[-1]['fin']
     entrees, filtres, pistes = [], [], {'voix': [], 'bruits': [], 'fonds': []}
 
-    def ajouter(f, t, gain, groupe, fondu=None, boucle=None):
+    def ajouter(f, t, gain, groupe, fondu=None, boucle=None, entree=None):
         k = entrees.count('-i')
         entrees.extend((['-stream_loop', '-1'] if boucle else []) + ['-i', f])
         duree = f'atrim=0:{boucle:.3f},' if boucle else ''
-        fd = f'afade=t=in:d={fondu},afade=t=out:st={max(0, boucle - fondu):.3f}:d={fondu},' if fondu and boucle else ''
+        fd = f'afade=t=in:d={entree or fondu},afade=t=out:st={max(0, boucle - fondu):.3f}:d={fondu},' if fondu and boucle else ''
         filtres.append(f'[{k}:a]aresample=48000,aformat=channel_layouts=stereo,{duree}{fd}volume={gain}dB,adelay={max(0, round(t * 1000))}:all=1[s{k}]')
         pistes[groupe].append(f'[s{k}]')
+    mix = lambda noms, nom: f'{"".join(noms)}amix=inputs={len(noms)}:normalize=0:duration=longest[{nom}]'
+    ffmpeg = lambda f, x: subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *entrees, '-filter_complex', ';'.join(f), '-map', '[m]', '-ar', '48000', '-c:a', 'pcm_s16le' if x == sortie else 'pcm_f32le', x], check=True)
+    voix, brut = sortie[:-4] + '-voix.wav', sortie[:-4] + '-brut.wav'
     for t, f in faire_voix(e)[1]:
         ajouter(f, t, 0, 'voix')
+    ffmpeg(filtres + [mix(pistes['voix'], 'v0'), f'[v0]highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120:makeup=2,apad=whole_dur={total:.3f}[m]'], voix)
+    parle = sons.niveau_parle(voix); entrees, filtres = ['-i', voix], ['[0:a]asplit[v][clef]']; B = sons.banque()
     for p in plans:
         for s in p.get('sons', []):
-            ajouter(sons.chemin(s['son']), p['debut'] + s.get('quand', 0), s.get('gain', -8), 'bruits')
+            ajouter(sons.chemin(s['son']), p['debut'] + s.get('quand', 0), sons.gain_du_son(s['son'], parle, s.get('ecart', 0)) if s['son'] in B else s.get('gain', -8), 'bruits')
         if p.get('ambiance'):
             ajouter(sons.chemin(p['ambiance']), max(0, p['debut'] - .15), p.get('ambiance_gain', -20), 'fonds', .3, p['fin'] - p['debut'] + .3)
     for n in e.get('nappes', []):
         a, b = [temps_du_mot(e, minutage, x['mot']) + x.get('plus', 0) if isinstance(x, dict) else x for x in (n['de'], n.get('a', total))]
-        ajouter(sons.chemin(n['son']), a, n.get('gain', -20), 'fonds', n.get('fondu', 1.0), b - a)
-    mix = lambda noms, nom: f'{"".join(noms)}amix=inputs={len(noms)}:normalize=0:duration=longest[{nom}]'
-    filtres += [mix(pistes['voix'], 'v0'), f'[v0]highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120:makeup=2,apad=whole_dur={total:.3f},asplit[v][clef]']
+        f, fondu = sons.chemin(n['son']), n.get('fondu', 1.0); tour = google_tts.duree(f) - sons.RESONANCE if n['son'].startswith('boite_') and not e.get('anciens_sons') else b - a
+        for k in range(max(1, math.ceil((b - a) / tour))):                       # la reprise tombe en mesure, pendant que la dernière note du tour d'avant s'éteint
+            ajouter(f, a + k * tour, n.get('gain', -20), 'fonds', fondu, min(b - a - k * tour, tour + sons.RESONANCE) if tour < b - a else b - a, .01 if k else None)
     suite = '[v]'
     if pistes['bruits']:
         filtres.append(mix(pistes['bruits'], 'b')); suite += '[b]'
     if pistes['fonds']:
-        filtres += [mix(pistes['fonds'], 'f0'), '[f0][clef]sidechaincompress=threshold=.03:ratio=5:attack=40:release=420[f]']; suite += '[f]'
+        filtres += [mix(pistes['fonds'], 'f00'), f"[f00]{'anull' if e.get('anciens_sons') else TENUE}[f0]", '[f0][clef]sidechaincompress=threshold=.03:ratio=2:attack=120:release=900[f]']; suite += '[f]'
     else:
         filtres.append('[clef]anullsink')
-    filtres.append(f'{suite}amix=inputs={suite.count("[")}:normalize=0:duration=longest,atrim=0:{total:.3f},apad=whole_dur={total:.3f},afade=t=out:st={total - .5:.3f}:d=0.5,loudnorm=I=-14:TP=-1.5:LRA=11[m]')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *entrees, '-filter_complex', ';'.join(filtres), '-map', '[m]', '-ar', '48000', sortie], check=True)
+    ffmpeg(filtres + [f'{suite}amix=inputs={suite.count("[")}:normalize=0:duration=longest,atrim=0:{total:.3f},apad=whole_dur={total:.3f},afade=t=out:st={total - .5:.3f}:d=0.5[m]'], brut)
+    j = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', brut, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    mesure = float(re.findall(r'I:\s*(-?[\d.]+) LUFS', j)[-1]); entrees = ['-i', brut]
+    ffmpeg([f'[0:a]volume={min(24, -14 - mesure):.2f}dB,alimiter=limit=.82:attack=4:release=80:level=0,aresample=48000[m]'], sortie)
+    json.dump({'voix_db': round(parle, 1), 'sous_la_voix_db': sons.SOUS_LA_VOIX, 'gain_final_db': round(-14 - mesure, 2)}, open(sortie[:-4] + '-niveaux.json', 'w'))
 
 
 def monter(e, minutes=None, rendre=moteur):
     minutage, _ = faire_voix(e)
     plans = derouler(e, minutage)
     verifier(e, plans)
+    if e.get('sons_tries'): trier_les_sons(e, plans, minutage)
+    mal = [] if e.get('anciens_sons') else sons_mauvais(e, plans, minutage)
+    if mal: raise ValueError('bruitages : ' + ' ; '.join(mal))
     d, depart = dossier(e['id']), time.time()
     dossiers = [habiller(e, p, minutage, rendre, minutes=minutes, depart=depart) for p in plans]
     liste = os.path.join(d, 'images.txt')

@@ -38,7 +38,7 @@ def refuse(f, *mots):
 
 def test_les_plans_se_calent_sur_le_mot_dit():
     p = D.derouler(episode(), MINUTAGE)
-    assert [x['id'] for x in p] == ['un', 'deux'] and p[0]['debut'] == 0 and p[0]['fin'] == p[1]['debut'] and 2.3 < p[1]['debut'] <= 2.5
+    assert [x['id'] for x in p] == ['un', 'deux'] and p[0]['debut'] == 0 and p[0]['fin'] == p[1]['debut'] == 2.2667      # l'image s'ouvre dans la moitié du silence
     assert 0.3 < p[0]['reglages']['instants'][0] < 1.6                      # le mot « effacé », en secondes depuis le début du plan
     assert p[1]['fin'] == 6.0                                               # la carte de fin est comptée
 
@@ -138,11 +138,85 @@ def test_la_voix_n_est_demandee_qu_une_fois_et_le_son_se_mixe():
         dits.append(texte); b = io.BytesIO(); w = wave.open(b, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
         w.writeframes(array.array('h', (int(9000 * math.sin(k / 9)) if 7000 < k < 40000 else 0 for k in range(48000))).tobytes()); w.close(); return b.getvalue()
     dits, e = [], episode(id='son', voix='Fenrir', vitesse=1.05, nappes=[{'son': 'tension', 'de': 0, 'gain': -18}]); os.environ['GOOGLE_TTS_CLE'] = 'essai'
-    e['plans'][0]['sons'] = [{'son': 'pose', 'quand': {'mot': 'a:effacé'}}]
+    e['plans'][0]['sons'] = [{'son': 'bois', 'quand': {'mot': 'a:vendredi', 'fin': True}}]
     m, _ = D.faire_voix(e, dire); assert len(dits) == 2 and D.faire_voix(e, dire)[0] == m and len(dits) == 2
     assert m[0]['fin'] < 1.7 and abs(m[1]['debut'] - m[0]['fin'] - D.PAUSE) < .01          # les blancs de la voix sont coupés
     f = os.path.join(D.dossier('son'), 'son.wav'); plans = D.derouler(e, m); D.mixer(e, plans, m, f)
     with wave.open(f) as w: assert abs(w.getnframes() / w.getframerate() - plans[-1]['fin']) < .05
+
+
+def test_la_scene_se_joue_plus_lentement_que_la_voix():
+    """Fondateur, 26/12/2026 : « un peu trop rapide dans les animation ». La scène a sa propre horloge, un quart plus lente ; la voix garde la sienne."""
+    lent, vif = [D.derouler(episode(rythme=r), MINUTAGE)[0] for r in (1.25, 1)]
+    assert D.derouler(episode(), MINUTAGE)[0]['rythme'] == D.RYTHME >= 1.2
+    assert abs(lent['reglages']['instants'][0] * 1.25 - vif['reglages']['instants'][0]) < .003      # le mot reste sur le mot
+    assert abs(lent['reglages']['duree'] * 1.25 - vif['reglages']['duree']) < .003 and lent['fin'] == vif['fin']
+    e = episode(rythme=1.25); e['plans'][0].update(reglages={'q': 1.0}, sons=[{'son': 'pose', 'quand': 1.0}, {'son': 'pose', 'quand': {'mot': 'a:effacé', 'plus': .4}}])
+    p = D.derouler(e, MINUTAGE)[0]; assert p['reglages']['q'] == 1.0 and p['sons'][0]['quand'] == 1.25          # un son suit le geste qui le fait
+    assert abs(p['sons'][1]['quand'] - (vif['reglages']['instants'][0] + .5)) < .003
+    assert D.dossier_images(lent) != D.dossier_images(vif)
+    vu = []; D.calculer([D.derouler(episode(rythme=1.3), MINUTAGE)[0]], lambda d: vu.append(d)); assert vu[0]['rythme'] == 1.3
+
+
+def test_la_voix_respire_sans_changer_de_vitesse():
+    """Plus d'air entre les phrases, et aux vraies pauses d'une phrase ; les morceaux parlés gardent leur durée au millième."""
+    assert D.PAUSE >= .8
+    seg = [[0, 1.0], [1.4, 2.0], [2.15, 3.0]]; coupes, neufs = D.aerer(seg, .3)
+    assert coupes == [(1.2, .3)] and neufs == [[0, 1.0], [1.7, 2.3], [2.45, 3.3]]                # la pause de 0,15 s n'est pas une respiration
+    assert D.aerer(seg, 0) == ([], seg)
+
+
+def test_les_bruitages_sont_peu_nombreux_libres_et_jamais_sous_un_mot_important():
+    """Fondateur, 26/12/2026 : « remplacer les sfx trop brouillon qui gache le rendu ». De vrais enregistrements libres, un par geste, dans l'air de la voix."""
+    import sons
+    B = sons.banque(); assert {'dechirure', 'feuille', 'page', 'bois', 'tiroir', 'loquet', 'cloche'} <= set(B)
+    for n, x in B.items():
+        assert x['preuve'] and x['page'].startswith('https://commons.wikimedia.org/') and x['auteur'] and len(x['sha1_original']) == 40, n
+        assert os.path.exists(sons.chemin(n)) and x['duree'] <= 1.5 and x['utile'] <= .8, n
+    e = episode(); m = [{'debut': 0.6, 'fin': 2.0, 'segments': [[0.6, 2.0]]}, {'debut': 3.0, 'fin': 5.0, 'segments': [[3.0, 5.0]]}]
+    def mal(*sons_): return D.sons_mauvais(e, [{'id': 'un', 'debut': 0, 'fin': 14, 'sons': [{'son': n, 'quand': q} for n, q in sons_]}], m)
+    assert mal(('dechirure', .1), ('bois', 2.1), ('cloche', 5.1)) == []
+    assert 'libre' in mal(('eboulis', 2.1))[0]                                   # un ancien son fabriqué
+    assert 'sous la voix' in mal(('bois', 1.0))[0]                               # il commence pendant que la voix parle
+    assert 'vendredi' in ' '.join(mal(('bois', 1.75)))                           # sous un mot important
+    assert 'en même temps' in ' '.join(mal(('page', 2.1), ('bois', 2.3)))
+    assert 'trop de sons' in ' '.join(mal(('bois', .1), ('bois', 2.1), ('bois', 2.5), ('bois', 5.1), ('bois', 5.5)))
+
+
+def test_un_son_se_pose_a_la_fin_d_un_mot_et_le_plan_s_ouvre_avant_la_voix():
+    e = episode(); e['plans'][0]['sons'] = [{'son': 'bois', 'quand': {'mot': 'a:vendredi', 'fin': True, 'plus': .08}}]
+    p = D.derouler(e, MINUTAGE); assert abs(p[0]['sons'][0]['quand'] - (2.0 + .08 * D.RYTHME)) < .01
+    assert abs(p[1]['debut'] - 2.25) < .02 and D.AVANCE >= .3          # l'image et son geste d'abord, la phrase ensuite
+    e['avance'] = .1; assert abs(D.derouler(e, MINUTAGE)[1]['debut'] - 2.4) < .02
+
+
+def test_la_musique_reprend_en_mesure_sans_laisser_de_trou():
+    """Mesuré le 26/12/2026 : la boîte à musique dure 34 s, le film 58 ; entre les deux tours, un tiers de seconde de vide."""
+    import array, math, sons, wave
+    e = episode(id='nappe', nappes=[{'son': 'boite_mystere', 'de': 0, 'gain': -16}]); d = D.dossier('nappe'); os.makedirs(d, exist_ok=True)
+    blanc = os.path.join(d, 'blanc.wav')
+    with wave.open(blanc, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes(array.array('h', (int(3000 * math.sin(k / 9)) if k < 24000 else 0 for k in range(48000))).tobytes())
+    vraie, D.faire_voix = D.faire_voix, lambda e, dire=None: ([], [(0, blanc)])
+    try: D.mixer(e, [{'debut': 0, 'fin': 45.0}], MINUTAGE, os.path.join(d, 'son.wav'))
+    finally: D.faire_voix = vraie
+    with wave.open(os.path.join(d, 'son.wav')) as w: n = w.getnchannels(); x = array.array('h', w.readframes(w.getnframes()))
+    pas = 4800 * n; r = [math.sqrt(sum(v * v for v in x[i:i + pas:7]) / (pas / 7)) for i in range(48000 * n * 2, 48000 * n * 43, pas)]
+    milieu = sorted(r)[len(r) // 2]; assert min(r) > milieu / 10, (min(r), milieu)                  # jamais plus de 20 dB sous son niveau ordinaire
+
+
+def test_un_bruitage_reste_neuf_decibels_sous_la_voix():
+    import sons
+    assert sons.SOUS_LA_VOIX == 9
+    assert abs(sons.gain_du_son('bois', niveau_voix=-16.0) - (-16.0 - 9 - sons.niveau(sons.chemin('bois')))) < .1
+    assert abs(sons.niveau(sons.chemin('bois')) + 20) < 1.5
+
+
+def test_une_voix_qui_respire_ailleurs_qu_aux_virgules_ne_decale_pas_les_mots():
+    """« Donc, si l'année commence en janvier, c'est à cause d'une guerre » : trois morceaux de voix, trois groupes, mais pas les mêmes (26/12/2026)."""
+    mots = "Donc, si l'année commence en janvier, c'est à cause d'une guerre romaine et d'un roi de France.".split()
+    t = dict(zip(mots, D.temps_des_mots(mots, {'debut': 0, 'fin': 4.1, 'segments': [[0, .52], [.74, 3.08], [3.27, 4.02]]})))
+    assert 2.0 < t['guerre'] < 2.9 and 3.0 < t['roi'] < 3.6
+    juste = D.temps_des_mots(['Problème', ':', 'ils', 'prennent.'], {'debut': 0, 'fin': 2.2, 'segments': [[0, .5], [.92, 2.1]]}); assert juste[2] == .92
 
 
 def test_un_mouvement_vif_ne_recoit_aucune_image_inventee():
@@ -232,6 +306,27 @@ def test_les_episodes_ecrits_tiennent():
         if e.get('plans') and os.path.exists(minutage):
             plans = D.derouler(e, json.load(open(minutage)))
             D.verifier(e, [p for p in plans if p['matiere'] != 'archive'])
+
+
+def test_les_medias_vont_sur_le_disque_rapide_quand_il_est_la():
+    # le fondateur, 26/12/2026 : le SSD d'abord, l'ancien disque sinon ; sur GitHub (aucun fichier local) rien ne change
+    import medias, tempfile
+    with tempfile.TemporaryDirectory() as t:
+        f, vieux = os.path.join(t, 'medias.txt'), os.path.join(t, 'disque'); os.makedirs(vieux); garde = os.environ.pop('FLIT_DOCUMENTAIRES', None)
+        try:
+            assert medias.dossier('sortie/films', f, t) == os.path.join(t, 'sortie', 'films')
+            open(f, 'w').write('ssd\n' + vieux + '\n'); assert medias.dossier('sortie', f, t) == vieux
+            os.makedirs(os.path.join(t, 'ssd')); assert medias.dossier('sortie', f, t) == os.path.join(t, 'ssd')
+            os.environ['FLIT_DOCUMENTAIRES'] = '/ailleurs'; assert medias.dossier('sortie', f, t) == '/ailleurs'
+        finally:
+            os.environ.pop('FLIT_DOCUMENTAIRES', None)
+            if garde: os.environ['FLIT_DOCUMENTAIRES'] = garde
+
+
+def test_un_son_mal_pose_se_retire_tout_seul_chez_le_robot():
+    p = [{'id': 'a', 'debut': 0, 'fin': 20, 'sons': [{'son': 'page', 'quand': .1}, {'son': 'bois', 'quand': .3}, {'son': 'inconnu', 'quand': 9}, {'son': 'bois', 'quand': 5}, {'son': 'cloche', 'quand': 15}]}]
+    e = {'phrases': [{'id': 'p01', 'dit': 'rien', 'sous_titre': 'rien'}]}; m = [{'debut': 4.5, 'fin': 6, 'segments': [[4.5, 6]], 'mots': []}]
+    assert D.sons_mauvais(e, p, m); D.trier_les_sons(e, p, m); assert D.sons_mauvais(e, p, m) == [] and [x['son'] for x in p[0]['sons']] == ['page', 'cloche'], p
 
 
 if __name__ == '__main__':

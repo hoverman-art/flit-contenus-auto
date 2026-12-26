@@ -14,7 +14,7 @@ export const part = (t, debut, duree) => borne((t - debut) / duree);            
 export const doux = (x) => x * x * (3 - 2 * x);
 export const sortie = (x) => 1 - Math.pow(1 - x, 3);
 export const entree = (x) => x * x * x;
-export const rebond = (x) => { const c = 1.70158; return x <= 0 ? 0 : x >= 1 ? 1 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+export const rebond = (x) => { const c = 1; return x <= 0 ? 0 : x >= 1 ? 1 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 export const chute = (x) => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + .75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + .9375 : n * (x -= 2.625 / d) * x + .984375; };
 export const mele = (a, b, x) => a + (b - a) * x;
 export function hasard(graine) {
@@ -84,7 +84,7 @@ export function essaim(n, geometrie, mat, {ombre = true} = {}) {
 // ---------- le rendu ----------
 const PLEIN = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 
-export function ouvrir({largeur = 1080, hauteur = 1920, passes = 16} = {}) {
+export function ouvrir({largeur = 1080, hauteur = 1920, passes = 16, ips = 30} = {}) {
   const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
   renderer.setPixelRatio(1); renderer.setSize(largeur, hauteur);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -145,7 +145,7 @@ export function ouvrir({largeur = 1080, hauteur = 1920, passes = 16} = {}) {
   let courante = null;
   const van = (i, b) => { let f = 1, r = 0; while (i) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
   return {kit, installer(s) { courante = s; },
-    rendre(t, ips = 30) {
+    rendre(t) {
       renderer.setRenderTarget(cumul); renderer.setClearColor('#000', 0); renderer.clear();
       for (let k = 0; k < passes; k++) {
         courante.maj(t + (passes > 1 ? (van(k + 1, 2) - .5) * .5 / ips : 0));

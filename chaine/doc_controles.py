@@ -4,7 +4,7 @@ import commun, controle, doc_regles as R
 from commun import RACINE, TIRETS, log
 from doc_texte import critiques, lu, pages_plates
 
-DUREE = (35.0, 62.0)
+DUREE = (35.0, 60.5)
 SOUS_TITRES, SERIE, BORD = 1322, 212, 8        # pixels : le haut des sous titres, le bas du nom de la série, la marge des côtés
 
 
@@ -52,8 +52,8 @@ def relever(plans, moteur, dossier, logiciel=True):
     r = {}
     for p in [p for p in plans if p['matiere'] == 'scene']:
         d = os.path.join(dossier, p['id']); shutil.rmtree(d, ignore_errors=True); n = round((p['fin'] - p['debut']) * 30)
-        x = moteur({'scene': p['scene'], 'reglages': p['reglages'], 'passes': 1, 'ips': 30, 'largeur': 216, 'hauteur': 384, 'images': list(range(4, n, 7)), 'dossier': d, 'logiciel': logiciel, 'textes': True})
-        r[p['id']] = {'serie': not p.get('sans_serie'), 'images': [[{**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}} for b in i] for i in x['textes']], 'choses': [any(presente({**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}}) for b in i) for i in x['choses']]}
+        x = moteur({'scene': p['scene'], 'reglages': p['reglages'], 'passes': 1, 'ips': 30, 'rythme': p.get('rythme', 1), 'largeur': 216, 'hauteur': 384, 'images': list(range(4, n, 7)), 'dossier': d, 'logiciel': logiciel, 'textes': True})
+        r[p['id']] = {'serie': not p.get('sans_serie'), 'images': [[{**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}} for b in i] for i in x['textes']], 'choses': [p['scene'] != 'doc' or any(presente({**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}}) for b in i) for i in x['choses']]}
     return r
 
 

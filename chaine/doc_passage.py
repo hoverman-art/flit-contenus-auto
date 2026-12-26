@@ -154,6 +154,7 @@ On avait demandé : {sujet_}
 {("`forme` : si l'objet, le vêtement ou le bâtiment porte une époque, les détails de FORME qui la donnent, en une phrase, d'après ces repères :" + chr(10) + E.REPERES + chr(10) + "`epoques` : la ou les époques où cet objet, AVEC cette forme, pouvait exister. Date ce que tu VOIS, pas ce qu'on avait demandé." + chr(10) + ''.join(f'`{a}` : {b}.' + chr(10) for a, b in T_.items())) if voulues else ''}Réponds en JSON.""", M.objet(**({'forme': 'texte', 'epoques': [E.EPOQUES, {'maxItems': 5}], **{a: 'vrai' for a in T_}} if voulues else {}), vu='texte', conforme='vrai', contredit='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=420)
             rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
             mal = 'ne montre pas ce qui est demandé' if not v['conforme'] else E.refus(voulues, v.get('epoques') or [], {a: v.get(a) for a in T_}) or ('contredit la phrase' if v['contredit'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut'])
+        if not mal and x['genre'] != 'decor': import doc_forme; mal = doc_forme.reproche(sujet_, _dit(d, n), _jpg(f))
         j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k, **({'epoques': v['epoques'], 'forme': v['forme']} if v.get('epoques') else {})}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'], '|', v.get('vu', ''), '|', v.get('forme', ''), v.get('epoques', ''), {a: v.get(a) for a in T_} or '')
         if mal:
             for g in glob.glob(image_f(d['id'], n) + '*.webp'): os.remove(g)
@@ -188,12 +189,18 @@ def remplacer(d):
         garder(episode_f(), S.episode(d['id'], d['question'], d['texte'], d['decoupage'], d['documents'], d['decoupage']['ambiance']))
 
 
+def matieres(ident):
+    """La pierre et le bronze des scènes entières (porte, roue) : les mêmes pour tous les films, posés à côté des dessins de l'épisode."""
+    os.makedirs(image_f(ident, ''), exist_ok=True)
+    for f in glob.glob(os.path.join(RACINE, 'scenes', 'matieres', '*.webp')): shutil.copy(f, image_f(ident, os.path.basename(f)))
+
+
 def ecran():
     import doc_controles as C
     from doc_texte import garder
     d = lire(fiche()); manque = [x['nom'] for x in d['images'] if not (d.get('jugements') or {}).get(x['nom'], {}).get('ok')]
     if manque: log('dessins jamais réussis :', manque); return 1
-    D, e, m, plans = _plans(); t = time.time(); r = C.ecran(C.relever(plans, D.moteur, os.path.join(D.dossier(e['id']), 'releve'), logiciel=sys.platform != 'darwin')); d['ecran'] = r; garder(fiche(), d); log(f'écran ({time.time() - t:.0f} s) :', r); return 0 if r['ok'] else 1
+    matieres(d['id']); D, e, m, plans = _plans(); t = time.time(); r = C.ecran(C.relever(plans, D.moteur, os.path.join(D.dossier(e['id']), 'releve'), logiciel=sys.platform != 'darwin')); d['ecran'] = r; garder(fiche(), d); log(f'écran ({time.time() - t:.0f} s) :', r); return 0 if r['ok'] else 1
 
 
 def finir():

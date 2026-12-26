@@ -10,7 +10,8 @@
    "id": "p01",
    "dit": "Pourquoi l'année commence le 1er janvier ?",
    "sous_titre": "Pourquoi l'année commence le 1er [[janvier]] ?",
-   "sans_sous_titre": true
+   "sans_sous_titre": true,
+   "silence_avant": 0.55
   },
   {
    "id": "p02",
@@ -25,7 +26,8 @@
   {
    "id": "p04",
    "dit": "Compte à partir de mars : ça tombe juste !",
-   "sous_titre": "Compte à partir de [[mars]] : ça tombe juste !"
+   "sous_titre": "Compte à partir de [[mars]] : ça tombe juste !",
+   "air": 0.45
   },
   {
    "id": "p05",
@@ -50,27 +52,30 @@
   {
    "id": "p09",
    "dit": "Au Moyen Âge, l'habitude se perd : l'année change à Noël, en mars ou à Pâques, selon les endroits.",
-   "sous_titre": "Au Moyen Âge, l'habitude se perd : l'année change à [[Noël]], en [[mars]] ou à [[Pâques]], selon les endroits."
+   "sous_titre": "Au Moyen Âge, l'habitude se perd : l'année change à [[Noël]], en [[mars]] ou à [[Pâques]], selon les endroits.",
+   "silence_avant": 1.1,
+   "air": 0.35
   },
   {
    "id": "p10",
    "dit": "En 1564, le roi Charles IX tranche : ce sera le 1er janvier dans toute la France.",
-   "sous_titre": "En [[1564]], le roi Charles IX tranche : ce sera le [[1er janvier]] dans toute la France."
+   "sous_titre": "En [[1564]], le roi Charles IX tranche : ce sera le [[1er janvier]] dans toute la France.",
+   "air": 0.35
   },
   {
    "id": "p11",
    "dit": "Donc, si l'année commence en janvier, c'est à cause d'une guerre romaine et d'un roi de France.",
    "sous_titre": "Donc, si l'année commence en [[janvier]], c'est à cause d'une [[guerre]] romaine et d'un [[roi]] de France.",
-   "silence_avant": 0.5
+   "silence_avant": 0.95
   },
   {
    "id": "p12",
    "dit": "Tu le savais ? Teste ta culture générale sur Flit.",
    "sous_titre": "Tu le savais ? Teste ta culture générale sur [[Flit]].",
-   "silence_avant": 0.45
+   "silence_avant": 0.95
   }
  ],
- "fin": 2.0,
+ "fin": 2.4,
  "planche": 1,
  "nappes": [
   {
@@ -112,7 +117,7 @@
      "haut": "JANVIER",
      "grand": "1"
     },
-    "arrache": 0.42,
+    "arrache": 0.16,
     "titreH": 0.64,
     "titreY": 4.28,
     "titre": [
@@ -164,7 +169,7 @@
       }
      ],
      [
-      2.06,
+      2.25,
       {
        "x": 0,
        "y": 0.75,
@@ -178,29 +183,8 @@
    },
    "sons": [
     {
-     "son": "bouquet",
-     "quand": 0.0,
-     "gain": -13
-    },
-    {
-     "son": "dechire",
-     "quand": 0.44,
-     "gain": -5
-    },
-    {
-     "son": "souffle",
-     "quand": 0.72,
-     "gain": -9
-    },
-    {
-     "son": "bouquet",
-     "quand": 0.78,
-     "gain": -12
-    },
-    {
-     "son": "bouquet",
-     "quand": 1.4,
-     "gain": -14
+     "son": "dechirure",
+     "quand": 0.2
     }
    ],
    "matiere": "scene",
@@ -250,7 +234,7 @@
       }
      ],
      [
-      1.2,
+      1.4,
       {
        "x": 0.1,
        "y": -0.7,
@@ -261,7 +245,7 @@
       }
      ],
      [
-      2.7,
+      2.75,
       {
        "x": 0,
        "y": 0.4,
@@ -275,25 +259,8 @@
    },
    "sons": [
     {
-     "son": "souffle",
-     "quand": 0,
-     "gain": -12
-    },
-    {
-     "son": "etoffe",
-     "quand": {
-      "mot": "p02:mars",
-      "plus": -0.15
-     },
-     "gain": -6
-    },
-    {
-     "son": "foule",
-     "quand": {
-      "mot": "p02:mars",
-      "plus": 0
-     },
-     "gain": -10
+     "son": "page",
+     "quand": 0.02
     }
    ],
    "matiere": "scene",
@@ -315,7 +282,8 @@
       "quand": -0.12,
       "quandVaut": {
        "mot": "p03:septième",
-       "plus": 0.1
+       "fin": true,
+       "plus": -0.12
       }
      },
      {
@@ -328,7 +296,8 @@
       },
       "quandVaut": {
        "mot": "p03:dixième",
-       "plus": 0.1
+       "fin": true,
+       "plus": -0.12
       }
      }
     ],
@@ -384,7 +353,7 @@
       }
      ],
      [
-      5.5,
+      5.0,
       {
        "x": 0,
        "y": 0.5,
@@ -398,54 +367,20 @@
    },
    "sons": [
     {
-     "son": "palettes",
-     "quand": 0,
-     "gain": -9
-    },
-    {
-     "son": "coup_de_pierre",
-     "quand": 0.28,
-     "gain": -11
-    },
-    {
-     "son": "coup_de_pierre",
+     "son": "bois",
      "quand": {
       "mot": "p03:septième",
-      "plus": 0.32
-     },
-     "gain": -5
+      "fin": true,
+      "plus": 0.12
+     }
     },
     {
-     "son": "eboulis",
-     "quand": {
-      "mot": "p03:septième",
-      "plus": 0.4
-     },
-     "gain": -8
-    },
-    {
-     "son": "palettes",
-     "quand": {
-      "mot": "p03:décembre",
-      "plus": -0.1
-     },
-     "gain": -10
-    },
-    {
-     "son": "coup_de_pierre",
+     "son": "bois",
      "quand": {
       "mot": "p03:dixième",
-      "plus": 0.32
-     },
-     "gain": -5
-    },
-    {
-     "son": "eboulis",
-     "quand": {
-      "mot": "p03:dixième",
-      "plus": 0.4
-     },
-     "gain": -8
+      "fin": true,
+      "plus": 0.12
+     }
     }
    ],
    "matiere": "scene",
@@ -483,7 +418,7 @@
      "nb": 10,
      "quand": {
       "mot": "p04:mars",
-      "plus": 0
+      "plus": -0.1
      },
      "pas": 0.085,
      "forts": [
@@ -504,7 +439,7 @@
       }
      ],
      [
-      0.7,
+      0.9,
       {
        "x": 0.4,
        "y": 3.2,
@@ -515,7 +450,7 @@
       }
      ],
      [
-      1.7,
+      2.0,
       {
        "x": 0.35,
        "y": 2.0,
@@ -526,7 +461,7 @@
       }
      ],
      [
-      2.3,
+      2.95,
       {
        "x": 0.35,
        "y": 1.95,
@@ -540,97 +475,11 @@
    },
    "sons": [
     {
-     "son": "souffle",
-     "quand": 0,
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.0
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.085
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.17
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.255
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.34
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.42500000000000004
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.51
-     },
-     "gain": -7
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.5950000000000001
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.68
-     },
-     "gain": -13
-    },
-    {
-     "son": "jeton",
-     "quand": {
-      "mot": "p04:mars",
-      "plus": 0.765
-     },
-     "gain": -7
-    },
-    {
      "son": "cloche",
      "quand": {
       "mot": "p04:mars",
-      "plus": 0.77
-     },
-     "gain": -9
+      "plus": 0.675
+     }
     }
    ],
    "matiere": "scene",
@@ -682,8 +531,9 @@
       0.455
      ],
      "quand": {
-      "mot": "p06",
-      "plus": 0.05
+      "mot": "p05:Espagne",
+      "fin": true,
+      "plus": 0.22
      },
      "image": "temple",
      "chef": {
@@ -811,63 +661,7 @@
      ]
     ]
    },
-   "sons": [
-    {
-     "son": "souffle",
-     "quand": 0.05,
-     "gain": -13
-    },
-    {
-     "son": "brasier",
-     "quand": {
-      "mot": "p05:guerre",
-      "plus": -0.1
-     },
-     "gain": -9
-    },
-    {
-     "son": "armes",
-     "quand": {
-      "mot": "p05:guerre",
-      "plus": 0.42
-     },
-     "gain": -7
-    },
-    {
-     "son": "souffle",
-     "quand": {
-      "mot": "p06",
-      "plus": -0.05
-     },
-     "gain": -11
-    },
-    {
-     "son": "palettes",
-     "quand": {
-      "mot": "p06",
-      "plus": 0.25
-     },
-     "gain": -15
-    },
-    {
-     "son": "papier",
-     "quand": {
-      "mot": "p06:consuls",
-      "plus": -0.35
-     },
-     "gain": -9
-    },
-    {
-     "son": "pose",
-     "quand": {
-      "mot": "p06:consuls",
-      "plus": -0.1
-     },
-     "gain": -8
-    }
-   ],
-   "ambiance": "mer",
-   "ambiance_gain": -24,
+   "sons": [],
    "passes": 8
   },
   {
@@ -895,8 +689,9 @@
      ]
     ],
     "quand": {
-     "mot": "p07",
-     "plus": 0.1
+     "mot": "p07:Problème",
+     "fin": true,
+     "plus": -0.16
     },
     "quandEcriteau": {
      "mot": "p07:mars",
@@ -915,7 +710,7 @@
       }
      ],
      [
-      0.8,
+      1.0,
       {
        "x": 0,
        "y": 0.2,
@@ -926,7 +721,7 @@
       }
      ],
      [
-      2.6,
+      2.65,
       {
        "x": 0,
        "y": 0.4,
@@ -940,38 +735,20 @@
    },
    "sons": [
     {
-     "son": "chaine",
+     "son": "loquet",
      "quand": {
-      "mot": "p07",
-      "plus": 0.05
-     },
-     "gain": -6
-    },
-    {
-     "son": "souffle",
-     "quand": 0,
-     "gain": -14
-    },
-    {
-     "son": "coup_de_pierre",
-     "quand": {
-      "mot": "p07:mars",
-      "plus": 0.1
-     },
-     "gain": -7
+      "mot": "p07:Problème",
+      "fin": true,
+      "plus": 0.06
+     }
     }
    ],
-   "ambiance": "vent",
-   "ambiance_gain": -20,
    "matiere": "scene",
    "passes": 8
   },
   {
    "id": "07-roue",
-   "a": {
-    "mot": "p08",
-    "plus": -0.14
-   },
+   "a": "p08",
    "matiere": "scene",
    "scene": "doc_roue",
    "reglages": {
@@ -997,8 +774,9 @@
     "nombre": "153",
     "sous": "avant notre ère",
     "pousse": {
-     "mot": "p08:avance",
-     "plus": 0.05
+     "mot": "p08:janvier",
+     "fin": true,
+     "plus": -0.9
     },
     "duree": 1.0,
     "pousseur": {
@@ -1019,7 +797,7 @@
       }
      ],
      [
-      0.42,
+      0.6,
       {
        "x": -0.05,
        "y": 1.1,
@@ -1030,7 +808,7 @@
       }
      ],
      [
-      0.98,
+      1.35,
       {
        "x": 0.1,
        "y": -2.3,
@@ -1041,7 +819,7 @@
       }
      ],
      [
-      2.15,
+      2.4,
       {
        "x": 0.05,
        "y": -2.15,
@@ -1052,7 +830,7 @@
       }
      ],
      [
-      2.85,
+      3.1,
       {
        "x": -0.4,
        "y": 0.2,
@@ -1063,10 +841,7 @@
       }
      ],
      [
-      {
-       "mot": "p08:avance",
-       "plus": 0.75
-      },
+      3.95,
       {
        "x": -0.42,
        "y": 0.32,
@@ -1077,7 +852,7 @@
       }
      ],
      [
-      5.17,
+      4.65,
       {
        "x": -0.42,
        "y": 0.42,
@@ -1110,57 +885,12 @@
    },
    "sons": [
     {
-     "son": "souffle",
-     "quand": 0,
-     "gain": -12
-    },
-    {
-     "son": "burin",
+     "son": "tiroir",
      "quand": {
-      "mot": "p08:153",
-      "plus": 0.0
-     },
-     "gain": -9
-    },
-    {
-     "son": "burin",
-     "quand": {
-      "mot": "p08:153",
-      "plus": 0.2
-     },
-     "gain": -9
-    },
-    {
-     "son": "burin",
-     "quand": {
-      "mot": "p08:153",
-      "plus": 0.4
-     },
-     "gain": -9
-    },
-    {
-     "son": "burin",
-     "quand": {
-      "mot": "p08:notre",
-      "plus": -0.05
-     },
-     "gain": -11
-    },
-    {
-     "son": "meule",
-     "quand": {
-      "mot": "p08:avance",
-      "plus": 0.02
-     },
-     "gain": -7
-    },
-    {
-     "son": "coup_de_pierre",
-     "quand": {
-      "mot": "p08:avance",
-      "plus": 1.05
-     },
-     "gain": -5
+      "mot": "p08:janvier",
+      "fin": true,
+      "plus": 0.1
+     }
     }
    ],
    "passes": 8
@@ -1172,7 +902,7 @@
    "reglages": {
     "id": "nouvel-an",
     "document": "doc2",
-    "ouvre": 0.85,
+    "ouvre": 0.1,
     "lieux": [
      {
       "image": "neige",
@@ -1232,7 +962,7 @@
       }
      ],
      [
-      0.95,
+      0.6,
       {
        "x": 0,
        "y": 0.2,
@@ -1259,7 +989,7 @@
      [
       {
        "mot": "p09:mars",
-       "plus": 0.1
+       "plus": 0
       },
       {
        "x": 0.1,
@@ -1273,7 +1003,7 @@
      [
       {
        "mot": "p09:Pâques",
-       "plus": 0.25
+       "plus": 0.8
       },
       {
        "x": 0,
@@ -1285,7 +1015,7 @@
       }
      ],
      [
-      5.3,
+      6.45,
       {
        "x": 0,
        "y": 1.4,
@@ -1299,62 +1029,8 @@
    },
    "sons": [
     {
-     "son": "dechire",
-     "quand": 0.9,
-     "gain": -9
-    },
-    {
-     "son": "souffle",
-     "quand": 1.1,
-     "gain": -10
-    },
-    {
-     "son": "etoffe",
-     "quand": {
-      "mot": "p09:Noël",
-      "plus": -0.12
-     },
-     "gain": -9
-    },
-    {
-     "son": "cloche",
-     "quand": {
-      "mot": "p09:Noël",
-      "plus": 0
-     },
-     "gain": -11
-    },
-    {
-     "son": "etoffe",
-     "quand": {
-      "mot": "p09:mars",
-      "plus": -0.12
-     },
-     "gain": -9
-    },
-    {
-     "son": "cloche",
-     "quand": {
-      "mot": "p09:mars",
-      "plus": 0
-     },
-     "gain": -11
-    },
-    {
-     "son": "etoffe",
-     "quand": {
-      "mot": "p09:Pâques",
-      "plus": -0.12
-     },
-     "gain": -9
-    },
-    {
-     "son": "cloche",
-     "quand": {
-      "mot": "p09:Pâques",
-      "plus": 0
-     },
-     "gain": -11
+     "son": "page",
+     "quand": 0.1
     }
    ],
    "matiere": "scene",
@@ -1389,7 +1065,8 @@
     },
     "sceau": {
      "mot": "p10:tranche",
-     "plus": 0.12
+     "fin": true,
+     "plus": 0.08
     },
     "partout": {
      "mot": "p10:toute",
@@ -1490,7 +1167,8 @@
      [
       {
        "mot": "p10:tranche",
-       "plus": -0.15
+       "fin": true,
+       "plus": -0.1
       },
       {
        "x": 0.22,
@@ -1504,7 +1182,7 @@
      [
       {
        "mot": "p10:sera",
-       "plus": 0.2
+       "plus": 0
       },
       {
        "x": 0.2,
@@ -1518,7 +1196,7 @@
      [
       {
        "mot": "p10:toute",
-       "plus": 0.1
+       "plus": 0.45
       },
       {
        "x": 0,
@@ -1530,7 +1208,7 @@
       }
      ],
      [
-      5.86,
+      5.75,
       {
        "x": 0,
        "y": 0,
@@ -1544,56 +1222,14 @@
    },
    "sons": [
     {
-     "son": "pose",
-     "quand": {
-      "mot": "p10:1564",
-      "plus": 0
-     },
-     "gain": -9
-    },
-    {
-     "son": "souffle",
-     "quand": {
-      "mot": "p10:Charles",
-      "plus": 0.3
-     },
-     "gain": -12
-    },
-    {
-     "son": "sceau",
+     "son": "bois",
      "quand": {
       "mot": "p10:tranche",
-      "plus": 0.12
-     },
-     "gain": -4
-    },
-    {
-     "son": "souffle",
-     "quand": {
-      "mot": "p10:toute",
-      "plus": -0.4
-     },
-     "gain": -10
-    },
-    {
-     "son": "galop",
-     "quand": {
-      "mot": "p10:toute",
-      "plus": -0.25
-     },
-     "gain": -8
-    },
-    {
-     "son": "palettes",
-     "quand": {
-      "mot": "p10:toute",
-      "plus": 0.05
-     },
-     "gain": -11
+      "fin": true,
+      "plus": 0.08
+     }
     }
    ],
-   "ambiance": "brasier",
-   "ambiance_gain": -26,
    "matiere": "scene",
    "passes": 8
   },
@@ -1694,10 +1330,7 @@
       }
      ],
      [
-      {
-       "mot": "p12",
-       "plus": 0
-      },
+      4.25,
       {
        "x": 0,
        "y": 0.25,
@@ -1709,37 +1342,7 @@
      ]
     ]
    },
-   "sons": [
-    {
-     "son": "bouquet",
-     "quand": 0.2,
-     "gain": -15
-    },
-    {
-     "son": "armes",
-     "quand": {
-      "mot": "p11:guerre",
-      "plus": 0
-     },
-     "gain": -10
-    },
-    {
-     "son": "pose",
-     "quand": {
-      "mot": "p11:guerre",
-      "plus": 0.15
-     },
-     "gain": -7
-    },
-    {
-     "son": "pose",
-     "quand": {
-      "mot": "p11:roi",
-      "plus": 0.1
-     },
-     "gain": -6
-    }
-   ],
+   "sons": [],
    "matiere": "scene",
    "passes": 8
   },
@@ -1850,10 +1453,7 @@
      }
     ],
     "castor": {
-     "quand": {
-      "mot": "p12",
-      "plus": 0.02
-     },
+     "quand": 0.12,
      "flit": {
       "mot": "p12:Flit",
       "plus": -0.05
@@ -1875,7 +1475,7 @@
       }
      ],
      [
-      0.95,
+      1.1,
       {
        "x": 0,
        "y": 0.75,
@@ -1900,7 +1500,7 @@
       }
      ],
      [
-      5.2,
+      4.85,
       {
        "x": 0,
        "y": 0.95,
@@ -1914,60 +1514,16 @@
    },
    "sons": [
     {
-     "son": "dechire",
-     "quand": {
-      "mot": "p12",
-      "plus": 0
-     },
-     "gain": -5
+     "son": "dechirure",
+     "quand": 0.12
     },
     {
-     "son": "pouf",
-     "quand": {
-      "mot": "p12",
-      "plus": 0.02
-     },
-     "gain": -6
-    },
-    {
-     "son": "bouquet",
-     "quand": {
-      "mot": "p12",
-      "plus": 0.15
-     },
-     "gain": -11
-    },
-    {
-     "son": "foule",
-     "quand": {
-      "mot": "p12",
-      "plus": 0.2
-     },
-     "gain": -12
-    },
-    {
-     "son": "pose",
+     "son": "cloche",
      "quand": {
       "mot": "p12:Flit",
-      "plus": 0
-     },
-     "gain": -5
-    },
-    {
-     "son": "bouquet",
-     "quand": {
-      "mot": "p12",
-      "plus": 2.6
-     },
-     "gain": -13
-    },
-    {
-     "son": "bouquet",
-     "quand": {
-      "mot": "p12",
-      "plus": 3.4
-     },
-     "gain": -13
+      "fin": true,
+      "plus": 0.12
+     }
     }
    ],
    "matiere": "scene",

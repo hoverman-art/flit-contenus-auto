@@ -1,0 +1,135 @@
+{
+ "dechirure": {
+  "dit": "une feuille de papier arrachée",
+  "duree": 0.232,
+  "utile": 0.197,
+  "original": "Tearing off small strip.ogg",
+  "auteur": "stephan",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Tearing_off_small_strip.ogg",
+  "sha1_original": "5e5d2952ebd4c781549d47348b533c7441e862f9",
+  "extrait": [
+   0.235,
+   0.36
+  ],
+  "filtre": "highpass=f=220,atempo=.5,lowpass=f=9000"
+ },
+ "feuille": {
+  "dit": "une feuille qui glisse",
+  "duree": 0.64,
+  "utile": 0.59,
+  "original": "Turning a page.ogg",
+  "auteur": "planish",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+  "sha1_original": "874fe04a60cd6eb9f4e187694819e9704863e1d4",
+  "extrait": [
+   1.4,
+   2.04
+  ],
+  "filtre": "highpass=f=250,lowpass=f=8000"
+ },
+ "page": {
+  "dit": "une page tournée, qui se pose",
+  "duree": 0.87,
+  "utile": 0.751,
+  "original": "Turning a page.ogg",
+  "auteur": "planish",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+  "sha1_original": "874fe04a60cd6eb9f4e187694819e9704863e1d4",
+  "extrait": [
+   1.55,
+   2.42
+  ],
+  "filtre": "highpass=f=160,lowpass=f=8000"
+ },
+ "bois": {
+  "dit": "un petit coup sur du bois",
+  "duree": 0.219,
+  "utile": 0.124,
+  "original": "Knocking on wood or door.ogg",
+  "auteur": "stephan",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg",
+  "sha1_original": "7fae9ee6914c84f37bdf558643a07efc5f7587b0",
+  "extrait": [
+   4.62,
+   4.835
+  ],
+  "filtre": "highpass=f=70"
+ },
+ "tiroir": {
+  "dit": "une pièce de bois qui se cale",
+  "duree": 0.388,
+  "utile": 0.15,
+  "original": "Wooden desk drawer.ogg",
+  "auteur": "hugh",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_desk_drawer.ogg",
+  "sha1_original": "05388e169cef95954b864065cfecb5606046067e",
+  "extrait": [
+   5.635,
+   6.02
+  ],
+  "filtre": "highpass=f=70,lowpass=f=7000"
+ },
+ "loquet": {
+  "dit": "un loquet de porte qui se ferme",
+  "duree": 0.337,
+  "utile": 0.086,
+  "original": "Springlocked cellar door.ogg",
+  "auteur": "stephan",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Springlocked_cellar_door.ogg",
+  "sha1_original": "30ed8818c913857b86cb17a4b4109f44458eca83",
+  "extrait": [
+   4.222,
+   4.56
+  ],
+  "filtre": "highpass=f=90,lowpass=f=6000"
+ },
+ "cloche": {
+  "dit": "une petite cloche, un seul coup",
+  "duree": 1.405,
+  "utile": 0.73,
+  "original": "Striking a bell 15cm large.ogg",
+  "auteur": "stephan",
+  "licence": "Domaine public, cédé par son auteur ({{PD-author}})",
+  "preuve": [
+   "Category:PD-author"
+  ],
+  "source": "PDSounds.org, par Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg",
+  "sha1_original": "ab316b7964524e798ef9d0beba9d3f19006e7850",
+  "extrait": [
+   46.345,
+   47.75
+  ],
+  "filtre": "highpass=f=300,lowpass=f=6500"
+ }
+}

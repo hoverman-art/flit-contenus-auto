@@ -1,13 +1,14 @@
 """L'envoi du documentaire, le jeudi, à la place de la vidéo d'actualité (chaine/video.py l'appelle). Une seule porte : doc_regles.peut_publier.
 Le réglage etat/documentaire_reglage.json n'est écrit que par la session principale : {"publier": true, "seul": true, "accord": {"nouvel-an": 123}},
-où 123 est le numéro du passage GitHub dont le film a été REGARDÉ (une liste d'identifiants marche aussi : le dernier film calculé sur main part alors).
+où 123 est le numéro du passage GitHub dont le film a été REGARDÉ ; un film monté sur une machine se dépose dans une release brouillon et se nomme
+{"release": "film-nouvel-an", "sha256": "empreinte de video.mp4"} (une liste d'identifiants marche aussi : le dernier film calculé sur main part alors).
 Absent ou éteint : la chaîne d'avant, sans aucun changement. L'envoi est noté AVANT de partir : une coupure ne le fait jamais partir deux fois
 (video.reprendre_l_envoi regarde alors Post for Me)."""
-import datetime, glob, json, os, shutil, subprocess
-import commun, doc_regles as R
+import datetime, glob, hashlib, json, os, shutil, subprocess
+import commun, doc_regles as R, medias
 from commun import ETAT, RACINE, log
 
-PRET = os.path.join(os.environ.get('FLIT_DOCUMENTAIRES') or os.path.join(RACINE, 'medias'), 'pret')
+PRET = os.path.join(medias.dossier('medias'), 'pret')
 
 
 def _json(nom, defaut):
@@ -28,7 +29,16 @@ def diffuser(media, fiche):
     return video.diffuser({'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig'], 'ia': fiche.get('ia') is True, 'conf_ig': {'is_ai_generated': fiche.get('ia') is True}}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
 
 
-def telecharger(passage, vers): subprocess.run(['gh', 'run', 'download', str(passage), '-R', os.environ['GITHUB_REPOSITORY'], '-n', 'film', '-D', vers], check=True, timeout=900)
+def gh(*a): subprocess.run(['gh', *a], check=True, timeout=900)
+
+
+def telecharger(passage, vers): gh('run', 'download', str(passage), '-R', os.environ['GITHUB_REPOSITORY'], '-n', 'film', '-D', vers)
+
+
+def telecharger_release(a, vers):
+    """Un film fait à la main : ses fichiers sont dans une release brouillon, et l'empreinte de la vidéo dit que c'est bien celle qui a été regardée."""
+    os.makedirs(vers, exist_ok=True); gh('release', 'download', a['release'], '-R', os.environ['GITHUB_REPOSITORY'], '-p', 'video.mp4', '-p', 'fiche.json', '-D', vers)
+    if hashlib.sha256(open(os.path.join(vers, 'video.mp4'), 'rb').read()).hexdigest() != a['sha256']: shutil.rmtree(vers); raise ValueError('ce n’est pas le film regardé')
 
 
 def rapatrier(dossier, partis):
@@ -37,7 +47,7 @@ def rapatrier(dossier, partis):
     for ident, passage in a.items() if isinstance(a, dict) else []:
         if ident in partis or not passage: continue
         shutil.rmtree(os.path.join(dossier, ident), ignore_errors=True); os.makedirs(dossier, exist_ok=True)
-        try: telecharger(passage, dossier)
+        try: telecharger_release(passage, os.path.join(dossier, ident)) if isinstance(passage, dict) else telecharger(passage, dossier)
         except Exception as x: raise commun.Attendu(f'film du passage {passage} introuvable : {type(x).__name__}')
 
 

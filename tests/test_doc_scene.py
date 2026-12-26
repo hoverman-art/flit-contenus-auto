@@ -306,6 +306,37 @@ def test_la_premiere_phrase_d_un_plan_double_n_est_pas_muette():
     n = S.reparer({'plans': p, 'dessins': [{'nom': k, 'prompt': v} for k, v in Z.items()]}, t, D, F); assert [q['phrases'] for q in n['plans']] == [[1], [2], [3], [4], [5]] and n['plans'][2]['type'] == 'mots', n['plans']
 
 
+def test_un_seul_vrai_son_par_plan_pose_dans_le_silence():
+    # 26/12/2026, le fondateur : des bruitages « trop brouillon qui gâche le rendu » ; un geste, un enregistrement libre, avant que la voix reprenne
+    import sons
+    e = S.episode('essai', "Pourquoi l'année commence le 1er janvier ?", T, {'plans': P, 'dessins': []}, D, 'antique')
+    for p in e['plans']: assert len(p['sons']) <= 1 and all(x['son'] in sons.banque() and 'gain' not in x for x in p['sons']), p
+    assert e['sons_tries'] and all(p['a'] == f"p{n:02d}" for p, n in zip(e['plans'], (1, 2, 3, 4, 5))) and not any('silence_avant' in p for p in e['phrases'])
+
+
+def test_les_scenes_neuves_sont_dans_le_catalogue():
+    # les scènes du film du nouvel an (porte close, ville en fête, grande roue), remplies par le robot ; aucune ligne de code écrite par le modèle
+    t = {'phrases': [{'role': 'question', 'dit': "Pourquoi l'année commence le 1er janvier ?", 'faits': []}, {'role': 'fait', 'dit': "À Rome, le nouvel an se fête en mars.", 'faits': ['f1']},
+                     {'role': 'fait', 'dit': "Impossible de partir avant mars.", 'faits': ['f1']}, {'role': 'fait', 'dit': "Alors Rome avance l'année au 1er janvier.", 'faits': ['f1']}, {'role': 'reponse', 'dit': "Donc c'est à cause d'une guerre et d'un roi.", 'faits': ['f1']}]}
+    l = """AMBIANCE antique
+1 | question | cle=janvier / dessin=horloge
+2 | ville | dessin=temple / foule=foule / texte=En mars / mot=mars
+3 | porte | dessin=porte / qui=consul / texte=Pas avant mars / mot=mars
+4 | roue | fond=salle / dessin=consul / de=mars / a=janvier / repere=Nouvel an / mot=janvier
+5 | reponse | dessin=horloge / cle=cause ; texte=une guerre * / mot=guerre ; texte=un roi / mot=roi
+""" + '\n'.join(f'DESSIN {n} : {z}' for n, z in (('horloge', 'a large round clock'), ('temple', 'an ancient roman temple'), ('foule', 'a cheering ancient roman crowd'), ('porte', 'a closed ancient roman bronze door'), ('consul', 'an ancient roman consul seen from behind'), ('salle', 'an empty ancient roman hall')))
+    d = S.lire_plans(l); assert [p['type'] for p in d['plans']] == ['question', 'ville', 'porte', 'roue', 'reponse'], d; bad = lambda d: S.reproches(d, t, F, [])
+    assert bad(d) == [], bad(d); assert S.lire_plans(S.en_lignes(d))['plans'] == d['plans']; assert bad(S.reparer(d, t, [], F)) == [] and [p['type'] for p in S.reparer(d, t, [], F)['plans']] == [p['type'] for p in d['plans']]
+    e = S.episode('essai', 'Pourquoi ?', t, d, [], 'antique'); v, p, r = e['plans'][1:4]
+    assert (v['scene'], p['scene'], r['scene']) == ('doc_ville', 'doc_porte', 'doc_roue') and v['reglages']['banniere']['lignes'] == [['EN', .62], ['MARS', 1]] and [x[0] for x in p['reglages']['ecriteau']] == ['PAS AVANT', 'MARS'] and (r['reglages']['de'], r['reglages']['a']) == (2, 0) and r['reglages']['cases'][8] == 'SEPT.'
+    assert v['origine']['ia'] and {x['nom']: x['genre'] for x in S.images_a_dessiner(d)}['salle'] == 'decor' and [x['l'] for x in S.images_a_dessiner(d) if x['nom'] == 'foule'] == [1024]
+    def avec(i, **k): n = copy.deepcopy(d); n['plans'][i].update(k); return n
+    assert bad(avec(3, de='Noël')) and bad(avec(3, de='janvier')) and bad(avec(2, texte='Fermé en juin')) and bad(avec(1, texte='Pas dit du tout'))
+    ouvert = copy.deepcopy(t); ouvert['phrases'][2]['dit'] = 'Tout le monde part en mars.'; assert any('porte' in x for x in S.reproches(d, ouvert, F, []))          # une porte close ne sert que si quelque chose est empêché
+    deux = copy.deepcopy(d); deux['plans'][1] = {**copy.deepcopy(d['plans'][2]), 'phrases': [2]}; assert bad(deux)                                              # une seule fois par film
+    for nom, par in (('porte', 'consul'), ('salle', None), ('foule', 'temple')): n = S.echanger(d, nom, par); assert nom not in str(n['plans']).replace("'type': 'porte'", '') and not [x for x in bad(n) if 'dessin' in x and 'ne sert' not in x], (nom, bad(n)); S.episode('essai', 'Pourquoi ?', t, n, [], 'antique')
+
+
 def test_la_couronne_va_avec_le_roi():
     p = copy.deepcopy(P); p[3]['objets'] = [{'dessin': 'couronne', 'mot': 'guerre'}, {'dessin': 'epee', 'mot': 'roi'}]; z = [{'nom': k, 'prompt': 'x'} for k in ('horloge', 'couronne', 'epee')]
     assert [(x['dessin'], x['mot']) for x in S.reparer({'plans': p, 'dessins': z}, T, D, F)['plans'][3]['objets']] == [('epee', 'guerre'), ('couronne', 'roi')]

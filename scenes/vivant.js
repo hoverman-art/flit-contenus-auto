@@ -4,8 +4,8 @@ import * as THREE from 'three';
 import {hasard, borne, part, sortie, entree, rebond, doux} from '/scenes/moteur.js';
 
 const canevas = (l, h, peindre) => { const c = document.createElement('canvas'); c.width = l; c.height = h; peindre(c.getContext('2d'), l, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-export const amorti = (x) => x < 0 ? 0 : 1 - Math.exp(-5.5 * x) * Math.cos(11 * x);          // une feuille qui se pose : 4 % de dépassement, puis le calme
-export const secousse = (t, quand, force = 1, vite = 34) => t < quand ? 0 : force * Math.exp(-7 * (t - quand)) * Math.sin(vite * (t - quand));
+export const amorti = (x) => x < 0 ? 0 : 1 - Math.exp(-8 * x) * (Math.cos(7.4 * x) + 8 / 7.4 * Math.sin(7.4 * x));          // une feuille qui se pose : elle part sans à coup, dépasse de 3 %, puis le calme
+export const secousse = (t, quand, force = 1, vite = 34) => t < quand ? 0 : force * .5 * Math.exp(-7 * (t - quand)) * Math.sin(vite * (t - quand));
 
 /** Un trajet d'appareil lisse : [[instant, {…nombres}], …]. Courbe d'Hermite monotone : aucune cassure de vitesse, aucun recul imprévu. */
 export function trajet(cles) {

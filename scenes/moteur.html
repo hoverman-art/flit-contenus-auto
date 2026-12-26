@@ -7,7 +7,7 @@ import * as M from '/scenes/moteur.js';
 const o = JSON.parse(decodeURIComponent(location.hash.slice(1)));
 try {
   await Promise.all(['900 80px Nunito', '800 80px Nunito', '400 80px "Abril Fatface"'].map((f) => document.fonts.load(f, 'ÉÈ0123')));
-  const m = M.ouvrir({passes: o.passes || 16, largeur: o.largeur || 1080, hauteur: o.hauteur || 1920});
+  const m = M.ouvrir({passes: o.passes || 16, largeur: o.largeur || 1080, hauteur: o.hauteur || 1920, ips: o.ips || 30});
   const module_ = await import(`/scenes/${o.scene}.js`);
   m.installer(await module_.creer(m.kit, o.reglages || {}, M));
   window.rendre = (t) => { m.rendre(t); return 1; };

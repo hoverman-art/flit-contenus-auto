@@ -54,6 +54,19 @@ def test_c_est_le_film_regarde_qui_part():
     finally: E.telecharger = garde
 
 
+def test_un_film_fait_a_la_main_vient_d_une_release_et_c_est_bien_lui():
+    # 26/12/2026 : le film du nouvel an est monté sur une machine, aucun passage GitHub ne l'a ; son empreinte dit que c'est le film regardé
+    import hashlib; bon = hashlib.sha256(b'x').hexdigest(); garde, pris = E.gh, []
+    def gh(*a): pris.append(a); v = a[a.index('-D') + 1]; [os.rename(os.path.join(s, n), os.path.join(v, n)) for s in [os.path.join(pret(R.PREMIER), R.PREMIER)] for n in os.listdir(s)]
+    E.gh = gh; os.environ['GITHUB_REPOSITORY'] = 'x/y'
+    try:
+        e = monde({'publier': True, 'accord': {R.PREMIER: {'release': 'film-essai', 'sha256': bon}}}); E.publier(tempfile.mkdtemp()); assert e == ['media', 'post'] and pris[0][:3] == ('release', 'download', 'film-essai'), pris
+        e = monde({'publier': True, 'accord': {R.PREMIER: {'release': 'film-essai', 'sha256': 'autre'}}})
+        try: E.publier(tempfile.mkdtemp()); assert False
+        except commun.Attendu as x: assert e == [] and 'introuvable' in str(x)
+    finally: E.gh = garde
+
+
 def test_un_film_deja_parti_ne_cache_pas_le_suivant():
     e = monde({'publier': True, 'seul': True}); d = pret('nouveau'); os.rename(os.path.join(pret('ancien'), 'ancien'), os.path.join(d, 'ancien')); json.dump([{'id': 'ancien', 'jour': '2026-12-31'}], open(os.path.join(commun.ETAT, 'documentaires.json'), 'w'))
     os.utime(os.path.join(d, 'nouveau', 'fiche.json'), (1, 1)); E.publier(d); assert commun.etat_lire()['video']['documentaire'] == 'nouveau' and e == ['media', 'post']
