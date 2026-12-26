@@ -6,6 +6,14 @@ import commun, doc_modele as M, doc_recherche as D, doc_regles as R
 from commun import ETAT, log
 
 FAITS = os.path.join(ETAT, 'documentaires.json')         # les questions déjà traitées : [{id, question, mots, jour}]
+
+
+def traites():
+    """Les questions déjà traitées : les films sortis, et ceux qui attendent leur jour (etat/documentaire_reglage.json)."""
+    lire = lambda f, vide: json.load(open(f)) if os.path.exists(f) else vide; a = lire(os.path.join(ETAT, 'documentaire_reglage.json'), {}).get('accord')
+    return lire(FAITS, []) + [{'id': i, 'question': x['question']} for i, x in (a.items() if isinstance(a, dict) else []) if isinstance(x, dict) and x.get('question')]
+
+
 FETES = [((1, 1), 'le 1er janvier'), ((1, 6), 'la galette des rois'), ((2, 2), 'la chandeleur, les crêpes'), ((2, 14), 'la Saint Valentin'), ((3, 8), 'le 8 mars'), ((3, 21), 'le printemps'), ((4, 1), "le poisson d'avril"), ((5, 1), 'le muguet du 1er mai'),
          ((6, 21), "la fête de la musique, l'été"), ((7, 14), "le 14 juillet, le feu d'artifice"), ((8, 10), 'les étoiles filantes'), ((9, 1), 'la rentrée'), ((9, 22), "l'automne"), ((10, 31), 'Halloween, la citrouille'), ((11, 11), 'le 11 novembre'),
          ((11, 25), 'la Sainte Catherine'), ((12, 6), 'la Saint Nicolas'), ((12, 21), "l'hiver, le solstice"), ((12, 25), 'Noël, le sapin, la bûche'), ((12, 31), 'le réveillon, le gui')]
@@ -58,7 +66,7 @@ def candidates(d=None):
     try: import semaine; cat = [x['titre'] for x in semaine.sujets()] or semaine.publics()
     except Exception as x: cat = []; log('catalogue muet', type(x).__name__)
     S = [(l, q) for a in amorces(m, cat) for l in ('google', 'youtube', 'tiktok') for q in _suggestions(l, a)]
-    faits = json.load(open(FAITS)) if os.path.exists(FAITS) else []; r = retenir(S, m, faits); log(len(S), 'suggestions,', len(r), 'questions permises'); return r[:45], cat
+    faits = traites(); r = retenir(S, m, faits); log(len(S), 'suggestions,', len(r), 'questions permises'); return r[:45], cat
 
 
 def plu():
@@ -73,7 +81,7 @@ def classer(C, cat, n=5):
     r = M.demander(f"""Des questions que des gens tapent vraiment :\n{l}\n\nSujets de l'application de quiz Flit : {', '.join(cat[:25])}\nCe qui a plu récemment : {plu() or 'inconnu'}\n
 Choisis les {n} meilleures pour une vidéo de culture générale de 45 secondes, de la meilleure à la moins bonne. Il faut : une question que presque tout le monde s'est posée ; UNE réponse, historique et surprenante, que des livres prouvent (pas une légende, pas dix théories) ; des choses à montrer (objets, personnages, dates). Préfère ce qui arrive dans les prochains jours. Écarte santé, religion, politique, drame, marques, personnes vivantes, sciences difficiles.
 `question` : la question bien écrite, avec majuscule, accents et point d'interrogation, 45 à 60 signes au plus, dans les mots des gens. Réponds en JSON.""", M.objet(choix=[M.objet(n='entier', question='texte', raison='texte')]), temperature=.2, sortie=700)
-    faits = json.load(open(FAITS)) if os.path.exists(FAITS) else []; s = []
+    faits = traites(); s = []
     for x in r['choix']:
         q = re.sub(r'\s*\?$', ' ?', x['question'].strip())
         if 1 <= x['n'] <= len(C) and not R.sujet_refuse(q, faits) and R.cles(q) & R.cles(C[x['n'] - 1]['question']): s.append({**C[x['n'] - 1], 'question': q, 'raison': x['raison']})

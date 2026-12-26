@@ -85,6 +85,20 @@ def test_la_forme_du_texte():
     t = copy.deepcopy(bon_texte()); t['phrases'][-1]['role'] = 'fait'; assert 'réponse' in ' '.join(R.forme(t, q))
 
 
+def test_un_film_deja_programme_ne_se_refait_pas():
+    """26/12/2026 : le nouvel an attend le 31, il n'est donc pas encore « publié » ; le robot aurait refait la même question pour la semaine suivante."""
+    import json, tempfile, doc_sujet as S
+    d = tempfile.mkdtemp(); vieux, S.ETAT, S.FAITS = (S.ETAT, S.FAITS), d, os.path.join(d, 'documentaires.json')
+    try:
+        assert S.traites() == []
+        json.dump([{'id': 'pere-noel-rouge', 'question': 'Pourquoi le Père Noël est rouge ?'}], open(S.FAITS, 'w'))
+        json.dump({'accord': {'nouvel-an': {'release': 'x', 'sha256': 'y', 'question': "Pourquoi l'année commence le 1er janvier ?"}, 'vieux': 12}}, open(os.path.join(d, 'documentaire_reglage.json'), 'w'))
+        assert len(S.traites()) == 2
+        r = S.retenir([('google', "pourquoi l'année commence le 1er janvier"), ('google', 'pourquoi le père noël est rouge'), ('google', 'pourquoi le café est noir')], [], S.traites())
+        assert [x['question'] for x in r] == ['pourquoi le café est noir'], r
+    finally: S.ETAT, S.FAITS = vieux
+
+
 def test_les_sujets_interdits_et_les_sujets_deja_faits():
     for q in ('pourquoi on fête noël le 25 décembre', "pourquoi l'année commence le 1er janvier", 'pourquoi on tire les rois', "d'où vient la galette des rois", "d'où vient l'expression mettre les voiles", 'origine de la saint valentin'):
         assert R.sujet_refuse(q, []) is None, (q, R.sujet_refuse(q, []))

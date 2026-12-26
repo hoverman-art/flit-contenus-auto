@@ -4,7 +4,9 @@
 name: Documentaire de la semaine
 on:
   push: {branches: [travail-documentaire], paths: ['documentaires/demande.json']}
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      jour: {description: 'date AAAA-MM-JJ à simuler pour choisir la question (vide = aujourd’hui)', default: ''}
   # À ALLUMER par la session principale, après le feu vert. Le lundi la question et le texte ; le mardi et le mercredi reprennent ce qui manque.
   # GitHub lance les horaires avec des heures de retard et en abandonne : plusieurs par jour, un passage fini s'arrête en deux minutes.
   # schedule:
@@ -15,6 +17,7 @@ permissions: {contents: read}
 concurrency: {group: flit-documentaire, cancel-in-progress: false}
 env:
   FLIT_PUBLIER: 'non'
+  FLIT_JOUR: ${{ inputs.jour || '' }}
   PYTHONUNBUFFERED: '1'
   FLIT_LLAMA: http://127.0.0.1:8080
   FLIT_DOCUMENTAIRES: ${{ github.workspace }}/medias
