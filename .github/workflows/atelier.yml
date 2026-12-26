@@ -1,0 +1,25 @@
+# L'atelier : dessine la liste de documentaires/atelier.json (Z-Image Turbo, libre et gratuit), une machine par image. Ne publie rien, ne touche pas au robot.
+name: Atelier des dessins
+on:
+  push: {branches: [travail-documentaire], paths: ['documentaires/atelier.json']}
+permissions: {contents: read}
+concurrency: {group: flit-atelier, cancel-in-progress: false}
+jobs:
+  liste:
+    runs-on: ubuntu-24.04
+    outputs: {noms: '${{ steps.l.outputs.noms }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "noms=$(jq -c '[.images[].nom]' documentaires/atelier.json)" >> "$GITHUB_OUTPUT"
+  dessin:
+    needs: liste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy: {fail-fast: false, max-parallel: 16, matrix: {nom: '${{ fromJSON(needs.liste.outputs.noms) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: outils/images.sh documentaires/atelier.json "$NOM" recues
+        env: {NOM: '${{ matrix.nom }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'atelier-${{ matrix.nom }}', path: recues/*.png, retention-days: 7, overwrite: true}
