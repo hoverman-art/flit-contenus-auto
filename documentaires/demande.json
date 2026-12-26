@@ -1,30 +1,5 @@
 {
- "id": "nouvel-an",
- "question": "Pourquoi l'année commence le 1er janvier ?",
- "essai": 11,
- "fiche": "documentaires/fiche-nouvel-an.json",
- "reprise": 10,
- "redecouper": 2,
- "etiquettes": {
-  "Départ": "Premier mois",
-  "Poste": "Prise de poste",
-  "Habitude perdue": "Janvier oublié",
-  "Changement": "Ou mars, ou Pâques"
- },
- "dessins": {
-  "casque": "one ancient roman army commander standing, full body, bareheaded, short dark hair, clean shaven, long red cloak, bronze muscled breastplate, white tunic with leather strips, sandals, one arm pointing forward",
-  "epee": "two crossed ancient roman spears, long pale wooden shafts, narrow iron points, tied in the middle with a red ribbon",
-  "bouclier": "an ancient roman legionary scutum, tall curved rectangular red shield standing upright, golden wings and lightning painted on it, one round iron boss in the center",
-  "cloche": {
-   "nom": "doc2",
-   "montre": "une page de calendrier du XVe siècle, le mois de mars",
-   "phrase": 9,
-   "credit": "Mois de mars, Très Riches Heures du duc de Berry, XVe siècle, frères de Limbourg, domaine public",
-   "licence": "Public domain",
-   "auteur": "Frères de Limbourg",
-   "titre": "Les Très Riches Heures du duc de Berry mars.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_mars.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_mars.jpg"
-  }
- }
+ "id": "galette",
+ "question": "Pourquoi on mange la galette des rois ?",
+ "essai": 1
 }
