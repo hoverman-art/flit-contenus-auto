@@ -224,6 +224,9 @@ def reproches(d, texte, faits, docs):
     return list(dict.fromkeys(mal))
 
 
+CREUX = re.compile(r"(l[ae] |les |un |une |l )?(poste|changements?|departs?|debuts?|fin|problemes?|habitudes?( perdues?)?|epoques?|moments?|dates?|decisions?|suites?|resultats?|raisons?|causes?|histoire|evenements?|solutions?)")
+
+
 def faiblesses(d, texte=None):
     """Ce qui est permis mais affaiblit l'image : demandé au modèle deux fois, jamais bloquant."""
     noms, mal, avant = {}, [], set()
@@ -231,6 +234,7 @@ def faiblesses(d, texte=None):
         ici = {x['dessin'] for x in p.get('objets') or [] if x.get('dessin')} if p['type'] in ('objets', 'decor') else set()
         for x in (p.get('objets') or [] if p['type'] in ('objets', 'decor') else []) + (p.get('dates') or []):
             e = x.get('etiquette')
+            if e and CREUX.fullmatch(re.sub(r'\W+', ' ', _plat(e)).strip()): mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : l'étiquette « {e} » n’apprend rien : écris le nom, le lieu, l'époque ou la chose qu'il faut retenir")
             if e and x.get('dessin'):
                 v = noms.setdefault(x['dessin'], e)
                 if _plat(v) != _plat(e): mal.append(f"ligne « {','.join(map(str, p['phrases']))} | {p['type']} » : le dessin « {x['dessin']} » s'appelle déjà « {v} », il ne peut pas montrer aussi « {e} » : fais un nouveau dessin qui montre vraiment « {e} »")
@@ -548,7 +552,7 @@ RÈGLES
 - Un plan par phrase, toutes les phrases dans l'ordre (deux phrases très courtes et liées peuvent partager un plan : « 3,4 »). Quatre types différents au moins, jamais trois fois le même de suite{', au moins un plan preuve' if docs else ''}.
 - `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots suivent l'ordre de la voix.
 - Ce qu'on voit est ce que la voix dit au même instant. Jamais une image vague.
-- Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte.
+- Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte. Elle apprend quelque chose à qui regarde sans le son : un nom, un lieu, une époque, une chose ; jamais un mot creux (« Changement », « Poste », « Départ »).
 - 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais un mouvement (« falling », « running » : le geste du plan s'en charge), jamais rien d'écrit : ni chiffre, ni calendrier, ni livre ouvert, ni affiche (prends un sablier, un livre fermé, un rouleau noué, une statue). Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
 {('TON DÉCOUPAGE D’AVANT' + chr(10) + en_lignes(avant) + chr(10) + 'CE QUI N’ALLAIT PAS' + chr(10) + '- ' + (chr(10) + '- ').join(mal[:14]) + chr(10)) if avant else ''}
 Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))

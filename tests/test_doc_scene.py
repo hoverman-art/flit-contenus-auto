@@ -310,6 +310,12 @@ def test_l_epee_perdue_est_remplacee_par_une_arme():
     assert S.famille('epee', ['couronne', 'casque', 'cloche', 'bouclier']) == ['casque', 'bouclier'] and S.famille('oeuf', ['couronne', 'cloche']) == ['couronne', 'cloche'] and S.famille('epee', ['couronne']) == ['couronne']
 
 
+def test_une_etiquette_apprend_quelque_chose():
+    def L(e): return ' '.join(S.faiblesses({'plans': [{'type': 'objets', 'phrases': [2], 'objets': [{'dessin': 'casque', 'etiquette': e, 'mot': 'x'}]}]}))
+    for e in ('Poste', 'Changement', 'Habitude perdue', 'Le début'): assert e in L(e), e           # vues dans l'épisode du 1er janvier, le 26/12/2026
+    for e in ('Consuls', 'Guerre', 'Noël', 'Le début de Rome', 'Prise de poste'): assert 'n’apprend rien' not in L(e), e
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:
