@@ -52,7 +52,7 @@ def _contenu(*chemins):
 
 def temps_des_mots(mots, m):
     """L'instant de chaque mot, au prorata des lettres DITES : « 1896 » s'écrit en quatre signes et se dit en vingt cinq lettres."""
-    return G.temps_des_mots([re.sub(r'\d{4}', 'x' * 24, w) for w in mots], m)
+    return G.temps_des_mots([re.sub(r'\d+', lambda c: 'x' * {1: 3, 2: 9, 3: 19}.get(len(c[0]), 24), w) for w in mots], m)
 
 
 def temps_du_mot(e, minutage, repere):
@@ -64,7 +64,9 @@ def temps_du_mot(e, minutage, repere):
     if not mot:
         return minutage[rang]['debut']
     mots = G.mots_de(e['phrases'][rang]['sous_titre'])
-    t = G.instant_du_mot(mot, mots, temps_des_mots([w for w, _ in mots], minutage[rang]), None)
+    temps, nu = temps_des_mots([w for w, _ in mots], minutage[rang]), lambda w: commun.normaliser(w).strip(' .,;:!?…»«"')
+    exact = next((x for (w, _), x in zip(mots, temps) if nu(w) == nu(mot)), None)          # « avance » n'est pas « avant » : le mot exact d'abord
+    t = exact if exact is not None else G.instant_du_mot(mot, mots, temps, None)
     if t is None:
         raise ValueError(f'mot « {mot} » absent de la phrase {id_}')
     return t
@@ -292,6 +294,8 @@ CSS_PAPIER = f"""
 .st{{top:1328px;align-items:flex-start}} .st .b{{background:#FAF0DB;color:rgba(28,25,23,.3);-webkit-text-stroke:0;font-size:70px;line-height:1.16;letter-spacing:-.5px;padding:18px 34px 22px;border-radius:0;box-shadow:0 3px 0 #B9A68A,0 16px 30px rgba(0,0,0,.5);clip-path:none;transform:rotate(-.6deg)}}
 .serie span{{background:#FAF0DB;color:#1C1917;border-radius:0;letter-spacing:1px;font-family:"Abril Fatface",serif;font-weight:400;font-size:33px;padding:9px 20px 11px;box-shadow:0 2px 0 #B9A68A,0 8px 18px rgba(0,0,0,.45);transform:rotate(-1deg)}}
 .mention{{top:1541px;right:54px;width:fit-content;font-size:27px;line-height:1.3;border-radius:0;background:rgba(20,17,16,.66)}}
+/* La zone du texte : le bas de l'image s'assombrit, l'action se joue au dessus. Les bandes ne couvrent plus jamais le dessin. */
+.zone{{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(to bottom,rgba(20,13,10,0),rgba(20,13,10,.62) 30%,rgba(16,10,8,.9) 62%,rgba(14,9,7,.96));z-index:2}}
 @keyframes encre{{from{{color:rgba(28,25,23,.3)}}to{{color:#1C1917}}}} @keyframes encreR{{from{{color:rgba(28,25,23,.3)}}to{{color:#C4161C}}}}
 """
 
@@ -331,7 +335,7 @@ def page(e, p, minutage):
     pied = '' if p['matiere'] == 'scene' else ' · '.join(x for x in (mention(p), credit(p)) if x)      # une scène ne porte RIEN de légal : la fiche et la légende le disent
     textes = ''.join(_texte({**x, '_origine': p['debut']}) for x in p.get('textes', []))
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{G.E(p["id"])}</title>{G.POLICES}{POLICE_PAPIER if papier else ""}<style>{G.CSS}{CSS}{CSS_PAPIER if papier else ""}</style></head><body><div id="v">'
-            f'<img id="fond" style="position:absolute;inset:0;width:{L}px;height:{H}px">{textes}'
+            f'<img id="fond" style="position:absolute;inset:0;width:{L}px;height:{H}px">{'<div class="zone"></div>' if papier and p['matiere'] == 'scene' else ''}{textes}'
             +             ('' if p.get('sans_serie') else f'<div class="serie">{numero}<span>{G.E(e["serie"] if papier else e["serie"].upper())}</span></div>')
             + (f'<div class="mention"{" style=font-size:22px" if len(pied) > 58 else ""}>{G.E(pied)}</div>' if pied else '') + ('' if p.get('sans_sous_titres') else ''.join(st)) + '</div></body></html>')
 

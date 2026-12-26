@@ -90,6 +90,12 @@ def test_un_clip_deja_rendu_remplace_son_repli():
     finally: os.remove(f)
 
 
+def test_le_mot_exact_passe_avant_un_mot_qui_lui_ressemble():
+    e = {'phrases': [{'id': 'p08', 'sous_titre': 'Alors, en [[153]] avant notre ère, on avance la date.'}]}; m = [{'id': 'p08', 'debut': 6.0, 'fin': 10.3, 'segments': [[6.0, 6.5], [6.85, 8.28], [8.74, 10.27]]}]
+    assert D.temps_du_mot(e, m, 'p08:avance') > 8.74, D.temps_du_mot(e, m, 'p08:avance')                          # 7,4 s : l'instant d'« avant »
+    mots = ['en', '153', 'avant', 'notre', 'ère,']; t = D.temps_des_mots(mots, {'debut': 0, 'fin': 1.5, 'segments': [[0, 1.43]]}); assert t[2] - t[1] > .45, t      # « cent cinquante trois » se dit en plus d'une demi seconde
+
+
 def test_rien_de_legal_ne_s_ecrit_dans_l_image_d_une_scene():
     p = {'id': 'x', 'matiere': 'scene', 'scene': 'doc', 'debut': 0, 'fin': 2, 'mention': 'Dessins générés par IA', 'credit': 'Clouet, domaine public', 'origine': {'ia': True, 'oeuvres': ['doc1']}}
     h = D.page({'serie': "D'où ça vient ?", 'habit': 'papier', 'phrases': []}, p, [])

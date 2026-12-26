@@ -1,0 +1,454 @@
+{
+ "id": "essai-scene",
+ "serie": "D'où ça vient ?",
+ "titre": "Essai de mise en scène",
+ "voix": "Fenrir",
+ "vitesse": 1.05,
+ "habit": "papier",
+ "phrases": [
+  {
+   "id": "p05",
+   "dit": "Mais une guerre éclate en Espagne.",
+   "sous_titre": "Mais une [[guerre]] éclate en Espagne."
+  },
+  {
+   "id": "p06",
+   "dit": "Rome est pressée d'y envoyer ses consuls, les chefs de l'armée.",
+   "sous_titre": "Rome est pressée d'y envoyer ses [[consuls]], les chefs de l'armée.",
+   "silence_avant": 0.24
+  },
+  {
+   "id": "p08",
+   "dit": "Alors, en 153 avant notre ère, on avance la date au 1er janvier.",
+   "sous_titre": "Alors, en [[153]] avant notre ère, on avance la date au 1er janvier.",
+   "silence_avant": 0.24
+  }
+ ],
+ "fin": 0.75,
+ "planche": 2,
+ "nappes": [
+  {
+   "son": "boite_mystere",
+   "de": 0,
+   "gain": -12,
+   "fondu": 0.3
+  }
+ ],
+ "plans": [
+  {
+   "id": "01-carte",
+   "a": "p05",
+   "matiere": "scene",
+   "scene": "doc_carte",
+   "reglages": {
+    "id": "nouvel-an",
+    "guerre": {
+     "lieu": [
+      0.292,
+      0.5
+     ],
+     "quand": {
+      "mot": "p05:guerre",
+      "plus": 0.02
+     },
+     "a": "legion",
+     "b": "iberes",
+     "taille": 1.25,
+     "ecart": 0.62,
+     "regarde": 0,
+     "villes": [
+      [
+       0.25,
+       0.44
+      ],
+      [
+       0.345,
+       0.43
+      ],
+      [
+       0.225,
+       0.58
+      ],
+      [
+       0.37,
+       0.55
+      ]
+     ]
+    },
+    "depart": {
+     "lieu": [
+      0.655,
+      0.455
+     ],
+     "quand": {
+      "mot": "p06",
+      "plus": 0.05
+     },
+     "image": "temple",
+     "chef": {
+      "image": "chef",
+      "quand": {
+       "mot": "p06:consuls",
+       "plus": -0.1
+      }
+     },
+     "navire": "galere",
+     "trace": 1.2,
+     "duree": 3.0,
+     "route": [
+      [
+       0.64,
+       0.485
+      ],
+      [
+       0.6,
+       0.512
+      ],
+      [
+       0.563,
+       0.517
+      ],
+      [
+       0.5,
+       0.512
+      ],
+      [
+       0.44,
+       0.495
+      ],
+      [
+       0.392,
+       0.505
+      ]
+     ]
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "u": 0.33,
+       "v": 0.5,
+       "d": 13,
+       "tour": -14,
+       "haut": 60,
+       "roule": -0.05,
+       "y": 0
+      }
+     ],
+     [
+      {
+       "mot": "p05:guerre",
+       "plus": 0.05
+      },
+      {
+       "u": 0.292,
+       "v": 0.51,
+       "d": 7.6,
+       "tour": -8,
+       "haut": 30,
+       "roule": 0.02,
+       "y": 0.1
+      }
+     ],
+     [
+      {
+       "mot": "p05:Espagne",
+       "plus": 0.35
+      },
+      {
+       "u": 0.297,
+       "v": 0.5,
+       "d": 6.6,
+       "tour": 7,
+       "haut": 23,
+       "roule": 0,
+       "y": 0.2
+      }
+     ],
+     [
+      {
+       "mot": "p06",
+       "plus": 0.75
+      },
+      {
+       "u": 0.6,
+       "v": 0.5,
+       "d": 8.2,
+       "tour": 16,
+       "haut": 32,
+       "roule": -0.03,
+       "y": 0.1
+      }
+     ],
+     [
+      {
+       "mot": "p06:consuls",
+       "plus": 0.15
+      },
+      {
+       "u": 0.6,
+       "v": 0.5,
+       "d": 8.0,
+       "tour": 26,
+       "haut": 28,
+       "roule": 0,
+       "y": 0.2
+      }
+     ],
+     [
+      5.1,
+      {
+       "u": 0.5,
+       "v": 0.49,
+       "d": 10.0,
+       "tour": 50,
+       "haut": 24,
+       "roule": 0,
+       "y": 0.3
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": 0.05,
+     "gain": -13
+    },
+    {
+     "son": "brasier",
+     "quand": {
+      "mot": "p05:guerre",
+      "plus": -0.1
+     },
+     "gain": -9
+    },
+    {
+     "son": "armes",
+     "quand": {
+      "mot": "p05:guerre",
+      "plus": 0.42
+     },
+     "gain": -7
+    },
+    {
+     "son": "souffle",
+     "quand": {
+      "mot": "p06",
+      "plus": -0.05
+     },
+     "gain": -11
+    },
+    {
+     "son": "palettes",
+     "quand": {
+      "mot": "p06",
+      "plus": 0.25
+     },
+     "gain": -15
+    },
+    {
+     "son": "papier",
+     "quand": {
+      "mot": "p06:consuls",
+      "plus": -0.35
+     },
+     "gain": -9
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p06:consuls",
+      "plus": -0.1
+     },
+     "gain": -8
+    }
+   ],
+   "ambiance": "mer",
+   "ambiance_gain": -24
+  },
+  {
+   "id": "02-roue",
+   "a": {
+    "mot": "p08",
+    "plus": -0.14
+   },
+   "matiere": "scene",
+   "scene": "doc_roue",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "salle",
+    "cases": [
+     "JANVIER",
+     "FÉVRIER",
+     "MARS",
+     "AVRIL",
+     "MAI",
+     "JUIN",
+     "JUILLET",
+     "AOÛT",
+     "SEPT.",
+     "OCT.",
+     "NOV.",
+     "DÉC."
+    ],
+    "de": 2,
+    "a": 0,
+    "repere": "NOUVEL AN",
+    "nombre": "153",
+    "sous": "avant notre ère",
+    "pousse": {
+     "mot": "p08:avance",
+     "plus": 0.05
+    },
+    "duree": 1.0,
+    "pousseur": {
+     "image": "consul",
+     "haut": 4.3,
+     "x": -2.6
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0.5,
+       "y": 1.0,
+       "vue": 12.4,
+       "dx": -1.8,
+       "dy": 0.8,
+       "z": 0
+      }
+     ],
+     [
+      0.72,
+      {
+       "x": 0.1,
+       "y": -2.5,
+       "vue": 9.6,
+       "dx": -0.7,
+       "dy": 0.5,
+       "z": 1.4
+      }
+     ],
+     [
+      1.9,
+      {
+       "x": 0.05,
+       "y": -2.35,
+       "vue": 9.0,
+       "dx": 0.3,
+       "dy": 0.6,
+       "z": 1.4
+      }
+     ],
+     [
+      2.65,
+      {
+       "x": 0,
+       "y": 0.1,
+       "vue": 14.2,
+       "dx": 0.9,
+       "dy": 0.4,
+       "z": 0
+      }
+     ],
+     [
+      3.75,
+      {
+       "x": 0.3,
+       "y": 0.7,
+       "vue": 13.2,
+       "dx": -0.3,
+       "dy": 0.2,
+       "z": 0
+      }
+     ],
+     [
+      4.8,
+      {
+       "x": 0.72,
+       "y": 2.1,
+       "vue": 10.2,
+       "dx": -0.7,
+       "dy": 0,
+       "z": 0
+      }
+     ]
+    ],
+    "quand": [
+     {
+      "mot": "p08:153",
+      "plus": 0
+     },
+     {
+      "mot": "p08:153",
+      "plus": 0.2
+     },
+     {
+      "mot": "p08:153",
+      "plus": 0.4
+     },
+     {
+      "mot": "p08:notre",
+      "plus": -0.05
+     }
+    ]
+   },
+   "sons": [
+    {
+     "son": "souffle",
+     "quand": 0,
+     "gain": -12
+    },
+    {
+     "son": "burin",
+     "quand": {
+      "mot": "p08:153",
+      "plus": 0.0
+     },
+     "gain": -9
+    },
+    {
+     "son": "burin",
+     "quand": {
+      "mot": "p08:153",
+      "plus": 0.2
+     },
+     "gain": -9
+    },
+    {
+     "son": "burin",
+     "quand": {
+      "mot": "p08:153",
+      "plus": 0.4
+     },
+     "gain": -9
+    },
+    {
+     "son": "burin",
+     "quand": {
+      "mot": "p08:notre",
+      "plus": -0.05
+     },
+     "gain": -11
+    },
+    {
+     "son": "meule",
+     "quand": {
+      "mot": "p08:avance",
+      "plus": 0.02
+     },
+     "gain": -7
+    },
+    {
+     "son": "coup_de_pierre",
+     "quand": {
+      "mot": "p08:avance",
+      "plus": 1.05
+     },
+     "gain": -5
+    }
+   ]
+  }
+ ]
+}

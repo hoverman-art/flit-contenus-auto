@@ -198,7 +198,41 @@ FONDS = {   # longs, faits par ffmpeg : bruit filtré qui respire, ou accord ten
     'tension': ("aevalsrc='(.3*sin(2*PI*55*t)+.22*sin(2*PI*82.4*t+.6*sin(2*PI*.11*t))+.14*sin(2*PI*110.3*t)+.10*sin(2*PI*130.8*t+sin(2*PI*.07*t))+.05*sin(2*PI*261.9*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:90|170:.3|.2", 48),
     'clair': ("aevalsrc='(.24*sin(2*PI*73.4*t)+.18*sin(2*PI*110*t)+.14*sin(2*PI*146.8*t+.5*sin(2*PI*.13*t))+.12*sin(2*PI*185*t)+.08*sin(2*PI*293.7*t+sin(2*PI*.09*t))+.05*sin(2*PI*440.5*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:110|210:.3|.2", 48),
 }
-COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies, papier, dechire, encre, pinceau, ampoule, boite_mystere, boite_joyeuse)}
+def armes():
+    """Deux troupes qui se heurtent : le choc sourd des corps et des boucliers, puis une volée de lames."""
+    b, c, a = _bruit(41, .5), _bruit(42, .05), random.Random(43)
+    corps = _rendre(1.6, lambda t: 1.5 * next(b) * math.exp(-t * 30) + 3.2 * next(c) * math.exp(-t * 9) + 1.2 * S(74 - 22 * t, t) * math.exp(-t * 11))
+    lames = _notes([(0, 1)] + [(.05 + a.random() * .95, a.uniform(.25, .7)) for _ in range(13)], 1.6, lambda g: [g * v for v in (lambda k: _rendre(.42, lambda t: .5 * math.exp(-t * 13) * sum(S(k * r, t) * p for r, p in ((1, .5), (1.52, .4), (2.31, .35), (3.17, .22), (4.6, .12)))))(a.uniform(1500, 2700))])
+    return [x + y for x, y in zip(corps, lames)]
+
+
+def brasier():
+    """Le feu qui prend : un souffle grave, et le bois qui claque."""
+    b, a = _bruit(44, .035), random.Random(45)
+    fond = _rendre(2.6, lambda t: 5 * next(b) * min(1, t * 6) * math.exp(-t * .9))
+    claque = _notes([(a.random() ** .8 * 2.4, a.uniform(.2, 1)) for _ in range(60)], 2.6, lambda g: [g * v for v in _rendre(.022, lambda t: a.uniform(-1, 1) * math.exp(-t * 330))])
+    return [x + y for x, y in zip(fond, claque)]
+
+
+def meule():
+    """Une lourde pierre qui tourne : elle racle, par à-coups."""
+    b, c = _bruit(46, .16), _bruit(47, .03)
+    return _rendre(1.35, lambda t: (2.2 * next(b) * (.55 + .45 * abs(S(7.3, t))) + 3.4 * next(c)) * min(1, t * 9) * min(1, (1.35 - t) * 7))
+
+
+def coup_de_pierre():
+    """La pierre tombe à sa place : un coup profond, et une cloche lointaine."""
+    b, c = _bruit(48, .3), _bruit(49, .05)
+    return _rendre(2.4, lambda t: 1.6 * next(b) * math.exp(-t * 38) + 3 * next(c) * math.exp(-t * 10) + 1.8 * S(52 - 9 * t, t) * math.exp(-t * 6) + .28 * sum(S(392 * r, t) * p * math.exp(-t * d) for r, p, d in ((1, 1, 1.9), (2, .5, 2.6), (2.99, .3, 3.6))) * min(1, t * 200))
+
+
+def burin():
+    """Un coup de ciseau dans la pierre, et ses éclats."""
+    b, a = _bruit(50, .8), random.Random(51)
+    return [x + y for x, y in zip(_rendre(.6, lambda t: 1.3 * next(b) * math.exp(-t * 75) + .8 * S(190, t) * math.exp(-t * 34) + .3 * S(2350, t) * math.exp(-t * 60)), _notes([(.05 + a.random() * .4, a.uniform(1200, 3000)) for _ in range(14)], .6, lambda f: _rendre(.02, lambda t: .2 * S(f, t) * math.exp(-t * 220))))]
+
+
+COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies, papier, dechire, encre, pinceau, ampoule, boite_mystere, boite_joyeuse, armes, brasier, meule, coup_de_pierre, burin)}
 
 
 def chemin(nom):
