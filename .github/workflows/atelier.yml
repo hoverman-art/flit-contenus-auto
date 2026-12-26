@@ -3,7 +3,7 @@ name: Atelier des dessins
 on:
   push: {branches: [travail-documentaire], paths: ['documentaires/atelier.json']}
 permissions: {contents: read}
-concurrency: {group: flit-atelier, cancel-in-progress: false}
+concurrency: {group: 'flit-atelier-${{ github.run_id }}', cancel-in-progress: false}
 jobs:
   liste:
     runs-on: ubuntu-24.04

@@ -1,102 +1,32 @@
 {
  "images": [
   {
-   "nom": "sierra7",
-   "l": 768,
-   "h": 1344,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving, nineteenth century: a wide dry Spanish plateau at dusk under a stormy orange sky, rocky hills, far away on a hill a small ancient walled town on fire with tall columns of dark smoke. Wide view, empty foreground, deep perspective. Fine black ink hatching lines, flat watercolour tints. No people, no text, no letters, no frame."
-  },
-  {
-   "nom": "salle7",
-   "l": 768,
-   "h": 1344,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving, nineteenth century: the inside of a grand ancient Roman hall seen from the front, tall marble columns on both sides, a high square opening in the roof letting in one great beam of sunlight, stone floor, large bare back wall. Wide view, empty foreground, deep perspective. Fine black ink hatching lines, flat watercolour tints. No people, no text, no letters, no frame."
-  },
-  {
-   "nom": "sierra21",
-   "l": 768,
-   "h": 1344,
-   "graine": 21,
-   "prompt": "Vintage hand coloured engraving, nineteenth century: a wide dry Spanish plateau at dusk under a stormy orange sky, rocky hills, far away on a hill a small ancient walled town on fire with tall columns of dark smoke. Wide view, empty foreground, deep perspective. Fine black ink hatching lines, flat watercolour tints. No people, no text, no letters, no frame."
-  },
-  {
-   "nom": "salle21",
-   "l": 768,
-   "h": 1344,
-   "graine": 21,
-   "prompt": "Vintage hand coloured engraving, nineteenth century: the inside of a grand ancient Roman hall seen from the front, tall marble columns on both sides, a high square opening in the roof letting in one great beam of sunlight, stone floor, large bare back wall. Wide view, empty foreground, deep perspective. Fine black ink hatching lines, flat watercolour tints. No people, no text, no letters, no frame."
-  },
-  {
-   "nom": "legion7",
-   "l": 1216,
-   "h": 832,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a tight group of six ancient Roman foot soldiers seen from the side, bare heads, red tunics, large oval shields, long spears pointing to the right, all marching to the right. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "iberes7",
-   "l": 1216,
-   "h": 832,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a tight group of six ancient Iberian warriors seen from the side, long hair, short tunics and cloaks, small round shields, long spears pointing to the left, all marching to the left. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "legion21",
-   "l": 1216,
-   "h": 832,
-   "graine": 21,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a tight group of six ancient Roman foot soldiers seen from the side, bare heads, red tunics, large oval shields, long spears pointing to the right, all marching to the right. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "iberes21",
-   "l": 1216,
-   "h": 832,
-   "graine": 21,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a tight group of six ancient Iberian warriors seen from the side, long hair, short tunics and cloaks, small round shields, long spears pointing to the left, all marching to the left. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "consul7",
-   "l": 896,
-   "h": 1152,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul, bare head, white toga with a purple border, sandals, seen from the side, body leaning forward, both arms stretched out in front of him at shoulder height, open hands pushing against something heavy on the right. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "consul21",
-   "l": 896,
-   "h": 1152,
-   "graine": 21,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul, bare head, white toga with a purple border, sandals, seen from the side, body leaning forward, both arms stretched out in front of him at shoulder height, open hands pushing against something heavy on the right. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "consul33",
-   "l": 896,
-   "h": 1152,
-   "graine": 33,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul, bare head, white toga with a purple border, sandals, seen from the side, body leaning forward, both arms stretched out in front of him at shoulder height, open hands pushing against something heavy on the right. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "herbes7",
-   "l": 1344,
-   "h": 576,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a long low row of dry grass, thistles and small rocks, side view, wide strip. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "bronze7",
+   "nom": "galere7",
    "l": 1024,
    "h": 1024,
    "graine": 7,
-   "prompt": "Vintage engraving texture: the flat surface of an old hammered bronze plate seen straight from above, fills the whole picture edge to edge, warm brown gold, small dents, scratches, green patina spots, fine black ink hatching lines, even light. No object, no border, no text, no letters."
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: an ancient Roman war galley seen exactly from the side, sailing to the left, one long row of oars on the hull, one big square striped red and white sail on a single mast, curved stern, bronze ram at the front. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
   },
   {
-   "nom": "pierre7",
+   "nom": "galere21",
    "l": 1024,
    "h": 1024,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: an ancient Roman war galley seen exactly from the side, sailing to the left, one long row of oars on the hull, one big square striped red and white sail on a single mast, curved stern, bronze ram at the front. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "chef7",
+   "l": 768,
+   "h": 1152,
    "graine": 7,
-   "prompt": "Vintage engraving texture: the flat surface of an old pale limestone slab seen straight from above, fills the whole picture edge to edge, small cracks and chips, chisel marks, fine black ink hatching lines, even light. No object, no border, no text, no letters."
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul as army commander, bare head, muscle bronze breastplate, long red cloak flying behind him, standing, facing left, right arm stretched out pointing to the left. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "chef21",
+   "l": 768,
+   "h": 1152,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul as army commander, bare head, muscle bronze breastplate, long red cloak flying behind him, standing, facing left, right arm stretched out pointing to the left. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
   }
  ]
 }
