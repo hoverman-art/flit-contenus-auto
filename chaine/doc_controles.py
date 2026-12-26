@@ -33,6 +33,19 @@ def textes_mal_places(images, serie):
     return mal
 
 
+def presente(b):
+    """Une chose de la scène est vraiment là : dans le cadre pour moitié au moins, et assez grande pour qu'on la voie (couchée, elle n'est qu'un trait)."""
+    l, h = min(b['x1'], 1080) - max(b['x0'], 0), min(b['y1'], 1920) - max(b['y0'], 0)
+    return b['vu'] and l > 90 and h > 45 and l * h > .5 * (b['x1'] - b['x0']) * (b['y1'] - b['y0'])
+
+
+def trop_vide(la):
+    """`la` : à chaque relevé (toutes les 7 images), une chose est elle visible ? Plus de sept dixièmes de seconde sans rien : une arche vide."""
+    n = pire = 0
+    for v in la: n = 0 if v else n + 1; pire = max(pire, n)
+    return f'le plan reste vide {pire * 7 / 30:.1f} s, un objet doit être là' if pire > 2 else ''
+
+
 def relever(plans, moteur, dossier, logiciel=True):
     """La place des textes de chaque plan, quatre fois par seconde, sur un rendu minuscule : quelques secondes par plan, avant les heures de calcul."""
     import shutil
@@ -40,11 +53,11 @@ def relever(plans, moteur, dossier, logiciel=True):
     for p in [p for p in plans if p['matiere'] == 'scene']:
         d = os.path.join(dossier, p['id']); shutil.rmtree(d, ignore_errors=True); n = round((p['fin'] - p['debut']) * 30)
         x = moteur({'scene': p['scene'], 'reglages': p['reglages'], 'passes': 1, 'ips': 30, 'largeur': 216, 'hauteur': 384, 'images': list(range(4, n, 7)), 'dossier': d, 'logiciel': logiciel, 'textes': True})
-        r[p['id']] = {'serie': not p.get('sans_serie'), 'images': [[{**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}} for b in i] for i in x['textes']]}
+        r[p['id']] = {'serie': not p.get('sans_serie'), 'images': [[{**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}} for b in i] for i in x['textes']], 'choses': [any(presente({**b, **{c: b[c] * 5 for c in ('x0', 'x1', 'y0', 'y1')}}) for b in i) for i in x['choses']]}
     return r
 
 
-def ecran(releve): return _rend([f'{k} : {m}' for k, v in releve.items() for m in textes_mal_places(v['images'], v['serie'])])
+def ecran(releve): return _rend([f'{k} : {m}' for k, v in releve.items() for m in textes_mal_places(v['images'], v['serie']) + [x for x in [trop_vide(v.get('choses') or [])] if x]])
 
 
 def bandes_mauvaises(bandes): return [f"sous titre trop grand : « {b['texte'][:40]} » {b['l']}x{b['h']}" for b in bandes if b['l'] > 980 or b['h'] > 206]

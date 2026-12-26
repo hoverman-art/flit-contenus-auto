@@ -7,7 +7,7 @@ ou le passage du lendemain, continue. Rien ici ne publie (doc_envoi.py s'en char
   ecran    chaque texte de chaque plan se lit il ? quelques secondes par plan, avant les heures de calcul
   finir    montage, contrôles, légendes, film rangé dans medias/pret/<id>/"""
 import glob, json, os, re, shutil, subprocess, sys, time
-import commun, doc_modele as M, doc_regles as R
+import commun, doc_epoque as E, doc_modele as M, doc_regles as R
 from commun import RACINE, log
 
 AUTO = os.path.join(RACINE, 'documentaires', 'auto'); COURANT = os.path.join(AUTO, 'courant.json'); DEMANDE = os.path.join(RACINE, 'documentaires', 'demande.json')
@@ -44,17 +44,33 @@ def etiqueter(d, mots):
     return d
 
 
+def redessiner(d, mieux):
+    """« dessins » dans demande.json, {"casque": "une autre description en anglais"} ou {"cloche": {un vrai document}} : seuls ces dessins se refont."""
+    import doc_scene as S
+    d = json.loads(json.dumps(d)); c = d['decoupage']; faits = d.setdefault('retouches', {})
+    for n, v in mieux.items():
+        if faits.get(n) == v or not any(x['nom'] == n for x in c['dessins']): continue
+        faits[n] = v; d['jugements'].pop(n, None)
+        if isinstance(v, dict): d['documents'] = [x for x in d['documents'] if x['nom'] != v['nom']] + [v]; d['decoupage'] = c = S.echanger(c, n, v['nom']); d['images'] = [x for x in d['images'] if x['nom'] != n]; continue
+        next(x for x in c['dessins'] if x['nom'] == n)['prompt'] = v; i = next(x for x in S.images_a_dessiner(c) if x['nom'] == n); d['images'] = [{**i, 'graine': 1007} if x['nom'] == n else x for x in d['images']]
+    return d
+
+
 def retoucher(dem):
     """« etiquettes » dans demande.json, {"avant": "après"} : la retouche d'une personne qui a regardé le film. Seuls les plans touchés se recalculent."""
     import doc_scene as S
     from doc_texte import garder
     d = lire(fiche())
-    if not dem.get('etiquettes') or not (d or {}).get('decoupage') or not os.path.exists(episode_f()): return
-    n = etiqueter(d['decoupage'], dem['etiquettes'])
-    if n == d['decoupage']: return
-    mal = set(S.reproches(n, d['texte'], d['faits'], d['documents'])) - set(S.reproches(d['decoupage'], d['texte'], d['faits'], d['documents']))
-    if mal: sys.exit('étiquettes refusées : ' + ' ; '.join(mal))
-    d['decoupage'] = n; garder(fiche(), d); garder(episode_f(), S.episode(d['id'], d['question'], d['texte'], n, d['documents'], n['ambiance'])); log('étiquettes retouchées')
+    if not (dem.get('etiquettes') or dem.get('dessins')) or not (d or {}).get('decoupage') or not os.path.exists(episode_f()): return
+    r = redessiner(d, dem.get('dessins') or {}); n = etiqueter(r['decoupage'], dem.get('etiquettes') or {})
+    if n == d['decoupage'] and r.get('retouches') == d.get('retouches'): return
+    mal = set(S.reproches(n, d['texte'], d['faits'], r['documents'])) - set(S.reproches(d['decoupage'], d['texte'], d['faits'], d['documents']))
+    if mal: sys.exit('retouche refusée : ' + ' ; '.join(mal))
+    for k, v in r.get('retouches', {}).items():
+        if v == d.get('retouches', {}).get(k): continue
+        for g in glob.glob(image_f(d['id'], k) + '.webp') + glob.glob(image_f(d['id'], k) + '-encre.webp'): os.remove(g)
+        if isinstance(v, dict): os.makedirs(os.path.join(AUTO, d['id'] + '-documents'), exist_ok=True); open(os.path.join(AUTO, d['id'] + '-documents', v['nom'] + '.jpg'), 'wb').write(S.rapatrier_image(v['url']))
+    d = r; d['decoupage'] = n; garder(fiche(), d); garder(episode_f(), S.episode(d['id'], d['question'], d['texte'], n, d['documents'], n['ambiance'])); log('retouche faite :', ', '.join([*(dem.get('etiquettes') or {}), *(dem.get('dessins') or {})]))
 
 
 def fiche_ecrite(f):
@@ -124,7 +140,7 @@ def juger(recues, dernier=False):
     for x in d['images']:
         n = x['nom']; f = next(iter(glob.glob(os.path.join(recues, '**', n + '.png'), recursive=True)), None)
         if (j.get(n) or {}).get('ok') or not f: continue
-        k = (j.get(n) or {}).get('essais', 0) + 1; mal = I.fabriquer(cv2.imread(f), image_f(d['id'], n), x['genre']); sujet_ = next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n); v = {}
+        k = (j.get(n) or {}).get('essais', 0) + 1; mal = I.fabriquer(cv2.imread(f), image_f(d['id'], n), x['genre']); sujet_ = next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n); v = {}; voulues = E.attendues(d['decoupage'], d['texte'], n)
         if not mal:
             v = M.demander(f"""Regarde ce dessin. Il illustre, dans une vidéo de culture générale : « {_dit(d, n)} »
 On avait demandé : {sujet_}
@@ -135,14 +151,14 @@ On avait demandé : {sujet_}
 `ecrit` : vrai si on voit des chiffres, des lettres ou des mots, même faux ou à moitié effacés.
 `celebre` : vrai si le visage est celui d'une vraie personne connue que tu reconnaîtrais SANS la phrase ; un roi, un moine ou un soldat dessiné de façon générale : faux.
 `prompt` : si quelque chose ne va pas, une meilleure description en anglais, 10 à 25 mots, plus simple ; sinon vide.
-Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', contredit='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
+{("`forme` : si l'objet, le vêtement ou le bâtiment porte une époque, les détails de FORME qui la donnent, en une phrase, d'après ces repères :" + chr(10) + E.REPERES + chr(10) + "`epoques` : la ou les époques où cet objet, AVEC cette forme, pouvait exister. Date ce que tu VOIS, pas ce qu'on avait demandé." + chr(10)) if voulues else ''}Réponds en JSON.""", M.objet(**({'forme': 'texte', 'epoques': [E.EPOQUES, {'maxItems': 5}]} if voulues else {}), vu='texte', conforme='vrai', contredit='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=420)
             rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
-            mal = 'ne montre pas ce qui est demandé' if not v['conforme'] else 'contredit la phrase' if v['contredit'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut']
-        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'], '|', v.get('vu', ''))
+            mal = 'ne montre pas ce qui est demandé' if not v['conforme'] else E.refus(voulues, v.get('epoques') or []) or ('contredit la phrase' if v['contredit'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut'])
+        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k, **({'epoques': v['epoques'], 'forme': v['forme']} if v.get('epoques') else {})}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'], '|', v.get('vu', ''), '|', v.get('forme', ''), v.get('epoques', ''))
         if mal:
             for g in glob.glob(image_f(d['id'], n) + '*.webp'): os.remove(g)
             x['graine'] = 7 + 101 * k
-            if v.get('prompt') and len(v['prompt'].split()) >= 6: import doc_scene as S; x['prompt'] = (S.STYLE_FOND if x['genre'] == 'decor' else S.STYLE).format(v['prompt'].strip(' .'))
+            if v.get('prompt') and len(v['prompt'].split()) >= 6: import doc_scene as S; x['prompt'] = (S.STYLE_FOND if x['genre'] == 'decor' else S.STYLE).format(E.demander_juste(v['prompt'], voulues, _dit(d, n), d['texte'], x['genre'] == 'decor').strip(' .'))
         garder(fiche(), d)
     for x in d['images'] if dernier else []:                      # une machine coincée n'a rien rendu : ce dessin aussi cède sa place
         if not (j.get(x['nom']) or {}).get('ok'): j[x['nom']] = {'ok': False, 'dit': (j.get(x['nom']) or {}).get('dit', 'jamais reçu'), 'essais': ESSAIS}
@@ -164,6 +180,7 @@ def remplacer(d):
         n = x['nom']; C = {y['nom']: S.echanger(d['decoupage'], n, y['nom']) for y in d['images'] if bon(y['nom']) and y['genre'] == x['genre']}
         if x['genre'] == 'decor': C['aucun'] = S.echanger(d['decoupage'], n, None)
         dit = lambda c: set(S.reproches(c, d['texte'], d['faits'], d['documents'])); C = {k: c for k, c in C.items() if not dit(c) - dit(d['decoupage'])}
+        C = {k: C[k] for k in E.compatibles(E.attendues(d['decoupage'], d['texte'], n), C, j)}
         if x['genre'] != 'decor': C = {k: C[k] for k in S.famille(n, C)}
         if not C: log(n, 'raté, et aucun remplaçant ne convient'); continue
         v = M.demander(f"""Une vidéo de culture générale dit : « {_dit(d, n)} »\nLe dessin prévu ({next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n)}) est raté. Lequel de ceux ci va le mieux à sa place ?\n""" + '\n'.join(f"- {k} : {j[k]['dit'] if k in j else 'pas de décor'}" for k in C) + '\nRéponds en JSON.', M.objet(choix=tuple(C)), temperature=0, sortie=60)['choix']
@@ -188,7 +205,7 @@ def finir():
         if r.get('bandes') is not None: bandes[os.path.basename(q['dossier'])] = r.pop('bandes')
         return r
     t = time.time(); mp4, planche, _ = D.monter(e, rendre=moteur); log(f'montage : {time.time() - t:.0f} s')
-    son = os.path.join(D.dossier(e['id']), 'son.wav'); ia = any('IA' in (p.get('mention') or '') for p in plans); L = C.legendes(d['question'], d['texte'], d['faits'], [x for x in d['documents'] if any(p.get('mention') == x['credit'] for p in plans)], ia)
+    son = os.path.join(D.dossier(e['id']), 'son.wav'); ia = any('IA' in (p.get('mention') or '') for p in plans); L = C.legendes(d['question'], d['texte'], d['faits'], [x for x in d['documents'] if any(x['credit'] in (p.get('mention') or '') for p in plans)], ia)
     c = {**C.film(mp4), **C.fond(d, pages, d['question']), 'voix': C.voix(e, son), 'legendes': C._rend(C.legendes_mauvaises(L, d['texte'])), 'sous_titres': C._rend([] if d['ecran']['ok'] else [d['ecran']['dit']])}
     c['sous_titres'] = C._rend(([c['sous_titres']['dit']] if not c['sous_titres']['ok'] else []) + [x for b in bandes.values() for x in C.bandes_mauvaises(b)])
     out = os.path.join(D.MEDIAS, 'pret', e['id']); os.makedirs(out, exist_ok=True); shutil.copy(mp4, os.path.join(out, 'video.mp4')); shutil.copy(planche, os.path.join(out, 'planche.jpg'))

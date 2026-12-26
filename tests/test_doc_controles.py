@@ -21,6 +21,19 @@ def test_un_texte_reste_assez_longtemps():
     bon, loin = [B('Mars', 200, 800, 400, 600)], [B('Mars', 200, 800, 400, 600, False)]; assert C.textes_mal_places([loin, loin, bon, bon], True) and not C.textes_mal_places([loin, bon, bon, bon], True)
 
 
+def test_un_plan_n_est_jamais_vide_plus_de_sept_dixiemes():
+    # un relevé toutes les 7 images à partir de la 4e ; l'arche nue de « La preuve se cache dans nos mois », vue par la session principale le 26/12/2026
+    V, F = True, False
+    assert C.trop_vide([V] * 12) == '' and C.trop_vide([F, F, V, V, V]) == '' and C.trop_vide([V, V, F, F, V, V]) == ''
+    assert C.trop_vide([F, F, F, V, V]) and C.trop_vide([V, V, F, F, F, V]) and C.trop_vide([V, V, V, F, F, F]) and C.trop_vide([F] * 5)
+    r = {'03-mots': {'serie': True, 'images': [], 'choses': [F, F, F, F, V]}}; assert '03-mots' in C.ecran(r)['dit'] and 'vide' in C.ecran(r)['dit']
+
+
+def test_une_chose_compte_quand_elle_est_vraiment_dans_le_cadre():
+    b = lambda **k: {'vu': True, 'x0': 300, 'x1': 780, 'y0': 400, 'y1': 1000, **k}
+    assert C.presente(b()) and not C.presente(b(vu=False)) and not C.presente(b(y0=-700, y1=-100)) and not C.presente(b(x0=1100, x1=1500)) and not C.presente(b(y0=700, y1=710))      # couché, vu par la tranche
+
+
 def test_deux_textes_ne_se_couvrent_pas():
     a, b = B('153', 200, 800, 400, 600), B('les consuls', 250, 750, 500, 700)
     assert C.textes_mal_places([[a, b]] * 3, True) and C.textes_mal_places([[a, B('x', 200, 800, 610, 700)]] * 3, True) == []

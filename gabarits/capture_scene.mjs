@@ -60,17 +60,17 @@ if (d.page) { await new Promise((r) => setTimeout(r, 600)); for (let i = 0; i < 
 let pret = null;
 for (let i = 0; i < 480 && !pret; i++) { await new Promise((r) => setTimeout(r, 250)); pret = await evaluer('window.pret || null').catch(() => null); }
 if (!pret || pret.startsWith('erreur')) { console.error(d.page || 'scène ' + d.scene, ':', pret || 'jamais prête'); fermer(1); await new Promise(() => {}); }
-const debut = Date.now(); let premiere = 0; const textes = [];                       // `textes` : où se trouve chaque texte de la scène, à chaque image demandée
+const debut = Date.now(); let premiere = 0; const textes = [], choses = [];                       // `textes` : où se trouve chaque texte de la scène, à chaque image demandée
 const bandes = d.page ? await evaluer(`[...document.querySelectorAll('.st .b')].map((b) => ({l: b.offsetWidth, h: b.offsetHeight, texte: b.textContent.trim()}))`) : [];
 try {
   for (const k of restent) {
     if (d.page) await evaluer(`rendre(${k})`);
     const data = d.page ? (await env('Page.captureScreenshot', {format: 'jpeg', quality: 93, optimizeForSpeed: true})).data : await evaluer(`(rendre(${k / d.ips}), document.querySelector('canvas').toDataURL('image/jpeg', .94).slice(23))`);
-    if (d.textes) textes.push(await evaluer('window.textes ? textes() : []'));
+    if (d.textes) { textes.push(await evaluer('window.textes ? textes() : []')); choses.push(await evaluer('window.choses ? choses() : []')); }
     fs.writeFileSync(nom(k) + '.tmp', Buffer.from(data, 'base64')); fs.renameSync(nom(k) + '.tmp', nom(k));
     premiere ||= Date.now() - debut;
   }
 } catch (e) { console.error(d.page || 'scène ' + d.scene, ':', e.message); fermer(1); await new Promise(() => {}); }
 const ms = Date.now() - debut;
-console.log(JSON.stringify({faites: restent.length, deja: d.images.length - restent.length, ms_par_image: Math.round((ms - premiere) / Math.max(1, restent.length - 1)), premiere_ms: premiere, rendu: pret.slice(3), ...(d.textes ? {textes} : {}), ...(d.page ? {bandes} : {})}));
+console.log(JSON.stringify({faites: restent.length, deja: d.images.length - restent.length, ms_par_image: Math.round((ms - premiere) / Math.max(1, restent.length - 1)), premiere_ms: premiere, rendu: pret.slice(3), ...(d.textes ? {textes, choses} : {}), ...(d.page ? {bandes} : {})}));
 fermer(0);

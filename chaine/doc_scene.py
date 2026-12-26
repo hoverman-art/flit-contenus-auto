@@ -2,7 +2,7 @@
 posés sur les mots de la voix. Le modèle choisit dans la bibliothèque de scenes/doc.js et la remplit ; il n'écrit jamais de code, et ce que
 `reproches` refuse lui revient. Usage : python3 doc_scene.py documentaires/auto/nouvel-an.json"""
 import json, os, re, sys, time, urllib.parse
-import doc_modele as M, doc_recherche as D, doc_regles as R
+import doc_epoque as E, doc_modele as M, doc_recherche as D, doc_regles as R
 from commun import TIRETS, log, normaliser
 from doc_texte import garder, lu
 
@@ -208,6 +208,7 @@ def reproches(d, texte, faits, docs):
         for q in [p] + _reperes(p):
             for k in ('dessin', 'fond'):
                 if q.get(k):
+                    if k == 'dessin' and q[k] in {x['nom'] for x in docs}: continue                  # un vrai document peut aussi pendre à la corde ou à un fil
                     if q[k] not in dessins: mal.append(f'{nom} : le dessin « {q[k]} » n’est pas décrit dans dessins')
                     vus.setdefault(q[k], set()).add(k)
         if p['type'] == 'question' and not repere(p.get('cle'), dits[0] if dits else ''): mal.append(f'{nom} : cle doit être un mot de la question')
@@ -285,7 +286,7 @@ def episode(ident, question, texte, d, docs, ambiance):
             bruit('encre', r['encre'], -9)
             for x in r['lignes']: bruit('papier', x['quand'], -10)
         n = p['phrases'][0]
-        P.append({'id': f'{i + 1:02d}-{t}', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'reglages': r, 'sons': sons, 'maxi': 9.5, 'mention': doc[p['document']]['credit'] if t == 'preuve' else IA_DIT if ia else '', **({'sans_serie': True} if t in ('question', 'reponse') else {})})
+        P.append({'id': f'{i + 1:02d}-{t}', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'reglages': r, 'sons': sons, 'maxi': 9.5, 'mention': doc[p['document']]['credit'] if t == 'preuve' else ' ; '.join([doc[n]['credit'] for n in dict.fromkeys(x.get('dessin') for x in [p] + _reperes(p)) if n in doc] + [IA_DIT] * (ia and any(n and n not in doc for n in [p.get('fond')] + [x.get('dessin') for x in [p] + _reperes(p)]))), **({'sans_serie': True} if t in ('question', 'reponse') else {})})
     n = len(texte['phrases']) + 1
     P.append({'id': f'{len(P) + 1:02d}-fin', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'sans_serie': True, 'reglages': {'type': 'fin', 'id': ident, 'ambiance': ambiance, 'flit': {'mot': f'p{n:02d}:culture', 'plus': 0}},
               'sons': [{'son': 'papier', 'quand': .15, 'gain': -10}, {'son': 'papier', 'quand': {'mot': f'p{n:02d}:culture', 'plus': 0}, 'gain': -9}, {'son': 'piece', 'quand': {'mot': f'p{n:02d}:Flit', 'plus': .05}, 'gain': -17}]})
@@ -431,6 +432,14 @@ Réponds en JSON.""", M.objet(choix='entier', autre='vrai', phrase='entier', mon
     return gardes
 
 
+def rapatrier_image(url):
+    """L'original d'un vrai document ; Commons est souvent occupé, on insiste doucement."""
+    for k in range(5):
+        try: return _octets(url)
+        except Exception as x: log('  image refusée :', type(x).__name__); time.sleep(20 * (k + 1))
+    raise SystemExit('un document demandé reste introuvable : ' + url)
+
+
 def _octets(url):
     import urllib.request
     h = 'wikimedia.org'; attente = D._dernier.get(h, 0) + 4 - time.time()
@@ -553,7 +562,7 @@ RÈGLES
 - `mot` : un mot EXACT de la phrase du plan, celui où la chose doit apparaître. Dans un plan, les mots suivent l'ordre de la voix.
 - Ce qu'on voit est ce que la voix dit au même instant. Jamais une image vague.
 - Une étiquette : 1 à 3 mots en français, 24 signes au plus, sans nombre qui ne soit pas dans le texte. Elle apprend quelque chose à qui regarde sans le son : un nom, un lieu, une époque, une chose ; jamais un mot creux (« Changement », « Poste », « Départ »).
-- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, son époque, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais un mouvement (« falling », « running » : le geste du plan s'en charge), jamais rien d'écrit : ni chiffre, ni calendrier, ni livre ouvert, ni affiche (prends un sablier, un livre fermé, un rouleau noué, une statue). Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
+- 5 à 10 dessins, chacun décrit par une ligne DESSIN. Le nom : un mot français sans accent ; le prompt : en ANGLAIS, 10 à 25 mots, UN sujet concret, l'ÉPOQUE DE SA PHRASE (ancient roman, medieval, sixteenth century…) et la forme que l'objet avait alors, ses vêtements, ses couleurs (du rouge ou de l'or quelque part). Jamais une personne réelle (montre un roi de dos, une couronne, un sceau), jamais un mouvement (« falling », « running » : le geste du plan s'en charge), jamais rien d'écrit : ni chiffre, ni calendrier, ni livre ouvert, ni affiche (prends un sablier, un livre fermé, un rouleau noué, une statue). Le même dessin sert dans plusieurs plans. Le lieu d'un decor est un dessin à part.
 {('TON DÉCOUPAGE D’AVANT' + chr(10) + en_lignes(avant) + chr(10) + 'CE QUI N’ALLAIT PAS' + chr(10) + '- ' + (chr(10) + '- ').join(mal[:14]) + chr(10)) if avant else ''}
 Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))
 
@@ -619,7 +628,7 @@ def main(chemin, arret=None):
     c, mal, bon = None, None, None
     for k in range(9):
         entier = c is None or len(mal) > 12
-        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte'], d['documents'], d['faits']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
+        c = reparer(decouper(d['question'], d['texte'], d['faits'], d['documents'], c, mal) if entier else retoucher(d['texte'], d['documents'], c, mal), d['texte'], d['documents'], d['faits']); c = E.preciser(c, d['texte']); mal = reproches(c, d['texte'], d['faits'], d['documents']); log(f'découpage {k + 1} :', json.dumps(c, ensure_ascii=False), '\n   reproches :', mal)
         if mal and k >= 2 and not reproches(s := simplifier(c, d['texte'], d['faits'], d['documents']), d['texte'], d['faits'], d['documents']): c, mal = s, []; log('   simplifié par le code :', json.dumps(c['plans'], ensure_ascii=False))
         if not mal:
             f = faiblesses(c, d['texte'])
