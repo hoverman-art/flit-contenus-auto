@@ -188,6 +188,8 @@ def test_le_quiz_d_un_carrousel_existe_dans_flit():
         assert q('Ramsès II', 'Des archéologues ouvrent la tombe de la famille de Ramsès.', rubrique='ARCHÉOLOGIE')[0] == 'Histoire'
         assert q('Handball', 'Les handballeuses gagnent, les Parisiens fêtent.', rubrique='SPORT')[0] == 'Sport', 'Paris n’est pas dans « Parisiens »'
         assert q('Zorglub', 'Rien de connu ici.')[0] == 'Culture générale'
+        assert q('Kirrwiller', 'Un cabaret alsacien accueille son 7 millionième visiteur.')[0] == 'Culture générale', 'le quiz suit la couverture, pas une actu secondaire'
+        assert q('Mayweather', 'Il gagne un de ses paris.')[0] == 'Culture générale', 'les paris ne sont pas Paris'
         semaine.sujets, semaine.publics = (lambda: []), (lambda: []); assert q('Ramsès II', 'La tombe.', rubrique='HISTOIRE')[0] == 'Culture générale'      # le site ne répond pas : le mélange, toujours jouable
     finally: semaine.sujets, semaine.publics = vrais
 

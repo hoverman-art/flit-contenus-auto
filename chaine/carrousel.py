@@ -84,7 +84,7 @@ def avec_quiz(habit, actus):
     """Le sujet que le modèle propose ne se joue pas forcément : la légende ne nomme qu'un quiz qui existe dans Flit."""
     dit = lambda a: f"{a.get('sujet', '')} {a['phrase']} {a['detail']}"
     propose = habit.get('sujet_flit', '')
-    habit['sujet_flit'], habit['quiz'] = S.quiz_de(propose, dit(actus[0]), ' '.join(dit(a) for a in actus[1:]), actus[0]['rubrique'])
+    habit['sujet_flit'], habit['quiz'] = S.quiz_de(propose, dit(actus[0]), actus[0]['rubrique'])
     log('quiz du carrousel :', habit['sujet_flit'], '(proposé par le modèle :', propose, ')')
     return habit
 

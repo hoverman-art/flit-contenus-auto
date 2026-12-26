@@ -112,16 +112,16 @@ def lien_quiz(titre):
     return f'{QUIZ}?q={urllib.parse.quote(titre)}'
 
 
-def quiz_de(propose, premiere, autres='', rubrique=''):
-    """Le quiz de Flit qui va avec un carrousel : (titre, lien). Le sujet proposé s'il existe dans Flit ; sinon un sujet de Flit que l'actu 1, puis
-    les autres, nomment ; sinon le thème de la rubrique ; sinon le mélange de culture générale."""
+def quiz_de(propose, premiere, rubrique=''):
+    """Le quiz de Flit qui va avec un carrousel : (titre, lien). Le sujet proposé s'il existe dans Flit ; sinon un sujet de Flit que l'actu de
+    couverture nomme, avec sa capitale (« ses paris » n'est pas Paris) ; sinon le thème de la rubrique ; sinon le mélange de culture générale."""
     connus = [s['titre'] for s in sujets()] + publics(); cles = {}
     for t in connus: cles.setdefault(_mots(ARTICLE.sub('', t)), t)
     p = _mots(ARTICLE.sub('', propose or ''))
     if p and p in cles: return propose, lien_quiz(propose)
-    for texte in (premiere, autres):
-        dedans = [k for k in cles if len(k) >= 4 and re.search(rf'\b{re.escape(k)}\b', _mots(texte)) and k not in {_mots(n) for n, _ in THEMES}]
-        if dedans: t = _joli(cles[max(dedans, key=len)]); return t, lien_quiz(t)
+    noms = {_mots(m) for m in re.findall(r"\b[A-ZÀ-Þ][\w-]*", premiere or '')}
+    dedans = [k for k in cles if len(k) >= 4 and re.search(rf'\b{re.escape(k)}\b', _mots(premiere)) and any(m in noms for m in k.split()) and k not in {_mots(n) for n, _ in THEMES}]
+    if dedans: t = _joli(cles[max(dedans, key=len)]); return t, lien_quiz(t)
     for texte in (rubrique, premiere):
         for nom, motif in THEMES:
             if _mots(nom) in cles and re.search(rf'\b(?:{motif})\b', _mots(texte)): return nom, lien_quiz(nom)
