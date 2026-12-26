@@ -6,6 +6,11 @@
    "release": "film-nouvel-an",
    "sha256": "b902d3d1631e38a59cd77db1da6afc43476029a86b6b0d45d18e555407b0968a",
    "question": "Pourquoi l'année commence le 1er janvier ?"
+  },
+  "galette-feve": {
+   "release": "film-galette-feve",
+   "sha256": "a3f85943338f0ecf00d483541d5013721b236f6b538551c1cdd37e723a63795f",
+   "question": "Pourquoi une fève dans la galette ?"
   }
  }
 }

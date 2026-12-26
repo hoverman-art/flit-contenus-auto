@@ -18,5 +18,14 @@
    "janvier"
   ],
   "jour": "2026-12-31"
+ },
+ {
+  "id": "galette-feve",
+  "question": "Pourquoi une fève dans la galette ?",
+  "mots": [
+   "feve",
+   "galette"
+  ],
+  "jour": "2027-01-07"
  }
 ]

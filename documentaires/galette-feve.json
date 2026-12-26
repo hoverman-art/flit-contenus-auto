@@ -1,0 +1,87 @@
+{
+ "id": "galette-feve",
+ "serie": "D'où ça vient ?",
+ "titre": "Pourquoi une fève dans la galette ?",
+ "voix": "Fenrir",
+ "vitesse": 1.03,
+ "phrases": [
+  {
+   "id": "p01",
+   "dit": "Pourquoi une fève dans la galette ?",
+   "sous_titre": "Pourquoi une [[fève]] dans la galette ?",
+   "sans_sous_titre": true,
+   "silence_avant": 0.45
+  },
+  {
+   "id": "p02",
+   "dit": "Au départ, c'est un vrai légume : une fève du potager.",
+   "sous_titre": "Au départ, c'est un vrai [[légume]] : une fève du potager.",
+   "silence_avant": 1.15
+  },
+  {
+   "id": "p03",
+   "dit": "Dans la Grèce antique, on tirait déjà des magistrats au sort, avec des fèves.",
+   "sous_titre": "Dans la [[Grèce]] antique, on tirait déjà des magistrats au [[sort]], avec des fèves."
+  },
+  {
+   "id": "p04",
+   "dit": "Au Moyen Âge, on en cache une dans un gâteau.",
+   "sous_titre": "Au [[Moyen Âge]], on en cache une dans un gâteau."
+  },
+  {
+   "id": "p05",
+   "dit": "Tu tombes dessus ? Te voilà roi, pour un soir !",
+   "sous_titre": "Tu tombes dessus ? Te voilà [[roi]], pour un soir !"
+  },
+  {
+   "id": "p06",
+   "dit": "Et quand tu bois, toute la table crie : « le roi boit ! »",
+   "lu": "Et quand tu bois, toute la table crie : le roi boit !",
+   "sous_titre": "Et quand tu bois, toute la table crie : [[le roi boit]] !"
+  },
+  {
+   "id": "p07",
+   "dit": "Mais attention : le roi paie sa tournée.",
+   "sous_titre": "Mais attention : le roi [[paie]] sa tournée.",
+   "silence_avant": 1.15
+  },
+  {
+   "id": "p08",
+   "dit": "On raconte que des radins avalaient la fève !",
+   "sous_titre": "On raconte que des radins [[avalaient]] la fève !"
+  },
+  {
+   "id": "p09",
+   "dit": "À la fin du 19e siècle, elle passe en porcelaine : bien plus dure à avaler !",
+   "sous_titre": "À la fin du [[19e siècle]], elle passe en [[porcelaine]] : bien plus dure à avaler !",
+   "silence_avant": 1.25
+  },
+  {
+   "id": "p10",
+   "dit": "Et à l'Élysée ? Pas de fève dans la galette du président : en République, on n'élit pas de roi !",
+   "sous_titre": "Et à l'[[Élysée]] ? Pas de fève dans la galette du président : en République, on n'élit pas de [[roi]] !",
+   "silence_avant": 1.6
+  },
+  {
+   "id": "p11",
+   "dit": "Donc la fève, c'est un tirage au sort : elle choisit le roi.",
+   "sous_titre": "Donc la fève, c'est un [[tirage au sort]] : elle choisit le [[roi]].",
+   "silence_avant": 1.15
+  },
+  {
+   "id": "p12",
+   "dit": "Et chez toi, qui passe sous la table ?",
+   "sous_titre": "Et chez toi, qui passe [[sous la table]] ?",
+   "silence_avant": 1.0
+  },
+  {
+   "id": "p13",
+   "dit": "Teste ta culture générale sur Flit !",
+   "sous_titre": "Teste ta culture générale sur [[Flit]] !",
+   "silence_avant": 0.75
+  }
+ ],
+ "fin": 2.6,
+ "rythme": 1,
+ "plans": []
+}
