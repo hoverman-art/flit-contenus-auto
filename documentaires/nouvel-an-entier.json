@@ -1,0 +1,1533 @@
+{
+ "id": "nouvel-an-entier",
+ "serie": "D'où ça vient ?",
+ "titre": "Pourquoi l'année commence le 1er janvier ?",
+ "voix": "Fenrir",
+ "vitesse": 1.05,
+ "habit": "papier",
+ "phrases": [
+  {
+   "id": "p01",
+   "dit": "Pourquoi l'année commence le 1er janvier ?",
+   "sous_titre": "Pourquoi l'année commence le 1er [[janvier]] ?",
+   "sans_sous_titre": true,
+   "silence_avant": 0.55
+  },
+  {
+   "id": "p02",
+   "dit": "Au début, chez les Romains, elle commence en mars.",
+   "sous_titre": "Au début, chez les Romains, elle commence en [[mars]]."
+  },
+  {
+   "id": "p03",
+   "dit": "La preuve se cache dans nos mois : septembre veut dire septième, et décembre veut dire dixième.",
+   "sous_titre": "La preuve se cache dans nos mois : [[septembre]] veut dire septième, et [[décembre]] veut dire dixième."
+  },
+  {
+   "id": "p04",
+   "dit": "Compte à partir de mars : ça tombe juste !",
+   "sous_titre": "Compte à partir de [[mars]] : ça tombe juste !",
+   "air": 0.45
+  },
+  {
+   "id": "p05",
+   "dit": "Mais une guerre éclate en Espagne.",
+   "sous_titre": "Mais une [[guerre]] éclate en Espagne."
+  },
+  {
+   "id": "p06",
+   "dit": "Rome est pressée d'y envoyer ses consuls, les chefs de l'armée.",
+   "sous_titre": "Rome est pressée d'y envoyer ses [[consuls]], les chefs de l'armée."
+  },
+  {
+   "id": "p07",
+   "dit": "Problème : ils prennent leur poste en mars.",
+   "sous_titre": "Problème : ils prennent leur poste en [[mars]]."
+  },
+  {
+   "id": "p08",
+   "dit": "Alors, en 153 avant notre ère, on avance la date au 1er janvier.",
+   "sous_titre": "Alors, en [[153]] avant notre ère, on avance la date au [[1er janvier]]."
+  },
+  {
+   "id": "p09",
+   "dit": "Au Moyen Âge, l'habitude se perd : l'année change à Noël, en mars ou à Pâques, selon les endroits.",
+   "sous_titre": "Au Moyen Âge, l'habitude se perd : l'année change à [[Noël]], en [[mars]] ou à [[Pâques]], selon les endroits.",
+   "silence_avant": 1.1,
+   "air": 0.35
+  },
+  {
+   "id": "p10",
+   "dit": "En 1564, le roi Charles IX tranche : ce sera le 1er janvier dans toute la France.",
+   "sous_titre": "En [[1564]], le roi Charles IX tranche : ce sera le [[1er janvier]] dans toute la France.",
+   "air": 0.35
+  },
+  {
+   "id": "p11",
+   "dit": "Donc, si l'année commence en janvier, c'est à cause d'une guerre romaine et d'un roi de France.",
+   "sous_titre": "Donc, si l'année commence en [[janvier]], c'est à cause d'une [[guerre]] romaine et d'un [[roi]] de France.",
+   "silence_avant": 0.95
+  },
+  {
+   "id": "p12",
+   "dit": "Tu le savais ? Teste ta culture générale sur Flit.",
+   "sous_titre": "Tu le savais ? Teste ta culture générale sur [[Flit]].",
+   "silence_avant": 0.95
+  }
+ ],
+ "fin": 2.4,
+ "planche": 1,
+ "nappes": [
+  {
+   "son": "boite_mystere",
+   "de": 0,
+   "a": {
+    "mot": "p11",
+    "plus": -0.35
+   },
+   "gain": -10,
+   "fondu": 0.3
+  },
+  {
+   "son": "boite_joyeuse",
+   "de": {
+    "mot": "p11",
+    "plus": -0.2
+   },
+   "gain": -7,
+   "fondu": 0.1
+  }
+ ],
+ "plans": [
+  {
+   "id": "01-question",
+   "a": "p01",
+   "scene": "doc_page",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "toits",
+    "fondH": 20,
+    "fondY": 2.4,
+    "fondTeinte": "#C6CEEA",
+    "avant": {
+     "haut": "DÉCEMBRE",
+     "grand": "31"
+    },
+    "apres": {
+     "haut": "JANVIER",
+     "grand": "1"
+    },
+    "arrache": 0.16,
+    "titreH": 0.64,
+    "titreY": 4.28,
+    "titre": [
+     "Pourquoi l'année",
+     "commence le",
+     "1er janvier ?"
+    ],
+    "y": -1.5,
+    "artifices": [
+     [
+      -2.4,
+      3.4,
+      0.02,
+      2.6,
+      "#FFC45A"
+     ],
+     [
+      2.6,
+      1.6,
+      0.78,
+      2.4,
+      "#FF6A4A"
+     ],
+     [
+      -1.8,
+      5.6,
+      1.05,
+      2.8,
+      "#8FB8FF"
+     ],
+     [
+      2.2,
+      5.0,
+      1.4,
+      2.6,
+      "#FFD98A"
+     ]
+    ],
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0,
+       "y": 0.5,
+       "vue": 12.4,
+       "dx": -1.1,
+       "dy": 0.5,
+       "z": 0.3
+      }
+     ],
+     [
+      2.25,
+      {
+       "x": 0,
+       "y": 0.75,
+       "vue": 11.5,
+       "dx": 0.7,
+       "dy": 0.1,
+       "z": 0.3
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "dechirure",
+     "quand": 0.2
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "02-mars",
+   "a": "p02",
+   "scene": "doc_ville",
+   "reglages": {
+    "id": "nouvel-an",
+    "monument": {
+     "image": "temple",
+     "h": 5.4
+    },
+    "foule": "foule",
+    "passants": "legion",
+    "banniere": {
+     "lignes": [
+      [
+       "NOUVEL AN",
+       0.62
+      ],
+      [
+       "MARS",
+       1
+      ]
+     ],
+     "quand": {
+      "mot": "p02:mars",
+      "plus": -0.12
+     },
+     "y": 4.3,
+     "l": 3.3,
+     "h": 3.0
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0.3,
+       "y": -3.2,
+       "vue": 9.5,
+       "dx": -1.6,
+       "dy": 0.2,
+       "z": 0
+      }
+     ],
+     [
+      1.4,
+      {
+       "x": 0.1,
+       "y": -0.7,
+       "vue": 12.6,
+       "dx": -0.2,
+       "dy": 0.8,
+       "z": -1
+      }
+     ],
+     [
+      2.75,
+      {
+       "x": 0,
+       "y": 0.4,
+       "vue": 12.2,
+       "dx": 0.8,
+       "dy": 0.6,
+       "z": -1
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "page",
+     "quand": 0.02
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "03-preuve",
+   "a": "p03",
+   "scene": "doc_blocs",
+   "reglages": {
+    "id": "nouvel-an",
+    "mur": "fresque",
+    "lampe": 1.7,
+    "mots": [
+     {
+      "lettres": "SEPTEMBRE",
+      "garde": 6,
+      "vaut": 7,
+      "quand": -0.12,
+      "quandVaut": {
+       "mot": "p03:septième",
+       "fin": true,
+       "plus": -0.12
+      }
+     },
+     {
+      "lettres": "DÉCEMBRE",
+      "garde": 5,
+      "vaut": 10,
+      "quand": {
+       "mot": "p03:décembre",
+       "plus": 0.05
+      },
+      "quandVaut": {
+       "mot": "p03:dixième",
+       "fin": true,
+       "plus": -0.12
+      }
+     }
+    ],
+    "appareil": [
+     [
+      0,
+      {
+       "x": -1.1,
+       "y": 2.4,
+       "vue": 6.4,
+       "dx": -1.4,
+       "dy": 0.6,
+       "z": 0.3
+      }
+     ],
+     [
+      1.45,
+      {
+       "x": 0.7,
+       "y": 2.3,
+       "vue": 6.6,
+       "dx": 0.8,
+       "dy": 0.5,
+       "z": 0.3
+      }
+     ],
+     [
+      {
+       "mot": "p03:septembre",
+       "plus": 0.3
+      },
+      {
+       "x": 0,
+       "y": 0.75,
+       "vue": 11.7,
+       "dx": 0.6,
+       "dy": 0.5,
+       "z": 0.3
+      }
+     ],
+     [
+      {
+       "mot": "p03:décembre",
+       "plus": -0.1
+      },
+      {
+       "x": 0,
+       "y": 0.65,
+       "vue": 11.4,
+       "dx": -0.2,
+       "dy": 0.5,
+       "z": 0.3
+      }
+     ],
+     [
+      5.0,
+      {
+       "x": 0,
+       "y": 0.5,
+       "vue": 11.1,
+       "dx": -0.9,
+       "dy": 0.4,
+       "z": 0.3
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "bois",
+     "quand": {
+      "mot": "p03:septième",
+      "fin": true,
+      "plus": 0.12
+     }
+    },
+    {
+     "son": "bois",
+     "quand": {
+      "mot": "p03:dixième",
+      "fin": true,
+      "plus": 0.12
+     }
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "04-compte",
+   "a": "p04",
+   "scene": "doc_roue",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "salle",
+    "cases": [
+     "JANVIER",
+     "FÉVRIER",
+     "MARS",
+     "AVRIL",
+     "MAI",
+     "JUIN",
+     "JUILLET",
+     "AOÛT",
+     "SEPT.",
+     "OCT.",
+     "NOV.",
+     "DÉC."
+    ],
+    "de": 2,
+    "a": 2,
+    "cy": 2.95,
+    "lisible": true,
+    "repere": "NOUVEL AN",
+    "garde": "legion",
+    "gardeY": -5.7,
+    "compte": {
+     "nb": 10,
+     "quand": {
+      "mot": "p04:mars",
+      "plus": -0.1
+     },
+     "pas": 0.085,
+     "forts": [
+      7,
+      10
+     ]
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0.45,
+       "y": 4.5,
+       "vue": 8.6,
+       "dx": -0.8,
+       "dy": 0.4,
+       "z": 0
+      }
+     ],
+     [
+      0.9,
+      {
+       "x": 0.4,
+       "y": 3.2,
+       "vue": 11.0,
+       "dx": -0.4,
+       "dy": 0.3,
+       "z": 0
+      }
+     ],
+     [
+      2.0,
+      {
+       "x": 0.35,
+       "y": 2.0,
+       "vue": 12.8,
+       "dx": 0.4,
+       "dy": 0.3,
+       "z": 0
+      }
+     ],
+     [
+      2.95,
+      {
+       "x": 0.35,
+       "y": 1.95,
+       "vue": 12.4,
+       "dx": 0.7,
+       "dy": 0.2,
+       "z": 0
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "cloche",
+     "quand": {
+      "mot": "p04:mars",
+      "plus": 0.675
+     }
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "05-guerre",
+   "a": "p05",
+   "matiere": "scene",
+   "scene": "doc_carte",
+   "reglages": {
+    "id": "nouvel-an",
+    "guerre": {
+     "lieu": [
+      0.292,
+      0.5
+     ],
+     "quand": {
+      "mot": "p05:guerre",
+      "plus": 0.02
+     },
+     "a": "legion",
+     "b": "iberes",
+     "taille": 0.98,
+     "ecart": 0.5,
+     "regarde": 0,
+     "villes": [
+      [
+       0.25,
+       0.44
+      ],
+      [
+       0.345,
+       0.43
+      ],
+      [
+       0.225,
+       0.58
+      ],
+      [
+       0.37,
+       0.55
+      ]
+     ]
+    },
+    "depart": {
+     "lieu": [
+      0.655,
+      0.455
+     ],
+     "quand": {
+      "mot": "p05:Espagne",
+      "fin": true,
+      "plus": 0.22
+     },
+     "image": "temple",
+     "chef": {
+      "image": "casque",
+      "quand": {
+       "mot": "p06:consuls",
+       "plus": -0.1
+      }
+     },
+     "navire": "galere",
+     "trace": 1.2,
+     "duree": 5.2,
+     "route": [
+      [
+       0.64,
+       0.485
+      ],
+      [
+       0.6,
+       0.512
+      ],
+      [
+       0.563,
+       0.517
+      ],
+      [
+       0.5,
+       0.512
+      ],
+      [
+       0.44,
+       0.495
+      ],
+      [
+       0.392,
+       0.505
+      ]
+     ],
+     "navireH": 0.62
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "u": 0.33,
+       "v": 0.5,
+       "d": 13,
+       "tour": -14,
+       "haut": 60,
+       "roule": -0.05,
+       "y": 0
+      }
+     ],
+     [
+      {
+       "mot": "p05:guerre",
+       "plus": 0.05
+      },
+      {
+       "u": 0.292,
+       "v": 0.51,
+       "d": 7.8,
+       "tour": -8,
+       "haut": 30,
+       "roule": 0.02,
+       "y": 0.1
+      }
+     ],
+     [
+      {
+       "mot": "p05:Espagne",
+       "plus": 0.35
+      },
+      {
+       "u": 0.297,
+       "v": 0.5,
+       "d": 6.8,
+       "tour": 7,
+       "haut": 23,
+       "roule": 0,
+       "y": 0.2
+      }
+     ],
+     [
+      {
+       "mot": "p06",
+       "plus": 0.75
+      },
+      {
+       "u": 0.655,
+       "v": 0.49,
+       "d": 8.4,
+       "tour": 10,
+       "haut": 28,
+       "roule": -0.03,
+       "y": 0.35
+      }
+     ],
+     [
+      {
+       "mot": "p06:consuls",
+       "plus": 0.2
+      },
+      {
+       "u": 0.632,
+       "v": 0.475,
+       "d": 7.0,
+       "tour": 11,
+       "haut": 21,
+       "roule": 0,
+       "y": 0.72
+      }
+     ],
+     [
+      4.95,
+      {
+       "u": 0.628,
+       "v": 0.475,
+       "d": 5.7,
+       "tour": 16,
+       "haut": 16,
+       "roule": 0,
+       "y": 0.95
+      }
+     ]
+    ]
+   },
+   "sons": [],
+   "passes": 8
+  },
+  {
+   "id": "06-porte",
+   "a": "p07",
+   "scene": "doc_porte",
+   "reglages": {
+    "id": "nouvel-an",
+    "porte": "porte",
+    "porteH": 10.4,
+    "devant": {
+     "image": "consuldos",
+     "h": 4.3
+    },
+    "chaineY": 3.45,
+    "garde": "legion",
+    "ecriteau": [
+     [
+      "PAS AVANT",
+      0.3
+     ],
+     [
+      "MARS",
+      0.46
+     ]
+    ],
+    "quand": {
+     "mot": "p07:Problème",
+     "fin": true,
+     "plus": -0.16
+    },
+    "quandEcriteau": {
+     "mot": "p07:mars",
+     "plus": -0.08
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0,
+       "y": -1.0,
+       "vue": 11.5,
+       "dx": -1.6,
+       "dy": 0.3,
+       "z": -1
+      }
+     ],
+     [
+      1.0,
+      {
+       "x": 0,
+       "y": 0.2,
+       "vue": 12.6,
+       "dx": -0.4,
+       "dy": 0.6,
+       "z": -1
+      }
+     ],
+     [
+      2.65,
+      {
+       "x": 0,
+       "y": 0.4,
+       "vue": 11.4,
+       "dx": 0.7,
+       "dy": 0.4,
+       "z": -1
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "loquet",
+     "quand": {
+      "mot": "p07:Problème",
+      "fin": true,
+      "plus": 0.06
+     }
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "07-roue",
+   "a": "p08",
+   "matiere": "scene",
+   "scene": "doc_roue",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "salle",
+    "cases": [
+     "JANVIER",
+     "FÉVRIER",
+     "MARS",
+     "AVRIL",
+     "MAI",
+     "JUIN",
+     "JUILLET",
+     "AOÛT",
+     "SEPT.",
+     "OCT.",
+     "NOV.",
+     "DÉC."
+    ],
+    "de": 2,
+    "a": 0,
+    "repere": "NOUVEL AN",
+    "nombre": "153",
+    "sous": "avant notre ère",
+    "pousse": {
+     "mot": "p08:janvier",
+     "fin": true,
+     "plus": -0.9
+    },
+    "duree": 1.0,
+    "pousseur": {
+     "image": "consul",
+     "haut": 4.3,
+     "x": -3.1
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0.75,
+       "y": 3.55,
+       "vue": 4.2,
+       "dx": 0,
+       "dy": 0.1,
+       "z": 0
+      }
+     ],
+     [
+      0.6,
+      {
+       "x": -0.05,
+       "y": 1.1,
+       "vue": 12.6,
+       "dx": -1.6,
+       "dy": 0.8,
+       "z": 0
+      }
+     ],
+     [
+      1.35,
+      {
+       "x": 0.1,
+       "y": -2.3,
+       "vue": 9.4,
+       "dx": -0.7,
+       "dy": 0.5,
+       "z": 1.4
+      }
+     ],
+     [
+      2.4,
+      {
+       "x": 0.05,
+       "y": -2.15,
+       "vue": 8.9,
+       "dx": 0.3,
+       "dy": 0.6,
+       "z": 1.4
+      }
+     ],
+     [
+      3.1,
+      {
+       "x": -0.4,
+       "y": 0.2,
+       "vue": 14.2,
+       "dx": 0.9,
+       "dy": 0.4,
+       "z": 0
+      }
+     ],
+     [
+      3.95,
+      {
+       "x": -0.42,
+       "y": 0.32,
+       "vue": 13.9,
+       "dx": -0.4,
+       "dy": 0.2,
+       "z": 0
+      }
+     ],
+     [
+      4.65,
+      {
+       "x": -0.42,
+       "y": 0.42,
+       "vue": 13.6,
+       "dx": 0.5,
+       "dy": 0.1,
+       "z": 0
+      }
+     ]
+    ],
+    "quand": [
+     {
+      "mot": "p08:153",
+      "plus": 0
+     },
+     {
+      "mot": "p08:153",
+      "plus": 0.2
+     },
+     {
+      "mot": "p08:153",
+      "plus": 0.4
+     },
+     {
+      "mot": "p08:notre",
+      "plus": -0.05
+     }
+    ],
+    "garde": "legion"
+   },
+   "sons": [
+    {
+     "son": "tiroir",
+     "quand": {
+      "mot": "p08:janvier",
+      "fin": true,
+      "plus": 0.1
+     }
+    }
+   ],
+   "passes": 8
+  },
+  {
+   "id": "08-saisons",
+   "a": "p09",
+   "scene": "doc_saisons",
+   "reglages": {
+    "id": "nouvel-an",
+    "document": "doc2",
+    "ouvre": 0.1,
+    "lieux": [
+     {
+      "image": "neige",
+      "h": 3.1,
+      "x": -0.2,
+      "y": -2.6,
+      "z": 1,
+      "texte": "NOËL",
+      "quand": {
+       "mot": "p09:Noël",
+       "plus": -0.05
+      },
+      "saison": "neige",
+      "by": 3.7
+     },
+     {
+      "image": "chateau",
+      "h": 3.4,
+      "x": 0.5,
+      "y": 1.7,
+      "z": -3,
+      "texte": "MARS",
+      "quand": {
+       "mot": "p09:mars",
+       "plus": -0.05
+      },
+      "saison": "labour",
+      "by": 4.1,
+      "bl": 2.5
+     },
+     {
+      "image": "verger",
+      "h": 3.8,
+      "x": -0.4,
+      "y": 6.4,
+      "z": -7,
+      "texte": "PÂQUES",
+      "quand": {
+       "mot": "p09:Pâques",
+       "plus": -0.05
+      },
+      "saison": "fleurs",
+      "by": 4.6,
+      "bl": 3.0
+     }
+    ],
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0,
+       "y": 0.6,
+       "vue": 5.6,
+       "dx": -0.6,
+       "dy": 0.3,
+       "z": 6.5
+      }
+     ],
+     [
+      0.6,
+      {
+       "x": 0,
+       "y": 0.2,
+       "vue": 9.0,
+       "dx": 0.3,
+       "dy": 0.2,
+       "z": 6.5
+      }
+     ],
+     [
+      {
+       "mot": "p09:Noël",
+       "plus": -0.15
+      },
+      {
+       "x": 0,
+       "y": -1.4,
+       "vue": 9.5,
+       "dx": 0.8,
+       "dy": 0.7,
+       "z": 1
+      }
+     ],
+     [
+      {
+       "mot": "p09:mars",
+       "plus": 0
+      },
+      {
+       "x": 0.1,
+       "y": 2.2,
+       "vue": 11.0,
+       "dx": -0.5,
+       "dy": 0.7,
+       "z": -2
+      }
+     ],
+     [
+      {
+       "mot": "p09:Pâques",
+       "plus": 0.8
+      },
+      {
+       "x": 0,
+       "y": 5.9,
+       "vue": 14.6,
+       "dx": 0.4,
+       "dy": 0.8,
+       "z": -4
+      }
+     ],
+     [
+      6.45,
+      {
+       "x": 0,
+       "y": 1.4,
+       "vue": 22.5,
+       "dx": -0.6,
+       "dy": 0.8,
+       "z": -4
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "page",
+     "quand": 0.1
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "09-edit",
+   "a": "p10",
+   "scene": "doc_edit",
+   "reglages": {
+    "id": "nouvel-an",
+    "portrait": "doc1",
+    "annee": "1564",
+    "plaqueY": 1.68,
+    "quandAnnee": {
+     "mot": "p10:1564",
+     "plus": 0
+    },
+    "main": "main",
+    "mainH": 2.5,
+    "mainPointe": [
+     -0.355,
+     0
+    ],
+    "carte": "france",
+    "acte": {
+     "titre": "ÉDIT DU ROI",
+     "grand": [
+      "1er",
+      "janvier"
+     ]
+    },
+    "sceau": {
+     "mot": "p10:tranche",
+     "fin": true,
+     "plus": 0.08
+    },
+    "partout": {
+     "mot": "p10:toute",
+     "plus": -0.1
+    },
+    "centre": [
+     0.42,
+     0.45
+    ],
+    "drapeau": "1er janv.",
+    "messager": "cavalier",
+    "drapeaux": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.29,
+      0.33
+     ],
+     [
+      0.56,
+      0.33
+     ],
+     [
+      0.27,
+      0.47
+     ],
+     [
+      0.58,
+      0.52
+     ],
+     [
+      0.24,
+      0.65
+     ],
+     [
+      0.52,
+      0.72
+     ],
+     [
+      0.33,
+      0.82
+     ],
+     [
+      0.47,
+      0.85
+     ],
+     [
+      0.6,
+      0.84
+     ]
+    ],
+    "routes": [
+     [
+      0.12,
+      0.35
+     ],
+     [
+      0.7,
+      0.3
+     ],
+     [
+      0.2,
+      0.85
+     ],
+     [
+      0.62,
+      0.9
+     ]
+    ],
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0.1,
+       "y": 2.0,
+       "z": -3,
+       "d": 7.3,
+       "tour": -7,
+       "haut": 0
+      }
+     ],
+     [
+      {
+       "mot": "p10:Charles",
+       "plus": 0
+      },
+      {
+       "x": 0,
+       "y": 1.85,
+       "z": -3,
+       "d": 9.6,
+       "tour": 4,
+       "haut": 3
+      }
+     ],
+     [
+      {
+       "mot": "p10:tranche",
+       "fin": true,
+       "plus": -0.1
+      },
+      {
+       "x": 0.22,
+       "y": 0.3,
+       "z": 1.2,
+       "d": 7.6,
+       "tour": 6,
+       "haut": 40
+      }
+     ],
+     [
+      {
+       "mot": "p10:sera",
+       "plus": 0
+      },
+      {
+       "x": 0.2,
+       "y": 0.2,
+       "z": 1.1,
+       "d": 7.4,
+       "tour": 3,
+       "haut": 43
+      }
+     ],
+     [
+      {
+       "mot": "p10:toute",
+       "plus": 0.45
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "z": 0.2,
+       "d": 28,
+       "tour": -4,
+       "haut": 60
+      }
+     ],
+     [
+      5.75,
+      {
+       "x": 0,
+       "y": 0,
+       "z": 0,
+       "d": 31,
+       "tour": -7,
+       "haut": 61
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "bois",
+     "quand": {
+      "mot": "p10:tranche",
+      "fin": true,
+      "plus": 0.08
+     }
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "10-reponse",
+   "a": "p11",
+   "scene": "doc_page",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "toits",
+    "fondH": 20,
+    "fondY": 6.6,
+    "fondTeinte": "#C6CEEA",
+    "apres": {
+     "haut": "JANVIER",
+     "grand": "1"
+    },
+    "y": 0.95,
+    "sol": -2.3,
+    "reste": {
+     "haut": "DÉCEMBRE",
+     "grand": "31"
+    },
+    "papiers": 30,
+    "artifices": [
+     [
+      -2.6,
+      5.2,
+      0.2,
+      2.4,
+      "#FFC45A"
+     ],
+     [
+      2.6,
+      4.6,
+      1.5,
+      2.4,
+      "#8FB8FF"
+     ],
+     [
+      -2.4,
+      5.6,
+      3.1,
+      2.4,
+      "#FF6A4A"
+     ]
+    ],
+    "causes": [
+     {
+      "image": "legion",
+      "quand": {
+       "mot": "p11:guerre",
+       "plus": -0.15
+      },
+      "texte": "une guerre",
+      "cote": "g",
+      "x": -1.65,
+      "h": 2.4,
+      "tx": -1.55,
+      "ty": 0.45
+     },
+     {
+      "image": "doc1",
+      "quand": {
+       "mot": "p11:roi",
+       "plus": -0.2
+      },
+      "texte": "un roi",
+      "cote": "d",
+      "x": 1.62,
+      "h": 2.5,
+      "cadre": true,
+      "tx": 1.62,
+      "ty": 0.55
+     }
+    ],
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0,
+       "y": 0.75,
+       "vue": 9.6,
+       "dx": 1.2,
+       "dy": 0.4,
+       "z": 0.3
+      }
+     ],
+     [
+      2.2,
+      {
+       "x": 0,
+       "y": 0.5,
+       "vue": 11.6,
+       "dx": 0.5,
+       "dy": 0.5,
+       "z": 0.3
+      }
+     ],
+     [
+      4.25,
+      {
+       "x": 0,
+       "y": 0.25,
+       "vue": 11.2,
+       "dx": -0.7,
+       "dy": 0.3,
+       "z": 0.3
+      }
+     ]
+    ]
+   },
+   "sons": [],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "11-flit",
+   "a": "p12",
+   "scene": "doc_page",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "toits",
+    "fondH": 20,
+    "fondY": 6.6,
+    "fondTeinte": "#C6CEEA",
+    "apres": {
+     "haut": "JANVIER",
+     "grand": "1"
+    },
+    "y": 0.95,
+    "sol": -2.3,
+    "reste": {
+     "haut": "DÉCEMBRE",
+     "grand": "31"
+    },
+    "papiersDe": {
+     "mot": "p12",
+     "plus": 0.1
+    },
+    "papiers": 170,
+    "artifices": [
+     [
+      -2.4,
+      5.6,
+      {
+       "mot": "p12",
+       "plus": 0.15
+      },
+      2.8,
+      "#FF6A4A"
+     ],
+     [
+      2.5,
+      5.0,
+      {
+       "mot": "p12",
+       "plus": 0.75
+      },
+      2.6,
+      "#FFD98A"
+     ],
+     [
+      -2.7,
+      3.2,
+      {
+       "mot": "p12",
+       "plus": 1.7
+      },
+      2.4,
+      "#8FB8FF"
+     ],
+     [
+      2.7,
+      3.4,
+      {
+       "mot": "p12",
+       "plus": 2.6
+      },
+      2.5,
+      "#FFC45A"
+     ],
+     [
+      0,
+      6.2,
+      {
+       "mot": "p12",
+       "plus": 3.4
+      },
+      3.0,
+      "#FF8A5A"
+     ]
+    ],
+    "causes": [
+     {
+      "image": "legion",
+      "quand": {
+       "mot": "p11:guerre",
+       "plus": -0.15
+      },
+      "texte": "une guerre",
+      "cote": "g",
+      "x": -1.65,
+      "h": 2.4,
+      "tx": -1.55,
+      "ty": 0.45
+     },
+     {
+      "image": "doc1",
+      "quand": {
+       "mot": "p11:roi",
+       "plus": -0.2
+      },
+      "texte": "un roi",
+      "cote": "d",
+      "x": 1.62,
+      "h": 2.5,
+      "cadre": true,
+      "tx": 1.62,
+      "ty": 0.55
+     }
+    ],
+    "castor": {
+     "quand": 0.12,
+     "flit": {
+      "mot": "p12:Flit",
+      "plus": -0.05
+     },
+     "h": 4.4,
+     "nomY": 4.55,
+     "sousY": 3.3
+    },
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0,
+       "y": 1.0,
+       "vue": 10.2,
+       "dx": -1.0,
+       "dy": 0.3,
+       "z": 0.3
+      }
+     ],
+     [
+      1.1,
+      {
+       "x": 0,
+       "y": 0.75,
+       "vue": 9.4,
+       "dx": -0.4,
+       "dy": 0.2,
+       "z": 0.3
+      }
+     ],
+     [
+      {
+       "mot": "p12:Flit",
+       "plus": 0.1
+      },
+      {
+       "x": 0,
+       "y": 0.95,
+       "vue": 11.8,
+       "dx": 0.2,
+       "dy": 0.2,
+       "z": 0.3
+      }
+     ],
+     [
+      4.85,
+      {
+       "x": 0,
+       "y": 0.95,
+       "vue": 11.4,
+       "dx": 0.9,
+       "dy": 0.1,
+       "z": 0.3
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "dechirure",
+     "quand": 0.12
+    },
+    {
+     "son": "cloche",
+     "quand": {
+      "mot": "p12:Flit",
+      "fin": true,
+      "plus": 0.12
+     }
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  }
+ ]
+}

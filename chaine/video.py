@@ -589,6 +589,11 @@ def actus_de_repli():
     return info_du_jour() or actu_culturelle()
 
 
+def documentaire_du_jour():
+    import doc_envoi
+    return au_programme() == 'video_info' and doc_envoi.actif()
+
+
 def main():
     """Le calendrier (commun.au_programme) : le jeudi, l'info du jour montée comme la vidéo de la Lune ; le dimanche, l'événement
     culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien.
@@ -607,7 +612,7 @@ def main():
     deja_ratee = any(p['quoi'] == 'vidéo' for p in e.get('passages') or [])
     if au_programme() == 'video_reserve':
         raison = 'demandée à la main'
-    elif quota_epuise():
+    elif quota_epuise() and not documentaire_du_jour():      # un documentaire déjà prêt n'a plus besoin du modèle
         raison = quota_epuise()
         log('le modèle ne répondra plus aujourd’hui, la vidéo du jour n’est pas tentée :', raison)
     elif deja_ratee and heure >= HEURE_RESERVE_SEULE:
@@ -692,6 +697,10 @@ def video_du_jour():
         import evenement
         evenement.main()
         return
+    if documentaire_du_jour():      # le jeudi, le documentaire « D'où ça vient ? » prend la place de l'info du jour ; pas prêt : la réserve (main)
+        import doc_envoi
+        doc_envoi.publier()
+        return
     actus = info_du_jour()
     if not actus:
         log('aucune découverte recoupée ces trois derniers jours : place à l’événement culturel de Flit, comme le dimanche')
@@ -745,12 +754,12 @@ def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
         media_ig = {'url': media}
         if ig_p:
             media_ig['tags'] = [{'id': x, 'type': 'user', 'platform': 'instagram'} for x in ig_p]
-        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {})}}
+        conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {}), **(serie.get('conf_ig') or {})}}
         quand_ig = heure_utc(*serie['heure_ig'])
         id_ig = tenter(erreurs, 'instagram', lambda: pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig))
     quand_yt, id_yt = (None if a_la_main else Y.heure()), None
     if reseau_voulu('youtube'):
-        id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt))
+        id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt, **({'ia': True} if serie.get('ia') else {})))
     id_li, quand_li = None, None
     if 'linkedin' in reseaux:
         quand_li = None if a_la_main else heure_utc(*L.HEURE_VIDEO)

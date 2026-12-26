@@ -130,7 +130,9 @@ def test_plus_aucune_cle_gemini_dans_les_workflows():
     for nom in os.listdir(os.path.join(RACINE, '.github', 'workflows')):
         texte = open(os.path.join(RACINE, '.github', 'workflows', nom)).read()
         assert 'GEMINI' not in texte, nom
-        if 'chaine/' in texte and nom != 'bilan.yml':
+        if nom.startswith('documentaire'):      # son modèle tourne sur la machine GitHub : il ne prend rien au quota du carrousel et de la vidéo du dimanche
+            assert 'FLIT_GEMINI' not in texte and ('doc_texte' not in texte or 'FLIT_LLAMA' in texte), nom
+        elif 'chaine/' in texte and nom != 'bilan.yml':
             assert 'CLOUDFLARE_ACCOUNT_ID' in texte and 'CLOUDFLARE_AI_TOKEN' in texte, nom
 
 
