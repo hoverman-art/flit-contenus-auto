@@ -1,18 +1,130 @@
 {
  "images": [
   {
-   "nom": "temple7",
+   "nom": "consuldos7",
+   "l": 1024,
+   "h": 1344,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: an ancient Roman general seen from behind, full body, standing with his weight on one leg, long red cloak falling to the calves, bronze helmet with a red crest held under his arm, bare head, sandals. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "consuldos21",
+   "l": 1024,
+   "h": 1344,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: an ancient Roman general seen from behind, full body, standing with his weight on one leg, long red cloak falling to the calves, bronze helmet with a red crest held under his arm, bare head, sandals. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "foule7",
+   "l": 1344,
+   "h": 1024,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a group of eight ancient Roman citizens standing side by side, men and women in white and coloured togas and tunics, cheering with raised arms, full bodies from head to sandals. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "foule21",
+   "l": 1344,
+   "h": 1024,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a group of eight ancient Roman citizens standing side by side, men and women in white and coloured togas and tunics, cheering with raised arms, full bodies from head to sandals. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "neige7",
    "l": 1024,
    "h": 1024,
    "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one small ancient Roman temple seen from the front, slightly from the left, six columns, triangular pediment, red tiled roof, wide stone steps. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a small medieval stone village church with a square bell tower and three thatched houses huddled around it, everything thickly covered with snow, warm light in the windows. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
   },
   {
-   "nom": "temple21",
+   "nom": "neige21",
    "l": 1024,
    "h": 1024,
    "graine": 21,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one small ancient Roman temple seen from the front, slightly from the left, six columns, triangular pediment, red tiled roof, wide stone steps. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a small medieval stone village church with a square bell tower and three thatched houses huddled around it, everything thickly covered with snow, warm light in the windows. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "chateau7",
+   "l": 1024,
+   "h": 1024,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a medieval castle on a small green hill, round towers with pointed blue slate roofs, a crenellated wall, bare trees with first buds, a brown ploughed field in front. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "chateau21",
+   "l": 1024,
+   "h": 1024,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a medieval castle on a small green hill, round towers with pointed blue slate roofs, a crenellated wall, bare trees with first buds, a brown ploughed field in front. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "verger7",
+   "l": 1024,
+   "h": 1024,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a gothic cathedral with two tall towers and a rose window, seen from the front, surrounded by apple trees in full pink and white blossom, spring. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "verger21",
+   "l": 1024,
+   "h": 1024,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a gothic cathedral with two tall towers and a rose window, seen from the front, surrounded by apple trees in full pink and white blossom, spring. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "cavalier7",
+   "l": 1344,
+   "h": 1024,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a royal messenger of sixteenth century France on a galloping brown horse, seen from the side, going to the right, black velvet cap with a feather, short cape, white ruff, leather bag, one arm raised. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "cavalier21",
+   "l": 1344,
+   "h": 1024,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a royal messenger of sixteenth century France on a galloping brown horse, seen from the side, going to the right, black velvet cap with a feather, short cape, white ruff, leather bag, one arm raised. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "main7",
+   "l": 1344,
+   "h": 1024,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a right hand and forearm entering from the right, sixteenth century black velvet sleeve with gold embroidery and a white lace cuff, the closed fist holds vertically a brass seal stamp with a wooden handle, the round brass seal points down. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "main21",
+   "l": 1344,
+   "h": 1024,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: a right hand and forearm entering from the right, sixteenth century black velvet sleeve with gold embroidery and a white lace cuff, the closed fist holds vertically a brass seal stamp with a wooden handle, the round brass seal points down. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "toits7",
+   "l": 1344,
+   "h": 1024,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: the rooftops of an old European city at night seen from above, chimneys, small lit windows, snow on the roofs, two church towers, deep blue night sky above. Fine black ink hatching lines, flat watercolour tints, the picture fills the whole image edge to edge, no frame, no border, no text, no letters."
+  },
+  {
+   "nom": "porte7",
+   "l": 1024,
+   "h": 1344,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: the closed monumental double doors of an ancient Roman temple seen exactly from the front, two tall dark bronze panels with round studs, a thick carved marble frame and a triangular pediment above. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "porte21",
+   "l": 1024,
+   "h": 1344,
+   "graine": 21,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: the closed monumental double doors of an ancient Roman temple seen exactly from the front, two tall dark bronze panels with round studs, a thick carved marble frame and a triangular pediment above. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
+  },
+  {
+   "nom": "salon7",
+   "l": 1024,
+   "h": 1344,
+   "graine": 7,
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: the inside of a French Renaissance castle hall of the sixteenth century, large stone fireplace, painted wooden ceiling beams, tall window with small panes on the left, dark red wall hangings, empty floor, nobody. Fine black ink hatching lines, flat watercolour tints, the picture fills the whole image edge to edge, no frame, no border, no text, no letters."
   }
  ]
 }

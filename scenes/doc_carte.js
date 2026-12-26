@@ -50,14 +50,14 @@ export async function creer(kit, o) {
   const villes = (o.guerre.villes || []).map((q) => lieu(q)), F = feu(kit, villes.map((q, i) => ({x: q.x, y: q.y, z: q.z, de: tg - .1 + i * .16, taille: [.42, .34, .3, .26][i % 4]})), {lumiere: 11}); scene.add(F);
   const fu = fumee(kit, villes.map((q, i) => ({x: q.x, y: q.y + .35, z: q.z, de: tg - .05 + i * .16, n: 30, taille: [.8, .66, .58, .5][i % 4], vent: 1.1, haut: 3.1})), {clair: '#D8C3AC', sombre: '#6A564A', vie: 2.3, lueur: .22}); scene.add(fu);
   const choc = tg + .42, bas = G.clone(); bas.y += taille * .55;
-  const E = eclats(90, {x: bas.x, y: bas.y, z: bas.z + .1, de: choc, force: 3.4, gravite: 7, taille: .02, couleur: '#FFA048', lueur: 2.4, vie: .8, ouvert: 1.1, vers: [0, .5, .3]}), pous = fumee(kit, [{x: G.x, y: G.y + .05, z: G.z + .25, de: choc - .06, n: 12, taille: .5, vent: 0, haut: .55, jusqua: choc + 1.2}], {clair: '#E9DBC0', sombre: '#A48F72', graine: 31, vie: 1.1}); scene.add(E, pous);
+  const E = eclats(90, {x: bas.x, y: bas.y, z: bas.z + .1, de: choc, force: 3.4, gravite: 7, taille: .02, couleur: '#FFA048', lueur: 2.4, vie: .8, ouvert: 1.1, vers: [0, .5, .3]}), pous = fumee(kit, [{x: G.x, y: G.y + .05, z: G.z - .1, de: choc - .06, n: 10, taille: .3, vent: 0, haut: .3, jusqua: choc + .5}], {clair: '#E9DBC0', sombre: '#A48F72', graine: 31, vie: 1.1}); scene.add(E, pous);
 
   // ---------- le départ : la ville, le chef, la route, les navires ----------
   const D = lieu(o.depart.lieu), td = o.depart.quand, ch = o.depart.chef; let temple = null, chef = null;
-  if (o.depart.image) { temple = await decoupe(`${id}/${o.depart.image}`, {h: 1.15, gris: 0, epaisseur: .3}); temple.position.copy(D).add(new THREE.Vector3(.42, 0, -.2)); scene.add(temple); }
+  if (o.depart.image) { temple = await decoupe(`${id}/${o.depart.image}`, {h: 1.15, gris: 0, epaisseur: .3}); temple.position.copy(D).add(new THREE.Vector3(.42, 0, -.2)); temple.traverse((m) => { m.receiveShadow = false; }); scene.add(temple); }
   if (ch) { chef = corps(await decoupe(`${id}/${ch.image}`, {h: 1.75, gris: 0, epaisseur: .05})); const g = new THREE.Group(); if (ch.miroir) chef.scale.x = -1; g.add(chef); g.position.copy(D).add(new THREE.Vector3(-.25, 0, .42)); scene.add(g); chef.g = g; }
   const route = new THREE.CatmullRomCurve3((o.depart.route || []).map(([a, b]) => new THREE.Vector3(X(a), .045, Z(b)))), nt = 34, tirets = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .035, .085), new THREE.MeshStandardMaterial({color: '#C4161C', roughness: .8, emissive: '#C4161C', emissiveIntensity: .35}), nt); tirets.castShadow = tirets.receiveShadow = true; tirets.frustumCulled = false; scene.add(tirets);
-  const nav = []; for (const [k, dt, dz, e] of [[0, 0, 0, 1], [1, .2, .34, .78], [2, .34, -.3, .7]]) { if (!o.depart.navire) break; const d = await decoupe(`${id}/${o.depart.navire}`, {h: .95 * e, gris: 0, epaisseur: .05, seuil: .4}); const g = new THREE.Group(); g.add(d); scene.add(g); nav.push({g, dt, dz, e, k}); }
+  const nav = []; for (const [k, dt, dz, e] of [[0, 0, 0, 1], [1, .42, .46, .8], [2, .62, -.34, .7]]) { if (!o.depart.navire) break; const d = await decoupe(`${id}/${o.depart.navire}`, {h: (o.depart.navireH || .95) * e, gris: 0, epaisseur: .05, seuil: .4}); const g = new THREE.Group(); g.add(d); scene.add(g); nav.push({g, dt, dz, e, k}); }
   const V = 4, sill = new THREE.InstancedMesh(new THREE.CircleGeometry(.5, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#EAF0EC', roughness: .6, transparent: true, opacity: .3, depthWrite: false}), nav.length * 26); sill.frustumCulled = false; scene.add(sill);
   const J = trajet(o.appareil), po = poussiere(70, {l: 10, h: 5, p: 8, y: 2.6, taille: .02, couleur: '#FFB070', lueur: .8, camera}); scene.add(po);
   const q = new THREE.Object3D(), av = (t, n) => borne(doux(part(t, td + .25 + n.dt, o.depart.duree || 2.6)) * .97);
@@ -72,10 +72,10 @@ export async function creer(kit, o) {
     const nuit = doux(part(t, tg - .25, .5)), jour = doux(part(t, td - .35, .8));                // la lumière change deux fois : la braise de la guerre, puis l'or du départ
     soleil.color.set('#FFE7C4').lerp(new THREE.Color('#FF9A5A'), nuit * (1 - .8 * jour)); soleil.intensity = 4.2 - 1.7 * nuit + 1.9 * jour; ciel.color.set('#AFC2E6'); ciel.intensity = 1.0 - .3 * nuit + .1 * jour; ambiance.color.set('#9FB0D0'); ambiance.groundColor.set('#5A4638'); ambiance.intensity = .38; developpe.exposition.value = .92 * (1 + .5 * Math.max(0, secousse(t, choc, .5, 3)));
     // les troupes se dressent, reculent d'un pas, puis se jettent l'une sur l'autre ; après le choc elles tiennent, épaule contre épaule
-    const lever = (k) => -Math.PI / 2 * (1 - rebond(part(t, tg - .28 + k, .34)));
+    const lever = (k) => -Math.PI / 2 * (1 - rebond(part(t, tg - .04 + k, .3)));
     for (const r of [A, B, ...rangs]) { const k = r.dz ? .08 : 0, elan = doux(part(t, tg - .02 + k, .22)), charge = entree(part(t, tg + .18 + k, .26)), tient = t > choc ? .07 * Math.sin((t - choc) * 7 + r.cote + k * 20) * Math.exp(-.35 * (t - choc)) : 0, recul = secousse(t, choc, .16, 15), s = r.cote, ec = taille * (o.guerre.ecart || .5);
       const loin = s * (ec + 1.15 + .22 * elan - 1.37 * charge) + (r.dx || 0) + s * Math.abs(recul) + tient, cs = Math.cos(face), sn = Math.sin(face), dz = r.dz || 0, x = G.x + loin * cs + dz * sn, z = G.z - loin * sn + dz * cs;
-      r.g.position.set(x, pt(x / LARGE + .5, z / P + .5) - .03, z); r.g.rotation.set(0, face, 0); r.g.rotateX(lever(k)); r.g.visible = t > tg - .28 + k; const sens = r.d.scale.x < 0 ? -1 : 1;
+      r.g.position.set(x, pt(x / LARGE + .5, z / P + .5) - .03, z); r.g.rotation.set(0, face, 0); r.g.rotateX(lever(k)); r.g.visible = t > tg - .04 + k; const sens = r.d.scale.x < 0 ? -1 : 1;
       r.d.pose({penche: -s * sens * (.16 * charge - .07 * elan * (1 - charge) + .05 * tient), souffle: Math.sin(t * 9 + s)}); r.d.position.y = Math.abs(Math.sin(t * 15 + k * 30)) * .05 * charge * (t < choc ? 1 : .35); }
     F.maj(t); fu.maj(t); E.maj(t); pous.maj(t); po.maj(t);
     if (temple) { temple.rotation.x = -Math.PI / 2 * (1 - amorti(part(t, td, .9) * 1.4)); temple.visible = t > td; }

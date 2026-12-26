@@ -96,6 +96,11 @@ def test_le_mot_exact_passe_avant_un_mot_qui_lui_ressemble():
     mots = ['en', '153', 'avant', 'notre', 'ère,']; t = D.temps_des_mots(mots, {'debut': 0, 'fin': 1.5, 'segments': [[0, 1.43]]}); assert t[2] - t[1] > .45, t      # « cent cinquante trois » se dit en plus d'une demi seconde
 
 
+def test_une_date_ne_se_coupe_pas_entre_deux_bandes():
+    m = D.G.mots_de("Alors on avance la date au [[1er janvier]]."); assert [w for w, _ in D.dates_entieres(m)][-1] == '1er\u00a0janvier.', D.dates_entieres(m)
+    assert [w for w, _ in D.dates_entieres(D.G.mots_de('Le XIVe siècle a 100 ans.'))] == ['Le', 'XIVe\u00a0siècle', 'a', '100', 'ans.']
+
+
 def test_rien_de_legal_ne_s_ecrit_dans_l_image_d_une_scene():
     p = {'id': 'x', 'matiere': 'scene', 'scene': 'doc', 'debut': 0, 'fin': 2, 'mention': 'Dessins générés par IA', 'credit': 'Clouet, domaine public', 'origine': {'ia': True, 'oeuvres': ['doc1']}}
     h = D.page({'serie': "D'où ça vient ?", 'habit': 'papier', 'phrases': []}, p, [])

@@ -55,6 +55,18 @@ def temps_des_mots(mots, m):
     return G.temps_des_mots([re.sub(r'\d+', lambda c: 'x' * {1: 3, 2: 9, 3: 19}.get(len(c[0]), 24), w) for w in mots], m)
 
 
+DATE = re.compile(r"(\d{1,2}(er)?|[IVX]+(e|er))$"), re.compile(r'(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|siècles?)\b', re.I)
+
+
+def dates_entieres(mots):
+    """« 1er janvier » et « XIVe siècle » ne font qu'un mot à l'écran : coupés entre deux bandes, on lit « au 1er », puis « janvier » tout seul."""
+    r = []
+    for w, cle in mots:
+        if r and DATE[0].match(r[-1][0]) and DATE[1].match(w): r[-1] = (r[-1][0] + '\u00a0' + w, r[-1][1] or cle)
+        else: r.append((w, cle))
+    return r
+
+
 def temps_du_mot(e, minutage, repere):
     """« p04:Minuit » : l'instant où la voix dit ce mot. Un mot absent de la phrase est une faute de l'épisode, jamais une approximation."""
     id_, _, mot = repere.partition(':')
@@ -295,7 +307,7 @@ CSS_PAPIER = f"""
 .serie span{{background:#FAF0DB;color:#1C1917;border-radius:0;letter-spacing:1px;font-family:"Abril Fatface",serif;font-weight:400;font-size:33px;padding:9px 20px 11px;box-shadow:0 2px 0 #B9A68A,0 8px 18px rgba(0,0,0,.45);transform:rotate(-1deg)}}
 .mention{{top:1541px;right:54px;width:fit-content;font-size:27px;line-height:1.3;border-radius:0;background:rgba(20,17,16,.66)}}
 /* La zone du texte : le bas de l'image s'assombrit, l'action se joue au dessus. Les bandes ne couvrent plus jamais le dessin. */
-.zone{{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(to bottom,rgba(20,13,10,0),rgba(20,13,10,.62) 30%,rgba(16,10,8,.9) 62%,rgba(14,9,7,.96));z-index:2}}
+.zone{{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(to bottom,rgba(20,13,10,0),rgba(20,13,10,.34) 34%,rgba(16,10,8,.5) 66%,rgba(14,9,7,.62));z-index:2}}
 @keyframes encre{{from{{color:rgba(28,25,23,.3)}}to{{color:#1C1917}}}} @keyframes encreR{{from{{color:rgba(28,25,23,.3)}}to{{color:#C4161C}}}}
 """
 
@@ -326,7 +338,7 @@ def page(e, p, minutage):
     for ph, m in zip(e['phrases'], minutage):
         if ph.get('sans_sous_titre') or m['fin'] + .4 < p['debut'] or m['debut'] - .1 > p['fin']:
             continue
-        mots = G.mots_de(ph['sous_titre'])
+        mots = dates_entieres(G.mots_de(ph['sous_titre']))
         st.append(G.sous_titres(mots, temps_des_mots([w for w, _ in mots], m), m['fin'] + .16))
     papier = e.get('habit') == 'papier'
     if papier:
