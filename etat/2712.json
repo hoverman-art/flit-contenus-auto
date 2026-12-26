@@ -1,0 +1,281 @@
+{
+ "jour": {
+  "date": "L'INFO CULTURE DU 27 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/2712/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 50%",
+   "ty": 0,
+   "titre": [
+    {
+     "t": "QUEL CHEF D’ŒUVRE "
+    },
+    {
+     "t": "SÉPARÉ EN TROIS",
+     "h": true
+    },
+    {
+     "t": " EST ENFIN RÉUNI ?"
+    }
+   ],
+   "aussi": "Et aussi : une étoile Michelin, Marion Cotillard, Emily in Paris",
+   "credit": "La Bataille de San Romano, détail : Sailko, CC BY 3.0"
+  },
+  "actus": [
+   {
+    "rubrique": "ART",
+    "photo": "jour/2712/labatailledesanromanoflo1.jpg",
+    "zoom": 1,
+    "pos": "50% 50%",
+    "ty": -300,
+    "phrase": "« La Bataille de San Romano » se retrouve au complet à Florence",
+    "detail": "Paolo Uccello l’a peinte sur trois panneaux au XVe siècle. Séparés au XIXe, ils vivent à Florence, à Londres et à Paris. Les voilà côte à côte au Palazzo Pitti, pour la première fois depuis près de deux siècles, dans une exposition sur Laurent le Magnifique. C’est jusqu’au 1er mars 2027.",
+    "sources": "Sources : Connaissance des Arts, The Art Newspaper, Finestre sull’Arte",
+    "credit": "La Bataille de San Romano : Paolo Uccello, domaine public"
+   },
+   {
+    "rubrique": "GASTRONOMIE",
+    "photo": "jour/2712/cuisinedusngallanouvelle1.jpg",
+    "zoom": 1,
+    "pos": "50% 50%",
+    "ty": -300,
+    "phrase": "Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans",
+    "detail": "Serigne Mbaye, 33 ans, a grandi à Harlem, où ses parents tenaient un restaurant sénégalais. Le sien, Dakar Nola, a reçu son étoile en octobre. Sa cuisine fait dialoguer le Sénégal et la Louisiane. En photo : le thiéboudiène, riz et poisson, le grand plat du Sénégal.",
+    "sources": "Sources : RFI, Fox 8",
+    "credit": "Le thiéboudiène : Kalamuh 045, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "CINÉMA",
+    "photo": "jour/2712/marioncotillarddansromae1.jpg",
+    "zoom": 1,
+    "pos": "50.0% 0.0%",
+    "ty": 0,
+    "phrase": "Marion Cotillard joue une star sur le déclin dans « Roma Elastica »",
+    "detail": "Le film de Bertrand Mandico est au cinéma depuis le 23 décembre. Noémie Merland y joue son assistante et sa confidente. Pour le réalisateur, Marion Cotillard a « une dimension Stradivarius » : elle passe de nuances très subtiles à de grandes vagues d’émotions.",
+    "sources": "Sources : franceinfo, Le Monde",
+    "credit": "Marion Cotillard : Harald Krichel, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "SÉRIES",
+    "photo": "jour/2712/lilycollinsdansemilyinpa1.jpg",
+    "zoom": 1,
+    "pos": "48.5% 50.0%",
+    "ty": 0,
+    "phrase": "Lily Collins fait ses adieux à Paris : « Emily in Paris », c’est fini",
+    "detail": "La sixième et dernière saison est sur Netflix depuis le 24 décembre. Au générique aussi : le comédien et metteur en scène Alexis Michalik, en patron d’une maison de haute couture.",
+    "sources": "Sources : Ouest France, UPI",
+    "credit": "Lily Collins : Colleen Sturtevant, CC BY‑SA 4.0"
+   }
+  ],
+  "sujet": "Art"
+ },
+ "actus": [
+  {
+   "histoire": 4,
+   "rubrique": "ART",
+   "phrase": "« La Bataille de San Romano » se retrouve au complet à Florence",
+   "detail": "Paolo Uccello l’a peinte sur trois panneaux au XVe siècle. Séparés au XIXe, ils vivent à Florence, à Londres et à Paris. Les voilà côte à côte au Palazzo Pitti, pour la première fois depuis près de deux siècles, dans une exposition sur Laurent le Magnifique. C’est jusqu’au 1er mars 2027.",
+   "sources": "Sources : Connaissance des Arts, The Art Newspaper, Finestre sull’Arte",
+   "images": [
+    "Paolo Uccello Battle of San Romano"
+   ],
+   "organisations": [],
+   "sujet": "La Bataille de San Romano à Florence",
+   "articles": [
+    {
+     "source": "Connaissance des Arts",
+     "titre": "À Florence, une exposition au Palazzo Pitti réunit 100 chefs-d’œuvre du fabuleux trésor de Laurent le Magnifique, dispersé depuis le XVe siècle",
+     "lien": "https://www.connaissancedesarts.com/arts-expositions/florence/a-florence-une-exposition-au-palazzo-pitti-reunit-100-chefs-doeuvre-du-fabuleux-tresor-de-laurent-le-magnifique-disperse-depuis-le-xve-siecle-11219944/"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Battle of San Romano, by Paolo Uccello (Uffizi Gallery, Florence).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Battle_of_San_Romano%2C_by_Paolo_Uccello_%28Uffizi_Gallery%2C_Florence%29.jpg/1920px-Battle_of_San_Romano%2C_by_Paolo_Uccello_%28Uffizi_Gallery%2C_Florence%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Battle_of_San_Romano,_by_Paolo_Uccello_(Uffizi_Gallery,_Florence).jpg",
+    "licence": "domaine public",
+    "auteur": "Paolo Uccello",
+    "largeur": 2947,
+    "hauteur": 1669,
+    "description": "La Bataille de San Romano"
+   },
+   "photo": "jour/2712/labatailledesanromanoflo1.jpg",
+   "credit": "La Bataille de San Romano : Paolo Uccello, domaine public",
+   "cadre": {
+    "pos": "50% 50%",
+    "ty": -300
+   }
+  },
+  {
+   "histoire": 8,
+   "rubrique": "GASTRONOMIE",
+   "phrase": "Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans",
+   "detail": "Serigne Mbaye, 33 ans, a grandi à Harlem, où ses parents tenaient un restaurant sénégalais. Le sien, Dakar Nola, a reçu son étoile en octobre. Sa cuisine fait dialoguer le Sénégal et la Louisiane. En photo : le thiéboudiène, riz et poisson, le grand plat du Sénégal.",
+   "sources": "Sources : RFI, Fox 8",
+   "images": [
+    "Thiéboudienne"
+   ],
+   "organisations": [],
+   "sujet": "Cuisine du Sénégal à La Nouvelle Orléans",
+   "articles": [
+    {
+     "source": "RFI",
+     "titre": "Du Bronx à La Nouvelle-Orléans, la cuisine ouest-africaine gagne les tables des États-Unis",
+     "lien": "https://www.rfi.fr/fr/culture/20261226-restaurants-africains-eats-unis-essor-cuisine-ouest-africaine"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Le plat de Thiébou dieune 03.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Le_plat_de_Thi%C3%A9bou_dieune_03.jpg/1920px-Le_plat_de_Thi%C3%A9bou_dieune_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Le_plat_de_Thi%C3%A9bou_dieune_03.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Kalamuh 045",
+    "largeur": 3024,
+    "hauteur": 4032,
+    "description": "Le thiéboudiène"
+   },
+   "photo": "jour/2712/cuisinedusngallanouvelle1.jpg",
+   "credit": "Le thiéboudiène : Kalamuh 045, CC BY‑SA 4.0",
+   "cadre": {
+    "pos": "50% 50%",
+    "ty": -300
+   }
+  },
+  {
+   "histoire": 6,
+   "rubrique": "CINÉMA",
+   "phrase": "Marion Cotillard joue une star sur le déclin dans « Roma Elastica »",
+   "detail": "Le film de Bertrand Mandico est au cinéma depuis le 23 décembre. Noémie Merland y joue son assistante et sa confidente. Pour le réalisateur, Marion Cotillard a « une dimension Stradivarius » : elle passe de nuances très subtiles à de grandes vagues d’émotions.",
+   "sources": "Sources : franceinfo, Le Monde",
+   "images": [
+    "Marion Cotillard"
+   ],
+   "organisations": [],
+   "sujet": "Marion Cotillard dans Roma Elastica",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Bertrand Mandico : \"Marion Cotillard, c'est Stradivarius, elle peut tout jouer\"",
+     "lien": "https://www.franceinfo.fr/replay-radio/l-invite-culture/bertrand-mandico-marion-cotillard-c-est-stradivarius-elle-peut-tout-jouer_8314278.html#xtor=RSS-3-%5Bculture%5D"
+    },
+    {
+     "source": "Le Monde",
+     "titre": "Marion Cotillard à l’affiche dans « Roma Elastica » : « Jouer dans un film de Bertrand Mandico, c’est entrer dans une œuvre d’art »",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/26/marion-cotillard-a-l-affiche-dans-roma-elastica-jouer-dans-un-film-de-bertrand-mandico-c-est-entrer-dans-une-uvre-d-art_6825463_3246.html"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Marion Cotillard-1061.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Marion_Cotillard-1061.jpg/1920px-Marion_Cotillard-1061.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Marion_Cotillard-1061.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Harald Krichel",
+    "largeur": 3838,
+    "hauteur": 5117,
+    "description": "Marion Cotillard"
+   },
+   "photo": "jour/2712/marioncotillarddansromae1.jpg",
+   "credit": "Marion Cotillard : Harald Krichel, CC BY‑SA 4.0",
+   "cadre": {
+    "pos": "50.0% 0.0%",
+    "ty": 0
+   }
+  },
+  {
+   "histoire": 2,
+   "rubrique": "SÉRIES",
+   "phrase": "Lily Collins fait ses adieux à Paris : « Emily in Paris », c’est fini",
+   "detail": "La sixième et dernière saison est sur Netflix depuis le 24 décembre. Au générique aussi : le comédien et metteur en scène Alexis Michalik, en patron d’une maison de haute couture.",
+   "sources": "Sources : Ouest France, UPI",
+   "images": [
+    "Lily Collins Emily in Paris"
+   ],
+   "organisations": [],
+   "sujet": "Lily Collins dans Emily in Paris",
+   "articles": [
+    {
+     "source": "Ouest France",
+     "titre": "« J’ai été hyper bien accueilli » : Alexis Michalik évoque son expérience dans l’ultime saison d’« Emily in Paris » avec Lily Collins",
+     "lien": "https://programmetv.ouest-france.fr/plateformes/netflix/jai-ete-hyper-bien-accueilli-alexis-michalik-evoque-son-experience-dans-lultime-saison-d-emily-in-paris-avec-lily-collins-d5c3a968-fecb-11f1-941a-fad2d65d6924?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Lily Collins Emily in Paris.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Lily_Collins_Emily_in_Paris.jpg/1920px-Lily_Collins_Emily_in_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lily_Collins_Emily_in_Paris.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Colleen Sturtevant",
+    "largeur": 5683,
+    "hauteur": 3789,
+    "description": "Lily Collins"
+   },
+   "photo": "jour/2712/lilycollinsdansemilyinpa1.jpg",
+   "credit": "Lily Collins : Colleen Sturtevant, CC BY‑SA 4.0",
+   "cadre": {
+    "pos": "48.5% 50.0%",
+    "ty": 0
+   }
+  }
+ ],
+ "textes_actus": [
+  [
+   "Accueil > Arts et Expositions > Expo Florence À Florence, une exposition au Palazzo Pitti réunit 100 chefs-d’œuvre du fabuleux trésor de Laurent le Magnifique, dispersé depuis le XVe siècle Paolo Uccello La Bataille de San Romano Vers 1435-1440 Détrempe sur bois Galeries des Offices © Gallerie degli Uffizi Laurent le Magnifique est entré dans la légende par son faste, par l’éclat de son cercle de lettrés et par ses fabuleuses collections. Réunis au Palazzo Pitti, pierres dures, gemmes, manuscrits précieux et autres chefs-d’œuvre font revivre le trésor des Médicis le temps d’une exposition. Évoquant sa demeure de Florence, le prince, poète et banquier écrivait : « Voici le palais plein de merveille,/ qui coûte à lui seul plus d’une ville. » Du trésor hérité de ses aïeux, Laurent de Médicis (1449-1492) avait fait une collection digne d’un roi. L’exposition organisée par les Galeries des Offices au Palazzo Pitti fera date. Réunissant plus d’une centaine d’œuvres, c’est la première d’une telle ampleur. Et pour cause ! Malgré les aléas de l’histoire, les ventes, les vols, les fontes de métaux précieux, les institutions florentines conservent encore un important « stock » médicéen. Si la presque totalité des bijoux et des objets d’or et d’argent se sont volatilisés à partir de l’expulsion des Médicis de Florence en 1494, il nous reste les intailles, vases et objets de pierre dure, les camées, les coupes de cristal de roche gravé, les médailles, les nielles, les instruments scientifiques, les manuscrits enluminés, les cartes géographiques… Des prêts consentis par de grands musées et collections internationales sont venus compléter cet ensemble par une série d’objets parfois dispersés depuis des siècles. La réunion des trois panneaux de La Bataille de San Romano par Paolo Uccello est à elle seule un événement. C’est donc un panorama unique des collections réunies par Laurent dans son palais de la via Larga (aujourd’hui Palazzo Medici-Riccardi, dans l’actuelle via Cavour) qui s’offre au visiteur. Paolo Uccello La Bataille de San Romano Vers 1435-1440 Détrempe sur bois Galeries des Offices © Gallerie degli Uffizi Pour ce faire, les organisateurs disposaient d’une bible : la copie faite en 1512 de l’inventaire après-décès de Laurent, d’une scrupuleuse minutie descriptive. « [Le] témoignage le plus éloquent que nous puissions apporter en faveur de l’universalité des goûts et de la distinction du coup d’œil de Laurent, c’est le texte même du précieux inventaire rédigé à sa mort », écrivait l’historien de l’art Eugène Müntz, qui en donna la première publication intégrale en 1888. On comprend à sa lecture comment Laurent, arbitre du goût respecté dans toute l’Europe, gagna son surnom de « Magnifique ». Quant au physique, le prince était moins flamboyant, avec son grand nez et ses traits burinés, figés à jamais par Orsino Benintendi dans son masque mortuaire (Tesoro dei Granduchi). Jeune homme pourtant, il avait eu la beauté du diable, captée par Sandro Botticelli ( L’Adoration des Mages ) et par Benozzo Gozzoli dans sa célèbre fresque du cortège des Rois mages. Orsino Benintendi Portrait de Laurent de Médicis, dit le Magnifique 1492, Musée du Trésor des Grands-Ducs, Palais Pitti © Tesoro dei Granduchi-Palazzo Pitti Dans cette histoire, son grand-père Côme l’Ancien, sans doute l’homme le plus riche de son temps, tient une place éminente. Issu d’une dynastie de banquiers, il fut le premier Médicis à accéder à la seigneurie de Florence en 1434. Ses premières acquisitions remarquables étaient principalement des pierres gravées qui reçurent de précieuses montures d’or. Son orfèvre n’était autre que Lorenzo Ghiberti, auteur des portes de bronze du baptistère de Florence… Œuvre de l’entourage de Donatello prêté par le Metropolitan Museum, le délicieux Spiritello , bon génie aux pieds ailés qui surmontait la fontaine de sa résidence florentine, est un discret hommage à Mercure, dieu du commerce apprécié des banquiers. Avec un appétit insatiable pour la rareté et l’excellence, Laurent grossit le trésor familial de façon spectaculaire. Entouré de sa brigata (brigade) de philosophes et d’humanistes où brillaient Pic de la Mirandole et Marsile Ficin, il enrichit la déjà célèbre bibliothèque savante de Côme et lui donna son nom, Biblioteca Medicea Laurenziana. Collaborateur de Donatello (d’après un modèle du maître) Spiritello , New York, The Metropolitan Museum of Art, don de Mme Samuel © The Metropolitan Museum of Art Prêt de la BnF, le célèbre manuscrit enluminé de Pétrarque exécuté spécialement pour lui témoigne de la richesse et du raffinement des ouvrages qui lui étaient destinés : enluminé par Francesco di Antonio del Chierico, il a reçu une reliure de soie rouge ornée de médaillons et d’appliques d’argent doré dus au grand peintre, sculpteur et orfèvre Antonio del Pollaiolo, un de ses artistes favoris. Parmi sa très réputée collection de vases en pierre dure, deux éblouissantes coupes en améthyste montées en vermeil (Tesoro dei Granduchi), dont on sait qu’elles ont été réalisées pour lui à Florence, lèvent un pan du voile sur ses goûts personnels. C’est sous son impulsion que la collection de camées et pierres gravées enrichie par son père et son grand-père prit des proportions inégalées. Jeune ambassadeur envoyé au couronnement du pape Sixte IV à Rome en 1471, il parvenait déjà à acquérir, en règlement des dettes de feu Paul III, un ensemble exceptionnel de camées antiques dont la Coupe Farnèse et la calcédoine de Diomède. Plus tard il lança ses agents à travers l’Italie des principautés, en quête de raretés. Pétrarque, Œuvres , Paris, Bibliothèque Nationale de France, ms. italien 548. © Bibliothèque Nationale de France Les modes d’acquisitions des Médicis sont des plus variés : achats, dons, cadeaux diplomatiques, objets gagés à la banque Médicis et conservés par le prêteur collectionneur… Prisé à 600 florins dans l’inventaire de 1492, un vase à deux anses taillé dans un bloc de jaspe rouge (Venise, XIVe-XVe siècle, Tesoro dei Granduchi) témoigne de la complexité du parcours de certains de ces trésors. S’il porte la marque de Laurent, il est mentionné dès 1456 dans les collections de Pierre le Goutteux, son père. Après la chute des Médicis en 1494, il réapparaît dans les mains des Tornabuoni, qui dirigeaient la filiale romaine de la banque et parvinrent à sauvegarder certains actifs. Puis on le retrouve dans les collections papales. Transformé en reliquaire, il fait ensuite retour à Florence, offert à la basilique de San Lorenzo en 1532. Exposé dans la Tribune des Reliques conçue par Michel-Ange, il est transféré à la Galerie des Offices en 1785, et finalement versé au Museo degli Argenti, aujourd’hui Trésor des Grands-Ducs, en 1921… Parmi les objets les plus hautement prisés en 1492 figurent une certaine « écuelle de sardoine » aujourd’hui célèbre sous le nom de Coupe Farnèse, conservée au Museo Archeologico Nazionale de Naples (10 000 florins) et… une corne de licorne (6000 florins)."
+  ],
+  [
+   "Thiéboudiène, Yassa ou Mafé ont le vent en poupe de ce côté de l’Atlantique. De plus en plus présentes dans les habitudes alimentaires aux États-Unis, les cuisines d’Afrique de l’Ouest gagnent une place importante et leur exposition dans l’immense diversité gastronomique du pays avance à grands pas. Portés par une diaspora d'environ 2 millions de personnes, les plats typiques du Sénégal, du Mali mais aussi de Guinée et du Burkina Faso deviennent des mets demandés, et séduisent de très nombreux palais. Restaurant Teranga, à Harlem, établissement qui propose des plats sénégalais, maliens, guinéens et burkinabè. © Michaël Oliveira Da Costa/RFI Par : Michaël Oliveira Da Costa Publicité Lire la suite De notre correspondant à New York, Nouvelle-Orléans, 21 octobre 2026 : pour la première fois de l’histoire, un restaurant africain établi aux États-Unis, Dakar Nola, obtient une étoile Michelin. Son chef sénégalais, Serigne Mbaye, jubile. Âgé de 33 ans, il est sur un nuage. « C’est un accomplissement exceptionnel, quelque chose qui donne une autre visibilité à la cuisine africaine, mais aussi une nouvelle étape : donner la place que la cuisine ouest-africaine mérite dans les établissements gastronomiques aux États-Unis et à travers le monde », explique-t-il. Fils de migrants sénégalais installés à Harlem, Mbaye a grandi dans une famille qui possédait un restaurant sénégalais dans le quartier, cœur de la diaspora de ce pays à New York. Il a été le témoin privilégié de cette évolution, de cette ouverture à une clientèle plus large, diversifiée et curieuse de nouvelles saveurs. Estimées à environ 2 millions de personnes à travers le pays, les communautés sénégalaise, guinéenne, malienne mais aussi du Burkina Faso sont très actives dans le secteur de l’alimentation et de la restauration, et leurs cuisines visaient durant de très longues années essentiellement les membres de la diaspora. Pour Pierre Thiam, chef et entrepreneur à succès natif du Sénégal et installé aux États-Unis depuis plus de 30 ans, les temps changent. « Il y a une évolution considérable : il y a encore dix ans, les produits et cuisines d’Afrique étaient relativement méconnus du public américain, et cantonnés aux communautés africaines. Mais il y a dorénavant un changement de perception : le fonio , le bissap, le mil, entre autres, suscitent l’intérêt au-delà de la diaspora africaine », explique-t-il. « Et les consommateurs américains sont aujourd’hui beaucoup plus curieux, ouverts aux autres cuisines, à leur histoire, à leurs bienfaits, mais aussi à l'impact environnemental ». L'Afrique de l'Ouest s'invite dans les cuisines et les plats des gourmands établis de ce côté de l'Atlantique, et le phénomène prend une ampleur intéressante, pour le plus grand bonheur des chefs et membres de la diaspora. « Je constate un intérêt grandissant, aussi bien chez les chefs américains que les internationaux, curieux de nature et toujours à la recherche de nouveaux ingrédients , souligne Thiam, comme pour le fonio par exemple, certains chefs nous demandent comment l'utiliser, le travailler, et l'intégrer dans leurs créations . » Le phénomène ne touche pas seulement les grandes métropoles comme New York, Los Angeles mais aussi Chicago ou Miami : elle concerne également des États bien moins urbanisés, comme le Nebraska, le Minnesota ou l'Ohio par exemple, où la diaspora et les cuisines d'Afrique de l'Ouest, bien moins présentes que dans les grandes villes, réussissent quand même à se faire une place au soleil dans la gastronomie locale et régionale. À Omaha (Nebraska), déjà huit établissements ont ouvert leurs portes en 2026, stimulés par un vaste tissu local de curieux de cuisines du monde et de membres de la communauté guinéenne établie en ville depuis les années 2000. Selon les données de la Restaurant Association [l'Association des restaurants des États-Unis, NDLR] , le nombre de restaurants (gastronomique, restauration rapide, etc.) dans tout le pays proposant des mets d'Afrique de l'Ouest est passé de 400 en 2016 à environ 2 400 en 2026. Une autre évolution vient également accélérer le mouvement, la distribution. « Des produits comme le fonio mais aussi le bissap sont désormais disponibles dans la grande distribution, comme Whole Foods [l'une des plus grandes chaines de supermarché du pays, NDLR] et dans certains grands réseaux de distribution alimentaire professionnels , explique Thiam, mais aussi les voyages, les réseaux sociaux et les chefs ainsi que les médias contribuent à faire connaître ces cuisines sous un autre angle. » Preuve de l'engouement de la gastronomie africaine dans les États-Unis, les restaurants gagnent de nombreuses régions du pays. Ici, des plats sont préparés au restaurant Baobab Fare, à Detroit, le 24 mai 2024. AP - Carlos Osorio À lire aussi Ashbell McElveen, chef cuisinier qui réhabilite le pionnier James Hemings Autre élément important, l'apport des fusions ou du « dialogue culinaire », comme le dit Pierre Thiam : « L'exemple de Dakar Nola avec le chef Mbaye. Le Sénégal et la Louisiane partagent des liens historiques et profonds, notamment avec les diasporas africaines. Sérigne crée un dialogue entre ces deux univers, il ne fait pas seulement un mélange de saveurs. Il raconte une histoire, celle des circulations humaines qui ont façonné nos cuisines . » L'impact des gastronomies d'Afrique de l'Ouest dans la culture foodie locale américaine est également perceptible, dans les grandes villes, avec les delis ou bodegas , ces échoppes alimentaires que l'on retrouve aux quatre coins de New York par exemple, où les célèbres sandwiches comme le bagel au saumon ou le philly cheesesteak doivent désormais faire face à la concurrence des poulets yassa et autres plats africains. Comme l'établissement DeliBoyz dans le Bronx : dirigé par des membres de la communauté sénégalaise, ce deli est désormais l'un des plus prisés de la ville. « Ils ont changé le panorama culinaire, les habitudes de beaucoup de monde dans le Bronx » , souligne John Evans, commerçant du quartier, désormais amoureux des plats sénégalais. « Au début, beaucoup de gens les regardaient de travers, mais désormais, les gens se bousculent pour y manger et les influenceurs se pressent pour y aller. C'est un exemple, un de plus, que la cuisine africaine est une valeur montante ici . » À lire aussi Zwïta Food, la harissa à la conquête des États-Unis Newsletter Recevez toute l'actualité internationale directement dans votre boite mail Suivez toute l'actualité internationale en téléchargeant l'application RFI Page non trouvée Le contenu auquel vous tentez d'accéder n'existe pas ou n'est plus disponible."
+  ],
+  [
+   "Activez les notifications franceinfo et ne manquez rien de l’actualité Vous pouvez changer d’avis à tout moment dans les réglages de votre navigateur. L'invité culture Le samedi à 14h20, 16h20, 19h50 et 21h50, le dimanche à 14h20, 16h20, 20h20 et 21h50 s'abonner flux rss (Nouvelle fenêtre) \"Roma Elastica\" est un film d'amour du cinéma et d'amour des actrices. Le réalisateur Bertrand Mandico offre ainsi à Marion Cotillard un de ses rôles les plus marquants, et au spectateur des images qui resteront gravées dans sa mémoire. Pour sauvegarder cet article, connectez-vous ou créez un compte franceinfo Article rédigé par Frédéric Carbonne Radio France Publié le 26/12/2026 15:00 Temps de lecture : 1min Bertrand Mandico au dernier Festival international du film, à Cannes. (SEBASTIEN NOGIER / EPA) Dans un de ses précédents films, Bertrand Mandico proposait une version féministe de Conan le barbare . Là, avec Roma Elastica , il va encore plus loin dans sa déclaration d'amour aux actrices. \"Il y a une dimension martyre chez les actrices, elles sont sacrifiées par le système, par l'industrie, donc leur force c'est cette immortalité.\" L'immortalité malgré la maladie, le cancer qui ronge en l'occurrence le personnage que joue Marion Cotillard et qui va tourne, peut-être, son dernier film. \"Cette mise en abîme m'intéressait, ce surf sur le crépuscule.\" Marion Cotillard est de toutes les scènes, aux côtés de Noémie Merland, son assistante et confidente. Et elle joue sur tous les registres. \"Elle est géniale , s'enflamme le réalisateur, il y a une dimension Stradivarius, c'est quelqu'un qui peut passer de nuances très subtiles à de grandes vagues d'émotions, c'est assez vertigineux de travailler avec elle.\" \"Il faut avoir la conscience des grands maîtres du passé. Je fais un cinéma sans être amnésique de ce que j'ai vu, en remerciant les cinéastes qui m'ont marqué.\" Avec ce film, Bertrand Mandico fait aussi le tour de sa planète cinéma. On y parle italien, français, et anglais, on est dans l'Ouest américain, et à Rome, on pense à des réalisateurs qui l'ont inspiré comme David Lynch ou Pasolini. Mais pour autant, Bertrand Mandico fait avant tout son propre cinéma avec une obsession : \"Le film idéal, pour moi, est le film qui hante, le film que l'on pourra retourner voir et où il y aura toujours à manger et à boire.\" Le menu Mandico ne conviendra peut-être pas à tous les gourmets, il le sait, mais personne ne peut nier la sincérité absolue et l'absence de prétention de son film. Bertrand Mandico poursuit ainsi avec Roma Elastica son chemin parallèle au circuit principal, mais avec la conviction d'être au cœur du cinéma. De toute façon, il ne sait pas faire autrement : \"Être honnête par rapport à soi-même et par rapport à ses intention, c'est le plus important dans ce métier.\" Roma Elastica de Bertrand Mandico avec Marion Cotillard et Noémie Merland, au cinéma depuis le 23 décembre. Vous pouvez désormais privilégier l'affichage des articles de franceinfo dans les résultats de recherche Google. Comment ça marche ? \"La voix du diable\" : le roman graphique qui raconte la genèse et la fabrication de \"L'Exorciste\", un film qui a \"terrorisé le monde\" Comment rester dans l'ambiance \"Rocky\" après la sortie du film \"I Play Rocky\" \"Harry Potter\" : un retour à l'école des sorciers qui tient toutes ses promesses \"I Play Rocky\", \"\"Roma Elastica\", \"Une famille de Singapour\" : quels sont les films à voir (ou pas) cette semaine au cinéma ? \"I play Rocky\" : comment Sylvester Stallone est devenu le mythique boxeur ? \"Quand j'étais enfant je mimais le pape et je bénissais tous les commerçants\" Fabrice Luchini Allemagne : en Saxe-Anhalt, l’AfD veut soutenir un art \"patriote\" Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à 92 ans William Sheller, hommage au musicien qui voulait être heureux Les trois mots les plus recherchés de l'année selon le Petit Robert \"Je ne pense pas que l'IA va tuer l'écriture, mais il y a une règle éthique à poser\", explique Hervé Le Tellier Activez ou désactivez la lecture automatique des aperçus vidéo lorsque vous consultez franceinfo. Chaque jour, ne ratez rien des meilleurs rendez-vous matinaux de la radio Chaque jour, ne ratez rien des meilleurs rendez-vous matinaux de la radio France Télévisions utilise votre adresse e-mail pour vous adresser la newsletter \"La Quotidienne Radio\" et elle est susceptible d'être personnalisée. En vous inscrivant à nos newsletters, vous consentez également à l’utilisation de pixels de suivi et de liens traçants. En savoir plus Ils nous permettent de personnaliser nos communications et de vous proposer des contenus adaptés à vos centres d'intérêt sur d'autres supports. Ces traceurs nous informent notamment de l'ouverture de vos courriels, des liens cliqués et de certaines informations relatives à votre terminal. Ce consentement peut être retiré à tout moment via le lien en bas de chaque newsletter. France Télévisions utilise aussi les pixels de suivi et les liens traçants pour garder la date de dernière ouverture des courriels afin de vous désinscrire automatiquement en cas d'inactivité. Vous pouvez vous désinscrire de ces newsletters à tout moment via le lien en bas de ces newsletters.",
+   "Marion Cotillard à l’affiche dans « Roma Elastica » : « Jouer dans un film de Bertrand Mandico, c’est entrer dans une œuvre d’art ». L’actrice française, qui incarne une star sur le déclin dans le dernier long-métrage du cinéaste, évoque, dans un entretien au « Monde », l’univers singulier du réalisateur et le vieillissement au cinéma."
+  ],
+  [
+   "« J’ai été hyper bien accueilli » : Alexis Michalik évoque son expérience dans l’ultime saison d’« Emily in Paris » avec Lily Collins. Le comédien français incarne le patron d’une maison de haute couture dans l’ultime saison de la série américaine de Netflix. Les nouveaux épisodes seront à découvrir à partir du 24 décembre 2026."
+  ]
+ ],
+ "habit": {
+  "date": "L'INFO CULTURE DU 27 DÉCEMBRE",
+  "titre": [
+   {
+    "t": "QUEL CHEF D’ŒUVRE "
+   },
+   {
+    "t": "SÉPARÉ EN TROIS",
+    "h": true
+   },
+   {
+    "t": " EST ENFIN RÉUNI ?"
+   }
+  ],
+  "reponse": "La Bataille de San Romano",
+  "aussi": "Et aussi : une étoile Michelin, Marion Cotillard, Emily in Paris",
+  "titre_tiktok": "Quel chef d’œuvre séparé en trois est enfin réuni ?",
+  "legende_tiktok": "Trois panneaux, un seul chef d’œuvre : « La Bataille de San Romano » de Paolo Uccello est réunie à Florence, pour la première fois depuis près de deux siècles. D’habitude, il faut aller à Florence, à Londres et à Paris pour la voir en entier.\n\n🍽️ Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans\n🎬 Marion Cotillard joue une star sur le déclin dans « Roma Elastica »\n📺 « Emily in Paris » : la dernière saison est là\n\nEnvoie ça à quelqu’un qui rêve de Florence.\n\nQuel tableau irais tu voir, même loin ? Réponds en commentaire 👇",
+  "legende_instagram": "🎨 « La Bataille de San Romano » de Paolo Uccello est au complet à Florence, pour la première fois depuis près de deux siècles. D’habitude, ses trois panneaux vivent à Florence, à Londres et à Paris.\n🍽️ Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans\n🎬 Marion Cotillard joue une star sur le déclin dans « Roma Elastica »\n📺 « Emily in Paris » : la sixième et dernière saison est là\n\n🔖 Enregistre ce post si tu passes par Florence avant le 1er mars.\n\nQuel tableau irais tu voir, même loin ?",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#florence",
+   "#art",
+   "#cinema"
+  ],
+  "sujet_flit": "Art",
+  "quiz": "https://flitnco.com/quiz?q=Art"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "quiz": "https://flitnco.com/quiz?q=Art",
+  "tiktok": "sp_7MmvyS42TSCMJdbnclB2E",
+  "instagram": "sp_I56Lqv9xDI4C8wYA6kRh6",
+  "linkedin": "sp_HCc4TmbuHQ3ZTpyJ1Dbtx",
+  "heures": {
+   "tiktok": "2026-12-27T17:49:00Z",
+   "instagram": "2026-12-27T07:30:00Z",
+   "linkedin": "2026-12-27T11:15:00Z"
+  },
+  "tiktok_raison": "18 h 49",
+  "comptes": {},
+  "legende_tiktok": "Trois panneaux, un seul chef d’œuvre : « La Bataille de San Romano » de Paolo Uccello est réunie à Florence, pour la première fois depuis près de deux siècles. D’habitude, il faut aller à Florence, à Londres et à Paris pour la voir en entier.\n\n🍽️ Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans\n🎬 Marion Cotillard joue une star sur le déclin dans « Roma Elastica »\n📺 « Emily in Paris » : la dernière saison est là\n\nEnvoie ça à quelqu’un qui rêve de Florence.\n\nQuel tableau irais tu voir, même loin ? Réponds en commentaire 👇\n\n🎯 Le quiz : tape « Art » dans Flit ou sur flitnco.com/quiz\n\nSources : Connaissance des Arts, The Art Newspaper, Finestre sull’Arte, RFI, Fox 8, franceinfo, Le Monde, Ouest France, UPI\nImages : Sailko, CC BY 3.0 ; Paolo Uccello, domaine public ; Kalamuh 045, CC BY‑SA 4.0 ; Harald Krichel, CC BY‑SA 4.0 ; Colleen Sturtevant, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #florence #art #cinema",
+  "legende_instagram": "🎨 « La Bataille de San Romano » de Paolo Uccello est au complet à Florence, pour la première fois depuis près de deux siècles. D’habitude, ses trois panneaux vivent à Florence, à Londres et à Paris.\n🍽️ Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans\n🎬 Marion Cotillard joue une star sur le déclin dans « Roma Elastica »\n📺 « Emily in Paris » : la sixième et dernière saison est là\n\n🔖 Enregistre ce post si tu passes par Florence avant le 1er mars.\n\nQuel tableau irais tu voir, même loin ?\n\nEnvie de tester ta culture ? Tape « Art » dans Flit ou sur flitnco.com/quiz et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : Connaissance des Arts, The Art Newspaper, Finestre sull’Arte, RFI, Fox 8, franceinfo, Le Monde, Ouest France, UPI\nImages : Sailko, CC BY 3.0 ; Paolo Uccello, domaine public ; Kalamuh 045, CC BY‑SA 4.0 ; Harald Krichel, CC BY‑SA 4.0 ; Colleen Sturtevant, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #florence #art #cinema",
+  "legende_linkedin": "Quel chef d’œuvre séparé en trois est enfin réuni ?\n\nL'actu culture du jour en 4 points :\n1. « La Bataille de San Romano » se retrouve au complet à Florence\n2. Un chef sénégalais décroche une étoile Michelin à La Nouvelle Orléans\n3. Marion Cotillard joue une star sur le déclin dans « Roma Elastica »\n4. Lily Collins fait ses adieux à Paris : « Emily in Paris », c’est fini\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Art » dans Flit (https://flitnco.com/quiz?q=Art).\n\nSources : Connaissance des Arts, The Art Newspaper, Finestre sull’Arte, RFI, Fox 8, franceinfo, Le Monde, Ouest France, UPI\n\n#culture #actualité #soireequiz",
+  "erreurs": {}
+ }
+}
