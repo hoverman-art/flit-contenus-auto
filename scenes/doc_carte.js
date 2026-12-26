@@ -50,7 +50,7 @@ export async function creer(kit, o) {
   const villes = (o.guerre.villes || []).map((q) => lieu(q)), F = feu(kit, villes.map((q, i) => ({x: q.x, y: q.y, z: q.z, de: tg - .1 + i * .16, taille: [.42, .34, .3, .26][i % 4]})), {lumiere: 11}); scene.add(F);
   const fu = fumee(kit, villes.map((q, i) => ({x: q.x, y: q.y + .35, z: q.z, de: tg - .05 + i * .16, n: 30, taille: [.8, .66, .58, .5][i % 4], vent: 1.1, haut: 3.1})), {clair: '#D8C3AC', sombre: '#6A564A', vie: 2.3, lueur: .22}); scene.add(fu);
   const choc = tg + .42, bas = G.clone(); bas.y += taille * .55;
-  const E = eclats(46, {x: bas.x, y: bas.y, z: bas.z + .1, de: choc, force: 3.4, gravite: 7, taille: .045, vie: .75, ouvert: 1.1, vers: [0, .5, .3]}), pous = fumee(kit, [{x: G.x, y: G.y + .05, z: G.z + .25, de: choc - .06, n: 12, taille: .5, vent: 0, haut: .55, jusqua: choc + 1.2}], {clair: '#E9DBC0', sombre: '#A48F72', graine: 31, vie: 1.1}); scene.add(E, pous);
+  const E = eclats(90, {x: bas.x, y: bas.y, z: bas.z + .1, de: choc, force: 3.4, gravite: 7, taille: .02, couleur: '#FFA048', lueur: 2.4, vie: .8, ouvert: 1.1, vers: [0, .5, .3]}), pous = fumee(kit, [{x: G.x, y: G.y + .05, z: G.z + .25, de: choc - .06, n: 12, taille: .5, vent: 0, haut: .55, jusqua: choc + 1.2}], {clair: '#E9DBC0', sombre: '#A48F72', graine: 31, vie: 1.1}); scene.add(E, pous);
 
   // ---------- le départ : la ville, le chef, la route, les navires ----------
   const D = lieu(o.depart.lieu), td = o.depart.quand, ch = o.depart.chef; let temple = null, chef = null;
@@ -58,8 +58,8 @@ export async function creer(kit, o) {
   if (ch) { chef = corps(await decoupe(`${id}/${ch.image}`, {h: 1.75, gris: 0, epaisseur: .05})); const g = new THREE.Group(); if (ch.miroir) chef.scale.x = -1; g.add(chef); g.position.copy(D).add(new THREE.Vector3(-.25, 0, .42)); scene.add(g); chef.g = g; }
   const route = new THREE.CatmullRomCurve3((o.depart.route || []).map(([a, b]) => new THREE.Vector3(X(a), .045, Z(b)))), nt = 34, tirets = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .035, .085), new THREE.MeshStandardMaterial({color: '#C4161C', roughness: .8, emissive: '#C4161C', emissiveIntensity: .35}), nt); tirets.castShadow = tirets.receiveShadow = true; tirets.frustumCulled = false; scene.add(tirets);
   const nav = []; for (const [k, dt, dz, e] of [[0, 0, 0, 1], [1, .2, .34, .78], [2, .34, -.3, .7]]) { if (!o.depart.navire) break; const d = await decoupe(`${id}/${o.depart.navire}`, {h: .95 * e, gris: 0, epaisseur: .05, seuil: .4}); const g = new THREE.Group(); g.add(d); scene.add(g); nav.push({g, dt, dz, e, k}); }
-  const V = 4, sill = new THREE.InstancedMesh(new THREE.CircleGeometry(.5, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#EAF0EC', roughness: .6, transparent: true, opacity: .55, depthWrite: false}), nav.length * 26); sill.frustumCulled = false; scene.add(sill);
-  const J = trajet(o.appareil), po = poussiere(70, {l: 10, h: 5, p: 8, y: 2.6, taille: .03, couleur: '#FFB070', lueur: 1.6}); scene.add(po);
+  const V = 4, sill = new THREE.InstancedMesh(new THREE.CircleGeometry(.5, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#EAF0EC', roughness: .6, transparent: true, opacity: .3, depthWrite: false}), nav.length * 26); sill.frustumCulled = false; scene.add(sill);
+  const J = trajet(o.appareil), po = poussiere(70, {l: 10, h: 5, p: 8, y: 2.6, taille: .02, couleur: '#FFB070', lueur: .8, camera}); scene.add(po);
   const q = new THREE.Object3D(), av = (t, n) => borne(doux(part(t, td + .25 + n.dt, o.depart.duree || 2.6)) * .97);
 
   const maj = (t) => {

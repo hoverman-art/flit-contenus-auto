@@ -149,7 +149,7 @@ def _reparer_mots(d, texte):
                 w = next((x[k] for k in ('etiquette', 'b', 'a', 'texte', 'an') if x.get(k) and rang(x[k])), None)
                 if w: x['mot'] = next(repere(w, s) for s in dits if repere(w, s))
         for k in ('objets', 'lignes', 'dates'):
-            if p['type'] != 'reponse' and p.get(k) and all(rang(x['mot']) for x in p[k]): p[k].sort(key=lambda x: rang(x['mot']))
+            if p.get(k) and all(rang(x['mot']) for x in p[k]): p[k].sort(key=lambda x: rang(x['mot']))
     return d
 
 

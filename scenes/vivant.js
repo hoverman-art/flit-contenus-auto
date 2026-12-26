@@ -61,10 +61,10 @@ export function eclats(n, {x = 0, y = 0, z = 0, de = 0, force = 4, gravite = 9, 
 }
 
 /** La poussière dans un rayon de lumière : des grains lents, toujours là. */
-export function poussiere(n, {l = 8, h = 10, p = 6, x = 0, y = 0, z = 0, graine = 8, taille = .025, couleur = '#FFE9BE', lueur = .9} = {}) {
+export function poussiere(n, {l = 8, h = 10, p = 6, x = 0, y = 0, z = 0, graine = 8, taille = .025, couleur = '#FFE9BE', lueur = .9, camera = null} = {}) {
   const r = hasard(graine), m = new THREE.InstancedMesh(new THREE.CircleGeometry(.5, 8), new THREE.MeshStandardMaterial({color: couleur, emissive: couleur, emissiveIntensity: lueur, side: THREE.DoubleSide}), n); m.frustumCulled = false;
   const f = Array.from({length: n}, () => [r(), r(), r(), r() * 6.3, .4 + r(), .5 + r()]), o = new THREE.Object3D();
-  m.maj = (t) => { f.forEach(([a, b, c, q, w, e], i) => { o.position.set(x + (a - .5) * l + .25 * Math.sin(t * w + q), y + (((b - t * .018 * w) % 1 + 1) % 1 - .5) * h, z + (c - .5) * p + .2 * Math.cos(t * w * .8 + q)); o.scale.setScalar(taille * e); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.instanceMatrix.needsUpdate = true; };
+  m.maj = (t) => { f.forEach(([a, b, c, q, w, e], i) => { o.position.set(x + (a - .5) * l + .25 * Math.sin(t * w + q), y + (((b - t * .018 * w) % 1 + 1) % 1 - .5) * h, z + (c - .5) * p + .2 * Math.cos(t * w * .8 + q)); o.scale.setScalar(taille * e * (camera ? Math.min(1, Math.max(1e-3, camera.position.distanceTo(o.position) - 2.5) / 3) : 1)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.instanceMatrix.needsUpdate = true; };
   return m;
 }
 
