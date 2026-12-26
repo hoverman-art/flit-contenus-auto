@@ -3,6 +3,12 @@
  "question": "Pourquoi l'année commence le 1er janvier ?",
  "essai": 11,
  "fiche": "documentaires/fiche-nouvel-an.json",
- "reprise": 5,
- "redecouper": 2
+ "reprise": 6,
+ "redecouper": 2,
+ "etiquettes": {
+  "Départ": "Premier mois",
+  "Poste": "Prise de poste",
+  "Habitude perdue": "Janvier oublié",
+  "Changement": "Ou mars, ou Pâques"
+ }
 }

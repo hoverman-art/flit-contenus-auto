@@ -35,6 +35,28 @@ def redecouper(c, dem):
     shutil.rmtree(image_f(c['id'], ''), ignore_errors=True); json.dump(d, open(fiche(c), 'w'), ensure_ascii=False); c = {**c, 'redecoupe': dem['redecouper']}; json.dump(c, open(COURANT, 'w'), ensure_ascii=False); log('découpage à refaire, texte et preuves gardés'); return c
 
 
+def etiqueter(d, mots):
+    """Un découpage avec d'autres étiquettes, et rien d'autre de changé."""
+    d = json.loads(json.dumps(d))
+    for p in d['plans']:
+        for x in [p, *(p.get('objets') or []), *(p.get('dates') or [])]:
+            if x.get('etiquette') in mots: x['etiquette'] = mots[x['etiquette']]
+    return d
+
+
+def retoucher(dem):
+    """« etiquettes » dans demande.json, {"avant": "après"} : la retouche d'une personne qui a regardé le film. Seuls les plans touchés se recalculent."""
+    import doc_scene as S
+    from doc_texte import garder
+    d = lire(fiche())
+    if not dem.get('etiquettes') or not (d or {}).get('decoupage') or not os.path.exists(episode_f()): return
+    n = etiqueter(d['decoupage'], dem['etiquettes'])
+    if n == d['decoupage']: return
+    mal = set(S.reproches(n, d['texte'], d['faits'], d['documents'])) - set(S.reproches(d['decoupage'], d['texte'], d['faits'], d['documents']))
+    if mal: sys.exit('étiquettes refusées : ' + ' ; '.join(mal))
+    d['decoupage'] = n; garder(fiche(), d); garder(episode_f(), S.episode(d['id'], d['question'], d['texte'], n, d['documents'], n['ambiance'])); log('étiquettes retouchées')
+
+
 def fiche_ecrite(f):
     """Un texte repris à la main (« fiche » dans demande.json) : le robot l'illustre, mais relit lui même les pages citées et refait tous les contrôles."""
     import doc_recherche as D, doc_texte as T
@@ -53,7 +75,7 @@ def sujet(arret=None):
         for f in glob.glob(os.path.join(AUTO, dem['id'] + '*')): shutil.rmtree(f) if os.path.isdir(f) else os.remove(f)
         c = {'id': dem['id'], 'question': dem['question'], 'semaine': s, 'essai': dem.get('essai')}; garder(COURANT, c)
         if dem.get('fiche'): d, pages = fiche_ecrite(os.path.join(RACINE, dem['fiche'])); garder(fiche(c).replace('.json', '.pages.json'), pages); garder(fiche(c), d)
-    if c and dem.get('id'): c = redecouper(c, dem)
+    if c and dem.get('id'): c = redecouper(c, dem); retoucher(dem)
     L = [c] if c and (dem.get('id') or c['semaine'] == s) else []
     if not dem.get('id'):
         f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)

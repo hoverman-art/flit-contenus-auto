@@ -72,6 +72,12 @@ def test_le_partage_du_calcul():
     assert P.reste({'images': [{'nom': 'b'}], 'jugements': {'b': {'ok': False, 'essais': P.ESSAIS}}}, lambda n: False) == []
 
 
+def test_une_etiquette_se_corrige_sans_rien_refaire_d_autre():
+    d = {'plans': [{'type': 'frise', 'phrases': [2], 'dates': [{'an': 'Noël', 'etiquette': 'Changement', 'dessin': 'bougie'}]}, {'type': 'chiffre', 'phrases': [3], 'nombre': 'Mars', 'etiquette': 'Départ'}]}
+    n = P.etiqueter(d, {'Changement': 'Ou mars, ou Pâques', 'Départ': 'Premier mois', 'Absent': 'x'})
+    assert n['plans'][0]['dates'][0] == {'an': 'Noël', 'etiquette': 'Ou mars, ou Pâques', 'dessin': 'bougie'} and n['plans'][1]['etiquette'] == 'Premier mois' and n['plans'][1]['nombre'] == 'Mars' and d['plans'][1]['etiquette'] == 'Départ'
+
+
 def test_le_quota_du_modele_n_arrete_pas_un_documentaire_deja_pret():
     import video as V
     e = monde({'publier': True, 'seul': True}); d = E.PRET; E.PRET = pret(); garde = V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme; pris = []
