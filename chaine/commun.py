@@ -679,7 +679,7 @@ def ia(prompt, images=None, temperature=0.5, essais=8, cle_liste=None, sortie=SO
             if ex.code == 429 and ('neuron' in bas or 'allocation' in bas or 'daily' in bas):
                 raise _plus_de_quota('Neurons gratuits du jour épuisés sur ce compte Cloudflare : rien de plus aujourd’hui')
             if avec_images and ex.code in (400, 413, 422):
-                log(f'{m} refuse les images ({ex.code}) : modèle suivant, sinon choix sur le nom des fichiers')
+                log(f'{m} refuse les images ({ex.code}) : modèle suivant, sinon choix sur le nom des fichiers ;', ' '.join(corps_err.split())[:200])
                 if len([x for x in MODELES_IMAGES if x not in _ecartes]) > 1:
                     _ecartes.add(m)
                 else:
