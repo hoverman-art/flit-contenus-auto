@@ -31,7 +31,7 @@ on:
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
       format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, video_info, video_evenement ou video_reserve (une vidéo de la réserve) pour forcer', default: ''}
       reseaux: {description: 'vide = tous les réseaux de la série, à leur heure ; youtube (ou tiktok, instagram, linkedin, séparés par des virgules) = ces réseaux SEULS, tout de suite', default: ''}
-permissions: {contents: write}
+permissions: {contents: write, actions: read}      # lire : le film d'un passage nommé par etat/documentaire_reglage.json
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
   video:
@@ -70,6 +70,7 @@ jobs:
           python3 chaine/video.py
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
+          GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
           FLIT_CF_NEURONES_JOUR: ${{ vars.FLIT_CF_NEURONES_JOUR }}

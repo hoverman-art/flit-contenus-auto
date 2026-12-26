@@ -38,6 +38,27 @@ def test_un_controle_rate_ou_pas_de_feu_vert_rien_ne_part():
         except commun.Attendu: assert e == []
 
 
+def test_c_est_le_film_regarde_qui_part():
+    # les fichiers gardés d'une branche ne se lisent pas depuis main, et un recalcul donnerait un autre film : l'accord nomme le passage
+    e = monde({'publier': True, 'accord': {R.PREMIER: 4242}}); d = pret(R.PREMIER, bon=False); pris = []
+    def telecharge(passage, vers): pris.append(passage); os.rename(os.path.join(pret(R.PREMIER), R.PREMIER), os.path.join(vers, R.PREMIER))
+    garde, E.telecharger = E.telecharger, telecharge
+    try:
+        E.publier(d); assert pris == [4242] and e == ['media', 'post']
+        try: E.publier(d); assert False
+        except commun.Attendu: assert pris == [4242]                                       # déjà parti : plus rien à chercher
+        def perdu(*a): raise RuntimeError('artefact expiré')
+        E.telecharger = perdu; e = monde({'publier': True, 'accord': {R.PREMIER: 4242}})
+        try: E.publier(pret(R.PREMIER)); assert False
+        except commun.Attendu as x: assert e == [] and 'introuvable' in str(x)              # jamais un autre film que celui qui a été regardé
+    finally: E.telecharger = garde
+
+
+def test_un_film_deja_parti_ne_cache_pas_le_suivant():
+    e = monde({'publier': True, 'seul': True}); d = pret('nouveau'); os.rename(os.path.join(pret('ancien'), 'ancien'), os.path.join(d, 'ancien')); json.dump([{'id': 'ancien', 'jour': '2026-12-31'}], open(os.path.join(commun.ETAT, 'documentaires.json'), 'w'))
+    os.utime(os.path.join(d, 'nouveau', 'fiche.json'), (1, 1)); E.publier(d); assert commun.etat_lire()['video']['documentaire'] == 'nouveau' and e == ['media', 'post']
+
+
 def test_l_envoi_est_note_avant_de_partir():
     def tombe(*a): raise RuntimeError('coupure')
     monde({'publier': True, 'seul': True}, diffuser=tombe)

@@ -1,8 +1,9 @@
 """L'envoi du documentaire, le jeudi, à la place de la vidéo d'actualité (chaine/video.py l'appelle). Une seule porte : doc_regles.peut_publier.
-Le réglage etat/documentaire_reglage.json n'est écrit que par la session principale : {"publier": true, "seul": true, "accord": ["nouvel-an"]}.
+Le réglage etat/documentaire_reglage.json n'est écrit que par la session principale : {"publier": true, "seul": true, "accord": {"nouvel-an": 123}},
+où 123 est le numéro du passage GitHub dont le film a été REGARDÉ (une liste d'identifiants marche aussi : le dernier film calculé sur main part alors).
 Absent ou éteint : la chaîne d'avant, sans aucun changement. L'envoi est noté AVANT de partir : une coupure ne le fait jamais partir deux fois
 (video.reprendre_l_envoi regarde alors Post for Me)."""
-import datetime, glob, json, os
+import datetime, glob, json, os, shutil, subprocess
 import commun, doc_regles as R
 from commun import ETAT, RACINE, log
 
@@ -27,11 +28,25 @@ def diffuser(media, fiche):
     return video.diffuser({'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig'], 'conf_ig': {'is_ai_generated': fiche.get('ia') is True}}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
 
 
+def telecharger(passage, vers): subprocess.run(['gh', 'run', 'download', str(passage), '-R', os.environ['GITHUB_REPOSITORY'], '-n', 'film', '-D', vers], check=True, timeout=900)
+
+
+def rapatrier(dossier, partis):
+    """Le film nommé par l'accord remplace celui du même nom : un recalcul sur main n'est pas le film qui a été regardé."""
+    a = reglage().get('accord')
+    for ident, passage in a.items() if isinstance(a, dict) else []:
+        if ident in partis or not passage: continue
+        shutil.rmtree(os.path.join(dossier, ident), ignore_errors=True); os.makedirs(dossier, exist_ok=True)
+        try: telecharger(passage, dossier)
+        except Exception as x: raise commun.Attendu(f'film du passage {passage} introuvable : {type(x).__name__}')
+
+
 def publier(dossier=None):
     """Envoie le film prêt, ou lève Attendu avec TOUTES les raisons de ne pas l'envoyer (la réserve prend alors sa place)."""
-    f = sorted(glob.glob(os.path.join(dossier or PRET, '*', 'fiche.json')), key=os.path.getmtime)
+    faits = _json('documentaires.json', []); partis = {x['id'] for x in faits}; dossier = dossier or PRET; rapatrier(dossier, partis)
+    f = sorted(glob.glob(os.path.join(dossier, '*', 'fiche.json')), key=lambda f: (os.path.basename(os.path.dirname(f)) not in partis, os.path.basename(os.path.dirname(f)) in (reglage().get('accord') or []), os.path.getmtime(f)))
     if not f: raise commun.Attendu('aucun documentaire prêt cette semaine')
-    fiche, mp4 = json.load(open(f[-1])), os.path.join(os.path.dirname(f[-1]), 'video.mp4'); faits = _json('documentaires.json', []); e = commun.etat_lire()
+    fiche, mp4 = json.load(open(f[-1])), os.path.join(os.path.dirname(f[-1]), 'video.mp4'); e = commun.etat_lire()
     deja = next((x['jour'] for x in faits if x['id'] == fiche['id']), None) or e.get('video_envoi')
     ok, non = R.peut_publier(fiche['controles'], {'id': fiche['id'], 'envoi': deja}, reglage())
     if not ok or not os.path.exists(mp4): raise commun.Attendu('documentaire non envoyé : ' + ' | '.join(non or ['film absent']))
