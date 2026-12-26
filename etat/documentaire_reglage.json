@@ -1,0 +1,10 @@
+{
+ "publier": true,
+ "seul": false,
+ "accord": {
+  "nouvel-an": {
+   "release": "film-nouvel-an",
+   "sha256": "b902d3d1631e38a59cd77db1da6afc43476029a86b6b0d45d18e555407b0968a"
+  }
+ }
+}
