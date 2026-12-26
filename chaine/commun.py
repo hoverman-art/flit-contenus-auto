@@ -417,7 +417,16 @@ SENSIBLE = re.compile(r"\b(glory ?holes?|sex(?:e|es|uel|uels|uelle|uelles|ualit[
                       r"sodomi\w*|viols?|violer|viol[ée]e?s?|p[ée]doph\w*|p[ée]docrimin\w*|incestes?|nudis\w*|nudit[ée]s?|seins? nus|libertin\w*|"
                       r"kama ?sutra|aphrodisiaque\w*|godemich\w*|drogues?|drogu[ée]e?s?|cannabis|coca[ïi]ne|overdose|suicid\w*|nichons?|"
                       r"couilles?|putes?|putain|salope\w*|encul\w*|connard\w*|merdes?|fuck\w*|dildos?|intercourse|condoms?|pussy|twat\w*|"
-                      r"shit\w*|cocks?|boobs?|nude|naked|horny|anal|anus|blowjob)\b", re.I)
+                      r"shit\w*|cocks?|boobs?|nude|naked|horny|anal|anus|blowjob|"
+                      # les jeux d'argent (coordination, 26/12/2026 : une diapo vantait les 3 millions d'un pari gagnant) ; « paris » en minuscules, hors
+                      # mot dièse et adresse : la ville garde sa capitale
+                      r"casinos?|poker|jackpots?|bookmakers?|loterie|loto|euromillions?|parieu\w+|pari[ée](?:e|s|es|r)?|jeux? d['’]argent|jeux? de hasard|"
+                      r"pari (?:gagn\w+|sportif|perdu)|(?:suite d['’]|remport\w+ |gagn\w+ )un pari|(?-i:(?<![#/\w])paris(?= sportifs| en ligne| truqu\w+| gagn\w+))|"
+                      r"(?-i:(?<=[Ll]es )paris|(?<=[Dd]es )paris)|mis[ée]\w* (?:une |de l['’])?(?:grosse |forte )?(?:somme|argent|fortune))\b", re.I)
+
+# Ce que Flit ne dit plus (26/12/2026) : le serveur annonce 5 509 questions, pas 40 000, et des réponses fausses ont été lues dans le stock.
+# Refusé à la dernière porte, sur tous les réseaux et pour tous les formats, films et réserve compris.
+PERIME = re.compile(r"\b(\d+(?:[   .]\d{3})* questions|\d* ?questions v[ée]rifi[ée]es|v[ée]rifi\w+ (?:chaque|toutes les|tes|les|vos) r[ée]ponses?)\b", re.I)
 
 
 def sensible(texte):
@@ -432,6 +441,9 @@ def verifier_sensible(*textes):
         mot = sensible(t if isinstance(t, str) else json.dumps(t, ensure_ascii=False))
         if mot:
             raise Attendu(f'sujet sensible (« {mot} ») : rien n’est envoyé')
+        faux = PERIME.search(t if isinstance(t, str) else json.dumps(t, ensure_ascii=False))
+        if faux:
+            raise Attendu(f'promesse que Flit ne tient pas (« {faux.group(0)} ») : rien n’est envoyé')
 
 
 def refuse(texte):
@@ -821,6 +833,8 @@ def creneau_tiktok(preferes, ecart_heures=1):
         if libre(q, 0.5):
             return q.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), f'{q:%H h %M} (créneaux préférés pris)'
         q += datetime.timedelta(minutes=15)
+    if a_present.date() < d:      # un jour à venir : « tout de suite » publierait aujourd'hui le post d'un autre jour
+        raise Attendu(f'aucun créneau TikTok libre le {d:%d/%m} au soir')
     return None, 'tout de suite (aucun créneau libre ce soir)'
 
 def tenter(erreurs, reseau, faire):

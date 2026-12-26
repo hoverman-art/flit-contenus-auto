@@ -203,6 +203,26 @@ def test_un_carrousel_ne_devance_pas_le_film_qui_arrive():
     Monde(jour=LUNDI, file={'2026-12-29': {'titre': '76 castors parachutés', 'sujet': 'Idaho'}, '2027-02-20': {'titre': 'Loin'}, '2026-12-26': {'titre': 'Passé'}}); assert actus.films_a_venir() == ['76 castors parachutés Idaho']
 
 
+def test_un_post_se_programme_la_veille_pour_un_autre_jour():
+    """26/12/2026 : GitHub ne lance plus rien, les posts se programment depuis le Mac, un ou plusieurs jours en avance (FLIT_JOUR)."""
+    m = Monde(file={'2026-12-29': fiche(film())}); m.heure(LUNDI, 23, 30); assert passer() == 0 and m.par_reseau() == QUATRE, m.posts
+    assert {p['scheduled_at'][:10] for p in m.posts} == {'2026-12-29'} and passer() == 0 and len(m.posts) == 4, 'tout part le jour dit, et une seule fois'
+    m = Monde(); m.heure(LUNDI, 20, 0); m.posts.append({'id': 'lundi', 'status': 'processed', 'social_accounts': [{'id': C.INSTAGRAM}], 'scheduled_at': None, 'created_at': '2026-12-28T09:00:00Z'}); assert passer() == 0 and m.par_reseau() == ['instagram'] + TROIS, 'le post de la veille ne prend pas la journée suivante'
+    m = Monde(); m.heure(LUNDI, 20, 0); m.posts.append({'id': 'mardi', 'status': 'scheduled', 'social_accounts': [{'id': C.TIKTOK}], 'scheduled_at': '2026-12-29T17:49:00Z', 'created_at': '2026-12-28T09:00:00Z'}); assert passer() == 0 and len(m.posts) == 1, 'la journée future est déjà prise'
+
+
+def test_un_jour_futur_ne_part_jamais_tout_de_suite():
+    m = Monde(jour=MARDI); m.heure(LUNDI, 20, 0); plein = [{'id': str(k), 'status': 'scheduled', 'social_accounts': [{'id': C.TIKTOK}], 'scheduled_at': f'2026-12-29T{h:02d}:{mi:02d}:00Z', 'created_at': '2026-12-28T09:00:00Z'} for k, (h, mi) in enumerate((h, mi) for h in range(17, 23) for mi in (0, 30))]
+    m.posts += plein
+    try: q = C.creneau_tiktok([(18, 49)])
+    except C.Attendu: q = None
+    assert q is None, f'« tout de suite » publierait lundi un post de mardi : {q}'
+
+
+def test_la_reserve_attend_le_jour_meme():
+    m = Monde(jour=MARDI, carrousel_rate=C.Attendu('non')); m.heure(LUNDI, 20, 0); assert passer() == 0 and not m.reserves and not m.posts
+
+
 if __name__ == '__main__':
     T = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in T:

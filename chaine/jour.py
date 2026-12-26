@@ -1,7 +1,7 @@
 """Le post du jour (fondateur, 26/12/2026 : « leur publication chaque jour avec en plus des carousel »). UN seul lancement pour tous les contenus :
 c'est lui qui garantit qu'il n'y a jamais deux posts le même jour sur un même réseau. Le contenu prévu (commun.au_programme) passe d'abord ; s'il
 n'est pas prêt, un carrousel prend sa place ; si le carrousel ne peut pas se faire, une vidéo de la réserve, à partir de 14 h.
-Usage : python3 chaine/jour.py        (FLIT_PUBLIER=non pour un essai ; FLIT_FORMAT pour forcer un contenu, commun.FORMATS)"""
+Usage : python3 chaine/jour.py        (FLIT_JOUR=AAAA-MM-JJ pour programmer un jour à venir ; FLIT_PUBLIER=non pour un essai ; FLIT_FORMAT pour forcer un contenu, commun.FORMATS)"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gabarits'))
@@ -36,7 +36,7 @@ def main():
     p, essai = au_programme(), os.environ.get('FLIT_PUBLIER', 'oui') != 'oui'
     if not en_service() or not p: return
     if p.startswith('video_'): return video.main()                                # lancé à la main (FLIT_FORMAT)
-    h = commun.maintenant(); heure = (h.hour, h.minute)
+    h = commun.maintenant(); heure = (h.hour, h.minute); d = commun.aujourdhui(); en_avance = h.date() < d      # programmé depuis le Mac, un jour à l'avance (FLIT_JOUR)
     if not essai:
         e = etat_lire()
         if parti(e.get('video')) or parti(e.get('carrousel')): log('le post du jour est déjà parti'); return
@@ -44,7 +44,7 @@ def main():
         pris = deja_pris()
         if pris:
             log('la journée a déjà son post, rien de plus :', pris); e = etat_lire(); e['jour_pris'] = pris; etat_ecrire(e); return
-        if h.date() != commun.aujourdhui() or heure >= TROP_TARD: raise Attendu('trop tard pour aujourd’hui : le post partirait demain')
+        if h.date() > d or (h.date() == d and heure >= TROP_TARD): raise Attendu('trop tard pour aujourd’hui : le post partirait demain')
     causes, defaut = [], None
     for quoi in dict.fromkeys((p, p if p.startswith('carrousel') else 'carrousel')):
         try:
@@ -55,9 +55,9 @@ def main():
             causes.append(f"{quoi} : {'' if isinstance(x, Attendu) else 'DÉFAUT ' + type(x).__name__ + ' : '}{x}"); log('pas de', causes[-1]); continue
         if causes and not essai: relever(quoi, causes, defaut)
         return pub
-    if heure < video.HEURE_RESERVE and not essai:
+    if (en_avance or heure < video.HEURE_RESERVE) and not essai:
         if defaut: raise defaut
-        raise Attendu(f"{' | '.join(causes)} (la réserve attend {video.HEURE_RESERVE[0]} h)")
+        raise Attendu(f"{' | '.join(causes)} (la réserve attend {video.HEURE_RESERVE[0]} h, le jour même)")
     log('LA RÉSERVE PREND LA PLACE DU CARROUSEL :', ' | '.join(causes)[:300])
     if essai and not reserve.disponibles(): raise Attendu('la réserve est vide')
     return video.publier_la_reserve(' | '.join(causes), defaut)

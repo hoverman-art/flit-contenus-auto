@@ -19,7 +19,7 @@ import gabarit_video as V
 VOIX, VITESSE = 'Fenrir', 1.05   # validées par le fondateur le 04/12/2026 (Aoede, la voix de la soirée quiz, est l'autre voix permise)
 # Un seul post le jour prévu, TikTok à 18 h 49 : la vidéo de la Lune (02/12, 770 vues, le meilleur post du compte) est partie à 18 h 49
 TIKTOK_SOIR, HEURE_INSTAGRAM = [(18, 49), (19, 49), (20, 49)], (19, 15)
-CASTOR = os.path.join(RACINE, 'public', 'FlitMiniCheer.png')
+CASTOR = os.path.join(RACINE, 'public', 'castor_cube.png')
 
 # Le montage, sur le modèle de la vidéo de la Lune (V13). Fondateur, 08/12/2026 : « poster des vidéos montage aussi bien que l'exemple
 # sur la Lune qui a fait 28 j'aime ». La forme est commune ; chaque série donne son arc (ACTU['arc'], evenement.SERIE['arc']).
@@ -997,7 +997,7 @@ def monter(d, actu, photos, serie, sons):
     tags = ' '.join(list(dict.fromkeys(list(serie['tags']) + ['#' + A.normaliser(h) for h in mots_cles_modele if A.normaliser(h) and A.normaliser(h) not in A.HORS_LIGNE]))[:5])  # 5 au plus (15/12/2026 : le Média Positif en met 5, geccoapp 4 à 5)
     tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{sources}\n{credits}\n\n{tags}"
     appel = (f"Tape « {d['sujet']} » dans Flit et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz)."
-             if serie.get('jeu') else f"Tape « {d['sujet']} » dans Flit : Flit lit les sources, écrit tes questions et vérifie chaque réponse.")
+             if serie.get('jeu') else f"Tape « {d['sujet']} » dans Flit, invite tes amis, jouez ensemble.")
     ig = f"{sans_tirets(d['legende_instagram'])}\n\n{appel}\n\n{sources_ig}\n{credits}\n\n{tags}"
     if serie.get('jeu'):
         tk = f"{sans_tirets(d['legende_tiktok'])}\n\n{appel}\n\n{sources}\n{credits}\n\n{tags}"

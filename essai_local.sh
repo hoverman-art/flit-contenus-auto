@@ -12,4 +12,6 @@ export GOOGLE_TTS_CLE="$(cat ~/flit-google-tts-cle.txt)" FLIT_PUBLIER="${FLIT_PU
 # Le dictionnaire français des jobs GitHub (paquet Debian wfrench), copié une fois dans etat_local/french : sans lui, le Mac devine les
 # accents d'après les seuls articles (« s'approché », 11/12/2026) et le Short refuse de se faire (commun.mots_inconnus).
 [ -f "$(dirname "$0")/etat_local/french" ] && export FLIT_DICO="$(cd "$(dirname "$0")" && pwd)/etat_local/french"
+# Les visages des photos (chaine/visages.py) demandent OpenCV : son chemin est dans etat_local/python_visages.txt, sinon chaque photo est refusée
+export FLIT_PYTHON_VISAGES="${FLIT_PYTHON_VISAGES:-$(lire "$(dirname "$0")/etat_local/python_visages.txt")}"
 cd "$(dirname "$0")" && python3 -I "$@"

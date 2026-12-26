@@ -23,7 +23,9 @@ _HORS_POLICE = re.compile(r'[\u3000-\uffff\U00010000-\U0010ffff\u2600-\u27bf\u2b
 
 
 def E(t):  # les polices n'ont ni idéogrammes ni émojis (« NEIRO ▯▯ » vu le 04/12) : ces caractères ne s'affichent pas
-    return html.escape(re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t))))  # jamais strip : la saisie animée passe lettre par lettre, espaces compris
+    t = re.sub(r'  +', ' ', _HORS_POLICE.sub('', str(t)))
+    t = re.sub(r' (?=[:;!?»])', '\u00a0', t).replace('« ', '«\u00a0')  # « Paris / : « Emily » » : un signe ne commence jamais une ligne (26/12/2026)
+    return html.escape(t)  # jamais strip : la saisie animée passe lettre par lettre, espaces compris
 
 
 def img(chemin, style):
@@ -104,57 +106,25 @@ def actu(a, n):
     ])
 
 
-TEXTURE = ['carrousel/orsay_horloge', 'carrousel/orsay_nef', 'carrousel/gaia_sat', 'carrousel/voie_lactee', 'carrousel/dune_rum', 'carrousel/biou_vitrail2',
-           'carrousel/bassin', 'v15/photos/monet', 'v15/photos/gare_hall', 'v15/photos/seine', 'v13/photos/earthrise', 'v13/photos/artemis']
-
-
-def etiquette(t, gauche, haut, rot):
-    return (f'<div style="position:absolute;left:{gauche}px;top:{haut}px;z-index:5;transform:rotate({rot}deg);background:{ORANGE};color:{ENCRE};'
-            f'font-family:{F};font-weight:900;font-size:26px;letter-spacing:2px;padding:8px 16px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.35)">{E(t)}</div>')
-
-
 def slide_flit(j):
-    mosaique = ''.join(
-        img(f'{TEXTURE[(r * 4 + c * 7) % len(TEXTURE)]}.jpg', f'position:absolute;left:{c * 384}px;top:{(-218 if c % 2 else 0) + r * 412}px;width:360px;'
-            f'height:388px;border-radius:28px;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.1);opacity:.5')
-        for c in range(4) for r in range(6))
+    """La dernière diapo (26/12/2026) : le castor officiel (image validée du film de la mascotte, fond prolongé), une vraie question de l'app
+    d'aujourd'hui, les deux magasins. Aucun chiffre, aucune promesse de vérification. Le texte reste au dessus et au dessous du castor."""
+    texte = lambda haut, taille, t, large=952, plus='': (f'<div style="position:absolute;left:64px;top:{haut}px;width:{large}px;font-family:{F};font-weight:900;'
+                                                         f'font-size:{taille}px;line-height:1.14;color:{ENCRE};letter-spacing:-1px;{plus}">{t}</div>')
     return ''.join([
-        f'<div style="position:absolute;left:-240px;top:-375px;width:1560px;height:2100px;transform:rotate(-8deg)">{mosaique}</div>',
-        '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,29,51,.62) 0%,rgba(22,29,51,.40) 36%,rgba(22,29,51,.80) 70%,rgba(22,29,51,.94) 100%)"></div>',
-        img('FlitMiniCheer.png', 'position:absolute;left:64px;top:52px;width:96px;height:96px;object-fit:contain'),
-        logo(88, 172, 50),
-        f'<div style="position:absolute;left:64px;top:172px;width:952px;font-family:{F};font-weight:900;font-size:84px;line-height:1.1;color:{PAPIER};'
-        f'letter-spacing:-1px">La culture, {surligne("ça se joue", "4px 18px", 14)}.</div>',
-        f'<div style="position:absolute;left:64px;top:392px;width:600px;height:400px;border-radius:36px;border:4px solid {PAPIER};overflow:hidden;'
-        f'transform:rotate(-2deg);box-shadow:0 30px 70px rgba(0,0,0,.5);box-sizing:border-box">'
-        + img('MultiHubSalleScene.png', 'width:100%;height:100%;object-fit:cover;object-position:88% 50%')
-        + '<div style="position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(rgba(22,29,51,0),rgba(22,29,51,.92))"></div>'
-        f'<div style="position:absolute;left:28px;bottom:26px;width:544px;font-family:{F};font-weight:900;font-size:33px;line-height:1.18;color:{PAPIER}">'
-        'La télé pose les questions, ton téléphone est la manette.</div></div>',
-        etiquette('SOIRÉE QUIZ', 88, 372, -4),
-        f'<div style="position:absolute;left:700px;top:388px;width:312px;height:678px;z-index:3;border-radius:48px;background:#0B0F1D;padding:10px;'
-        f'box-sizing:border-box;transform:rotate(5deg);box-shadow:0 40px 90px rgba(0,0,0,.55);border:3px solid rgba(251,247,239,.18)">'
-        + img('home.png', 'width:100%;height:100%;object-fit:cover;object-position:50% 0%;border-radius:38px') + '</div>',
-        etiquette('L’APPLI', 800, 366, 4),
-        f'<div style="position:absolute;left:64px;top:826px;width:600px;font-family:{F};font-weight:800;font-size:32px;line-height:1.25;color:{CREME}">'
-        'Tape n’importe quel sujet. Flit lit les sources, écrit tes questions et vérifie chaque réponse.</div>',
-        f'<div style="position:absolute;left:64px;top:960px;font-family:{F};font-weight:900;font-size:30px;color:{JAUNE}">Plus de 40 000 questions vérifiées</div>',
-        f'<div style="position:absolute;left:64px;top:1060px;width:700px;font-family:{F};font-weight:800;font-size:30px;color:{PAPIER}">'
-        'Une bonne nouvelle culture chaque jour</div>',
-        f'<div style="position:absolute;left:800px;top:1040px;transform:rotate(55deg);z-index:4">{fleche_main(taille=110)}</div>',
-        f'<div style="position:absolute;left:64px;top:1114px;width:952px;height:128px;border-radius:64px;background:{ORANGE};box-shadow:0 14px 0 #B8720C;'
-        f'display:flex;align-items:center;padding:0 34px 0 20px;box-sizing:border-box;gap:24px">'
-        f'<span style="width:88px;height:88px;border-radius:44px;background:{ENCRE};display:grid;place-items:center;flex:none">'
-        f'<svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="{JAUNE}" stroke-width="3.6" stroke-linecap="round">'
+        img('castor_fin.jpg', f'position:absolute;left:0;top:0;width:{W}px;height:{H}px'),
+        logo(78, 60, 40, ENCRE).replace('text-shadow:0 10px 30px rgba(0,0,0,.25)', ''),
+        texte(160, 88, 'La culture, ça se joue.'),
+        texte(296, 60, 'Choisis un sujet, invite tes amis, jouez ensemble.', 560),
+        f'<div style="position:absolute;left:64px;top:560px;width:540px;height:124px;border-radius:62px;background:{ENCRE};display:flex;align-items:center;'
+        f'padding:0 30px 0 18px;box-sizing:border-box;gap:20px"><span style="width:88px;height:88px;border-radius:44px;background:{JAUNE};display:grid;place-items:center;flex:none">'
+        f'<svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="{ENCRE}" stroke-width="3.6" stroke-linecap="round">'
         '<path d="M12 5v14M5 12h14"></path></svg></span>'
-        f'<span style="font-family:{F};font-weight:900;font-size:62px;color:{ENCRE};letter-spacing:1px">S’ABONNER</span>'
-        f'<span style="margin-left:auto;font-family:{F};font-weight:800;font-size:32px;color:{ENCRE}">@flitquiz1</span></div>',
-        f'<div style="position:absolute;left:0;right:0;top:1268px;text-align:center;font-family:{F};font-weight:800;font-size:28px;color:{PAPIER}">'
-        'Flit, sur l’App Store</div>',
-        f'<div style="position:absolute;left:64px;top:1312px;width:952px;text-align:center;font-family:{F};font-weight:700;font-size:13px;line-height:1.3;'
-        'color:rgba(244,239,230,.55)">Photos des actus vérifiées : NASA (domaine public), ESA (CC BY‑SA 3.0 IGO), NASA/JPL‑Caltech/ESO/R. Hurt et agence '
-        'Meurisse (domaine public), Roman Eisele, Daniel Lu, Steffen 962, Espirat et DiscoA340 (CC BY‑SA 4.0), Georgios Liakopoulos (CC BY‑SA 3.0), '
-        'Claude Monet (domaine public)</div>',
+        f'<span style="font-family:{F};font-weight:900;font-size:54px;color:{PAPIER};letter-spacing:1px">S’ABONNER</span></div>',
+        f'<div style="position:absolute;left:672px;top:300px;width:352px;height:750px;border-radius:52px;background:#0B0F1D;padding:11px;box-sizing:border-box;'
+        f'transform:rotate(3deg);box-shadow:0 30px 60px rgba(80,45,0,.45)">'
+        + img('ecran_question.jpg', 'width:100%;height:100%;object-fit:cover;object-position:50% 0%;border-radius:42px') + '</div>',
+        texte(1272, 38, 'Sur l’App Store et Google Play', 952, 'text-align:center;letter-spacing:0;'),
     ])
 
 

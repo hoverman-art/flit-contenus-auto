@@ -26,7 +26,7 @@ _HORS_POLICE = re.compile(r'[　-￿\U00010000-\U0010ffff☀-➿⬀-⯿️‍]')
 HABILLAGES = ('geant', 'carte', 'pastilles', 'coches', 'tampon', 'carte_france')
 # Les étapes que l'app affiche quand elle sert un sujet (ChargementSphereV1, parcours `.base`, et son titre « Ton quiz sur « … » »,
 # flit-app 1.8.0) : la vidéo ne montre que ce que l'app fait vraiment.
-ETAPES_FLIT = ('Flit choisit tes questions', 'Flit vérifie chaque réponse')
+ETAPES_FLIT = ('Choisis ton sujet', 'Invite tes amis')
 FRANCE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'france.json')))  # Natural Earth, domaine public
 
 

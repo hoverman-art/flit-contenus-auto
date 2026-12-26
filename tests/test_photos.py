@@ -93,6 +93,9 @@ def brancher(photos_par_actu):
         return [[{'titre': l[0]['titre'], 'url': 'u', 'description': 'photo'}] if int(l[0]['titre'][1:]) in photos_par_actu else [] for l in listes]
     K.I.choisir = choisir
     K.I.telecharger = lambda c, chemin: chemin
+    # les gardes de l'image et de l'accroche ont leurs tests (test_gardes.py) : ici, seul le remplacement compte
+    K.K.retenir = lambda a, photos, prendre, **k: (photos[0], prendre(photos[0]), {'pos': '50% 50%', 'ty': 0}) if photos else None
+    K.K.accroche = lambda habit, actu, redemander: habit
     K.I.credit = lambda c: 'Photo : auteur, CC BY 4.0'
     K.rendre = lambda cle, jour, nom='carrousel': ['01.jpg']
     return appels

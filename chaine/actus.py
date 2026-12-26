@@ -189,10 +189,20 @@ def _cles(texte):
     return {n for n in (normaliser(w) for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ]{3,}", texte or '')) if len(n) >= 4 and n not in GENERIQUES and n not in DEBUTS}
 
 
+COURANTS = set('''depuis encore plusieurs toujours pendant quatre dernier derniere derniers dernieres premiere premier decembre janvier novembre annee annees
+siecle quand cette leurs apres avant alors faire etre aussi moins autre autres entre semaine jours samedi vendredi jeudi millions euros mille retour francais francaise'''.split())
+
+
+def _ordinaires(texte):
+    return {normaliser(w) for w in re.findall(r"(?<![A-Za-zÀ-ÿ])[a-zà-ÿ]{5,}", texte or '')} - COURANTS - DEBUTS
+
+
 def grouper(items):
     """Les histoires racontées par DEUX MÉDIAS AU MOINS, trouvées en code (le modèle gratuit en ratait la moitié) : deux articles de médias
-    différents sont liés s'ils partagent un nom propre rare dans leur titre, ou deux dans titre et résumé. Rend des groupes d'articles."""
+    différents sont liés s'ils partagent deux noms propres rares, ou un seul de leurs titres ET trois mots ordinaires : un prénom seul liait
+    « Laurent le Magnifique » à Laurent, apiculteur, et la diapo citait La Dépêche en deuxième source (26/12/2026). Rend des groupes d'articles."""
     titres = [_cles(x['titre']) for x in items]
+    ordinaires = [_ordinaires(x['titre'] + ' ' + x['resume'][:240]) for x in items]
     tout = [t | _cles(x['resume'][:240]) for t, x in zip(titres, items)]
     df = {}
     for c in tout:
@@ -211,7 +221,7 @@ def grouper(items):
             if items[i]['source'] == items[j]['source']:
                 continue
             communs_titre = titres[i] & titres[j]
-            lie = len(communs_titre) >= 2 or len(rares[i] & rares[j]) >= 2 or any(df[k] <= 3 for k in communs_titre)
+            lie = len(communs_titre) >= 2 or len(rares[i] & rares[j]) >= 2 or (any(df[k] <= 3 for k in communs_titre) and len(ordinaires[i] & ordinaires[j]) >= 3)
             a, b = racine(i), racine(j)
             if lie and a != b and taille[a] + taille[b] <= 6:  # pas de groupe géant fait de proche en proche
                 parent[a] = b
@@ -486,6 +496,16 @@ JSON : {{"phrase": "...", "detail": "..."}}""", temperature=0.2)
     return actus
 
 
+def question(actu):
+    """Une accroche de plus, quand la première ne pose pas de question à laquelle l'actu répond (gardes.accroche)."""
+    d = ia(f"""Écris la question de couverture d'un carrousel : elle intrigue, elle ne donne pas la réponse, et la réponse est dans ce texte.
+Texte : {actu['phrase']} {actu['detail']}
+5 à 10 mots, français correct avec tous les accents, sans tiret, finie par « ? ». "reponse" : 2 à 12 mots recopiés tels quels du texte.
+JSON : {{"titre": [{{"t": "...", "h": false}}], "reponse": "..."}}""", temperature=0.6)
+    d['titre'] = morceaux_titre([{**m, 't': accentuer(sans_tirets(m.get('t', '')), [actu['phrase'], actu['detail']]).strip().upper()} for m in d.get('titre') or []])
+    return {'titre': d['titre'], 'reponse': d.get('reponse', '')}
+
+
 def habiller(actus, consignes=None, date=None, tags=('#infodujour', '#bonnenouvelle'), quoi="les actus du carrousel du jour", suivre=True):
     """Le titre de couverture, la ligne « Et aussi », la légende, les hashtags et le sujet à taper dans Flit.
     suivre : le concept du post phare (performance.py) guide le titre, les légendes et les hashtags."""
@@ -497,8 +517,10 @@ Voici {quoi}, dans l'ordre (la première fait la couverture) :
 
 Écris, en français correct AVEC tous les accents et les apostrophes (les capitales gardent leurs accents : É, À, È), SANS aucun tiret ni trait
 d'union, avec seulement des faits présents ci dessus :
-- "titre" : le titre de couverture de l'actu 1, 4 à 9 mots, en morceaux, écrit en minuscules avec TOUS les accents (le code le met en
+- "titre" : le titre de couverture, une QUESTION qui intrigue sur l'actu 1, finie par « ? », à laquelle le détail de l'actu 1 répond, 5 à 10
+  mots, en morceaux, écrit en minuscules avec TOUS les accents (le code le met en
   capitales) ; deux morceaux au plus sont surlignés (h: true) ;
+- "reponse" : la réponse à cette question, 2 à 12 mots recopiés tels quels du texte de l'actu 1, sans la donner dans le titre ;
 - "aussi" : « Et aussi : » puis les autres actus en 3 à 5 mots chacune, séparées par des virgules, les noms propres avec leur majuscule ;
 - "sujet_flit" : le sujet de l'actu 1 qu'on taperait dans Flit, 1 à 3 mots : son LIEU (ville, région, site) quand elle en a un
   (« Lyon », « Pas de Calais »), sinon son sujet (« Néandertal ») ;
@@ -508,7 +530,7 @@ d'union, avec seulement des faits présents ci dessus :
 - "legende_instagram" : la même chose, une ligne par actu commençant par un emoji, puis « 🔖 Enregistre ce post… », puis la question ;
 - "hashtags" : 4 à 5 hashtags du jour (seuls les hashtags s'écrivent sans accents), en minuscules, dont {' et '.join(tags)}.
 
-JSON : {{"titre": [{{"t": "...", "h": false}}], "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
+JSON : {{"titre": [{{"t": "...", "h": false}}], "reponse": "...", "aussi": "...", "sujet_flit": "...", "titre_tiktok": "...", "legende_tiktok": "...",
 "legende_instagram": "...", "hashtags": ["#..."]}}""", temperature=0.6)
     refs = [x for a in actus for x in [a['phrase'], a['detail'], a['rubrique']] + list(a.get('refs_textes') or a.get('textes') or [])]
     d['titre'] = morceaux_titre([{**m, 't': re.sub(r'\s*[|/\\]+\s*', ' ', accentuer(m.get('t', ''), refs)).strip().upper()}
