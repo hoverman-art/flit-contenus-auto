@@ -54,7 +54,7 @@ export async function creer(kit, o) {
 
   // ---------- le départ : la ville, le chef, la route, les navires ----------
   const D = lieu(o.depart.lieu), td = o.depart.quand, ch = o.depart.chef; let temple = null, chef = null;
-  if (o.depart.image) { temple = await decoupe(`${id}/${o.depart.image}`, {h: 1.15, gris: 0, epaisseur: .3}); temple.position.copy(D).add(new THREE.Vector3(.42, 0, -.2)); temple.traverse((m) => { m.receiveShadow = false; }); scene.add(temple); }
+  if (o.depart.image) { temple = await decoupe(`${id}/${o.depart.image}`, {h: 1.15, gris: 0, epaisseur: .08}); temple.position.copy(D).add(new THREE.Vector3(.42, 0, -.2)); temple.traverse((m) => { m.receiveShadow = false; }); scene.add(temple); }
   if (ch) { chef = corps(await decoupe(`${id}/${ch.image}`, {h: 1.75, gris: 0, epaisseur: .05})); const g = new THREE.Group(); if (ch.miroir) chef.scale.x = -1; g.add(chef); g.position.copy(D).add(new THREE.Vector3(-.25, 0, .42)); scene.add(g); chef.g = g; }
   const route = new THREE.CatmullRomCurve3((o.depart.route || []).map(([a, b]) => new THREE.Vector3(X(a), .045, Z(b)))), nt = 34, tirets = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .035, .085), new THREE.MeshStandardMaterial({color: '#C4161C', roughness: .8, emissive: '#C4161C', emissiveIntensity: .35}), nt); tirets.castShadow = tirets.receiveShadow = true; tirets.frustumCulled = false; scene.add(tirets);
   const nav = []; for (const [k, dt, dz, e] of [[0, 0, 0, 1], [1, .42, .46, .8], [2, .62, -.34, .7]]) { if (!o.depart.navire) break; const d = await decoupe(`${id}/${o.depart.navire}`, {h: (o.depart.navireH || .95) * e, gris: 0, epaisseur: .05, seuil: .4}); const g = new THREE.Group(); g.add(d); scene.add(g); nav.push({g, dt, dz, e, k}); }

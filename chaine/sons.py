@@ -193,6 +193,7 @@ def _lavfi(expression, duree, chemin):
 
 
 FONDS = {   # longs, faits par ffmpeg : bruit filtré qui respire, ou accord tenu
+    'vent': ("anoisesrc=c=pink:r=48000:a=.7:seed=9,bandpass=f=520:w=420,volume='.45+.4*sin(2*PI*t/5.3)*sin(2*PI*t/3.1)':eval=frame", 22),
     'mer': ("anoisesrc=c=brown:r=48000:a=.8:seed=3,lowpass=f=900,volume='.55+.45*sin(2*PI*t/6.4)':eval=frame", 25.6),
     'nuit': ("aevalsrc='.05*sin(2*PI*4300*t)*(.5+.5*sin(2*PI*17*t))*gt(sin(2*PI*1.3*t),.2)+.04*sin(2*PI*3900*t)*(.5+.5*sin(2*PI*23*t))*gt(sin(2*PI*.9*t+1),.3)+.09*(random(0)-.5)':s=48000,lowpass=f=6000", 20),
     'tension': ("aevalsrc='(.3*sin(2*PI*55*t)+.22*sin(2*PI*82.4*t+.6*sin(2*PI*.11*t))+.14*sin(2*PI*110.3*t)+.10*sin(2*PI*130.8*t+sin(2*PI*.07*t))+.05*sin(2*PI*261.9*t))*(.8+.2*sin(2*PI*.125*t))':s=48000,aecho=.8:.7:90|170:.3|.2", 48),
@@ -232,7 +233,73 @@ def burin():
     return [x + y for x, y in zip(_rendre(.6, lambda t: 1.3 * next(b) * math.exp(-t * 75) + .8 * S(190, t) * math.exp(-t * 34) + .3 * S(2350, t) * math.exp(-t * 60)), _notes([(.05 + a.random() * .4, a.uniform(1200, 3000)) for _ in range(14)], .6, lambda f: _rendre(.02, lambda t: .2 * S(f, t) * math.exp(-t * 220))))]
 
 
-COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies, papier, dechire, encre, pinceau, ampoule, boite_mystere, boite_joyeuse, armes, brasier, meule, coup_de_pierre, burin)}
+def etoffe():
+    """Une bannière qui se déroule et claque au bout de sa course."""
+    b, c = _bruit(60, .3), _bruit(61, .5)
+    return _rendre(.75, lambda t: 1.3 * next(b) * math.sin(math.pi * min(1, t / .42)) ** 2 * (.6 + .4 * S(19, t)) + 1.8 * next(c) * math.exp(-max(0, t - .4) * 34) * (t > .4))
+
+
+def foule():
+    """Une foule qui acclame, au loin : trente voix sans mots, qui montent puis retombent."""
+    a, b = random.Random(62), _bruit(63, .2)
+    voix = [(a.uniform(150, 420), a.uniform(0, .35), a.uniform(4, 7), a.uniform(.02, .05), a.uniform(0, 6)) for _ in range(30)]
+    def v(t):
+        x = 0.0
+        for f, d, w, m, q in voix:
+            u = t - d
+            if u > 0:
+                p = 2 * math.pi * f * (u + .12 * math.sin(min(1.57, u * 2.4)) + m / w * math.sin(w * u + q))
+                x += (math.sin(p) + .6 * math.sin(2 * p) + .5 * math.sin(3 * p) + .25 * math.sin(5 * p)) * min(1, u * 9) * math.exp(-u * 1.5)
+        return .06 * x + .5 * next(b) * min(1, t * 6) * math.exp(-t * 1.5)
+    return _rendre(2.2, v)
+
+
+def eboulis():
+    """Des blocs qui dégringolent : trois chocs de plus en plus sourds, et du gravier."""
+    a, b = random.Random(64), _bruit(65, .3)
+    return [x + y for x, y in zip(_notes([(.12, 1), (.3, .8), (.47, .95), (.72, .5), (.9, .3)], 1.4, lambda g: _rendre(.3, lambda t: g * (1.2 * next(b) * math.exp(-t * 34) + 1.3 * S(96 - 40 * t, t) * math.exp(-t * 18)))),
+                                      _notes([(.2 + a.random() * 1.0, a.uniform(500, 1500)) for _ in range(40)], 1.4, lambda f: _rendre(.02, lambda t: .22 * S(f, t) * math.exp(-t * 200))))]
+
+
+def jeton():
+    """Un jeton de bronze qui se pose."""
+    return _rendre(.3, lambda t: math.exp(-t * 17) * sum(S(f, t) * g for f, g in ((1180, .6), (1770, .35), (2960, .2))) * min(1, t * 900) + .8 * S(210, t) * math.exp(-t * 60))
+
+
+def chaine():
+    """Une lourde chaîne lancée qui se tend d'un coup."""
+    a, b = random.Random(66), _bruit(67, .5)
+    maillons = _notes([(k * .021 + a.random() * .012, a.uniform(900, 2300)) for k in range(16)] + [(.36 + a.random() * .7, a.uniform(700, 1800)) for _ in range(9)], 1.4, lambda f: _rendre(.12, lambda t: .32 * math.exp(-t * 38) * (S(f, t) + .6 * S(f * 1.53, t) + .4 * S(f * 2.7, t))))
+    choc = _notes([(.3, 1)], 1.4, lambda g: _rendre(.8, lambda t: 1.4 * next(b) * math.exp(-t * 28) + 1.3 * S(88 - 20 * t, t) * math.exp(-t * 9) + .3 * S(640, t) * math.exp(-t * 8)))
+    return [x + y for x, y in zip(maillons, choc)]
+
+
+def sceau():
+    """Le sceau qui s'abat : bois, table, et la cire qui s'écrase."""
+    b, c = _bruit(68, .4), _bruit(69, .12)
+    return _rendre(1.3, lambda t: 1.5 * next(b) * math.exp(-t * 48) + 2.0 * S(74 - 24 * t, t) * math.exp(-t * 8) + 1.0 * S(232, t) * math.exp(-t * 26) + 1.8 * next(c) * math.exp(-t * 11))
+
+
+def galop():
+    """Des chevaux qui partent : trois temps, encore et encore, qui s'éloignent."""
+    b = _bruit(70, .3)
+    pas = [(k * .4 + d + h, g * (1 - .3 * k / 5)) for k in range(5) for d, g in ((0, .7), (.095, .85), (.19, 1)) for h in (0, .053)]
+    return _notes(pas, 2.3, lambda g: _rendre(.11, lambda t: g * (.7 * next(b) * math.exp(-t * 75) + S(168 - 260 * t, t) * math.exp(-t * 36))))
+
+
+def pouf():
+    """Quelqu'un surgit : un bouchon qui saute, un petit accord joyeux."""
+    b = _bruit(71, .5)
+    return _rendre(1.1, lambda t: 1.2 * next(b) * math.exp(-t * 40) + 1.1 * S(320 + 900 * t, t) * math.exp(-t * 24) + sum(.3 * S(f, max(0, t - d)) * math.exp(-max(0, t - d) * 6) * (t > d) for f, d in ((659.3, .05), (830.6, .12), (987.8, .19), (1318.5, .26))))
+
+
+def bouquet():
+    """Un seul bouquet de feu d'artifice : le départ sourd, puis le crépitement."""
+    b, a = _bruit(72, .12), random.Random(73)
+    return [x + y for x, y in zip(_rendre(1.5, lambda t: 3 * next(b) * math.exp(-t * 6) + 1.2 * S(66, t) * math.exp(-t * 10)), _notes([(.18 + a.random() ** 1.3 * 1.1, a.uniform(.1, .5)) for _ in range(70)], 1.5, lambda g: [g * v for v in _rendre(.015, lambda t: a.uniform(-1, 1) * math.exp(-t * 420))]))]
+
+
+COURTS = {f.__name__: f for f in (cloche, tic, tocs, eclat, palettes, klaxons, piece, souffle, pose, pluie_de_cases, fusees, bougies, papier, dechire, encre, pinceau, ampoule, boite_mystere, boite_joyeuse, armes, brasier, meule, coup_de_pierre, burin, etoffe, foule, eboulis, jeton, chaine, sceau, galop, pouf, bouquet)}
 
 
 def chemin(nom):
