@@ -114,6 +114,43 @@ def test_une_phrase_refusee_s_enleve_sans_le_modele_si_le_texte_reste_assez_long
     assert T.elaguer(t, ['phrase 10 : dit plus']) is None and T.elaguer(t, ['pas clair : « x »']) is None and T.elaguer(t, [f'phrase {i} : x' for i in range(2, 7)]) is None
 
 
+def _boulangers():
+    """Le cas réel du 26/12/2026 (galette des rois, passage 51916233405) : une source dit 1714, l'autre le siècle."""
+    S = [{'url': 'https://www.france-pittoresque.com/spip.php?article14340', 'extrait': "Mais voilà qu'en 1714, les boulangers s'avisèrent de faire des galettes et de les envoyer en cadeaux à leurs clients."},
+         {'url': 'https://fr.wikipedia.org/wiki/Galette_des_rois', 'extrait': 'Au commencement du XVIIIe siècle, les boulangers envoyaient ordinairement un gâteau des rois à leurs pratiques.'}]
+    return {'f5': {'fait': 'Les boulangers offraient gratuitement une galette à leurs clients.', 'sources': S}}, {s['url']: s['extrait'] for s in S}
+
+
+def test_un_siecle_prouve_deux_fois_n_est_pas_une_invention():
+    F, _ = _boulangers(); v = lambda dit, ajout: T.invente({'ajout': ajout}, {'dit': dit, 'faits': ['f5'], 'role': 'fait'}, F, '')
+    assert not v('Au XVIIIe siècle, les boulangers ont changé la donne.', 'date') and not v('Au XVIIIe siècle, les boulangers ont changé la donne.', 'nombre')
+    assert not T.invente({'ajout': 'cause', 'raison': 'Le fait mentionne 1714, pas le XVIIIe siècle.'}, {'dit': 'Au XVIIIe siècle, les boulangers ont changé la donne.', 'faits': ['f5'], 'role': 'fait'}, F, '')
+    assert v('Au XVIe siècle, les boulangers ont changé la donne.', 'date') and v('Au XVIIIe siècle, le pape Jules invente la galette.', 'personne')
+
+
+def test_une_annee_d_un_seul_site_se_dit_par_son_siecle():
+    F, pages = _boulangers(); t = lambda d: {'phrases': [{'role': 'question', 'dit': 'Pourquoi ?', 'faits': []}, {'role': 'fait', 'dit': d, 'faits': ['f5']}, {'role': 'reponse', 'dit': 'Donc voilà.', 'faits': ['f5']}]}
+    d = lambda x: T.dater(t(x), F)['phrases'][1]['dit']
+    assert d('En 1714, les boulangers offrent une galette.') == 'Au XVIIIe siècle, les boulangers offrent une galette.'
+    assert d('Plus tard, en 1714, les boulangers changent.') == 'Plus tard, au XVIIIe siècle, les boulangers changent.' and d('Depuis 1714, ils offrent.') == 'Depuis le XVIIIe siècle, ils offrent.'
+    assert d('En 1914, les boulangers arrêtent.') == 'En 1914, les boulangers arrêtent.'                                    # ce siècle là n'est pas prouvé : la règle la refusera
+    assert not T.R.phrases_mal_prouvees(T.dater(t('En 1714, les boulangers offrent une galette.'), F), F, pages)
+
+
+def test_un_siecle_se_prouve_deux_fois_comme_une_annee():
+    F, pages = _boulangers(); m = lambda d: T.R.phrases_mal_prouvees({'phrases': [{'role': 'fait', 'dit': d, 'faits': ['f5']}]}, F, pages)
+    assert T.R.siecles('800 galettes, 14th century, en 1714, 46 av. J.-C., au Ier siècle avant', True) == {14, 18, -1}
+    assert not m('Au XVIIIe siècle, les boulangers offrent une galette.') and 'XVIe siècle' in m('Au XVIe siècle, les boulangers offrent une galette.')[0][1]
+
+
+def test_deux_phrases_qui_se_suivent_ne_disent_pas_la_meme_chose():
+    P = lambda *d: T.roles({'phrases': [{'dit': x, 'faits': ['f1']} for x in ('Pourquoi ?',) + d + ('Donc voilà.',)]})
+    r = lambda *d: [p['dit'] for p in T.sans_echo(P(*d))['phrases'][1:-1]]
+    assert r('Pendant ces fêtes, on utilisait des fèves pour élire un roi.', 'Ils utilisaient des fèves pour élire un roi.') == ['Pendant ces fêtes, on utilisait des fèves pour élire un roi.']
+    assert r('On utilisait des fèves pour élire le roi.', 'Pendant ces fêtes, on utilisait des fèves pour élire le roi du festin.') == ['Pendant ces fêtes, on utilisait des fèves pour élire le roi du festin.']
+    assert len(r('Ils offraient une galette à leurs clients.', "Pendant la Révolution, le nom a même changé.")) == 2
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

@@ -73,6 +73,32 @@ def nombres_dits(t):
     return {n for n in nombres(_en_chiffres(t)) if len(n) > 1}
 
 
+ROMAIN = {'I': 1, 'V': 5, 'X': 10}
+SIECLE = re.compile(r"\b([IVX]+)(?:er|ère|e|ème|ᵉ)?\s+siècles?\b(\s+av)?", re.I)
+
+
+def siecles(t, annees=False):
+    """Les siècles que dit un texte (« XVIIIe siècle » : 18, avant notre ère : -18). `annees` : ceux de ses années aussi, 1714 est du XVIIIe."""
+    r = set()
+    for m in SIECLE.finditer(re.sub(r'(\d+)(?:th|st|nd|rd) century', lambda m: romain(int(m[1])) + 'e siècle', t or '')):
+        v = [ROMAIN[c] for c in m[1].upper()]; n = sum(-a if a < b else a for a, b in zip(v, v[1:] + [0])); r.add(-n if m[2] else n)
+    if annees:
+        for m in re.finditer(r"(?<![\d.,])(1\d{3}|20\d\d|(?:(?<=\ben )|(?<=\ban )|(?<=depuis ))\d{2,3})(?!\d|[.,]\d)(\s+av)?", t or ''): n = (int(m[1]) + 99) // 100; r.add(-n if m[2] else n)
+    return r
+
+
+def romain(n):
+    return ''.join(('', 'X', 'XX')[n // 10] + ('', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX')[n % 10])
+
+
+def siecles_prouves(sources):
+    """Les siècles que donnent les extraits d'au moins DEUX sites, par le siècle ou par une de ses années."""
+    par = {}
+    for s in sources:
+        for n in siecles(s.get('extrait'), True): par.setdefault(n, set()).add(site(s.get('url') or ''))
+    return {n for n, d in par.items() if len(d) >= 2}
+
+
 def _prouves_deux_fois(sources):
     """Les nombres que donnent les extraits d'au moins DEUX sites."""
     par = {}
@@ -114,6 +140,8 @@ def phrases_mal_prouvees(texte, faits, pages):
             ok.add(str(abs(int(calcul['a']) - int(calcul['de']))))
         seuls = nombres_dits(p.get('dit') or '') - ok
         if seuls: raisons.append('nombre sans deux preuves : ' + ', '.join(sorted(seuls)))
+        faux = siecles(p.get('dit')) - siecles_prouves([s for f in cites for s in f['sources']])
+        if faux: raisons.append('siècle sans deux preuves : ' + ', '.join(f'{romain(abs(n))}e siècle' for n in sorted(faux)))
         if raisons: mal.append((i, ' ; '.join(dict.fromkeys(raisons))))
     return mal
 

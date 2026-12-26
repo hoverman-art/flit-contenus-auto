@@ -58,6 +58,29 @@ def citer(texte, faits):
     return texte
 
 
+def dater(texte, faits):
+    """Une année donnée par un seul site se dit par son siècle quand le siècle, lui, est donné par deux : « En 1714 » devient « Au XVIIIe siècle »."""
+    for p in texte['phrases']:
+        S = [s for k in p.get('faits') or [] if k in faits for s in faits[k].get('sources') or []]; ok, bons = R._prouves_deux_fois(S), R.siecles_prouves(S)
+        def dire(m):
+            n = (int(m[2]) + 99) // 100
+            if m[2] in ok or n not in bons: return m[0]
+            v = {'en': 'au', 'dès': 'dès le', 'depuis': 'depuis le'}[m[1].lower()] + f' {R.romain(n)}e siècle'; return v[0].upper() + v[1:] if m[1][0].isupper() else v
+        p['dit'] = re.sub(r'\b(en|dès|depuis) (\d{3,4})\b(?!\s*av)', dire, p['dit'], flags=re.I)
+    return texte
+
+
+def sans_echo(texte):
+    """Deux phrases qui se suivent et disent la même chose : la plus complète reste."""
+    P = list(texte['phrases']); i = 1
+    while i < len(P) - 2:
+        a, b = _sens(P[i]['dit']), _sens(P[i + 1]['dit'])
+        if len(b) > 1 and _dit(b, a) == 1: del P[i + 1]
+        elif len(a) > 1 and _dit(a, b) == 1: del P[i]
+        else: i += 1
+    return {**texte, 'phrases': P}
+
+
 def critiques(texte, faits, pages, question):
     """Tout ce que les règles reprochent au texte, dit au modèle avec le numéro de la phrase."""
     P = texte['phrases']
@@ -314,6 +337,9 @@ def invente(x, p, faits, reponse):
     m = _sens(p['dit'])
     if p.get('role') == 'reponse': return _dit(m, _sens(reponse)) < .75
     if not p.get('faits'): return False
+    if x['ajout'] in ('date', 'nombre') or re.search(r'\d{3}|siècle|\bdate', x.get('raison') or ''):                                                    # une date se vérifie par le code : « au XVIIIe siècle » pour 1714 n'est pas une invention (galette des rois, 26/12)
+        S = [s for k in p['faits'] if k in faits for s in faits[k]['sources']]; n, c = R.nombres_dits(p['dit']), R.siecles(p['dit'])
+        if (n or c) and n <= R._prouves_deux_fois(S) and c <= R.siecles_prouves(S): return False
     if x['ajout'] == 'cause' and re.search(r"\bcar\b|parce|grâce|à cause|puisque|\bpour que\b", p['dit'], re.I): return True
     return max(_dit(m, [w for t in [f['fait']] + [s['extrait'] for s in f['sources']] for w in _sens(t)]) for f in faits.values()) < 1      # tout dans UN même fait : des mots pris ici et là ne prouvent pas leur lien
 
@@ -390,7 +416,7 @@ def rediger(question, d, pages):
     for a, angle in enumerate(ANGLES):
         t = ecrire(question, d['reponse'], d['faits'], angle); haut = None
         for k in range(7):
-            t = citer(t, d['faits']); mal = critiques(t, d['faits'], plates, question); note = -10.
+            t = dater(sans_echo(citer(t, d['faits'])), d['faits']); mal = critiques(t, d['faits'], plates, question); note = -10.
             if not mal: note, mal, rep = relire(question, d['reponse'], t, d['faits']); essais.append({'note': note, 'texte': t, 'reproches': mal, 'auditeur': rep, 'angle': a})
             log(f'angle {a + 1}, essai {k + 1}, note {note:.1f} :', lu(t), '\n   reproches :', mal)
             if not mal or k == 6: break
