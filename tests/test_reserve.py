@@ -13,6 +13,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, 'chaine'))
 sys.path.insert(0, os.path.join(RACINE, 'gabarits'))
 import commun as C
+C.CALENDRIER = {1: 'carrousel', 3: 'video_info', 4: 'carrousel_vendredi', 6: 'video_evenement'}  # la semaine d'avant le 26/12/2026 : ces vidéos ne se lancent plus qu'à la main, leur mécanique reste gardée
 import images as I, linkedin as L, video as Vd, youtube as Y
 import passage as Pa, reserve as R
 
@@ -153,7 +154,7 @@ def test_avant_l_heure_de_la_reserve_le_passage_laisse_sa_chance_a_la_video_du_j
     assert 'video' not in e and e['passages'][-1]['quoi'] == 'vidéo' and 'euron' in e['passages'][-1]['cause'], e
     assert passer() == 0 and m.appels_ia == 1, 'le quota du jour épuisé : le passage suivant ne redemande rien au modèle'
     m.heure(14, 40)
-    assert passer() == 0 and len(m.envois) == 4 and m.appels_ia == 1, 'puis la réserve part, sans appel'
+    assert passer() == 0 and len(m.envois) == 4 and m.appels_ia == 2, 'trois heures après un refus de Cloudflare on redemande une fois ; refusé encore, la réserve part'
 
 
 def test_un_quota_epuise_hier_ne_bloque_pas_aujourd_hui():
@@ -311,8 +312,8 @@ def test_un_essai_a_la_main_dit_toujours_son_erreur():
 
 
 def test_les_workflows_passent_par_la_regle_du_mail_unique():
-    for nom in ('video', 'carrousel', 'short'):
-        yml = open(os.path.join(RACINE, '.github', 'workflows', f'{nom}.yml')).read()
+    for nom, fichier in (('jour', 'post'), ('short', 'short')):
+        yml = open(os.path.join(RACINE, '.github', 'workflows', f'{fichier}.yml')).read()
         assert f'python3 chaine/{nom}.py' in yml and 'for i in 1 2 3; do python3' not in yml, nom
         assert 'passage(' in open(os.path.join(RACINE, 'chaine', f'{nom}.py')).read(), nom
 

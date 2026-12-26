@@ -101,15 +101,6 @@ def test_une_etiquette_se_corrige_sans_rien_refaire_d_autre():
     assert n['plans'][0]['dates'][0] == {'an': 'Noël', 'etiquette': 'Ou mars, ou Pâques', 'dessin': 'bougie'} and n['plans'][1]['etiquette'] == 'Premier mois' and n['plans'][1]['nombre'] == 'Mars' and d['plans'][1]['etiquette'] == 'Départ'
 
 
-def test_le_quota_du_modele_n_arrete_pas_un_documentaire_deja_pret():
-    import video as V
-    e = monde({'publier': True, 'seul': True}); d = E.PRET; E.PRET = pret(); garde = V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme; pris = []
-    V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme = lambda: 'quota épuisé', lambda *a: True, lambda: True, lambda *a: pris.append(a), lambda *a: 'video_info'
-    try: V.main()
-    finally: E.PRET = d; V.quota_epuise, V.prevu, V.en_service, V.publier_la_reserve, V.au_programme = garde
-    assert e == ['media', 'post'] and not pris
-
-
 def test_une_demande_deja_sortie_ne_revient_pas():
     monde({}); json.dump([{'id': 'a', 'question': 'x', 'jour': '2026-12-31'}], open(os.path.join(commun.ETAT, 'documentaires.json'), 'w'))
     assert P.demande({'id': 'a', 'question': 'x'}) == {} and P.demande({'id': 'b', 'question': 'y'})['id'] == 'b'

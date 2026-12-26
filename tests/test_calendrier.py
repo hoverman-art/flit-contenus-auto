@@ -1,8 +1,6 @@
-"""Fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ». Trois jours de post par semaine, un seul contenu par jour (mardi
-carrousel, jeudi vidéo montée de l'info du jour, dimanche vidéo montée de l'événement de Flit). Fondateur, 15/12/2026 : le carrousel de
-faits insolites du samedi est retiré (« il était sur des faits insolites, pas sur l'actu du moment »). Le calendrier vit en code
-(commun.au_programme), et chaque workflow ne se lance que les jours de son contenu.
-Fondateur, 15/12/2026 : un 4e jour de post à l'essai, le vendredi, le carrousel « 4 bonnes nouvelles culture » de l'actu du jour.
+"""Le calendrier, en code (commun.au_programme). Fondateur, 26/12/2026 : « generer le moins de video viral pubs et documentaire en les programmant
+pour leur publication chaque jour avec en plus des carousel » : un post par jour, un seul contenu. Cette décision remplace celle du 08/12
+(trois puis quatre jours par semaine). Toujours vrai : aucun fait insolite (15/12/2026).
 Lancer : python3 -I tests/test_calendrier.py"""
 import datetime, os, re, sys, tempfile
 os.environ['FLIT_ETAT'] = tempfile.mkdtemp()
@@ -14,21 +12,24 @@ import commun as C, bilan as B
 J = datetime.date
 
 
-def test_la_semaine_du_8_decembre():
-    attendu = {J(2026, 12, 7): None, J(2026, 12, 8): 'carrousel', J(2026, 12, 9): None, J(2026, 12, 10): 'video_info',
-               J(2026, 12, 11): 'carrousel_vendredi', J(2026, 12, 12): None, J(2026, 12, 13): 'video_evenement'}
+def test_la_grille_de_la_feuille_20():
+    """Lundi, mercredi, vendredi, dimanche : carrousel ; mardi, samedi : film du castor ; jeudi : documentaire."""
+    attendu = {J(2026, 12, 27): 'carrousel', J(2026, 12, 28): 'carrousel', J(2026, 12, 29): 'castor', J(2026, 12, 30): 'carrousel', J(2026, 12, 31): 'documentaire',
+               J(2027, 1, 1): 'carrousel_vendredi', J(2027, 1, 2): 'castor', J(2027, 1, 3): 'carrousel', J(2027, 1, 7): 'documentaire', J(2027, 1, 9): 'castor'}
     for d, p in attendu.items():
         assert C.au_programme(d) == p, (d, C.au_programme(d), p)
 
 
-def test_le_samedi_n_a_aucun_post():
-    """15/12/2026 : plus de fait insolite, donc plus de post le samedi, ni un samedi sur deux ni un autre."""
-    samedis = [J(2026, 12, 12) + datetime.timedelta(weeks=k) for k in range(60)]
-    assert [C.au_programme(d) for d in samedis] == [None] * 60
-    assert 'insolite' not in C.FORMATS and not hasattr(C, 'SAMEDI_INSOLITE')
-    os.environ['FLIT_FORMAT'] = 'insolite'  # même forcé à la main, le fait insolite n'existe plus
+def test_un_post_chaque_jour_et_plus_aucune_ancienne_video_montee():
+    for k in range(366):
+        p = C.au_programme(J(2026, 12, 27) + datetime.timedelta(days=k))
+        assert p in ('carrousel', 'carrousel_vendredi', 'castor', 'documentaire'), (k, p)
+
+
+def test_le_fait_insolite_n_existe_plus():
+    os.environ['FLIT_FORMAT'] = 'insolite'  # même forcé à la main
     try:
-        assert C.au_programme(J(2026, 12, 12)) is None
+        assert 'insolite' not in C.FORMATS and C.au_programme(J(2027, 1, 2)) == 'castor'
     finally:
         os.environ.pop('FLIT_FORMAT')
 
@@ -48,18 +49,6 @@ def test_aucun_chemin_ne_publie_un_fait_insolite():
                         raise AssertionError(f'{dossier}/{nom}:{n} : {ligne.strip()[:120]}')
 
 
-def test_jamais_tous_les_jours():
-    """Sur un an : au plus quatre jours de post par semaine, jamais deux jours de post d'affilée sauf jeudi puis vendredi (essai du 15/12/2026)."""
-    d0 = J(2026, 12, 7)
-    jours = [d0 + datetime.timedelta(days=k) for k in range(364)]
-    for s in range(52):
-        semaine = jours[s * 7:(s + 1) * 7]
-        assert sum(1 for d in semaine if C.au_programme(d)) <= 4
-    for a, b in zip(jours, jours[1:]):
-        if C.au_programme(a) and C.au_programme(b):
-            assert (a.weekday(), b.weekday()) == (3, 4), (a, b)
-
-
 def test_un_essai_force_le_contenu():
     os.environ['FLIT_FORMAT'] = 'video_info'
     try:
@@ -70,13 +59,13 @@ def test_un_essai_force_le_contenu():
         os.environ.pop('FLIT_FORMAT')
     os.environ['FLIT_FORMAT'] = 'nimporte'  # une valeur inconnue ne force rien
     try:
-        assert C.au_programme(J(2026, 12, 7)) is None
+        assert C.au_programme(J(2026, 12, 28)) == 'carrousel'
     finally:
         os.environ.pop('FLIT_FORMAT')
 
 
 def test_le_bilan_n_attend_que_le_contenu_du_jour():
-    for jour, cle in (('2026-12-08', 'carrousel'), ('2026-12-10', 'video'), ('2026-12-13', 'video'), ('2026-12-12', None), ('2026-12-18', 'carrousel'), ('2026-12-09', None)):
+    for jour, cle in (('2026-12-28', 'carrousel'), ('2026-12-29', 'video'), ('2026-12-31', 'video'), ('2027-01-01', 'carrousel'), ('2027-01-02', 'video'), ('2027-01-03', 'carrousel')):
         os.environ['FLIT_JOUR'] = jour
         try:
             assert B.attendu_aujourdhui() == cle, (jour, B.attendu_aujourdhui())
@@ -84,36 +73,20 @@ def test_le_bilan_n_attend_que_le_contenu_du_jour():
             os.environ.pop('FLIT_JOUR')
 
 
-def jours_du_workflow(nom):
-    texte = open(os.path.join(RACINE, '.github', 'workflows', nom)).read()
-    jours = set()
-    for cron in re.findall(r"cron: '([^']+)'", texte):
-        champ = cron.split()[4]
-        assert champ != '*', f'{nom} se lance tous les jours : {cron}'
-        jours |= {int(x) for x in champ.split(',')}
-    return jours
+def crons(nom):
+    return re.findall(r"cron: '([^']+)'", open(os.path.join(RACINE, '.github', 'workflows', nom)).read())
 
 
-def test_chaque_workflow_ne_part_que_les_jours_de_son_contenu():
-    # cron : 0 = dimanche ; Python : 6 = dimanche
-    cron_vers_python = lambda j: (j - 1) % 7
-    prevus = {'carrousel.yml': {'carrousel', 'carrousel_vendredi'}, 'video.yml': {'video_info', 'video_evenement'}}
-    lundi = J(2026, 12, 7)
-    for nom, formats in prevus.items():
-        jours = jours_du_workflow(nom)
-        for j in jours:  # chaque jour lancé a son contenu au moins une semaine sur deux
-            d = lundi + datetime.timedelta(days=cron_vers_python(j))
-            assert C.au_programme(d) in formats or C.au_programme(d + datetime.timedelta(weeks=1)) in formats, (nom, j)
-        for k in range(14):  # et aucun jour de son contenu n'est oublié
-            d = lundi + datetime.timedelta(days=k)
-            if C.au_programme(d) in formats:
-                assert (d.weekday() + 1) % 7 in jours, (nom, d)
-
-
-def test_le_bilan_suit_les_jours_de_post():
-    # les jours de post de TikTok et d'Instagram, plus ceux du Short YouTube (lundi, mercredi ; fondateur, 11/12/2026, le vendredi est repris par le carrousel le 15/12)
-    assert jours_du_workflow('bilan.yml') == {0, 2, 4, 5} | {1, 3}
-    assert jours_du_workflow('short.yml') == {1, 3}  # le vendredi est un jour de carrousel depuis le 15/12/2026
+def test_un_seul_workflow_publie_et_il_part_tous_les_jours():
+    """Deux workflows séparés ne se voyaient pas : le carrousel à la place d'un film aurait pu partir deux fois."""
+    dossier = os.path.join(RACINE, '.github', 'workflows')
+    assert not os.path.exists(os.path.join(dossier, 'carrousel.yml')) and not os.path.exists(os.path.join(dossier, 'video.yml'))
+    for nom in ('post.yml', 'bilan.yml'):
+        assert crons(nom) and all(c.endswith(' * * *') for c in crons(nom)), nom
+    for nom in os.listdir(dossier):
+        texte = open(os.path.join(dossier, nom)).read()
+        if 'POST_FORME' in texte and crons(nom): assert nom in ('post.yml', 'bilan.yml'), nom
+    assert 'python3 chaine/jour.py' in open(os.path.join(dossier, 'post.yml')).read()
 
 
 def test_la_chaine_continue_apres_le_11_decembre():
@@ -147,7 +120,7 @@ def test_les_horaires_tiennent_le_retard_de_github():
     plupart. Les cinq horaires de la vidéo du jeudi (12 h 30 à 14 h 53 UTC) ne pouvaient donc partir qu'après minuit, un vendredi
     sans post. Chaque contenu a désormais des horaires dès la nuit de son jour, toutes les heures environ, pour qu'au moins un parte
     le jour même ; une exécution de trop voit le contenu déjà publié et s'arrête."""
-    for nom in ('carrousel.yml', 'video.yml'):
+    for nom in ('post.yml',):
         h = heures_utc_du_workflow(nom)
         assert h[0] <= 3.5, (nom, 'premier horaire trop tard', h[0])
         # 15/12/2026 : le carrousel du mardi n'avait aucun horaire après 12 h 43 UTC, et GitHub n'en avait lancé aucun avant : rien ce jour là
@@ -158,7 +131,7 @@ def test_les_horaires_tiennent_le_retard_de_github():
 
 def test_le_jour_est_fige_au_depart_du_job():
     """Une exécution lancée à 23 h 40 ne change pas de jour en route : la date de Paris est lue une fois, au départ du job."""
-    for nom in ('carrousel.yml', 'video.yml'):
+    for nom in ('post.yml',):
         texte = open(os.path.join(RACINE, '.github', 'workflows', nom)).read()
         assert 'export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"' in texte, nom
 

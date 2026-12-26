@@ -66,18 +66,17 @@ def date_longue(d=None):
     return f'{"1ER" if d.day == 1 else d.day} {MOIS[d.month - 1]}'
 
 
-# Le calendrier (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours »). Du 05/12 au 07/12, la chaîne publiait 4 à 6 posts par
-# jour : sur TikTok, les vues sont tombées de 380 à 770 par post (02/12 et 06/12, un ou deux posts ce jour là) à 210 à 280, avec 0 à 5
-# j'aime ; sur Instagram, aucun post automatique n'a passé 60 vues. Trois jours par semaine, UN contenu par jour, le même sur TikTok (le
-# soir, 18 h 49 : le créneau de la vidéo de la Lune, 770 vues et 29 j'aime) et sur Instagram. Lundi = 0.
-#   mardi    : le carrousel de l'info du jour ;
-#   jeudi    : la vidéo montage de l'info du jour, la formule de la Lune (une découverte, un record, un exploit raconté comme une histoire) ;
-#   dimanche : la vidéo montage de l'événement culturel de Flit, ou la suite du post qui vient de marcher (evenement.py).
-# Fondateur, 15/12/2026 : le carrousel de faits insolites du samedi est retiré (« il était sur des faits insolites, pas sur l'actu du
-# moment », post supprimé). Plus AUCUN post qui n'est pas l'actualité du moment ou un événement en cours de Flit : le samedi n'a pas de post.
-#   vendredi : le carrousel « 4 bonnes nouvelles culture » de l'actu du jour, à l'essai (fondateur, 15/12/2026 : 4e jour de post ; mêmes règles).
-CALENDRIER = {1: 'carrousel', 3: 'video_info', 4: 'carrousel_vendredi', 6: 'video_evenement'}
-FORMATS = ('carrousel', 'carrousel_vendredi', 'video_info', 'video_evenement', 'video_reserve')  # video_reserve : forcé à la main seulement
+# Le calendrier. Fondateur, 26/12/2026 : « generer le moins de video viral pubs et documentaire en les programmant pour leur publication chaque
+# jour avec en plus des carousel ». Un post par jour, UN seul contenu, le même sur chaque réseau (jamais deux posts le même jour sur un réseau).
+# Cette décision remplace celle du 08/12 (« il ne faut pas poster tous les jours », quatre à six posts par jour divisaient les vues). Lundi = 0.
+#   lundi, mercredi, vendredi, dimanche : un carrousel de l'actu du moment (le vendredi : « 4 bonnes nouvelles culture ») ;
+#   mardi, samedi : un film du castor (etat/films_castor.json, castor.py) ;
+#   jeudi : le documentaire « D'où ça vient ? » (doc_envoi.py).
+# Un film pas prêt : un carrousel prend sa place. Un carrousel impossible : une vidéo de la réserve, à partir de 14 h (jour.py).
+# Les vidéos d'actualité montées (video_info, video_evenement) sont sorties de la grille : elles ne se lancent plus qu'à la main.
+# Toujours vrai (fondateur, 15/12/2026) : aucun fait insolite, un carrousel ne parle que de l'actualité du moment.
+CALENDRIER = {0: 'carrousel', 1: 'castor', 2: 'carrousel', 3: 'documentaire', 4: 'carrousel_vendredi', 5: 'castor', 6: 'carrousel'}
+FORMATS = ('carrousel', 'carrousel_vendredi', 'castor', 'documentaire', 'video_info', 'video_evenement', 'video_reserve')  # les trois derniers : à la main seulement
 
 
 def au_programme(d=None):
@@ -557,15 +556,21 @@ def noter_quota(raison, plafond=None):
     Jour UTC, celui de Cloudflare. `plafond` : le plafond de la chaîne qui a arrêté l'appel ; le relever (FLIT_CF_NEURONES_JOUR) rouvre le jour."""
     os.makedirs(ETAT, exist_ok=True)
     json.dump({'jour': datetime.datetime.now(datetime.timezone.utc).date().isoformat(), 'raison': raison, 'plafond': plafond,
-               'heure': f'{maintenant():%H h %M}'}, open(_quota(), 'w'), ensure_ascii=False, indent=1)
+               'heure': f'{maintenant():%H h %M}', 'quand': maintenant().isoformat()}, open(_quota(), 'w'), ensure_ascii=False, indent=1)
+
+
+REDEMANDER = datetime.timedelta(hours=3)
 
 
 def quota_epuise():
-    """La raison pour laquelle le modèle ne répondra plus aujourd'hui, ou None."""
+    """La raison pour laquelle le modèle ne répondra plus aujourd'hui, ou None. Un refus de Cloudflare se redemande trois heures après (25/12/2026 : un
+    seul refus à 6 h 49 a fermé la journée) ; le plafond propre à la chaîne tient jusqu'à minuit UTC."""
     if not os.path.exists(_quota()):
         return None
     q = json.load(open(_quota()))
     if q.get('jour') != datetime.datetime.now(datetime.timezone.utc).date().isoformat() or q.get('plafond') not in (None, NEURONES_JOUR):
+        return None
+    if q.get('plafond') is None and q.get('quand') and maintenant() - datetime.datetime.fromisoformat(q['quand']) >= REDEMANDER:
         return None
     return q.get('raison')
 
@@ -768,18 +773,23 @@ def sujets_publies(n=40):
     return vus
 
 
-def posts_tiktok_du_jour():
-    """Les posts TikTok du jour (heure de Paris) déjà programmés ou publiés, par la chaîne ou à la main : [(heure, id)]."""
+def posts_du_jour():
+    """Tous les posts du jour (heure de Paris) déjà programmés ou publiés sur Post for Me, par la chaîne ou à la main : [(heure, id, comptes)]."""
     d = aujourdhui()
     sortie = []
     for p in pfm('GET', '/v1/social-posts?limit=100').get('data', []):
-        comptes = [s['id'] if isinstance(s, dict) else s for s in p.get('social_accounts') or []]
-        if TIKTOK not in comptes or not p.get('scheduled_at') or p.get('status') not in ('scheduled', 'processing', 'processed'):
+        quand = p.get('scheduled_at') or p.get('created_at')      # un post parti tout de suite n'a pas d'heure programmée
+        if not quand or p.get('status') not in ('scheduled', 'processing', 'processed'):
             continue
-        t = datetime.datetime.fromisoformat(p['scheduled_at'].replace('Z', '+00:00')).astimezone(PARIS)
+        t = datetime.datetime.fromisoformat(quand.replace('Z', '+00:00')).astimezone(PARIS)
         if t.date() == d:
-            sortie.append((t, p['id']))
+            sortie.append((t, p['id'], [s['id'] if isinstance(s, dict) else s for s in p.get('social_accounts') or []]))
     return sortie
+
+
+def posts_tiktok_du_jour():
+    """Les posts TikTok du jour : [(heure, id)]."""
+    return [(t, i) for t, i, comptes in posts_du_jour() if TIKTOK in comptes]
 
 
 def posts_depuis(iso):

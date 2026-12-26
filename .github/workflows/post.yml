@@ -1,40 +1,41 @@
-name: Vidéo montée du jeudi (info du jour) et du dimanche (événement de Flit), 18 h 49 et 19 h 15
+name: Le post du jour (carrousel, film du castor ou documentaire)
 on:
   schedule:
-    # Le jeudi et le dimanche seulement (fondateur, 08/12/2026 : « il ne faut pas poster tous les jours ») ; commun.au_programme le
-    # redit en code. Publication à 18 h 49 (TikTok) et 19 h 15 (Instagram), tout de suite si l'heure est passée.
+    # Tous les jours, UN contenu (fondateur, 26/12/2026 ; feuille 20) : commun.au_programme dit lequel, chaine/jour.py garantit qu'il n'y en a pas deux.
+    # Un seul workflow remplace carrousel.yml et video.yml : deux lancements séparés ne pouvaient pas se voir. Heures de Paris : Instagram 8 h 30
+    # (carrousel) ou 19 h 15 (film), LinkedIn 12 h 15 ou 17 h 30, TikTok 18 h 49, YouTube 19 h 30 (film seulement) ; tout de suite si l'heure est passée.
     # 10/12/2026 : rien n'est parti. Sur ce dépôt, GitHub lance les horaires programmés avec 7 à 19 heures de retard et en abandonne
     # la plupart (09/12 : le bilan de 18 h 35 UTC parti à 3 h 55 le lendemain ; 10/12 : aucun des cinq horaires de la vidéo, posés de
-    # 12 h 30 à 14 h 53 UTC). Un horaire tardif ne part donc qu'après minuit, un jour sans post. Les horaires commencent dans la nuit
+    # 12 h 30 à 14 h 53 UTC). Un horaire tardif ne part donc qu'après minuit. Les horaires commencent dans la nuit
     # du jour même et reviennent toutes les heures : au moins un part le jour même. Une exécution de plus voit le contenu déjà
     # publié et s'arrête en une minute (dépôt public : Actions ne coûte rien). Un contenu prêt avant son heure est programmé pour elle.
-    - cron: '7 0 * * 0,4'
-    - cron: '31 1 * * 0,4'
-    - cron: '13 2 * * 0,4'
-    - cron: '41 3 * * 0,4'
-    - cron: '19 4 * * 0,4'
-    - cron: '47 5 * * 0,4'
-    - cron: '23 6 * * 0,4'
-    - cron: '53 7 * * 0,4'
-    - cron: '29 8 * * 0,4'
-    - cron: '11 9 * * 0,4'
-    - cron: '37 10 * * 0,4'
-    - cron: '17 11 * * 0,4'
-    - cron: '43 12 * * 0,4'
-    - cron: '23 13 * * 0,4'
-    - cron: '49 14 * * 0,4'
-    - cron: '3 15 * * 0,4'
-    - cron: '21 16 * * 0,4'
+    - cron: '7 0 * * *'
+    - cron: '31 1 * * *'
+    - cron: '13 2 * * *'
+    - cron: '41 3 * * *'
+    - cron: '19 4 * * *'
+    - cron: '47 5 * * *'
+    - cron: '23 6 * * *'
+    - cron: '53 7 * * *'
+    - cron: '29 8 * * *'
+    - cron: '11 9 * * *'
+    - cron: '37 10 * * *'
+    - cron: '17 11 * * *'
+    - cron: '43 12 * * *'
+    - cron: '23 13 * * *'
+    - cron: '49 14 * * *'
+    - cron: '3 15 * * *'
+    - cron: '21 16 * * *'
   workflow_dispatch:
     inputs:
       publier: {description: 'oui pour publier, non pour un essai', default: 'oui'}
       jour: {description: 'essai seulement : date AAAA-MM-JJ à simuler (vide = aujourd’hui)', default: ''}
-      format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, video_info, video_evenement ou video_reserve (une vidéo de la réserve) pour forcer', default: ''}
+      format: {description: 'vide = selon le calendrier ; carrousel, carrousel_vendredi, castor, documentaire, video_info, video_evenement ou video_reserve (une vidéo de la réserve) pour forcer', default: ''}
       reseaux: {description: 'vide = tous les réseaux de la série, à leur heure ; youtube (ou tiktok, instagram, linkedin, séparés par des virgules) = ces réseaux SEULS, tout de suite', default: ''}
 permissions: {contents: write, actions: read}      # lire : le film d'un passage nommé par etat/documentaire_reglage.json
 concurrency: {group: flit-contenus, cancel-in-progress: false}
 jobs:
-  video:
+  post:
     timeout-minutes: 240
     runs-on: ubuntu-latest
     steps:
@@ -55,19 +56,19 @@ jobs:
         if: inputs.publier != 'non'
         with:
           path: sortie/*/etapes
-          key: etapes-video-${{ steps.jour.outputs.jour }}-${{ github.run_id }}
-          restore-keys: etapes-video-${{ steps.jour.outputs.jour }}-
+          key: etapes-jour-${{ steps.jour.outputs.jour }}-${{ github.run_id }}
+          restore-keys: etapes-jour-${{ steps.jour.outputs.jour }}-
       # Le documentaire de la semaine, s'il est prêt (.github/workflows/documentaire.yml) ; chaine/doc_envoi.py décide s'il part.
       - uses: actions/cache/restore@v4
         if: inputs.publier != 'non'
         with: {path: medias/pret, key: doc-film-aucun, restore-keys: doc-film-}
-      - name: Vidéo
+      - name: Le post du jour
         run: |
           # le jour de Paris est lu une fois, au départ : une exécution partie à 23 h 40 ne change pas de jour en route (10/12/2026)
           export FLIT_JOUR="${FLIT_JOUR:-$(TZ=Europe/Paris date +%F)}"
           # Les nouveaux essais et la couleur du passage sont dans chaine/passage.py : une cause attendue finit en vert, un défaut en rouge, une
           # fois par jour (fondateur, 24/12/2026 : au plus un mail par jour)
-          python3 chaine/video.py
+          python3 chaine/jour.py
         env:
           POST_FORME: ${{ secrets.POST_FORME }}
           GH_TOKEN: ${{ github.token }}
@@ -85,10 +86,16 @@ jobs:
         if: always() && inputs.publier != 'non'
         with:
           path: sortie/*/etapes
-          key: etapes-video-${{ steps.jour.outputs.jour }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: etapes-jour-${{ steps.jour.outputs.jour }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: video, path: sortie/*/video*/*.mp4, retention-days: 14, if-no-files-found: ignore}
+        with:
+          name: post
+          path: |
+            sortie/*/video*/*.mp4
+            sortie/*/carrousel/*.jpg
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Garder l'état du jour (sujets déjà traités, publications, rapport)
         if: always() && inputs.publier != 'non'
         run: |

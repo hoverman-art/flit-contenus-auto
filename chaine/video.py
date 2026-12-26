@@ -589,14 +589,9 @@ def actus_de_repli():
     return info_du_jour() or actu_culturelle()
 
 
-def documentaire_du_jour():
-    import doc_envoi
-    return au_programme() == 'video_info' and doc_envoi.actif()
-
-
 def main():
-    """Le calendrier (commun.au_programme) : le jeudi, l'info du jour montée comme la vidéo de la Lune ; le dimanche, l'événement
-    culturel de Flit, ou la suite d'un post qui vient de marcher (evenement.py). Les autres jours, rien.
+    """Une vidéo d'actualité montée, À LA MAIN seulement depuis le 26/12/2026 (FLIT_FORMAT) : video_info, l'info du jour montée comme la vidéo
+    de la Lune ; video_evenement, l'événement culturel de Flit ou la suite d'un post qui vient de marcher (evenement.py) ; video_reserve.
     Une vidéo sort toujours (fondateur, 24/12/2026) : quand celle du jour ne peut pas se faire, la réserve prend sa place à partir de
     HEURE_RESERVE. Le quota du modèle épuisé, on ne retente rien : avant cette heure le passage s'arrête, après il va droit à la réserve."""
     if not en_service() or not prevu('video_info', 'video_evenement', 'video_reserve'):
@@ -612,7 +607,7 @@ def main():
     deja_ratee = any(p['quoi'] == 'vidéo' for p in e.get('passages') or [])
     if au_programme() == 'video_reserve':
         raison = 'demandée à la main'
-    elif quota_epuise() and not documentaire_du_jour():      # un documentaire déjà prêt n'a plus besoin du modèle
+    elif quota_epuise():
         raison = quota_epuise()
         log('le modèle ne répondra plus aujourd’hui, la vidéo du jour n’est pas tentée :', raison)
     elif deja_ratee and heure >= HEURE_RESERVE_SEULE:
@@ -696,10 +691,6 @@ def video_du_jour():
     if au_programme() == 'video_evenement':
         import evenement
         evenement.main()
-        return
-    if documentaire_du_jour():      # le jeudi, le documentaire « D'où ça vient ? » prend la place de l'info du jour ; pas prêt : la réserve (main)
-        import doc_envoi
-        doc_envoi.publier()
         return
     actus = info_du_jour()
     if not actus:

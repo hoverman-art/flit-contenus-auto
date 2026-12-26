@@ -1,9 +1,9 @@
 """Les actus du jour : flux gratuits (aucune clé, Brave n'est plus gratuit), choix et rédaction par Gemma 3 (Cloudflare Workers AI),
 puis recoupement EN CODE de chaque nombre sur deux sources au moins. Un fait non recoupé sort, une actu sans deux sources sort."""
-import concurrent.futures as cf, datetime, email.utils, html, json, re
+import concurrent.futures as cf, datetime, email.utils, html, json, os, re
 import xml.etree.ElementTree as ET
 import performance as P
-from commun import GENERIQUES, accentuer, ia, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, en_texte, verifier_chiffres, historique, date_longue
+from commun import ETAT, aujourdhui, GENERIQUES, accentuer, ia, majuscules, noms_propres, refuse, sensible, sujets_publies, http, log, morceaux_titre, normaliser, sans_tirets, en_texte, verifier_chiffres, historique, date_longue
 
 FLUX = {
     'franceinfo': ['https://www.francetvinfo.fr/culture.rss', 'https://www.francetvinfo.fr/sciences.rss', 'https://www.francetvinfo.fr/sports.rss',
@@ -224,14 +224,23 @@ def grouper(items):
     return sortie
 
 
+def films_a_venir():
+    """Les titres des films du castor des dix jours à venir : un carrousel ne raconte pas la veille ce que le film racontera."""
+    p = os.path.join(ETAT, 'films_castor.json'); d = aujourdhui()
+    f = json.load(open(p)) if os.path.exists(p) else {}
+    return [' '.join(str(x.get(c) or '') for c in ('titre', 'sujet')).strip() for j, x in f.items() if isinstance(x, dict) and d.isoformat() <= j <= (d + datetime.timedelta(days=10)).isoformat()]
+
+
 def choisir(items, n=8):
-    deja = [h['sujet'] for h in historique()[-60:]]
+    # un post par jour depuis le 26/12/2026 : la mémoire suit (150 sujets, 100 posts), et les films du castor à venir sont réservés
+    traites = [h['sujet'] for h in historique()[-150:]] + films_a_venir()
+    deja = traites[-60:]
     try:
-        publies = sujets_publies()
+        publies = sujets_publies(100)
     except Exception as e:  # Post for Me injoignable : l'historique de la chaîne reste, et le carrousel ne part pas sans Post for Me
         log('derniers posts illisibles :', e)
         publies = []
-    interdits = set().union(*[noms_propres(t) for t in publies + deja]) if publies or deja else set()
+    interdits = set().union(*[noms_propres(t) for t in publies + traites]) if publies or traites else set()
     avant = len(items)
     items = [x for x in items if not (noms_propres(x['titre']) & interdits)]
     log(f'{avant - len(items)} articles écartés car leur sujet est déjà publié ; noms suivis : {len(interdits)}')
@@ -245,7 +254,7 @@ def choisir(items, n=8):
         d = ia(f"""{CONSIGNES}
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
-Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
+Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies[:40]], ensure_ascii=False)}
 Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.{P.consigne()}
 
 Voici des groupes d'articles du jour, formés automatiquement par les noms qu'ils partagent ([id] média : titre) :
@@ -289,7 +298,7 @@ EN CAPITALES", "pourquoi": "une phrase"}}]}}""", temperature=0.3, cle_liste='his
     d = ia(f"""{CONSIGNES}
 
 Sujets déjà traités par la chaîne (à ne pas reprendre) : {json.dumps(deja, ensure_ascii=False)}
-Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies], ensure_ascii=False)}
+Début des légendes des 40 derniers posts publiés ou programmés (à ne pas reprendre) : {json.dumps([x[:220] for x in publies[:40]], ensure_ascii=False)}
 Une histoire qui parle du même événement, de la même personne, de la même œuvre ou du même lieu qu'un de ces posts est REFUSÉE.{P.consigne()}
 
 Voici les articles parus depuis hier (id | source | titre | résumé) :

@@ -1,8 +1,7 @@
 """Après chaque publication : lit le VRAI résultat (« processed » ne prouve rien, jeton Instagram expiré compris), republie tel quel, sans
 collaborateur ni identification, un post Instagram refusé, et écrit le rapport du jour (rapports/JJMM.md) que le fondateur valide après
-publication. Chaque publication n'est vérifiée qu'une fois son heure passée, et une seule fois. Lancé les seuls jours de post
-(commun.au_programme, fondateur 08/12/2026 : « il ne faut pas poster tous les jours ») : à 8 h 45 le mardi (carrousel Instagram), puis
-à 19 h 35 et 22 h 13 (TikTok 18 h 49, Instagram 19 h 15). Seul le contenu prévu ce jour là est attendu.
+publication. Chaque publication n'est vérifiée qu'une fois son heure passée, et une seule fois. Lancé chaque jour (fondateur, 26/12/2026 : un
+post par jour). UN post est attendu : celui prévu, ou celui qui a pris sa place (jour.py).
 Au plus UN mail d'échec par jour (fondateur, 24/12/2026) : le bilan n'échoue que le soir (SOIR), une fois, si une publication prévue manque
 vraiment, et pas si un passage a déjà prévenu ce jour là (passage.mail_du_jour). GitHub lance ces bilans avec 3 à 5 heures de retard (relevés
 du 17 au 24/12 : la plupart entre minuit et 3 h) : avant midi, le bilan juge donc d'abord la VEILLE, sinon une absence ne se disait jamais.
@@ -17,7 +16,7 @@ ATTENDUS = [('carrousel', 'instagram'), ('video', 'tiktok'), ('video', 'instagra
             ('carrousel', 'linkedin'), ('video', 'youtube'), ('video', 'linkedin'), ('short', 'youtube'), ('short', 'tiktok'), ('short', 'instagram')]  # YouTube : fondateur, 11/12/2026 ; seulement la vidéo montée, jamais le carrousel (15/12/2026)
 NOMS = {'carrousel': 'Carrousel', 'video': 'Vidéo', 'short': 'Short actu cinéma et séries'}
 SOIR = (22, 0)  # avant cette heure de Paris, un passage peut encore publier (17/12/2026 : le dernier est arrivé à 21 h 35) : rien n'est « manquant »
-CLES = {'carrousel': 'carrousel', 'carrousel_vendredi': 'carrousel', 'video_info': 'video', 'video_evenement': 'video', 'video_reserve': 'video'}  # le contenu prévu → l'état
+CLES = {'carrousel': 'carrousel', 'carrousel_vendredi': 'carrousel', 'castor': 'video', 'documentaire': 'video', 'video_info': 'video', 'video_evenement': 'video', 'video_reserve': 'video'}  # le contenu prévu → l'état
 
 
 def attendu_aujourdhui(d=None):
@@ -99,7 +98,7 @@ def juger(jour):
     for quoi in ('carrousel', 'video', 'short'):
         pub = e.get(quoi)
         if not pub:
-            if quoi != prevu:  # pas au programme ce jour là : son absence est voulue
+            if quoi != prevu or e.get('carrousel') or e.get('video'):  # pas au programme, ou un autre contenu a pris sa place
                 continue
             if soir and not e.get(f'{quoi}_absence_signalee'):
                 lignes.append(f'- {NOMS[quoi]} : AUCUNE publication ce jour là')
@@ -110,6 +109,8 @@ def juger(jour):
         if not pub.get('rapporte'):
             with open(rapport, 'a') as f:
                 f.write(f'\n## {NOMS[quoi]}\n\n')
+                if pub.get('a_la_place'):
+                    f.write(f"À la place du contenu prévu. Cause : {pub['a_la_place']}\n\n")
                 if pub.get('reserve'):
                     f.write(f"Vidéo de la RÉSERVE (« {pub['reserve']} »), à la place de la vidéo du jour. Cause : {pub.get('reserve_raison', '')}\n\n")
                 if quoi == 'carrousel' or pub.get('format') == 'carrousel':
@@ -154,7 +155,7 @@ def juger(jour):
         repare = ' (republié sans collaborateur)' if ok and pub.get('instagram_reparation') and reseau == 'instagram' else ''
         lignes.append(f'- {quoi} {reseau} : {"publié" + repare if ok else "ÉCHEC"} {url} {"" if ok else str((r or {}).get("error") or "sans résultat")[:300]}')
         e[quoi] = pub
-    if prevu == 'video' and soir and not e.get('reserve_signalee'):  # une réserve presque vide : prévenir avant le jour où elle manquera
+    if prevu and soir and not e.get('reserve_signalee'):  # une réserve presque vide : prévenir avant le jour où elle manquera
         reste = len(R.disponibles(jour))
         if reste < R.MINI:
             lignes.append(f'- RÉSERVE : plus que {reste} vidéo(s) de secours utilisable(s), il faut en écrire de nouvelles (dossier reserve/)')

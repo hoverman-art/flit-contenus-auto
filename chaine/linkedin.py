@@ -10,8 +10,8 @@ HASHTAGS = '#culture #actualité #soireequiz'
 SOIREE = 'https://flitnco.com/soiree-quiz'
 
 
-def _fin(sources, sujet, hashtags=HASHTAGS):
-    return (f"Jouez ces sujets en soirée quiz d'équipe : {SOIREE}\nOu seul, dans l'application : tapez « {sujet} » dans Flit.\n\n"
+def _fin(sources, sujet, hashtags=HASHTAGS, quiz=None):
+    return (f"Jouez ces sujets en soirée quiz d'équipe : {SOIREE}\nOu seul, dans l'application : tapez « {sujet} » dans Flit{' (' + quiz + ')' if quiz else ''}.\n\n"
             f"{sources}\n\n{hashtags}")
 
 
@@ -24,7 +24,7 @@ def _net(t):
 def legende_carrousel(actus, habit, sources):
     """Le titre, une ligne numérotée par actu (la phrase de la slide), l'invitation à jouer en équipe, les sources, trois hashtags."""
     lignes = '\n'.join(f"{k}. {a['phrase']}" for k, a in enumerate(actus, 1))
-    return _net(f"{habit['titre_tiktok']}\n\nL'actu culture du jour en {len(actus)} points :\n{lignes}\n\n{_fin(sources, habit['sujet_flit'])}")
+    return _net(f"{habit['titre_tiktok']}\n\nL'actu culture du jour en {len(actus)} points :\n{lignes}\n\n{_fin(sources, habit['sujet_flit'], quiz=habit.get('quiz'))}")
 
 
 def legende_video(d, sujet, sources):

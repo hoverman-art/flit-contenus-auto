@@ -12,6 +12,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, 'chaine'))
 sys.path.insert(0, os.path.join(RACINE, 'gabarits'))
 import commun as C
+C.CALENDRIER = {1: 'carrousel', 3: 'video_info', 4: 'carrousel_vendredi', 6: 'video_evenement'}  # la semaine d'avant le 26/12/2026 : ces vidéos ne se lancent plus qu'à la main, leur mécanique reste gardée
 import video as Vd
 import evenement as E
 

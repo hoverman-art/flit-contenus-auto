@@ -53,7 +53,7 @@ def test_le_vendredi_est_un_carrousel_de_quatre_bonnes_nouvelles():
     jour('2026-12-18', f)
 
 
-def test_le_mardi_garde_son_carrousel_d_avant():
+def test_les_autres_jours_gardent_le_carrousel_d_avant():
     def f():
         d = brancher(5)
         K.preparer()
@@ -74,12 +74,12 @@ def test_un_vendredi_a_trois_actus_ne_publie_pas_un_titre_qui_en_promet_quatre()
     jour('2026-12-18', f)
 
 
-def test_le_carrousel_prend_ses_deux_jours():
-    assert C.au_programme(datetime.date(2026, 12, 18)) == 'carrousel_vendredi'
-    assert C.au_programme(datetime.date(2026, 12, 15)) == 'carrousel'
-    for date in ('2026-12-15', '2026-12-18'):
+def test_le_vendredi_garde_son_carrousel_a_lui():
+    assert C.au_programme(datetime.date(2027, 1, 1)) == 'carrousel_vendredi'
+    assert C.au_programme(datetime.date(2026, 12, 28)) == 'carrousel'
+    for date in ('2026-12-28', '2027-01-01'):
         jour(date, lambda: (_ for _ in ()).throw(AssertionError('le carrousel doit être au programme')) if not C.prevu('carrousel', 'carrousel_vendredi') else None)
-    jour('2026-12-17', lambda: (_ for _ in ()).throw(AssertionError('le jeudi n\'est pas un jour de carrousel')) if C.prevu('carrousel', 'carrousel_vendredi') else None)
+    jour('2026-12-31', lambda: (_ for _ in ()).throw(AssertionError('le jeudi n\'est pas un jour de carrousel')) if C.prevu('carrousel', 'carrousel_vendredi') else None)
 
 
 if __name__ == '__main__':

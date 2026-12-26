@@ -1,5 +1,5 @@
 # Le documentaire de la semaine « D'où ça vient ? » : la question, le texte prouvé, les dessins, le calcul des images, le film et ses contrôles.
-# RIEN n'est publié ici : le jeudi, chaine/video.py envoie le film s'il a passé tous les contrôles ET si etat/documentaire_reglage.json l'allume.
+# RIEN n'est publié ici : le jeudi, chaine/doc_envoi.py envoie le film s'il a passé tous les contrôles ET si etat/documentaire_reglage.json l'allume.
 # Chaque étape reprend ce qui est fait (caches doc-*) : relancer continue. Aucun quota de modèle : tout est calculé sur ces machines gratuites.
 name: Documentaire de la semaine
 on:

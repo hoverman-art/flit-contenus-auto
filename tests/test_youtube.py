@@ -104,15 +104,11 @@ def test_un_sujet_sensible_ne_part_pas():
     raise AssertionError('un titre sensible est parti')
 
 
-def test_le_short_les_jours_sans_post():
-    semaine = {J(2026, 12, 14): True, J(2026, 12, 15): False, J(2026, 12, 16): True, J(2026, 12, 17): False, J(2026, 12, 18): False,
-               J(2026, 12, 19): False, J(2026, 12, 20): False}
-    for d, attendu in semaine.items():
-        assert S.au_programme_short(d) == attendu, d
-        assert not (S.au_programme_short(d) and C.au_programme(d)), 'jamais deux contenus le même jour'
-    for k in range(120):  # sur quatre mois, jamais un Short un jour de post
+def test_le_short_ne_double_jamais_un_post():
+    """26/12/2026 : chaque jour a son post, le Short du lundi et du mercredi n'a plus de place."""
+    for k in range(366):
         d = J(2026, 12, 11) + datetime.timedelta(days=k)
-        assert not (S.au_programme_short(d) and C.au_programme(d)), d
+        assert C.au_programme(d) and not S.au_programme_short(d), d
 
 
 def test_le_short_eteint_ne_produit_rien():
@@ -151,7 +147,7 @@ def test_le_bilan_suit_youtube_et_ignore_eteint():
 def test_le_workflow_du_short():
     w = open(os.path.join(RACINE, '.github', 'workflows', 'short.yml')).read()
     crons = re.findall(r"cron: '([^']+)'", w)
-    assert crons and all(c.endswith('* * 1,3') for c in crons), crons
+    assert crons == [], 'le Short ne se lance plus qu’à la main (26/12/2026 : un post par jour)'
     assert 'chaine/short.py' in w and 'group: flit-contenus' in w and 'chaine/video.py' not in w
 
 

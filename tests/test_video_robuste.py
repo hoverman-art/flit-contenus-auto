@@ -148,9 +148,9 @@ def test_sans_texte_possible_le_passage_echoue_en_le_disant():
 
 def test_les_etapes_du_jour_survivent_d_un_passage_a_l_autre():
     """Chaque passage repartait de zéro (sortie/ n'est pas gardé) et repayait la collecte et la rédaction : le cache d'Actions garde les
-    étapes du jour, par jour de Paris. Les étapes de la vidéo ne gardent que des textes et des adresses (les photos et les plans sont
-    retéléchargés) ; celles du carrousel gardent des chemins de fichiers locaux, d'où une vidéo seule."""
-    yml = open(os.path.join(RACINE, '.github', 'workflows', 'video.yml')).read()
+    étapes du jour, par jour de Paris. Elles ne gardent que des textes et des adresses : les photos et les
+    plans sont retéléchargés, dans un carrousel comme dans une vidéo."""
+    yml = open(os.path.join(RACINE, '.github', 'workflows', 'post.yml')).read()
     assert 'actions/cache/restore' in yml and 'actions/cache/save' in yml and 'sortie/*/etapes' in yml
 
 

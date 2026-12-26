@@ -1,7 +1,7 @@
 {
  "youtube_publier": true,
- "youtube_note": "Fondateur, 15/12/2026 : YouTube Shorts reçoit le MONTAGE vidéo de la chaîne (voix Fenrir, sous titres mot à mot, habillages), la même vidéo que TikTok et le réel du jeudi et du dimanche. Jamais le diaporama d'un carrousel : le carrousel du mardi et du vendredi part sur Instagram, TikTok et LinkedIn, et ces jours là YouTube ne publie rien. Remettre false éteint YouTube pour les vidéos.",
+ "youtube_note": "Fondateur, 15/12/2026 : YouTube Shorts reçoit le MONTAGE vidéo de la chaîne (voix Fenrir, sous titres mot à mot, habillages), la même vidéo que TikTok et le réel : le film du castor (mardi et samedi) et le documentaire (jeudi) depuis le 26/12/2026. Jamais le diaporama d'un carrousel : il part sur Instagram, TikTok et LinkedIn, et ces jours là YouTube ne publie rien. Remettre false éteint YouTube pour les vidéos.",
  "short_publier": false,
  "short_reseaux": ["youtube"],
- "short_note": "Le Short « actu ciné du jour » (lundi et mercredi) reste ÉTEINT (fondateur, 15/12/2026 : ne pas doubler YouTube). Passer short_publier à true le rallume, sur YouTube seulement ; ajouter tiktok et instagram à short_reseaux le ferait partir aussi sur ces réseaux, à ne faire que sur décision du fondateur."
+ "short_note": "Le Short « actu ciné du jour » n'a plus d'horaire (26/12/2026 : un seul post par jour) et reste ÉTEINT (fondateur, 15/12/2026 : ne pas doubler YouTube). Il ne se lance qu'à la main ; passer short_publier à true le laisse publier, sur YouTube seulement ; ajouter tiktok et instagram à short_reseaux le ferait partir aussi sur ces réseaux, à ne faire que sur décision du fondateur."
 }

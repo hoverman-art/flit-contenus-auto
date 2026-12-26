@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(RACINE, 'gabarits'))
 import commun as C
 import images as I
 import carrousel as K
+K.S.sujets, K.S.publics = (lambda: []), (lambda: [])  # le quiz du carrousel se lit sur le site : jamais dans un test
 
 
 VRAIS = (I.candidates, I.choisir, I.telecharger, I.credit, K.rendre)

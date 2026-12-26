@@ -173,13 +173,13 @@ def test_une_video_partie_sur_youtube_seul_entre_dans_l_historique_des_sujets():
 
 
 def test_le_workflow_de_la_video_accepte_une_limite_de_reseaux():
-    wf = open(os.path.join(RACINE, '.github', 'workflows', 'video.yml')).read()
+    wf = open(os.path.join(RACINE, '.github', 'workflows', 'post.yml')).read()
     assert 'reseaux:' in wf and 'FLIT_RESEAUX: ${{ inputs.reseaux' in wf
 
 
 def test_le_carrousel_ne_demande_plus_de_voix():
-    wf = open(os.path.join(RACINE, '.github', 'workflows', 'carrousel.yml')).read()
-    assert 'GOOGLE_TTS_CLE' not in wf, 'plus de voix dans le carrousel : plus de diaporama'
+    code = open(os.path.join(RACINE, 'chaine', 'carrousel.py')).read()
+    assert 'google_tts' not in code and 'youtube' not in code.split('"""', 2)[2].lower().replace('# carrousel', '').split('def publier')[0], 'plus de voix dans le carrousel : plus de diaporama'
 
 
 def test_reglages_disent_que_youtube_ne_recoit_que_le_montage():
