@@ -216,6 +216,7 @@ def reproches(d, texte, faits, docs):
         if vus.get(n) == {'dessin', 'fond'}: mal.append(f'« {n} » sert de décor et d’objet : fais en deux dessins')
         if {normaliser(w) for w in re.findall(r"[A-Za-zÀ-ÿ]+", z)} & gens or re.search(r'\b(portrait of|named|face of)\b', z, re.I): mal.append(f'le dessin « {n} » montre une vraie personne : montre plutôt sa couronne, son sceau, sa main qui écrit')
         if re.search(r'\b(text|word|words|letters|reading|written|inscription|sign with|saying|label|title|number|numbers|roman numeral|date)\b', z, re.I): mal.append(f'le dessin « {n} » demande quelque chose d’écrit, le modèle d’image écrit mal : décris un objet')
+        if MORT.search(z): mal.append(f'le dessin « {n} » montre la mort ou un supplice : montre plutôt ce qui a changé (une couronne posée, une bougie qui s’éteint, une porte qui se ferme)')
         if FAUX_ECRITS.search(z): mal.append(f'le dessin « {n} » serait couvert de faux chiffres ou de fausses lettres : dessine autre chose qui dit la même idée (sablier, livre fermé, rouleau noué, statue, soleil et lune)')
         if n not in vus: mal.append(f'le dessin « {n} » ne sert à aucun plan')
     if len(dessins) > 12: mal.append(f'{len(dessins)} dessins, 12 au plus : réutilise les mêmes noms')
@@ -572,6 +573,7 @@ RÈGLES
 Écris une ligne « AMBIANCE » (hiver, antique, campagne, mer ou theatre), puis les lignes des plans, puis une ligne DESSIN pour CHAQUE nom de dessin et de fond utilisé, et rien d'autre.""", temperature=.4 if not avant else .25, sortie=1700, brut=True))
 
 
+MORT = re.compile(r"\b(guillotines?|gallows|noose|hang(?:ed|ing) (?:man|men|woman|person|body)|execution(?:er|ers)?|beheaded|behead(?:ing)?|decapitat\w+|severed|corpses?|cadavers?|dead (?:body|bodies|man|men|woman|women|soldiers?|people|person|king|child|children)|dying|skeletons?|skulls?|coffins?|tombstones?|bloody|blood|torture\w*|crucif\w+|burning (?:man|woman|person|at the stake)|murder\w*|killed|killing)\b", re.I)      # aucun dessin de mort (fondateur, 26/12/2026)
 FAUX_ECRITS = re.compile(r'\b(calendars?|open book|newspapers?|almanac|pages?|parchment with|clock ?face|ledger|poster)\b', re.I)
 LEURS_PLACES = {'temps': [('soleil', 'a radiant golden sun with a calm face rising above still water'), ('sablier', 'an antique wooden hourglass with golden sand'), ('lune', 'a silver crescent moon with three golden stars')],
                 'livre': [('livre', 'one thick closed book bound in red leather with a brass clasp'), ('rouleau', 'one rolled parchment tied with a red ribbon'), ('plume', 'a goose feather quill standing in a glass inkwell')]}

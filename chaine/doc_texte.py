@@ -39,7 +39,19 @@ def candidates(fait, phrases, n=12, partout=False):
 
 
 def sans_prudence(texte, faits):
-    return [i for i, p in enumerate(texte['phrases']) if any((faits.get(k) or {}).get('doute') for k in p.get('faits') or []) and not PRUDENT.search(p['dit'])]
+    """Les phrases qui disent un fait discuté sans prudence. Dite une fois, la prudence vaut pour la suite : la répéter fait douter de tout."""
+    dits, mal = set(), []
+    for i, p in enumerate(texte['phrases']):
+        d = {k for k in p.get('faits') or [] if (faits.get(k) or {}).get('doute')}
+        if PRUDENT.search(p['dit']): dits |= d
+        elif d - dits: mal.append(i)
+    return mal
+
+
+def prudence_en_trop(texte, faits):
+    """« sans doute » se dit UNE fois, et jamais d'une phrase dont tous les faits sont certains (essai de la galette : dit deux fois, dont une sur la partie sûre)."""
+    P = texte['phrases']; ou = [i for i, p in enumerate(P) if re.search(r'\bsans doute\b', p['dit'], re.I)]
+    return [i for i in ou if i != ou[0] or P[i].get('faits') and not any((faits.get(k) or {}).get('doute') for k in P[i]['faits'])]
 
 
 def propre(texte):
@@ -85,7 +97,8 @@ def critiques(texte, faits, pages, question):
     """Tout ce que les règles reprochent au texte, dit au modèle avec le numéro de la phrase."""
     P = texte['phrases']
     return (R.forme(texte, question) + [f"phrase {i + 1} (« {P[i]['dit'][:50]} ») : {r}" for i, r in R.phrases_mal_prouvees(texte, faits, pages)]
-            + [f"phrase {i + 1} : ce fait est discuté par les historiens, dis le avec « sans doute »" for i in sans_prudence(texte, faits)])
+            + [f"phrase {i + 1} : ce fait est discuté par les historiens, dis le avec {'« on pense que »' if 'sans doute' in lu(texte).lower() else '« sans doute »'}" for i in sans_prudence(texte, faits)]
+            + [f"phrase {i + 1} (« {P[i]['dit'][:50]} ») : retire « sans doute », {'il est déjà dit plus haut' if any('sans doute' in p['dit'].lower() for p in P[:i]) else 'ce fait est certain'}" for i in prudence_en_trop(texte, faits)])
 
 
 def lu(texte): return ' '.join(p['dit'] for p in texte['phrases'])

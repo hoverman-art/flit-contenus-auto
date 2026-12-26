@@ -40,6 +40,11 @@ def test_un_dessin_ne_montre_jamais_une_vraie_personne():
     assert any('personne' in x for x in mal(z={'horloge': 'portrait of king Charles IX with a crown'})) and any('écrit' in x for x in mal(z={'horloge': 'a sign with the text HAPPY NEW YEAR'}))
 
 
+def test_aucun_dessin_de_mort_ni_de_supplice():
+    for d in ('a wooden guillotine with a sharp blade', 'a hanged man on a gallows', 'dead soldiers lying on the ground', 'a severed head', 'a skeleton with a crown', 'an executioner holding an axe'): assert any('mort' in x for x in mal(z={'horloge': d})), d
+    for d in ('an ancient Roman spear', 'a deadline calendar', 'a crossed pair of swords'): assert not any('mort' in x for x in mal(z={'horloge': d})), d
+
+
 def test_un_document_inconnu_est_refuse(): assert mal(change(2, document='doc7'))
 
 

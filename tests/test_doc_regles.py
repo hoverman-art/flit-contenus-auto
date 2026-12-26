@@ -111,6 +111,8 @@ def test_on_ne_publie_que_si_tout_passe_et_jamais_deux_fois():
 def test_la_voix_transcrite_est_comparee_mot_a_mot():
     assert R.voix_fidele("Trente-cinq ans plus tard, sur Flit !", '35 ans plus tard sur flite') == []
     assert R.voix_fidele("En 1564, à Noël, l'année commence.", "En 1564 à Noël, l’année commence") == []
+    assert R.voix_fidele("Dès le XIVe siècle, on tire les rois.", "Dès le 14e siècle, on tire les rois.") == [] and R.voix_fidele("Au XVIIIe siècle, en France.", "au XVIIIème siècle en France") == []
+    assert R.voix_fidele("Dès le XIVe siècle.", "Dès le 15e siècle.") and R.voix_fidele("Charles IX signe.", "Charles 9 signe.") == []
     assert R.voix_fidele("L'année commence en mars.", "L'année commence en mai.")
     assert R.voix_fidele('Il arrive le 1er janvier. Rome est pressée.', 'Rome est pressée.')
 

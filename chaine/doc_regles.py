@@ -222,7 +222,10 @@ SONNE = {'flite': 'flit', 'flits': 'flit', 'fleet': 'flit', 'flitte': 'flit', 'q
 
 
 def _entendu(t):
-    t = _sans_accents(a_plat(_en_chiffres((t or '').replace('œ', 'oe')))).replace('-', ' ')
+    # la voix dit « quatorzième » : le transcripteur écrit « 14e », « XIVème » ou « XIVe », et « Charles IX » ou « Charles 9 »
+    def rang(m): v = [ROMAIN[c] for c in m[1]]; return str(sum(-a if a < b else a for a, b in zip(v, v[1:] + [0]))) + ('e' if m[2] else '')
+    t = re.sub(r'\b(?=[IVX]{2}|[IVX](?:e|è|ᵉ))([IVX]+)(ème|ième|e|ᵉ)?\b', rang, (t or '').replace('œ', 'oe')); t = re.sub(r'\b(\d+)(?:ème|ième|ᵉ)\b', r'\1e', t)
+    t = _sans_accents(a_plat(_en_chiffres(t))).replace('-', ' ')
     return [SONNE.get(m, m) for m in re.findall(r'[a-z0-9]+', t)]
 
 

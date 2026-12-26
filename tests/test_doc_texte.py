@@ -25,6 +25,13 @@ def test_on_cherche_la_deuxieme_preuve_sur_un_autre_site():
     assert c and c[0]['site'] == 'exemple.org' and all(x['site'] != 'wikimedia.org' for x in c)
 
 
+def test_la_prudence_ne_se_dit_qu_une_fois():
+    F_ = {'f1': {'fait': 'x', 'sources': [], 'doute': True}, 'f2': {'fait': 'y', 'sources': []}}; P = lambda *a: {'phrases': [{'role': r, 'dit': d, 'faits': f} for r, d, f in a]}
+    deux = P(('fait', 'La fête vient sans doute des Romains.', ['f1']), ('fait', 'Le roi du jour, lui, vient de Rome.', ['f1']), ('reponse', 'Donc la galette vient de Rome.', ['f1', 'f2']))
+    assert T.sans_prudence(deux, F_) == [], 'une fois dite, la prudence vaut pour la suite'
+    trop = P(('fait', 'La fête vient sans doute des Romains.', ['f1']), ('reponse', 'Donc on tire les rois sans doute depuis le XIVe siècle.', ['f2'])); assert T.prudence_en_trop(trop, F_) == [1] and T.prudence_en_trop(deux, F_) == []
+
+
 def test_un_fait_discute_se_dit_avec_prudence():
     faits = {'f1': {'fait': 'x', 'sources': [], 'doute': True}}
     assert T.sans_prudence({'phrases': [{'role': 'fait', 'dit': 'Une révolte change tout.', 'faits': ['f1']}]}, faits) == [0]
