@@ -29,6 +29,10 @@ def test_sans_objet_ou_sans_photo_rien_n_est_refuse():
     monde([{'objet': 'Chose'}]); F.D.http = lambda u: 1 / 0; assert F.reproche('a thing', 'x', b'd') == ''
 
 
+def test_une_panne_pendant_la_comparaison_n_arrete_pas_le_calcul():
+    monde([{'objet': 'Galette des Rois'}]); assert F.reproche('a cake', 'x', b'd') == ''      # la deuxième demande tombe : plus aucune réponse
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

@@ -95,7 +95,7 @@ def sujet(arret=None):
     L = [c] if c and (dem.get('id') or c['semaine'] == s) else []
     if not dem.get('id'):
         f = os.path.join(AUTO, f'sujets-{s}.json'); os.makedirs(AUTO, exist_ok=True)
-        if not os.path.exists(f): doc_sujet.main(f)
+        if not (lire(f) or {}).get('choix'): doc_sujet.main(f)          # une liste vide se refait
         L += [x for x in lire(f)['choix'] if x['id'] not in {y['id'] for y in L}]
     for x in L:                                      # une question sans réponse prouvée, ou sans texte clair, laisse sa place à la suivante
         c = {'id': x['id'], 'question': x['question'], 'semaine': s, 'essai': dem.get('essai'), 'redecoupe': dem.get('redecouper')}

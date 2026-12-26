@@ -85,6 +85,27 @@ def test_la_forme_du_texte():
     t = copy.deepcopy(bon_texte()); t['phrases'][-1]['role'] = 'fait'; assert 'réponse' in ' '.join(R.forme(t, q))
 
 
+def test_le_numero_faux_du_modele_ne_jette_pas_ses_questions():
+    """Passage 51984157722 (26/12/2026) : cinq questions choisies, zéro gardée, le robot s'arrête sans film. Le modèle numérote ses choix de 1 à 5 au lieu de
+    redonner le numéro de la liste : la question se retrouve par ses mots, et un premier classement vide se redemande une fois."""
+    import doc_sujet as S
+    C = [{'question': q, 'lieux': ['google'], 'moment': None, 'jours': None} for q in ('pourquoi le ciel est bleu', "d'où vient le couscous", "d'où vient l'expression en voiture simone", 'pourquoi la mer est salée')]
+    ch = lambda n, q: {'n': n, 'question': q, 'raison': 'r'}; vrai, tours = S.M.demander, []
+    def modele(*a, **k): tours.append(k['temperature']); return {'choix': reponses[min(len(tours), len(reponses)) - 1]}
+    S.M.demander = modele
+    try:
+        reponses = [[ch(1, "D'où vient l'expression « En voiture Simone » ?"), ch(2, 'Pourquoi la mer est salée ?'), ch(3, 'Pourquoi le chat ronronne ?')]]
+        r = S.classer(C, []); assert [x['question'] for x in r] == ["D'où vient l'expression « En voiture Simone » ?", 'Pourquoi la mer est salée ?'] and len(tours) == 1, r
+        tours.clear(); reponses = [[ch(1, 'Pourquoi le chat ronronne ?')], [ch(4, 'Pourquoi la mer est salée ?')]]
+        r = S.classer(C, []); assert [x['question'] for x in r] == ['Pourquoi la mer est salée ?'] and len(tours) == 2, r
+    finally: S.M.demander = vrai
+
+
+def test_ni_guerre_ni_religion_ni_question_sans_fin():
+    for q in ('pourquoi les etats unis veulent attaquer cuba', 'pourquoi la première guerre mondiale est une guerre totale', 'pourquoi le christianisme est la vérité', 'pourquoi on prie'):
+        assert R.sujet_refuse(q, []), q
+
+
 def test_un_film_deja_programme_ne_se_refait_pas():
     """26/12/2026 : le nouvel an attend le 31, il n'est donc pas encore « publié » ; le robot aurait refait la même question pour la semaine suivante."""
     import json, tempfile, doc_sujet as S

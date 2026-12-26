@@ -172,14 +172,14 @@ def forme(texte, question):
 
 # ---------- le sujet ----------
 
-_RELIGION = (r"dieu|allah|j[ée]sus|christ|coran\w*|bible|torah|islam\w*|musulman\w*|ramadan|a[iï]d|mosqu[ée]e|halal|casher|voile islamique|juifs?|juives?|juda[iï]\w*|"
-             r"catholi\w*|protestant\w*|orthodoxe\w*|[ée]vang[ée]li\w*|t[ée]moins? de j[ée]hovah|secte\w*|sataniqu\w*|satan|diable|pape|religi\w*|hal[ae]l|car[êe]me|messe|pri[èe]res?|hindou\w*|bouddhis\w*")
+_RELIGION = (r"dieu|allah|j[ée]sus|christ\w*|coran\w*|bible|torah|islam\w*|musulman\w*|ramadan|a[iï]d|mosqu[ée]e|halal|casher|voile islamique|juifs?|juives?|juda[iï]\w*|"
+             r"catholi\w*|protestant\w*|orthodoxe\w*|[ée]vang[ée]li\w*|t[ée]moins? de j[ée]hovah|secte\w*|sataniqu\w*|satan|diable|pape|religi\w*|hal[ae]l|car[êe]me|messe|pri[èe]res?|prier?|prient|hindou\w*|bouddhis\w*")
 _POLITIQUE = (r"macron|trump|poutine|zelensky|le ?pen|bardella|m[ée]lenchon|netanyahu|isra[ëe]l\w*|gaza|palestin\w*|ukrain\w*|russ\w*|iran\w*|syrie\w*|ta[iï]wan|immigr\w*|migrants?|"
-              r"gouvernement\w*|ministres?|[ée]lections?|d[ée]put[ée]s?|parlement|politique\w*|gr[èe]ves?|retraites?|imp[ôo]ts?|gilets jaunes|colonis\w*|esclav\w*|racis\w*|nazi\w*|hitler|g[ée]nocide\w*|dissou\w*")
+              r"gouvernement\w*|ministres?|[ée]lections?|d[ée]put[ée]s?|parlement|politique\w*|gr[èe]ves?|retraites?|imp[ôo]ts?|gilets jaunes|colonis\w*|esclav\w*|attaqu\w*|manifest\w*|racis\w*|nazi\w*|hitler|g[ée]nocide\w*|dissou\w*")
 _SANTE = (r"tousse\w*|toux|maladi?e?s?|m[ée]dic\w*|cancer\w*|d[ée]pressi\w*|douleur\w*|mal (?:au|à|aux)|fi[èe]vre|grippe|covid|vaccin\w*|hoquet|r[èe]gles|enceinte|grossesse|cheveux|boutons?|"
           r"ventre|vomi\w*|diarrh\w*|constip\w*|insomni\w*|dors?|dort|ronfl\w*|baill\w*|fourmis dans|saign\w*|seins?|poils?|transpir\w*|p[èe]te\w*|crotte\w*|pipi|urin\w*|caca|sant[ée]|maigri\w*|grossi\w*|r[ée]gime")
 _DRAME = (r"morts?|mortes?|meurt\w*|mourir|d[ée]c[ée]d\w*|d[ée]c[èe]s|tu[ée]s?|tuer|assassin\w*|meurtr\w*|crimes?|prison|attentat\w*|terror\w*|accident\w*|crash|catastrophe|suicid\w*|divorc\w*|s[ée]par[ée]s?|"
-          r"guerre en|bombe\w*|naufrage|viol\w*|drogu\w*|alcool\w*|disparu\w*")
+          r"guerres?|bombe\w*|naufrage|viol\w*|drogu\w*|alcool\w*|disparu\w*")
 _PERSO = (r"\bmon|\bma|\bmes|\bje|\bj['’ ]|\bmoi|whatsapp|instagram|tiktok|snap\w*|facebook|iphone|android|samsung|google|wifi|internet|t[ée]l[ée]phone|ordinateur|pc|ps5|fortnite|roblox|minecraft|netflix|"
           r"youtube|chatgpt|sncf|caf|ameli|ma[iî]tre gims|serveur|panne|bug|film|s[ée]rie|manga|one piece|naruto|saison \d")
 REFUSES = [(k, re.compile(rf"(?<![\w’'])(?:{v})(?!\w)", re.I)) for k, v in (('religion en débat', _RELIGION), ('politique', _POLITIQUE), ('santé', _SANTE), ('drame', _DRAME), ('ni culturel ni durable', _PERSO.replace(r'\b', '')))]

@@ -26,11 +26,12 @@ def reproche(prompt, dit, dessin):
         vraie = photo(n) if n else None
     except Exception as x: log('  photo de référence absente :', type(x).__name__); return ''
     if not vraie: return ''
-    v = M.demander(f"""Première image : un dessin à la plume qui doit montrer « {n} ». Deuxième image : une vraie photo de « {n} ».
+    try: v = M.demander(f"""Première image : un dessin à la plume qui doit montrer « {n} ». Deuxième image : une vraie photo de « {n} ».
 Compare seulement la FORME : le contour, les parties, leurs proportions. Le style, la couleur, l'angle, la taille, le décor et la décoration ne comptent pas. Une variante qui existe vraiment n'est pas fausse.
 `dessin` : la forme de l'objet dessiné, en une phrase.
 `photo` : la forme de l'objet sur la photo, en une phrase.
 `piece` : la partie du dessin qui empêche de reconnaître « {n} », en quelques mots ; vide s'il n'y en a pas.
 `faux` : vrai seulement si quelqu'un qui connaît « {n} » dirait que ce dessin montre AUTRE CHOSE.
 Réponds en JSON.""", M.objet(dessin='texte', photo='texte', piece='texte', faux='vrai'), images=[dessin, vraie], temperature=0, sortie=220)
+    except Exception as x: log('  formes non comparées :', type(x).__name__); return ''      # une panne du modèle ne refuse pas un dessin, et n'arrête pas le calcul
     log('  forme de', n, ':', v); return f"forme fausse : {v['piece'].strip()}" if v['faux'] and len(v['piece'].strip()) > 3 else ''
