@@ -33,8 +33,20 @@ def test_ce_que_l_oeil_date_autrement_est_refuse():
 
 def test_les_objets_a_risque_sont_decrits_par_leur_forme():
     d = E.preciser(D, T); z = {x['nom']: x['prompt'] for x in d['dessins']}
-    assert 'open face' in z['casque'] and 'oval guard' in z['epee'] and 'plain' in z['cloche'] and z['soleil'] == 'a radiant golden sun' and D['dessins'][4]['prompt'] == 'a roman centurion helmet with crest'
+    assert 'face fully visible' in z['casque'] and 'spears' in z['epee'] and 'plain' in z['cloche'] and z['soleil'] == 'a radiant golden sun' and D['dessins'][4]['prompt'] == 'a roman centurion helmet with crest'
     assert 'roman' in z['champ'].lower() and E.preciser(d, T) == d                                                                     # l'époque manquait à la demande ; refaire ne change plus rien
+
+
+def test_les_traits_qui_trahissent_se_demandent_un_par_un():
+    # 26/12/2026 : à la question ouverte « de quelle époque ? », l'œil a répondu « antiquité » devant un casque à col de métal ; à une question fermée, il répond juste
+    t = E.traits({'antiquité'}, 'an ancient roman helmet, empty'); assert {'visiere', 'col'} <= set(t) and 'croix' in E.traits({'antiquité'}, 'a roman gladius') and 'joug' in E.traits({'Moyen Âge'}, 'a medieval church bell')
+    assert E.traits(set(), 'a helmet') == {} == E.traits({'antiquité'}, 'a roman temple') and 'col' not in E.traits({'antiquité'}, 'a roman general wearing a bronze helmet')
+    assert 'col' in E.refus({'antiquité'}, ['antiquité'], {'visiere': False, 'col': True}) and not E.refus({'antiquité'}, ['antiquité'], {'visiere': False, 'col': False})
+
+
+def test_ce_que_le_modele_dessine_toujours_faux_se_demande_autrement():
+    p = E.demander_juste('a roman centurion helmet with crest', {'antiquité'}, PH[3], T); assert 'wearing' in p and 'face fully visible' in p and 'empty' not in p and E.demander_juste(p, {'antiquité'}, PH[3], T) == p
+    p = E.demander_juste('a roman gladius sword, iron blade', {'antiquité'}, PH[2], T); assert 'spears' in p and 'sword' not in p and E.demander_juste(p, {'antiquité'}, PH[2], T) == p
 
 
 def test_une_epoque_fausse_dans_la_demande_est_corrigee():

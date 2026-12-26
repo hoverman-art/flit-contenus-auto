@@ -140,7 +140,7 @@ def juger(recues, dernier=False):
     for x in d['images']:
         n = x['nom']; f = next(iter(glob.glob(os.path.join(recues, '**', n + '.png'), recursive=True)), None)
         if (j.get(n) or {}).get('ok') or not f: continue
-        k = (j.get(n) or {}).get('essais', 0) + 1; mal = I.fabriquer(cv2.imread(f), image_f(d['id'], n), x['genre']); sujet_ = next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n); v = {}; voulues = E.attendues(d['decoupage'], d['texte'], n)
+        k = (j.get(n) or {}).get('essais', 0) + 1; mal = I.fabriquer(cv2.imread(f), image_f(d['id'], n), x['genre']); sujet_ = next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n); v = {}; voulues = E.attendues(d['decoupage'], d['texte'], n); T_ = E.traits(voulues, sujet_)
         if not mal:
             v = M.demander(f"""Regarde ce dessin. Il illustre, dans une vidéo de culture générale : « {_dit(d, n)} »
 On avait demandé : {sujet_}
@@ -151,10 +151,10 @@ On avait demandé : {sujet_}
 `ecrit` : vrai si on voit des chiffres, des lettres ou des mots, même faux ou à moitié effacés.
 `celebre` : vrai si le visage est celui d'une vraie personne connue que tu reconnaîtrais SANS la phrase ; un roi, un moine ou un soldat dessiné de façon générale : faux.
 `prompt` : si quelque chose ne va pas, une meilleure description en anglais, 10 à 25 mots, plus simple ; sinon vide.
-{("`forme` : si l'objet, le vêtement ou le bâtiment porte une époque, les détails de FORME qui la donnent, en une phrase, d'après ces repères :" + chr(10) + E.REPERES + chr(10) + "`epoques` : la ou les époques où cet objet, AVEC cette forme, pouvait exister. Date ce que tu VOIS, pas ce qu'on avait demandé." + chr(10)) if voulues else ''}Réponds en JSON.""", M.objet(**({'forme': 'texte', 'epoques': [E.EPOQUES, {'maxItems': 5}]} if voulues else {}), vu='texte', conforme='vrai', contredit='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=420)
+{("`forme` : si l'objet, le vêtement ou le bâtiment porte une époque, les détails de FORME qui la donnent, en une phrase, d'après ces repères :" + chr(10) + E.REPERES + chr(10) + "`epoques` : la ou les époques où cet objet, AVEC cette forme, pouvait exister. Date ce que tu VOIS, pas ce qu'on avait demandé." + chr(10) + ''.join(f'`{a}` : {b}.' + chr(10) for a, b in T_.items())) if voulues else ''}Réponds en JSON.""", M.objet(**({'forme': 'texte', 'epoques': [E.EPOQUES, {'maxItems': 5}], **{a: 'vrai' for a in T_}} if voulues else {}), vu='texte', conforme='vrai', contredit='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=420)
             rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
-            mal = 'ne montre pas ce qui est demandé' if not v['conforme'] else E.refus(voulues, v.get('epoques') or []) or ('contredit la phrase' if v['contredit'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut'])
-        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k, **({'epoques': v['epoques'], 'forme': v['forme']} if v.get('epoques') else {})}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'], '|', v.get('vu', ''), '|', v.get('forme', ''), v.get('epoques', ''))
+            mal = 'ne montre pas ce qui est demandé' if not v['conforme'] else E.refus(voulues, v.get('epoques') or [], {a: v.get(a) for a in T_}) or ('contredit la phrase' if v['contredit'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut'])
+        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k, **({'epoques': v['epoques'], 'forme': v['forme']} if v.get('epoques') else {})}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'], '|', v.get('vu', ''), '|', v.get('forme', ''), v.get('epoques', ''), {a: v.get(a) for a in T_} or '')
         if mal:
             for g in glob.glob(image_f(d['id'], n) + '*.webp'): os.remove(g)
             x['graine'] = 7 + 101 * k

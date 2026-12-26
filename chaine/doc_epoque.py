@@ -15,13 +15,22 @@ MOTS_EN = [(r'ancient|roman|greek|egyptian|gallic|antiquity', 0), (r'medieval|go
 # ce qui porte une époque dans un dessin ; un soleil, un sablier, une bougie, un gâteau n'en portent pas
 DATES = re.compile(r'\b(helmets?|swords?|gladius|shields?|armou?r|spears?|lances?|daggers?|soldiers?|legionar\w+|centurions?|knights?|bells?|crowns?|thrones?|kings?|queens?|emperors?|m[ae]n|wom[ae]n|people|peasants?|monks?|priests?|bakers?|cooks?|merchants?|servants?|child(?:ren)?|famil\w+|robes?|dress\w*|tunics?|togas?|clothes|clothing|coats?|hats?|shoes?|boots?|temples?|church\w*|cathedrals?|abbey|castles?|palaces?|houses?|shops?|bakery|bakeries|streets?|cit(?:y|ies)|villages?|markets?|kitchens?|halls?|battlefields?|statues?|ships?|boats?|carriages?|carts?|cannons?|guns?|rifles?|coins?|furniture|banquets?)\b', re.I)
 # les objets que le modèle d'image rend toujours dans leur version de cinéma : on décrit la bonne FORME, sans négation (il dessine ce qu'on nomme)
-FORMES = [(r'helmet', 0, r'\b(?:visor(?:ed)?|closed|full[ -]face)\b', 'open face helmet leaving the eyes, nose and mouth uncovered, two hinged cheek guards, wide flat neck guard, red crest, empty inside'),
-          (r'sword|gladius', 0, r'\b(?:long|cross[ -]?guard)\b', 'short broad blade, small wooden oval guard no wider than a fist, ribbed bone grip, round wooden pommel'),
-          (r'shield', 0, r'\bround\b', 'tall curved rectangular red legionary shield with one central iron boss'),
+FORMES = [(r'shield', 0, r'\bround\b', 'tall curved rectangular red legionary shield with one central iron boss'),
           (r'crown', 0, r'\b(?:royal|jewels?|velvet)\b', 'golden laurel wreath'),
           (r'helmet', 1, r'\bcrest(?:ed)?\b', 'simple conical iron helmet with a nose guard'),
           (r'bell', 1, r'\b(?:cast iron|large|yoke)\b', 'plain smooth bronze church bell with one round loop on top, hanging from a rough wooden beam'),
           (r'crown', 1, r'\b(?:arch\w*|velvet)\b', 'open gold circlet with fleur de lys points')]
+# ce qu'il dessine TOUJOURS faux, quoi qu'on écrive (quatre tirages sur quatre, 26/12/2026) : un casque romain vide reçoit une visière et un col, un glaive reçoit
+# une garde en croix. Le même casque porté par un soldat est juste ; des lances n'ont rien à rater.
+AUTREMENT = [(r'helmet', 0, '{} officer standing, full body, wearing an open bronze helmet with a red crest, face fully visible, red cloak, bronze breastplate, white tunic with leather strips, sandals'),
+             (r'sword|gladius|dagger', 0, 'two crossed {} spears, long pale wooden shafts, narrow iron points, tied in the middle with a red ribbon')]
+# (ce que la demande nomme, l'époque, le nom du trait, ce qu'on demande à l'œil) : vrai, le dessin est refusé
+TRAITS = [(r'helmet', None, 0, 'visiere', "vrai si du métal couvre la bouche, le nez ou le menton, ou ne laisse que des fentes pour les yeux"),
+          (r'helmet', r'wearing|soldier|legionar|officer|general|m[ae]n', 0, 'col', "vrai si une collerette de métal entoure le cou, sous le casque"),
+          (r'sword|gladius|dagger|officer|soldier|legionar', None, 0, 'croix', "vrai si on voit une épée dont la garde est une barre en croix, plus large que la lame des deux côtés"),
+          (r'shield', None, 0, 'rond', "vrai si le bouclier est un disque, rond comme une assiette"),
+          (r'bell', None, 1, 'joug', "vrai si la cloche pend à une pièce de MÉTAL épaisse et découpée, au lieu d'une poutre de bois ou d'un simple anneau"),
+          (r'm[ae]n|wom[ae]n|king|people|soldier|peasant|merchant|baker|famil\w+', None, None, 'moderne', "vrai si un vêtement, une coiffure ou un objet est d'une époque plus récente que la phrase")]
 # ce qui trahit une époque, dit à l'œil qui juge
 REPERES = """casque : romain ou grec antique, le visage reste découvert ou presque ; une visière, une plaque percée de fentes, un gorgerin, c'est le Moyen Âge ou après.
 épée : le glaive romain est court et large, avec une petite garde de bois ovale ; une garde en croix à deux branches qui dépassent, c'est le Moyen Âge.
@@ -70,8 +79,14 @@ def attendues(d, texte, nom):
     e = epoques(texte); return set().union(*[e[n - 1] for p in _plans_de(d, nom) if p['type'] not in ('question', 'reponse') for n in p['phrases']], set())
 
 
-def refus(voulues, vues):
-    """La raison du refus, ou vide. L'œil qui ne sait pas dater un objet daté ne le valide pas."""
+def traits(voulues, prompt):
+    """{nom: question fermée} : les détails de forme qui trahiraient une autre époque, pour cet objet."""
+    return {n: q for m, sauf, k, n, q in TRAITS if voulues and (k is None or voulues == {EPOQUES[k]}) and re.search(rf'\b(?:{m})s?\b', prompt, re.I) and not (sauf and re.search(rf'\b(?:{sauf})\b', prompt, re.I))}
+
+
+def refus(voulues, vues, vus=None):
+    """La raison du refus, ou vide. L'œil qui ne sait pas dater un objet daté ne le valide pas ; un seul trait d'une autre époque suffit."""
+    if any((vus or {}).values()): return 'forme d’une autre époque : ' + ', '.join(k for k, v in vus.items() if v)
     if not voulues or SANS_AGE in vues or voulues & set(vues): return ''
     return f"pas de la bonne époque : {' ou '.join(vues) or 'indatable'} au lieu de {' ou '.join(sorted(voulues))}"
 
@@ -91,8 +106,11 @@ def demander_juste(prompt, voulues, dit, texte, fond=False):
         la = set()
     if not la: prompt = _adjectif(k, dit, texte) + ' ' + re.sub(r'^(?:an?|the|one)\s+', '', prompt.strip())
     sujet = re.split(r'\b(?:with|on|in|of|near|beside|holding|wearing)\b|,', prompt)[0]
+    seul = lambda m: re.search(rf'\b(?:{m})s?\b', sujet, re.I) and not date(re.sub(rf'\b(?:{m})s?\b|centurion|legionar\w+|knights?|soldiers?|kings?|queens?|church', '', sujet, flags=re.I))
+    for m, n, autre in AUTREMENT if not fond else []:
+        if n == k and seul(m): return autre.format(_adjectif(k, dit, texte))
     for m, n, sans, forme in FORMES if not fond else []:
-        if n == k and re.search(rf'\b(?:{m})s?\b', sujet, re.I) and not date(re.sub(rf'\b(?:{m})s?\b|centurion|legionar\w+|knights?|soldiers?|kings?|queens?|church', '', sujet, flags=re.I)):
+        if n == k and seul(m):
             if forme not in prompt: prompt = re.sub(r'\s*,\s*(?=,|$)|\s{2,}', lambda x: '' if ',' in x.group(0) else ' ', re.sub(rf'(?:\bwith (?:an? )?)?{sans}', '', prompt, flags=re.I)).strip(' ,') + ', ' + forme
             break
     return prompt.strip()
