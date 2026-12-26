@@ -306,6 +306,10 @@ def test_une_liste_montre_plus_d_une_chose():
     assert any('liste' in x for x in S.faiblesses({'plans': [{'type': 'objets', 'phrases': [1], 'objets': [o]}]}, t)) and not S.faiblesses({'plans': [{'type': 'objets', 'phrases': [1], 'objets': [o, {'dessin': 'oeuf', 'etiquette': 'Pâques', 'mot': 'Pâques'}]}]}, t)
 
 
+def test_l_epee_perdue_est_remplacee_par_une_arme():
+    assert S.famille('epee', ['couronne', 'casque', 'cloche', 'bouclier']) == ['casque', 'bouclier'] and S.famille('oeuf', ['couronne', 'cloche']) == ['couronne', 'cloche'] and S.famille('epee', ['couronne']) == ['couronne']
+
+
 if __name__ == '__main__':
     R = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R:

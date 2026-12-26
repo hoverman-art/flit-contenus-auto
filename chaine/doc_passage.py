@@ -107,15 +107,16 @@ def juger(recues, dernier=False):
             v = M.demander(f"""Regarde ce dessin. Il illustre, dans une vidéo de culture générale : « {_dit(d, n)} »
 On avait demandé : {sujet_}
 `vu` : ce que tu vois, en une phrase.
-`conforme` : vrai si l'essentiel de ce qu'on avait demandé est là (le bon objet, la bonne époque) et si cela ne contredit pas la phrase ; le dessin n'est qu'un des éléments de la scène, il n'a pas à tout montrer ; la pose, le geste, le cadrage ou un détail différents ne comptent pas : un soldat debout au lieu d'un soldat qui tombe reste conforme.
+`conforme` : compare le dessin à ce qu'on avait DEMANDÉ, pas à la phrase : vrai si l'objet ou le lieu demandé est là, un seul s'il en fallait un, de la bonne époque ; la pose, le geste, le cadrage ou un détail différents ne comptent pas : un soldat debout au lieu d'un soldat qui tombe reste conforme.
+`contredit` : vrai seulement si le dessin dit le CONTRAIRE de la phrase (une autre époque, un autre pays, un objet qui n'existait pas encore). Une épée seule pour « une guerre éclate » ne contredit rien : le dessin n'est qu'un élément de la scène.
 `defaut` : un défaut qui saute aux yeux sur un téléphone (membre en trop, visage raté, objet coupé, mots ou lettres écrits, objet moderne dans une scène ancienne), sinon vide.
 `ecrit` : vrai si on voit des chiffres, des lettres ou des mots, même faux ou à moitié effacés.
 `celebre` : vrai si le visage est celui d'une vraie personne connue que tu reconnaîtrais SANS la phrase ; un roi, un moine ou un soldat dessiné de façon générale : faux.
 `prompt` : si quelque chose ne va pas, une meilleure description en anglais, 10 à 25 mots, plus simple ; sinon vide.
-Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
+Réponds en JSON.""", M.objet(vu='texte', conforme='vrai', contredit='vrai', defaut='texte', ecrit='vrai', celebre='vrai', prompt='texte'), images=[_jpg(f)], temperature=0, sortie=300)
             rien = re.fullmatch(r"\W*(aucun\w*( défaut\w*)?|non|vide|none|no|rien|n/?a)?\W*", v['defaut'], re.I)
-            mal = 'ne montre pas ce qui est dit' if not v['conforme'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut']
-        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'])
+            mal = 'ne montre pas ce qui est demandé' if not v['conforme'] else 'contredit la phrase' if v['contredit'] else 'des chiffres ou des lettres sont dessinés' if v['ecrit'] else 'visage reconnaissable' if v['celebre'] else '' if rien else v['defaut']
+        j[n] = {'ok': not mal, 'dit': mal or v['vu'], 'essais': k}; log(n, 'GARDÉ' if not mal else 'REFUSÉ', k, ':', j[n]['dit'], '|', v.get('vu', ''))
         if mal:
             for g in glob.glob(image_f(d['id'], n) + '*.webp'): os.remove(g)
             x['graine'] = 7 + 101 * k
@@ -141,6 +142,7 @@ def remplacer(d):
         n = x['nom']; C = {y['nom']: S.echanger(d['decoupage'], n, y['nom']) for y in d['images'] if bon(y['nom']) and y['genre'] == x['genre']}
         if x['genre'] == 'decor': C['aucun'] = S.echanger(d['decoupage'], n, None)
         dit = lambda c: set(S.reproches(c, d['texte'], d['faits'], d['documents'])); C = {k: c for k, c in C.items() if not dit(c) - dit(d['decoupage'])}
+        if x['genre'] != 'decor': C = {k: C[k] for k in S.famille(n, C)}
         if not C: log(n, 'raté, et aucun remplaçant ne convient'); continue
         v = M.demander(f"""Une vidéo de culture générale dit : « {_dit(d, n)} »\nLe dessin prévu ({next(y['prompt'] for y in d['decoupage']['dessins'] if y['nom'] == n)}) est raté. Lequel de ceux ci va le mieux à sa place ?\n""" + '\n'.join(f"- {k} : {j[k]['dit'] if k in j else 'pas de décor'}" for k in C) + '\nRéponds en JSON.', M.objet(choix=tuple(C)), temperature=0, sortie=60)['choix']
         log(n, 'RATÉ, remplacé par', v); d['decoupage'] = C[v]; d['images'] = [y for y in d['images'] if y['nom'] != n]; d.setdefault('rates', []).append({n: j.pop(n), 'par': v})

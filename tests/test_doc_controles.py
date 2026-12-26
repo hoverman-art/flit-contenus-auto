@@ -12,8 +12,13 @@ def test_un_texte_doit_se_lire_en_entier():
     assert C.textes_mal_places([[B('1564', 600, 1200, 400, 600)]] * 3, True)                                    # coupé par le bord
     assert C.textes_mal_places([[B('1564', 200, 800, 1300, 1500)]] * 3, True)                                   # sous les sous titres
     assert C.textes_mal_places([[B('1564', 200, 800, 120, 300)]] * 3, True) and not C.textes_mal_places([[B('1564', 200, 800, 120, 300)]] * 3, False)   # sur le nom de la série
-    assert C.textes_mal_places([[B('1564', 600, 1200, 400, 600)], [B('1564', 200, 800, 400, 600)], [B('1564', 200, 800, 400, 600)]], True) == []       # il arrive, puis se lit
+    assert C.textes_mal_places([[B('1564', 600, 1200, 400, 600)], [B('1564', 200, 800, 400, 600)], [B('1564', 200, 800, 400, 600)], [B('1564', 200, 800, 400, 600)]], True) == []       # il arrive, puis se lit
     assert C.textes_mal_places([[B('1564', 200, 800, 400, 600, False)]] * 3, True)                              # jamais montré
+
+
+def test_un_texte_reste_assez_longtemps():
+    # quatre relevés par seconde : « Mars » arrivé sur le dernier mot ne se lisait qu'un quart de seconde (25/12/2026)
+    bon, loin = [B('Mars', 200, 800, 400, 600)], [B('Mars', 200, 800, 400, 600, False)]; assert C.textes_mal_places([loin, loin, bon, bon], True) and not C.textes_mal_places([loin, bon, bon, bon], True)
 
 
 def test_deux_textes_ne_se_couvrent_pas():

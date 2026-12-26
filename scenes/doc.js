@@ -92,6 +92,7 @@ async function objet(o, nom, {hm = 5, lm = 4.7, ancre = 0, gris = 1, epaisseur =
   const d = await T.decoupe(`${o.id}/${nom}`, {h: hm, ancre, encre: true, gris, epaisseur}), k = Math.min(1, lm / d.l), g = T.groupe(d); d.scale.setScalar(k); d.u.encreTeinte.value.setRGB(1.04, 1, 1);
   return Object.assign(g, {d, l: d.l * k, h: d.h * k, encre(t, q, duree = 1.1) { d.u.avance.value = T.sortie(T.part(t, q - .1, duree)); d.u.reste.value = .94 * T.part(t, q + duree * .55, .6); }});
 }
+const temps = (o, q) => Math.min(q, (o.duree || 99) - 1.05);               // une étiquette posée sur le dernier mot s'avance : elle doit rester plus d'une demi seconde
 const pop = (g, p, r = 0) => { g.visible = p > 0; g.scale.setScalar(Math.max(.01, T.rebond(p))); g.rotation.z = r; };
 function titre(texte, cle, haut, {n = 14, h = .92, maxi = 4, z = .7} = {}) {
   let y = haut; return lignes(texte, n, maxi).map((s, i) => { const m = ligne(s.replace(/\u00a0/g, ' '), {h, cle}), g = T.groupe(m); y -= m.h / 2; g.position.set(0, y, z + i * .05); g.y0 = y; g.bas = y - m.h / 2; y -= m.h / 2 - .2; return g; });
@@ -124,9 +125,9 @@ const TYPES = {
     const PAS = serre ? 0 : 4.75, long = (n - 1) * PAS, taille = serre ? (n > 2 ? .46 : .58) : 1, X = (i) => serre ? (i % 2 ? 1.18 : -1.18) : i * PAS, L = await lieu(kit, o, {long, lune: {x: long / 2, y: 1.1, r: 3.9 + long * .1}});
     for (const [i, x] of O.entries()) {
       const d = await objet(o, x.image, {hm: 4.7, lm: 4.35, ancre: .5, epaisseur: .13}), g = T.groupe(d); for (const s of [-1, 1]) g.add(T.fil(s * d.l * .16, d.h * .28, -.14)); g.scale.setScalar(taille); const y = serre ? 2.0 - i * (n > 2 ? 2.05 : 2.5) - (n > 2 ? 0 : .35) : SOL + .45 + d.h / 2 + (4.7 - d.h) * .35; L.pose(g, X(i), y, serre ? i * .3 : 0);
-      const e = x.texte ? T.etiquette(x.texte, {h: .62, couleur: T.ROUGE}) : null; if (e) { const k = Math.min(1, (serre ? 2.55 : 4.35) / e.l), h = T.groupe(e); e.scale.setScalar(k); L.pose(h, X(i) + (serre ? 0 : i % 2 ? .12 : -.12), Math.min(serre ? 3.2 : 3.62, y + d.h * taille / 2 + (serre ? .2 : .5)), .75 + i * .3); h.y0 = h.position.y; E.push({d, g, y, e: h, i}); } else E.push({d, g, y, i}); }
+      const e = x.texte ? T.etiquette(x.texte, {h: !serre && x.texte.length < 11 ? .92 : .62, couleur: T.ROUGE}) : null; if (e) { const k = Math.min(1, (serre ? 2.55 : 4.35) / e.l), h = T.groupe(e); e.scale.setScalar(k); L.pose(h, X(i) + (serre ? 0 : i % 2 ? .12 : -.12), serre ? Math.min(3.2, y + d.h * taille / 2 + .2) : Math.min(3.34 - e.h * k / 2, y + d.h / 2 + .1 + e.h * k / 2), .75 + i * .3); h.y0 = h.position.y; E.push({d, g, y, e: h, i}); } else E.push({d, g, y, i}); }
     return (t) => { L.vie(t); for (const {d, g, y, e, i} of E) { const c = T.tombe(t, .02 + i * .13, 8, .55), b = Math.max(0, t - Q[i]); g.position.y = y + c.y + .13 * Math.sin(Math.PI * M.borne(b / .4)); g.rotation.z = c.r + .018 * Math.sin(t * 1.7 + i * 2); const v = Q[i] > 1.5 ? M.part(t, Q[i] - .55, .5) : 0, tour = v <= 0 || v >= 1 ? 0 : v < .5 ? Math.PI * v : Math.PI * (v - 1);      // la carte pivote sans jamais montrer son dos
-       g.rotation.y = .1 * Math.sin(t * 1.2 + i) + tour; d.encre(t, Q[i], 1); if (e) pop(e, M.part(t, Q[i] + .05, .3), (i % 2 ? .035 : -.035) + .012 * Math.sin(t * 2.2 + i)); }
+       g.rotation.y = .1 * Math.sin(t * 1.2 + i) + tour; d.encre(t, Q[i], 1); if (e) pop(e, M.part(t, temps(o, Q[i] + .05), .3), (i % 2 ? .035 : -.035) + .012 * Math.sin(t * 2.2 + i)); }
       let x = n > 1 && !serre && Q[0] > 1.4 ? long / 2 : 0, v = n > 1 && !serre && Q[0] > 1.4 ? 10 + long * .55 : 10, vit = 0; if (!serre) Q.forEach((q, i) => { const p = M.part(t, q - .6, .55); x = M.mele(x, i * PAS, M.doux(p)); v = M.mele(v, 9.5, M.doux(p)); vit = Math.max(vit, i ? Math.sin(Math.PI * p) : 0); });
       T.appareil(kit, {x, y: -.05, vue: v + .5 * vit - .06 * t, dx: 1.3 * Math.sin(t * .75 + .6), dy: .25, net: .1, roule: -.02 * vit}); };
   },
@@ -145,7 +146,7 @@ const TYPES = {
     for (const s of [-1, 1]) { const p = new kit.THREE.Mesh(new kit.THREE.SphereGeometry(.1, 20, 16), new kit.THREE.MeshStandardMaterial({color: T.ROUGE, roughness: .3})); p.position.set(s * (c.l / 2 - .18), c.h / 2 - .18, .1); p.castShadow = true; g.add(p); }
     const e = o.texte ? T.groupe(T.etiquette(o.texte, {h: .84, couleur: T.ROUGE})) : null; if (e) { const k = Math.min(1, 4.2 / e.children[0].l); e.children[0].scale.setScalar(k); L.pose(e, .35, Math.max(SOL + 1.55, Y - c.h / 2 + .15), .8); }
     const zoom = o.loupe, z0 = o.loupe?.quand ?? 99;
-    return (t) => { L.vie(t); const q = T.tombe(t, 0, 9, .5), z = M.doux(M.part(t, z0 - .2, .9)); g.position.y = Y + q.y; g.rotation.z = q.r * .8 - .015; g.rotation.y = .15 * Math.sin(t * .9 - .7) * (1 - z); c.encre(t, an, 1.3); if (e) pop(e, M.part(t, an, .3) * (1 - z), -.05 + .02 * Math.sin(t * 2));
+    return (t) => { L.vie(t); const q = T.tombe(t, 0, 9, .5), z = M.doux(M.part(t, z0 - .2, .9)); g.position.y = Y + q.y; g.rotation.z = q.r * .8 - .015; g.rotation.y = .15 * Math.sin(t * .9 - .7) * (1 - z); c.encre(t, an, 1.3); if (e) pop(e, M.part(t, temps(o, an), .3) * (1 - z), -.05 + .02 * Math.sin(t * 2));
       T.appareil(kit, {x: M.mele(0, zoom ? (zoom.x - .5) * c.l : 0, z), y: M.mele(0, zoom ? Y + (.5 - zoom.y) * c.h - .5 : 0, z), vue: M.mele(10.1 - .2 * t, 6.4, z), dx: 1.5 - .55 * t, dy: .3, net: .1}); };
   },
 
@@ -158,7 +159,7 @@ const TYPES = {
       let x = null; if (d.texte) { x = T.groupe(...lignes(d.texte, 17, 2).map((s, k) => { const m = ligne(s.replace(/\u00a0/g, ' '), {h: .5, large: 4.4}); m.position.y = -k * .62; return m; })); x.position.set(0, c ? Math.max(-Math.min(c.h, 4.1) + .35, -Y - 1.0 + (x.children.length - 1) * .62) : -.75, .55); g.add(x); }
       L.pose(g, i * PAS, Y, 0); P.push({g, c, x, i}); }
     const corde = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length: 50}, (_, i) => { const x = -5 + i * (long + 10) / 49; return new THREE.Vector3(x, Y + .07 * Math.cos(x / PAS * 6.283), -.02); })), 300, .03, 8), new THREE.MeshStandardMaterial({color: '#D9CDB8', roughness: 1})); corde.castShadow = true; kit.scene.add(corde);
-    return (t) => { L.vie(t); P.forEach(({g, c, x, i}) => { g.rotation.z = .013 * Math.sin(t * 2.2 + i * 1.3); g.rotation.y = .05 * Math.sin(t * 1.3 + i); if (c) c.encre(t, Q[i], .9); if (x) pop(x, M.part(t, Q[i] + .22, .3), -.02); });
+    return (t) => { L.vie(t); P.forEach(({g, c, x, i}) => { g.rotation.z = .013 * Math.sin(t * 2.2 + i * 1.3); g.rotation.y = .05 * Math.sin(t * 1.3 + i); if (c) c.encre(t, Q[i], .9); if (x) pop(x, M.part(t, temps(o, Q[i] + .22), .3), -.02); });
       let x = 0, vit = 0; Q.forEach((q, i) => { if (i) { const p = M.part(t, q - .5, .48); x = M.mele(x, i * PAS, M.doux(p)); vit = Math.max(vit, Math.sin(Math.PI * p)); } });
       T.appareil(kit, {x, y: .02, vue: 9.6 + 1.3 * vit - .05 * t, dx: .9 * Math.cos(t * .5), dy: .25, net: .1, roule: -.03 * vit}); };
   },
@@ -177,19 +178,19 @@ const TYPES = {
 
   async decor(kit, o, M) {
     const L = await lieu(kit, o, {nu: true, lune: null}), f = await T.decoupe(`${o.id}/${o.fond}`, {h: 14, ancre: .5, encre: true, gris: 1, epaisseur: 0, teinte: '#E9E4DA'}); L.pose(f, 0, .9, -4.2); f.feuille.castShadow = false; const q = o.encre ?? .5, E = [], O = o.objets || [];
-    for (const [i, x] of O.entries()) { const seul = O.length === 1, d = await objet(o, x.image, {hm: seul ? 4.9 : 3.9, lm: seul ? 4.6 : 2.7, epaisseur: .14}), a = T.groupe(d); L.pose(a, seul ? 0 : (i - (O.length - 1) / 2) * 2.44, SOL - .55, .2 + i * .5); let e = null; if (x.texte) { const s = T.etiquette(x.texte, {h: .58, couleur: T.ROUGE}), k = Math.min(1, (seul ? 4.5 : 2.4) / s.l); s.scale.setScalar(k); e = T.groupe(s); L.pose(e, a.position.x, Math.min(3.9, SOL - .55 + d.h + .5), 1.0 + i * .5); } E.push({a, d, e, x0: a.position.x, q: x.quand ?? 1 + i * .8, geste: x.geste || 'leve', i}); }
+    for (const [i, x] of O.entries()) { const seul = O.length === 1, d = await objet(o, x.image, {hm: seul ? 4.9 : 3.9, lm: seul ? 4.6 : 2.7, epaisseur: .14}), a = T.groupe(d); L.pose(a, seul ? 0 : (i - (O.length - 1) / 2) * 2.44, SOL - .55, .2 + i * .5); let e = null; if (x.texte) { const s = T.etiquette(x.texte, {h: seul && x.texte.length < 11 ? .9 : .58, couleur: T.ROUGE}), k = Math.min(1, (seul ? 4.5 : 2.4) / s.l); s.scale.setScalar(k); e = T.groupe(s); L.pose(e, a.position.x, Math.min(4.19 - s.h * k / 2, SOL - .55 + d.h + .21 + s.h * k / 2), 1.0 + i * .5); } E.push({a, d, e, x0: a.position.x, q: x.quand ?? 1 + i * .8, geste: x.geste || 'leve', i}); }
     return (t) => { L.vie(t); f.u.avance.value = M.sortie(M.part(t, q - .1, 1.7)); f.u.reste.value = .9 * M.part(t, q + .9, .8);
       for (const {a, d, e, x0, q: s, geste, i} of E) { const y0 = SOL - .55, p = M.part(t, s - .75, .85); a.visible = p > 0; a.rotation.set(0, 0, .012 * Math.sin(t * 2 + i));
         if (geste === 'marche') { const u = M.sortie(M.part(t, s - 1.2, 1.7)); a.visible = u > 0; const pas = t * 9 * (1 - u * .9); a.position.x = x0 - 6.4 * (1 - u); a.position.y = y0 + .13 * Math.abs(Math.sin(pas)) * (1 - .8 * u); a.rotation.z = .035 * Math.sin(pas) * (1 - .7 * u); }
         else if (geste === 'tombe') { const c = T.tombe(t, s - .5, 9, .5); a.visible = t > s - .5; a.position.y = y0 + c.y; a.rotation.z += c.r; }
         else a.rotation.x = -Math.PI / 2 * (1 - M.rebond(p));
-        d.encre(t, s + .05, .9); if (e) pop(e, M.part(t, s + .3, .3), -.03 + .012 * Math.sin(t * 2.3)); }
+        d.encre(t, s + .05, .9); if (e) pop(e, M.part(t, temps(o, s + .12), .3), -.03 + .012 * Math.sin(t * 2.3)); }
       T.appareil(kit, {x: 0, y: .05, vue: 10.3 - .2 * t, dx: 1.9 - .75 * t, dy: .35, net: .1}); };
   },
 
   async chiffre(kit, o, M) {
     const L = await lieu(kit, o, {}), q = o.quand ?? .8, d = o.image ? await objet(o, o.image, {hm: 5.4, lm: 4.8, epaisseur: .14}) : null; if (d) L.pose(d, 0, SOL - .7, 0);
-    const a = ligne(o.nombre, {h: 1.9, large: 4.55, couleur: T.ROUGE, epaisseur: .2}), b = o.texte ? ligne(o.texte, {h: .7, large: 4.4, epaisseur: .14}) : null, g = T.groupe(a); if (b) { b.position.set(.08, -a.h * .5 - b.h * .5 + .08, .12); g.add(b); } L.pose(g, 0, 1.15, 1.7);
+    const a = ligne(o.nombre[0].toUpperCase() + o.nombre.slice(1), {h: 1.9, large: 4.55, couleur: T.ROUGE, epaisseur: .2}), b = o.texte ? ligne(o.texte, {h: .7, large: 4.4, epaisseur: .14}) : null, g = T.groupe(a); if (b) { b.position.set(.08, -a.h * .5 - b.h * .5 + .08, .12); g.add(b); } L.pose(g, 0, 1.15, .62);
     return (t) => { L.vie(t); if (d) { d.encre(t, Math.min(q - .5, 1), 1.2); d.rotation.x = T.releve(t, 0, .5); } const p = M.part(t, q, .2), k = Math.max(0, t - q - .2); g.visible = p > 0; g.scale.setScalar(1.9 - .9 * M.entree(p)); g.rotation.z = -.045 + .012 * Math.sin(t * 2); const s = .06 * Math.exp(-9 * k) * Math.sin(50 * k) * (p >= 1 ? 1 : 0); T.appareil(kit, {x: s, y: -s, vue: 10 - .15 * t, dx: 1.4 - .6 * t, dy: .3, net: .6}); };
   },
 

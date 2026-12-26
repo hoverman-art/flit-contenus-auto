@@ -57,6 +57,11 @@ def _grand_mot(t, dits):
 ACCORDS = [(r'couronne|sceptre|trone|sceau', r'\broi|reine|royal|prince|empereur'), (r'epee|glaive|casque|bouclier|soldat|legionnaire|lance|bataille|canon', r'guerre|bataille|armee|soldat|conquete'), (r'croix|eglise|cathedrale|cloche|mitre', r'eglise|pape|eveque|chretien|moine')]
 
 
+def famille(nom, choix):
+    """Le remplaçant d'une épée se cherche d'abord parmi les armes : laissé libre, le modèle avait mis une couronne sur le champ de bataille."""
+    a = next((x for x, _ in ACCORDS if re.search(x, _plat(nom))), None); return [c for c in choix if a and re.search(a, _plat(c))] or list(choix)
+
+
 def reparer(d, texte, docs=(), faits=None):
     """Ce que le code sait réparer sans redemander : la FORME. Le modèle choisit bien ce qu'on voit, et rate toujours les mêmes règles (décor vide, frise d'une seule date, phrase oubliée, repère d'une autre phrase)."""
     ph = texte['phrases']; P = d['plans']; dit = lambda p: [ph[n - 1]['dit'] for n in p.get('phrases') or [] if 0 < n <= len(ph)]; long = lambda ns: sum(len(R.mots(ph[n - 1]['dit'])) for n in ns)

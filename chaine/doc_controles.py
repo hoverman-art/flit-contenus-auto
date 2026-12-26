@@ -14,13 +14,13 @@ def _rend(mal): return {'ok': not mal, 'dit': ' ; '.join(mal)[:900]}
 # ---------- les textes à l'écran ----------
 
 def textes_mal_places(images, serie):
-    """`images` : pour chaque instant regardé, la place de chaque texte de la scène. Un texte doit se lire EN ENTIER, à deux instants au moins."""
+    """`images` : pour chaque instant regardé, la place de chaque texte de la scène. Un texte doit se lire EN ENTIER, à trois relevés au moins, plus d'une demi seconde."""
     mal, haut = [], SERIE if serie else 0
     entier = lambda b: b['vu'] and b['x0'] >= BORD and b['x1'] <= 1080 - BORD and b['y0'] >= haut and b['y1'] <= SOUS_TITRES
     dedans = lambda b: b['vu'] and b['x1'] > 60 and b['x0'] < 1020
     for k, b in enumerate(images[0] if images else []):
         n = sum(entier(i[k]) for i in images)
-        if n < 2: v = max((i[k] for i in images), key=lambda x: (x['vu'], -abs((x['x0'] + x['x1']) / 2 - 540))); mal.append(f"« {b['texte']} » ne se lit pas en entier ({', '.join(str(round(v[c])) for c in ('x0', 'x1', 'y0', 'y1'))}{'' if v['vu'] else ', jamais montré'})")
+        if n < 3: v = max((i[k] for i in images), key=lambda x: (x['vu'], -abs((x['x0'] + x['x1']) / 2 - 540))); mal.append(f"« {b['texte']} » ne se lit pas en entier ({', '.join(str(round(v[c])) for c in ('x0', 'x1', 'y0', 'y1'))}{'' if v['vu'] else ', jamais montré'})")
     for a in range(len(images[0]) if images else 0):
         for b in range(a):
             n = 0
