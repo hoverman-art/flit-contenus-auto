@@ -76,6 +76,15 @@ def plu():
     except ValueError: return ''
 
 
+def secours(C, n=5):
+    """Le modèle n'a rien choisi : les questions d'origine les plus tapées, telles quelles. La recherche de preuves écartera celles qui n'ont pas de réponse."""
+    r = []
+    for x in C:
+        q = re.sub(r'^origine de la ', "d'où vient la ", re.sub(r'^origine du ', "d'où vient le ", x['question']))
+        if len(x['lieux']) > 1 and re.match(r"d'où vien", q): r.append({**x, 'question': q[0].upper() + q[1:] + ' ?', 'raison': 'secours : une des plus tapées'})
+    log('aucun choix du modèle, questions de secours :', [x['question'] for x in r[:n]]); return r[:n]
+
+
 def classer(C, cat, n=5):
     l = '\n'.join(f"{i + 1}. {x['question']} [tapé sur {', '.join(x['lieux'])}{' ; ' + x['moment'] + ' dans ' + str(x['jours']) + ' jours' if x['moment'] else ''}]" for i, x in enumerate(C))
     prompt = (f"""Des questions que des gens tapent vraiment :\n{l}\n\nSujets de l'application de quiz Flit : {', '.join(cat[:25])}\nCe qui a plu récemment : {plu() or 'inconnu'}\n
@@ -83,14 +92,17 @@ Choisis les {n} meilleures pour une vidéo de culture générale de 45 secondes,
 `question` : la question bien écrite, avec majuscule, accents et point d'interrogation, 45 à 60 signes au plus, dans les mots des gens. Réponds en JSON.""")
     faits, s = traites(), []
     for t in (.2, .7):                 # un classement vide se redemande une fois, autrement
-        for x in M.demander(prompt, M.objet(choix=[M.objet(n='entier', question='texte', raison='texte')]), temperature=t, sortie=700)['choix']:
-            q = re.sub(r'\s*\?$', ' ?', x['question'].strip()); mots = R.cles(q)
+        try: r = M.demander(prompt, M.objet(choix=[M.objet(n='entier', question='texte', raison='texte')]), temperature=t, sortie=700)
+        except commun.Attendu as x: log('classement illisible :', x); continue
+        for x in r.get('choix') or [] if isinstance(r, dict) else []:
+            x = x if isinstance(x, dict) else {'question': x}
+            q = str(x.get('question') or '').rstrip(' ?\xa0\n').strip() + ' ?'; mots = R.cles(q)
             # le modèle numérote parfois ses choix de 1 à 5 au lieu de redonner le numéro de la liste : la question se retrouve par ses mots
             quoi = max([c for c in C if mots & R.cles(c['question'])], key=lambda c: len(mots & R.cles(c['question'])) / len(mots | R.cles(c['question'])), default=None); non = R.sujet_refuse(q, faits) or (None if quoi else 'elle n’est pas dans la liste')
             if non or q in {y['question'] for y in s}: log('question du modèle écartée :', q, ':', non or 'en double'); continue
-            s.append({**quoi, 'question': q, 'raison': x['raison']})
+            s.append({**quoi, 'question': q, 'raison': str(x.get('raison') or '')})
         if s: break
-    return s
+    return s[:n] or secours(C, n)
 
 
 def identifiant(q): return '-'.join(sorted(R.cles(q), key=lambda m: commun.normaliser(q).find(m))[:3]) or 'sujet'

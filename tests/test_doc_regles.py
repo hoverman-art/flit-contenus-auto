@@ -98,6 +98,9 @@ def test_le_numero_faux_du_modele_ne_jette_pas_ses_questions():
         r = S.classer(C, []); assert [x['question'] for x in r] == ["D'où vient l'expression « En voiture Simone » ?", 'Pourquoi la mer est salée ?'] and len(tours) == 1, r
         tours.clear(); reponses = [[ch(1, 'Pourquoi le chat ronronne ?')], [ch(4, 'Pourquoi la mer est salée ?')]]
         r = S.classer(C, []); assert [x['question'] for x in r] == ['Pourquoi la mer est salée ?'] and len(tours) == 2, r
+        tours.clear(); reponses = [{}, ['Pourquoi la mer est salée ?', 'pourquoi le ciel est bleu']]                            # du texte seul, sans numéro ni raison
+        r = S.classer(C, []); assert [x['question'] for x in r] == ['Pourquoi la mer est salée ?', 'pourquoi le ciel est bleu ?'], r
+        C[1]['lieux'] = ['google', 'tiktok']; tours.clear(); reponses = [[]]; r = S.classer(C, []); assert [x['question'] for x in r] == ["D'où vient le couscous ?"] and len(tours) == 2, r
     finally: S.M.demander = vrai
 
 
