@@ -93,7 +93,7 @@ def demander_juste(prompt, voulues, dit, texte, fond=False):
     sujet = re.split(r'\b(?:with|on|in|of|near|beside|holding|wearing)\b|,', prompt)[0]
     for m, n, sans, forme in FORMES if not fond else []:
         if n == k and re.search(rf'\b(?:{m})s?\b', sujet, re.I) and not date(re.sub(rf'\b(?:{m})s?\b|centurion|legionar\w+|knights?|soldiers?|kings?|queens?|church', '', sujet, flags=re.I)):
-            if forme not in prompt: prompt = re.sub(r'\s*,\s*(?=,|$)|\s{2,}', lambda x: '' if ',' in x.group(0) else ' ', re.sub(sans, '', prompt, flags=re.I)).strip(' ,') + ', ' + forme
+            if forme not in prompt: prompt = re.sub(r'\s*,\s*(?=,|$)|\s{2,}', lambda x: '' if ',' in x.group(0) else ' ', re.sub(rf'(?:\bwith (?:an? )?)?{sans}', '', prompt, flags=re.I)).strip(' ,') + ', ' + forme
             break
     return prompt.strip()
 
