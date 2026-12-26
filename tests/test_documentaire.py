@@ -90,6 +90,12 @@ def test_un_clip_deja_rendu_remplace_son_repli():
     finally: os.remove(f)
 
 
+def test_rien_de_legal_ne_s_ecrit_dans_l_image_d_une_scene():
+    p = {'id': 'x', 'matiere': 'scene', 'scene': 'doc', 'debut': 0, 'fin': 2, 'mention': 'Dessins générés par IA', 'credit': 'Clouet, domaine public', 'origine': {'ia': True, 'oeuvres': ['doc1']}}
+    h = D.page({'serie': "D'où ça vient ?", 'habit': 'papier', 'phrases': []}, p, [])
+    assert 'IA' not in h.split('<body>')[1] and 'domaine public' not in h and 'class="mention"' not in h, h.split('<body>')[1]
+
+
 def test_un_plan_genere_porte_toujours_reconstitution():
     p = {'id': 'x', 'matiere': 'clip', 'clip': 'W04', 'mention': 'Archive de 2011'}
     assert D.mention(p) == 'Reconstitution'                                  # même si l'épisode écrit autre chose

@@ -265,6 +265,10 @@ def test_aucun_extrait_sans_licence_libre():
     assert "if not LIBRES.match(lic or '')" in source, 'le filtre des licences reste en place'
 
 
+def test_un_film_dessine_par_ia_le_dit_a_youtube_par_son_reglage_et_les_autres_ne_changent_pas():
+    assert 'contains_synthetic_media' not in Y.configuration('t', 'd', [])['youtube'] and Y.configuration('t', 'd', [], ia=True)['youtube']['contains_synthetic_media'] is True
+
+
 if __name__ == '__main__':
     for nom, f in sorted(globals().items()):
         if nom.startswith('test_') and callable(f):

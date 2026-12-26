@@ -205,7 +205,7 @@ def finir():
         if r.get('bandes') is not None: bandes[os.path.basename(q['dossier'])] = r.pop('bandes')
         return r
     t = time.time(); mp4, planche, _ = D.monter(e, rendre=moteur); log(f'montage : {time.time() - t:.0f} s')
-    son = os.path.join(D.dossier(e['id']), 'son.wav'); ia = any('IA' in (p.get('mention') or '') for p in plans); L = C.legendes(d['question'], d['texte'], d['faits'], [x for x in d['documents'] if any(x['credit'] in (p.get('mention') or '') for p in plans)], ia)
+    son = os.path.join(D.dossier(e['id']), 'son.wav'); ia = any(p['origine']['ia'] for p in plans if p.get('origine')); L = C.legendes(d['question'], d['texte'], d['faits'], [x for x in d['documents'] if any(x['nom'] in (p.get('origine') or {}).get('oeuvres', []) for p in plans)], ia)
     c = {**C.film(mp4), **C.fond(d, pages, d['question']), 'voix': C.voix(e, son), 'legendes': C._rend(C.legendes_mauvaises(L, d['texte'])), 'sous_titres': C._rend([] if d['ecran']['ok'] else [d['ecran']['dit']])}
     c['sous_titres'] = C._rend(([c['sous_titres']['dit']] if not c['sous_titres']['ok'] else []) + [x for b in bandes.values() for x in C.bandes_mauvaises(b)])
     out = os.path.join(D.MEDIAS, 'pret', e['id']); os.makedirs(out, exist_ok=True); shutil.copy(mp4, os.path.join(out, 'video.mp4')); shutil.copy(planche, os.path.join(out, 'planche.jpg'))

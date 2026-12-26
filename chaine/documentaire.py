@@ -317,7 +317,7 @@ def _texte(x):
 
 
 def page(e, p, minutage):
-    """La page d'un plan : ses images au fond, les textes et les sous titres dits pendant ce plan, l'étiquette de la série, la mention, le crédit."""
+    """La page d'un plan : ses images au fond, les textes et les sous titres dits pendant ce plan, l'étiquette de la série ; la mention et le crédit pour un clip ou une archive seulement."""
     st = []
     for ph, m in zip(e['phrases'], minutage):
         if ph.get('sans_sous_titre') or m['fin'] + .4 < p['debut'] or m['debut'] - .1 > p['fin']:
@@ -328,7 +328,7 @@ def page(e, p, minutage):
     if papier:
         st = [x.replace('animation:allumeJ', 'animation:encreR').replace('animation:allume', 'animation:encre') for x in st]
     numero = f'<b>{e["numero"]}/{e["sur"]}</b>' if e.get('sur') else ''
-    pied = ' · '.join(x for x in (mention(p), credit(p)) if x)
+    pied = '' if p['matiere'] == 'scene' else ' · '.join(x for x in (mention(p), credit(p)) if x)      # une scène ne porte RIEN de légal : la fiche et la légende le disent
     textes = ''.join(_texte({**x, '_origine': p['debut']}) for x in p.get('textes', []))
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{G.E(p["id"])}</title>{G.POLICES}{POLICE_PAPIER if papier else ""}<style>{G.CSS}{CSS}{CSS_PAPIER if papier else ""}</style></head><body><div id="v">'
             f'<img id="fond" style="position:absolute;inset:0;width:{L}px;height:{H}px">{textes}'

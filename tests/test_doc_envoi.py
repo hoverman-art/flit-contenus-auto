@@ -59,6 +59,16 @@ def test_un_film_deja_parti_ne_cache_pas_le_suivant():
     os.utime(os.path.join(d, 'nouveau', 'fiche.json'), (1, 1)); E.publier(d); assert commun.etat_lire()['video']['documentaire'] == 'nouveau' and e == ['media', 'post']
 
 
+def test_l_etiquette_ia_passe_par_le_reglage_de_chaque_reseau_qui_en_a_un():
+    import importlib.util, video as V
+    vrai, pris = V.diffuser, []; V.diffuser = lambda *a: pris.append(a) or {}; propre = importlib.util.spec_from_file_location('envoi_neuf', E.__file__); m = importlib.util.module_from_spec(propre); propre.loader.exec_module(m)
+    L = {'tiktok': 't', 'instagram': 'i', 'youtube': {'titre': 'x', 'description': 'd'}, 'linkedin': 'l'}
+    try:
+        for ia in (True, False): m.diffuser('https://m', {'question': "Pourquoi l'année commence le 1er janvier ?", 'legendes': L, 'ia': ia})
+    finally: V.diffuser = vrai
+    for ia, a in zip((True, False), pris): assert a[0]['ia'] is ia and a[0]['conf_ig']['is_ai_generated'] is ia and a[3]['is_ai_generated'] is ia, a
+
+
 def test_l_envoi_est_note_avant_de_partir():
     def tombe(*a): raise RuntimeError('coupure')
     monde({'publier': True, 'seul': True}, diffuser=tombe)

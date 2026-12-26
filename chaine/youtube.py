@@ -80,15 +80,17 @@ def mots_cles(hashtags, sujet='', actu=True):
     return vus
 
 
-def configuration(titre_, description_, tags):
+def configuration(titre_, description_, tags, ia=False):
+    """`ia` : l'étiquette « contenu modifié ou de synthèse » de YouTube, par son réglage. Absente, la configuration est celle de toujours."""
     return {'youtube': {'title': titre_, 'description': description_, 'tags': tags, 'category_id': CATEGORIE, 'default_language': 'fr',
-                        'privacy_status': 'public', 'made_for_kids': False, 'embeddable': True, 'has_paid_product_placement': False}}
+                        'privacy_status': 'public', 'made_for_kids': False, 'embeddable': True, 'has_paid_product_placement': False,
+                        **({'contains_synthetic_media': True} if ia else {})}}
 
 
-def publier(media, titre_, description_, tags, quand=None):
+def publier(media, titre_, description_, tags, quand=None, ia=False):
     """Envoie le Short. Rend l'identifiant du post, « essai » (FLIT_PUBLIER=non) ou « eteint » (reglages.json) : dans ces deux cas,
     rien ne part. `media` : l'adresse Post for Me de la vidéo déjà envoyée pour TikTok et Instagram, la même."""
-    conf = configuration(titre_, description_, tags)
+    conf = configuration(titre_, description_, tags, ia)
     verifier_sensible(titre_, description_, tags)
     if not allume():
         log('YouTube : publication éteinte (reglages.json, youtube_publier) : rien n’est envoyé. Titre prêt :', titre_)

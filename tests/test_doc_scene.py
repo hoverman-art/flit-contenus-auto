@@ -43,11 +43,11 @@ def test_un_dessin_ne_montre_jamais_une_vraie_personne():
 def test_un_document_inconnu_est_refuse(): assert mal(change(2, document='doc7'))
 
 
-def test_l_episode_a_ses_reperes_ses_mentions_et_sa_signature():
+def test_l_episode_a_ses_reperes_ses_origines_et_sa_signature():
     e = S.episode('essai', "Pourquoi l'année commence le 1er janvier ?", T, {'plans': P, 'dessins': []}, D, 'antique')
     assert [p['id'] for p in e['phrases']] == ['p01', 'p02', 'p03', 'p04', 'p05'] and 'Flit' in e['phrases'][-1]['dit'] and '[[janvier]]' in e['phrases'][0]['sous_titre']
     q, m, d, r, f = e['plans']
-    assert q['reglages']['encre']['mot'] == 'p01:janvier' and m['reglages']['lignes'][0]['quand']['mot'] == 'p02:septembre' and 'François Clouet' in d['mention'] and 'IA' in q['mention'] and 'IA' not in d['mention'] and f['reglages']['type'] == 'fin'
+    assert q['reglages']['encre']['mot'] == 'p01:janvier' and m['reglages']['lignes'][0]['quand']['mot'] == 'p02:septembre' and d['origine'] == {'ia': False, 'oeuvres': ['doc1']} and q['origine'] == {'ia': True, 'oeuvres': []} and not any('mention' in p for p in e['plans']) and f['reglages']['type'] == 'fin'
     assert all(p['scene'] == 'doc' and p['reglages']['id'] == 'essai' for p in e['plans'])
 
 

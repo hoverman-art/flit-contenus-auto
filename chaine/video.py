@@ -759,7 +759,7 @@ def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
         id_ig = tenter(erreurs, 'instagram', lambda: pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig))
     quand_yt, id_yt = (None if a_la_main else Y.heure()), None
     if reseau_voulu('youtube'):
-        id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt))
+        id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt, **({'ia': True} if serie.get('ia') else {})))
     id_li, quand_li = None, None
     if 'linkedin' in reseaux:
         quand_li = None if a_la_main else heure_utc(*L.HEURE_VIDEO)

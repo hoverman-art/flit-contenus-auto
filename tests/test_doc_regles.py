@@ -116,8 +116,8 @@ def test_la_voix_transcrite_est_comparee_mot_a_mot():
 
 
 def test_les_licences_permises():
-    for l in ('Public domain', 'CC0', 'CC0 1.0', 'CC BY 4.0', 'CC BY-SA 3.0', 'Domaine public', 'PDM'): assert R.licence_permise(l), l
-    for l in ('', None, 'CC BY-NC 2.0', 'CC BY-ND 4.0', 'All rights reserved', 'Fair use', 'CC BY-NC-SA 4.0', 'Copyrighted free use'): assert not R.licence_permise(l), l
+    for l in ('Public domain', 'CC0', 'CC0 1.0', 'Domaine public', 'PDM', 'No known copyright restrictions'): assert R.licence_permise(l), l
+    for l in ('', None, 'CC BY 4.0', 'CC BY-SA 3.0', 'CC-BY-2.0', 'Attribution', 'CC BY-NC 2.0', 'CC BY-ND 4.0', 'All rights reserved', 'Fair use', 'CC BY-NC-SA 4.0', 'Copyrighted free use'): assert not R.licence_permise(l), l
 
 
 if __name__ == '__main__':

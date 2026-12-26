@@ -12,7 +12,6 @@ STYLE = ("Vintage hand coloured engraving from a nineteenth century encyclopedia
          "isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters.")
 STYLE_FOND = ("Vintage hand coloured engraving, nineteenth century: {}. Wide view, empty foreground, deep perspective. Fine black ink hatching lines, flat watercolour tints. No people, no text, no letters, no frame.")
 SIGNATURE = ('Tu le savais ? Teste ta culture générale sur Flit.', 'Tu le savais ? Teste ta culture générale sur [[Flit]].')
-IA_DIT = 'Dessins générés par IA'
 
 
 # ---------- des règles sans modèle ----------
@@ -254,6 +253,12 @@ SONS = {'question': [('papier', 0, -14)], 'idee': [('souffle', 0, -14), ('papier
         'frise': [('papier', .1, -12)], 'decor': [('encre', .3, -12)], 'chiffre': [('papier', .1, -12)], 'reponse': [('papier', .15, -9)], 'fin': [('papier', .15, -10)]}
 
 
+def _origine(p, t, doc, ia):
+    """D'où viennent les images du plan : pour la fiche, la légende et le réglage « contenu généré par IA » du réseau. JAMAIS écrit dans l'image (fondateur, 26/12/2026)."""
+    noms = [p['document']] if t == 'preuve' else [n for n in dict.fromkeys([p.get('fond')] + [x.get('dessin') for x in [p] + _reperes(p)]) if n]
+    return {'ia': bool(ia and any(n not in doc for n in noms)), 'oeuvres': [n for n in noms if n in doc]}
+
+
 def episode(ident, question, texte, d, docs, ambiance):
     """L'épisode que lit chaine/documentaire.py."""
     P, phrases, cles, doc = [], [], {}, {x['nom']: x for x in docs}
@@ -286,7 +291,7 @@ def episode(ident, question, texte, d, docs, ambiance):
             bruit('encre', r['encre'], -9)
             for x in r['lignes']: bruit('papier', x['quand'], -10)
         n = p['phrases'][0]
-        P.append({'id': f'{i + 1:02d}-{t}', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'reglages': r, 'sons': sons, 'maxi': 9.5, 'mention': doc[p['document']]['credit'] if t == 'preuve' else ' ; '.join([doc[n]['credit'] for n in dict.fromkeys(x.get('dessin') for x in [p] + _reperes(p)) if n in doc] + [IA_DIT] * (ia and any(n and n not in doc for n in [p.get('fond')] + [x.get('dessin') for x in [p] + _reperes(p)]))), **({'sans_serie': True} if t in ('question', 'reponse') else {})})
+        P.append({'id': f'{i + 1:02d}-{t}', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'reglages': r, 'sons': sons, 'maxi': 9.5, 'origine': _origine(p, t, doc, ia), **({'sans_serie': True} if t in ('question', 'reponse') else {})})
     n = len(texte['phrases']) + 1
     P.append({'id': f'{len(P) + 1:02d}-fin', 'a': {'mot': f'p{n:02d}', 'plus': -.12}, 'matiere': 'scene', 'scene': 'doc', 'sans_serie': True, 'reglages': {'type': 'fin', 'id': ident, 'ambiance': ambiance, 'flit': {'mot': f'p{n:02d}:culture', 'plus': 0}},
               'sons': [{'son': 'papier', 'quand': .15, 'gain': -10}, {'son': 'papier', 'quand': {'mot': f'p{n:02d}:culture', 'plus': 0}, 'gain': -9}, {'son': 'piece', 'quand': {'mot': f'p{n:02d}:Flit', 'plus': .05}, 'gain': -17}]})

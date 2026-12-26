@@ -239,10 +239,10 @@ def voix_fidele(ecrit, entendu):
 
 
 def licence_permise(l):
-    """Domaine public, CC0, CC BY ou CC BY-SA. Une licence sans usage commercial ou sans modification est refusée, une licence vide aussi."""
+    """Domaine public ou CC0 SEULEMENT (fondateur, 26/12/2026) : rien de légal ne s'écrit dans l'image, donc aucune œuvre qui exige d'y être créditée (CC BY)."""
     t = re.sub(r'[\s_]+', ' ', (l or '').lower()).strip()
-    if re.search(r'\bn[cd]\b|noncommercial|noderiv', t.replace('-', ' ')): return False
-    return bool(re.search(r'public domain|domaine public|\bpdm?\b|\bcc0\b|no known copyright|\bcc[ -]by(?:[ -]sa)?\b', t))
+    if re.search(r'\bby\b|\bn[cd]\b|noncommercial|noderiv|attribution', t.replace('-', ' ')): return False
+    return bool(re.search(r'public domain|domaine public|\bpdm?\b|\bcc0\b|no known copyright', t))
 
 
 def peut_publier(controles, episode, reglage):
