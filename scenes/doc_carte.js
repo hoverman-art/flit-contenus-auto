@@ -48,7 +48,7 @@ export async function creer(kit, o) {
   const A = await troupe(o.guerre.a, -1, o.guerre.miroirA), B = await troupe(o.guerre.b, 1, o.guerre.miroirB), rangs = [];
   for (const [t, dz, dx, q] of [[A, -.42, -.35, 1], [B, -.42, .35, 1]]) { const r = await troupe(t === A ? o.guerre.a : o.guerre.b, t.cote, t === A ? o.guerre.miroirA : o.guerre.miroirB); rangs.push({...r, dz, dx}); }
   const villes = (o.guerre.villes || []).map((q) => lieu(q)), F = feu(kit, villes.map((q, i) => ({x: q.x, y: q.y, z: q.z, de: tg - .1 + i * .16, taille: [.42, .34, .3, .26][i % 4]})), {lumiere: 11}); scene.add(F);
-  const fu = fumee(kit, villes.map((q, i) => ({x: q.x, y: q.y + .35, z: q.z, de: tg - .05 + i * .16, n: 30, taille: [.8, .66, .58, .5][i % 4], vent: 1.1, haut: 3.1})), {clair: '#D8C3AC', sombre: '#6A564A', vie: 2.3, lueur: .1}); scene.add(fu);
+  const fu = fumee(kit, villes.map((q, i) => ({x: q.x, y: q.y + .35, z: q.z, de: tg - .05 + i * .16, n: 30, taille: [.8, .66, .58, .5][i % 4], vent: 1.1, haut: 3.1})), {clair: '#D8C3AC', sombre: '#6A564A', vie: 2.3, lueur: .22}); scene.add(fu);
   const choc = tg + .42, bas = G.clone(); bas.y += taille * .55;
   const E = eclats(46, {x: bas.x, y: bas.y, z: bas.z + .1, de: choc, force: 3.4, gravite: 7, taille: .045, vie: .75, ouvert: 1.1, vers: [0, .5, .3]}), pous = fumee(kit, [{x: G.x, y: G.y + .05, z: G.z + .25, de: choc - .06, n: 12, taille: .5, vent: 0, haut: .55, jusqua: choc + 1.2}], {clair: '#E9DBC0', sombre: '#A48F72', graine: 31, vie: 1.1}); scene.add(E, pous);
 
@@ -72,10 +72,10 @@ export async function creer(kit, o) {
     const nuit = doux(part(t, tg - .25, .5)), jour = doux(part(t, td - .35, .8));                // la lumière change deux fois : la braise de la guerre, puis l'or du départ
     soleil.color.set('#FFE7C4').lerp(new THREE.Color('#FF9A5A'), nuit * (1 - .8 * jour)); soleil.intensity = 4.2 - 1.7 * nuit + 1.9 * jour; ciel.color.set('#AFC2E6'); ciel.intensity = 1.0 - .3 * nuit + .1 * jour; ambiance.color.set('#9FB0D0'); ambiance.groundColor.set('#5A4638'); ambiance.intensity = .38; developpe.exposition.value = .92 * (1 + .5 * Math.max(0, secousse(t, choc, .5, 3)));
     // les troupes se dressent, reculent d'un pas, puis se jettent l'une sur l'autre ; après le choc elles tiennent, épaule contre épaule
-    const lever = (k) => -Math.PI / 2 * (1 - rebond(part(t, tg - .42 + k, .42)));
+    const lever = (k) => -Math.PI / 2 * (1 - rebond(part(t, tg - .28 + k, .34)));
     for (const r of [A, B, ...rangs]) { const k = r.dz ? .08 : 0, elan = doux(part(t, tg - .02 + k, .22)), charge = entree(part(t, tg + .18 + k, .26)), tient = t > choc ? .07 * Math.sin((t - choc) * 7 + r.cote + k * 20) * Math.exp(-.35 * (t - choc)) : 0, recul = secousse(t, choc, .16, 15), s = r.cote, ec = taille * (o.guerre.ecart || .5);
       const loin = s * (ec + 1.15 + .22 * elan - 1.37 * charge) + (r.dx || 0) + s * Math.abs(recul) + tient, cs = Math.cos(face), sn = Math.sin(face), dz = r.dz || 0, x = G.x + loin * cs + dz * sn, z = G.z - loin * sn + dz * cs;
-      r.g.position.set(x, pt(x / LARGE + .5, z / P + .5) - .03, z); r.g.rotation.set(0, face, 0); r.g.rotateX(lever(k)); r.g.visible = t > tg - .42 + k; const sens = r.d.scale.x < 0 ? -1 : 1;
+      r.g.position.set(x, pt(x / LARGE + .5, z / P + .5) - .03, z); r.g.rotation.set(0, face, 0); r.g.rotateX(lever(k)); r.g.visible = t > tg - .28 + k; const sens = r.d.scale.x < 0 ? -1 : 1;
       r.d.pose({penche: -s * sens * (.16 * charge - .07 * elan * (1 - charge) + .05 * tient), souffle: Math.sin(t * 9 + s)}); r.d.position.y = Math.abs(Math.sin(t * 15 + k * 30)) * .05 * charge * (t < choc ? 1 : .35); }
     F.maj(t); fu.maj(t); E.maj(t); pous.maj(t); po.maj(t);
     if (temple) { temple.rotation.x = -Math.PI / 2 * (1 - amorti(part(t, td, .9) * 1.4)); temple.visible = t > td; }

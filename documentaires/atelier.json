@@ -1,32 +1,18 @@
 {
  "images": [
   {
-   "nom": "galere7",
+   "nom": "temple7",
    "l": 1024,
    "h": 1024,
    "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: an ancient Roman war galley seen exactly from the side, sailing to the left, one long row of oars on the hull, one big square striped red and white sail on a single mast, curved stern, bronze ram at the front. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one small ancient Roman temple seen from the front, slightly from the left, six columns, triangular pediment, red tiled roof, wide stone steps. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
   },
   {
-   "nom": "galere21",
+   "nom": "temple21",
    "l": 1024,
    "h": 1024,
    "graine": 21,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: an ancient Roman war galley seen exactly from the side, sailing to the left, one long row of oars on the hull, one big square striped red and white sail on a single mast, curved stern, bronze ram at the front. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "chef7",
-   "l": 768,
-   "h": 1152,
-   "graine": 7,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul as army commander, bare head, muscle bronze breastplate, long red cloak flying behind him, standing, facing left, right arm stretched out pointing to the left. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
-  },
-  {
-   "nom": "chef21",
-   "l": 768,
-   "h": 1152,
-   "graine": 21,
-   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one ancient Roman consul as army commander, bare head, muscle bronze breastplate, long red cloak flying behind him, standing, facing left, right arm stretched out pointing to the left. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no shadow, no frame, no text, no letters."
+   "prompt": "Vintage hand coloured engraving from a nineteenth century encyclopedia: one small ancient Roman temple seen from the front, slightly from the left, six columns, triangular pediment, red tiled roof, wide stone steps. Fine black ink hatching lines, flat watercolour tints, strong clean outline. The whole subject is visible, centered, isolated on a plain pure white background, nothing around it, no ground, no sky, no shadow, no frame, no text, no letters."
   }
  ]
 }
