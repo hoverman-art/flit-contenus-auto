@@ -101,7 +101,9 @@
    "reglages": {
     "id": "nouvel-an",
     "fond": "toits",
-    "fondH": 15,
+    "fondH": 20,
+    "fondY": 2.4,
+    "fondTeinte": "#C6CEEA",
     "avant": {
      "haut": "DÉCEMBRE",
      "grand": "31"
@@ -112,7 +114,7 @@
     },
     "arrache": 0.42,
     "titreH": 0.64,
-    "titreY": 4.5,
+    "titreY": 4.28,
     "titre": [
      "Pourquoi l'année",
      "commence le",
@@ -202,7 +204,7 @@
     }
    ],
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "02-mars",
@@ -295,7 +297,7 @@
     }
    ],
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "03-preuve",
@@ -310,7 +312,7 @@
       "lettres": "SEPTEMBRE",
       "garde": 6,
       "vaut": 7,
-      "quand": 0.12,
+      "quand": -0.12,
       "quandVaut": {
        "mot": "p03:septième",
        "plus": 0.1
@@ -361,7 +363,7 @@
       {
        "x": 0,
        "y": 0.75,
-       "vue": 10.9,
+       "vue": 11.7,
        "dx": 0.6,
        "dy": 0.5,
        "z": 0.3
@@ -375,7 +377,7 @@
       {
        "x": 0,
        "y": 0.65,
-       "vue": 10.7,
+       "vue": 11.4,
        "dx": -0.2,
        "dy": 0.5,
        "z": 0.3
@@ -385,8 +387,8 @@
       5.5,
       {
        "x": 0,
-       "y": 0.45,
-       "vue": 10.4,
+       "y": 0.5,
+       "vue": 11.1,
        "dx": -0.9,
        "dy": 0.4,
        "z": 0.3
@@ -447,7 +449,7 @@
     }
    ],
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "04-compte",
@@ -493,9 +495,9 @@
      [
       0,
       {
-       "x": 0.75,
-       "y": 4.2,
-       "vue": 8.2,
+       "x": 0.45,
+       "y": 4.5,
+       "vue": 8.6,
        "dx": -0.8,
        "dy": 0.4,
        "z": 0
@@ -504,9 +506,9 @@
      [
       0.7,
       {
-       "x": 0.75,
-       "y": 3.0,
-       "vue": 10.4,
+       "x": 0.4,
+       "y": 3.2,
+       "vue": 11.0,
        "dx": -0.4,
        "dy": 0.3,
        "z": 0
@@ -515,9 +517,9 @@
      [
       1.7,
       {
-       "x": 0.75,
-       "y": 1.75,
-       "vue": 12.4,
+       "x": 0.35,
+       "y": 2.0,
+       "vue": 12.8,
        "dx": 0.4,
        "dy": 0.3,
        "z": 0
@@ -526,9 +528,9 @@
      [
       2.3,
       {
-       "x": 0.75,
-       "y": 1.7,
-       "vue": 12.0,
+       "x": 0.35,
+       "y": 1.95,
+       "vue": 12.4,
        "dx": 0.7,
        "dy": 0.2,
        "z": 0
@@ -632,7 +634,7 @@
     }
    ],
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "05-guerre",
@@ -866,7 +868,7 @@
    ],
    "ambiance": "mer",
    "ambiance_gain": -24,
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "06-porte",
@@ -878,8 +880,9 @@
     "porteH": 10.4,
     "devant": {
      "image": "consuldos",
-     "h": 4.2
+     "h": 4.3
     },
+    "chaineY": 3.45,
     "garde": "legion",
     "ecriteau": [
      [
@@ -904,7 +907,7 @@
       0,
       {
        "x": 0,
-       "y": -1.2,
+       "y": -1.0,
        "vue": 11.5,
        "dx": -1.6,
        "dy": 0.3,
@@ -915,7 +918,7 @@
       0.8,
       {
        "x": 0,
-       "y": -0.2,
+       "y": 0.2,
        "vue": 12.6,
        "dx": -0.4,
        "dy": 0.6,
@@ -926,8 +929,8 @@
       2.6,
       {
        "x": 0,
-       "y": 0,
-       "vue": 11.2,
+       "y": 0.4,
+       "vue": 11.4,
        "dx": 0.7,
        "dy": 0.4,
        "z": -1
@@ -961,7 +964,7 @@
    "ambiance": "vent",
    "ambiance_gain": -20,
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "07-roue",
@@ -1160,7 +1163,7 @@
      "gain": -5
     }
    ],
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "08-saisons",
@@ -1274,19 +1277,19 @@
       },
       {
        "x": 0,
-       "y": 5.6,
-       "vue": 14,
+       "y": 5.9,
+       "vue": 14.6,
        "dx": 0.4,
        "dy": 0.8,
        "z": -4
       }
      ],
      [
-      5.56,
+      5.3,
       {
        "x": 0,
-       "y": 3.6,
-       "vue": 18.5,
+       "y": 1.4,
+       "vue": 22.5,
        "dx": -0.6,
        "dy": 0.8,
        "z": -4
@@ -1355,7 +1358,7 @@
     }
    ],
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "09-edit",
@@ -1365,12 +1368,17 @@
     "id": "nouvel-an",
     "portrait": "doc1",
     "annee": "1564",
+    "plaqueY": 1.68,
     "quandAnnee": {
      "mot": "p10:1564",
      "plus": 0
     },
     "main": "main",
-    "mainH": 2.4,
+    "mainH": 2.5,
+    "mainPointe": [
+     -0.355,
+     0
+    ],
     "carte": "france",
     "acte": {
      "titre": "ÉDIT DU ROI",
@@ -1419,10 +1427,6 @@
       0.65
      ],
      [
-      0.38,
-      0.68
-     ],
-     [
       0.52,
       0.72
      ],
@@ -1462,9 +1466,9 @@
       0,
       {
        "x": 0.1,
-       "y": 2.7,
+       "y": 2.0,
        "z": -3,
-       "d": 7.0,
+       "d": 7.3,
        "tour": -7,
        "haut": 0
       }
@@ -1476,7 +1480,7 @@
       },
       {
        "x": 0,
-       "y": 2.15,
+       "y": 1.85,
        "z": -3,
        "d": 9.6,
        "tour": 4,
@@ -1489,10 +1493,10 @@
        "plus": -0.15
       },
       {
-       "x": 0.15,
+       "x": 0.22,
        "y": 0.3,
        "z": 1.2,
-       "d": 7.2,
+       "d": 7.6,
        "tour": 6,
        "haut": 40
       }
@@ -1503,10 +1507,10 @@
        "plus": 0.2
       },
       {
-       "x": 0.1,
+       "x": 0.2,
        "y": 0.2,
        "z": 1.1,
-       "d": 6.9,
+       "d": 7.4,
        "tour": 3,
        "haut": 43
       }
@@ -1591,7 +1595,7 @@
    "ambiance": "brasier",
    "ambiance_gain": -26,
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   },
   {
    "id": "10-reponse",
@@ -1600,7 +1604,155 @@
    "reglages": {
     "id": "nouvel-an",
     "fond": "toits",
-    "fondH": 17,
+    "fondH": 20,
+    "fondY": 6.6,
+    "fondTeinte": "#C6CEEA",
+    "apres": {
+     "haut": "JANVIER",
+     "grand": "1"
+    },
+    "y": 0.95,
+    "sol": -2.3,
+    "reste": {
+     "haut": "DÉCEMBRE",
+     "grand": "31"
+    },
+    "papiers": 30,
+    "artifices": [
+     [
+      -2.6,
+      5.2,
+      0.2,
+      2.4,
+      "#FFC45A"
+     ],
+     [
+      2.6,
+      4.6,
+      1.5,
+      2.4,
+      "#8FB8FF"
+     ],
+     [
+      -2.4,
+      5.6,
+      3.1,
+      2.4,
+      "#FF6A4A"
+     ]
+    ],
+    "causes": [
+     {
+      "image": "legion",
+      "quand": {
+       "mot": "p11:guerre",
+       "plus": -0.15
+      },
+      "texte": "une guerre",
+      "cote": "g",
+      "x": -1.65,
+      "h": 2.4,
+      "tx": -1.55,
+      "ty": 0.45
+     },
+     {
+      "image": "doc1",
+      "quand": {
+       "mot": "p11:roi",
+       "plus": -0.2
+      },
+      "texte": "un roi",
+      "cote": "d",
+      "x": 1.62,
+      "h": 2.5,
+      "cadre": true,
+      "tx": 1.62,
+      "ty": 0.55
+     }
+    ],
+    "appareil": [
+     [
+      0,
+      {
+       "x": 0,
+       "y": 0.75,
+       "vue": 9.6,
+       "dx": 1.2,
+       "dy": 0.4,
+       "z": 0.3
+      }
+     ],
+     [
+      2.2,
+      {
+       "x": 0,
+       "y": 0.5,
+       "vue": 11.6,
+       "dx": 0.5,
+       "dy": 0.5,
+       "z": 0.3
+      }
+     ],
+     [
+      {
+       "mot": "p12",
+       "plus": 0
+      },
+      {
+       "x": 0,
+       "y": 0.25,
+       "vue": 11.2,
+       "dx": -0.7,
+       "dy": 0.3,
+       "z": 0.3
+      }
+     ]
+    ]
+   },
+   "sons": [
+    {
+     "son": "bouquet",
+     "quand": 0.2,
+     "gain": -15
+    },
+    {
+     "son": "armes",
+     "quand": {
+      "mot": "p11:guerre",
+      "plus": 0
+     },
+     "gain": -10
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p11:guerre",
+      "plus": 0.15
+     },
+     "gain": -7
+    },
+    {
+     "son": "pose",
+     "quand": {
+      "mot": "p11:roi",
+      "plus": 0.1
+     },
+     "gain": -6
+    }
+   ],
+   "matiere": "scene",
+   "passes": 8
+  },
+  {
+   "id": "11-flit",
+   "a": "p12",
+   "scene": "doc_page",
+   "reglages": {
+    "id": "nouvel-an",
+    "fond": "toits",
+    "fondH": 20,
+    "fondY": 6.6,
+    "fondTeinte": "#C6CEEA",
     "apres": {
      "haut": "JANVIER",
      "grand": "1"
@@ -1617,20 +1769,6 @@
     },
     "papiers": 170,
     "artifices": [
-     [
-      -2.6,
-      5.2,
-      0.2,
-      2.4,
-      "#FFC45A"
-     ],
-     [
-      2.6,
-      4.6,
-      1.5,
-      2.4,
-      "#8FB8FF"
-     ],
      [
       -2.4,
       5.6,
@@ -1721,67 +1859,53 @@
       "plus": -0.05
      },
      "h": 4.4,
-     "nomY": 4.6,
-     "sousY": 3.35
+     "nomY": 4.55,
+     "sousY": 3.3
     },
     "appareil": [
      [
       0,
       {
        "x": 0,
-       "y": 1.4,
-       "vue": 8.2,
-       "dx": 1.2,
-       "dy": 0.4,
-       "z": 0.3
-      }
-     ],
-     [
-      2.2,
-      {
-       "x": 0,
-       "y": 0.5,
-       "vue": 11.6,
-       "dx": 0.5,
-       "dy": 0.5,
-       "z": 0.3
-      }
-     ],
-     [
-      {
-       "mot": "p12",
-       "plus": 0
-      },
-      {
-       "x": 0,
-       "y": 0.25,
-       "vue": 11.2,
-       "dx": -0.7,
+       "y": 1.0,
+       "vue": 10.2,
+       "dx": -1.0,
        "dy": 0.3,
        "z": 0.3
       }
      ],
      [
-      {
-       "mot": "p12",
-       "plus": 1.0
-      },
+      0.95,
       {
        "x": 0,
-       "y": 0.6,
-       "vue": 11.4,
-       "dx": -0.3,
+       "y": 0.75,
+       "vue": 9.4,
+       "dx": -0.4,
        "dy": 0.2,
        "z": 0.3
       }
      ],
      [
-      10,
+      {
+       "mot": "p12:Flit",
+       "plus": 0.1
+      },
       {
        "x": 0,
-       "y": 0.6,
-       "vue": 11.0,
-       "dx": 0.8,
+       "y": 0.95,
+       "vue": 11.8,
+       "dx": 0.2,
+       "dy": 0.2,
+       "z": 0.3
+      }
+     ],
+     [
+      5.2,
+      {
+       "x": 0,
+       "y": 0.95,
+       "vue": 11.4,
+       "dx": 0.9,
        "dy": 0.1,
        "z": 0.3
       }
@@ -1789,35 +1913,6 @@
     ]
    },
    "sons": [
-    {
-     "son": "bouquet",
-     "quand": 0.2,
-     "gain": -15
-    },
-    {
-     "son": "armes",
-     "quand": {
-      "mot": "p11:guerre",
-      "plus": 0
-     },
-     "gain": -10
-    },
-    {
-     "son": "pose",
-     "quand": {
-      "mot": "p11:guerre",
-      "plus": 0.15
-     },
-     "gain": -7
-    },
-    {
-     "son": "pose",
-     "quand": {
-      "mot": "p11:roi",
-      "plus": 0.1
-     },
-     "gain": -6
-    },
     {
      "son": "dechire",
      "quand": {
@@ -1876,7 +1971,7 @@
     }
    ],
    "matiere": "scene",
-   "passes": 4
+   "passes": 8
   }
  ]
 }
