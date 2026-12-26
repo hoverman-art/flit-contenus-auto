@@ -20,17 +20,17 @@ FORMES = [(r'shield', 0, r'\bround\b', 'tall curved rectangular red legionary sh
           (r'helmet', 1, r'\bcrest(?:ed)?\b', 'simple conical iron helmet with a nose guard'),
           (r'bell', 1, r'\b(?:cast iron|large|yoke)\b', 'plain smooth bronze church bell with one round loop on top, hanging from a rough wooden beam'),
           (r'crown', 1, r'\b(?:arch\w*|velvet)\b', 'open gold circlet with fleur de lys points')]
-# ce qu'il dessine TOUJOURS faux, quoi qu'on écrive (quatre tirages sur quatre, 26/12/2026) : un casque romain vide reçoit une visière et un col, un glaive reçoit
-# une garde en croix. Le même casque porté par un soldat est juste ; des lances n'ont rien à rater.
-AUTREMENT = [(r'helmet', 0, '{} officer standing, full body, wearing an open bronze helmet with a red crest, face fully visible, red cloak, bronze breastplate, white tunic with leather strips, sandals'),
+# ce qu'il dessine TOUJOURS faux, quoi qu'on écrive (cinq tirages sur cinq, 26/12/2026) : un casque romain, vide ou porté, reçoit un masque de métal, un glaive reçoit
+# une garde en croix. Un chef tête nue, des lances croisées disent la même chose et n'ont rien à rater.
+AUTREMENT = [(r'helmet', 0, 'one {} army commander standing, full body, bareheaded, short dark hair, clean shaven, long red cloak, bronze muscled breastplate, white tunic with leather strips, sandals, one arm pointing forward'),
              (r'sword|gladius|dagger', 0, 'two crossed {} spears, long pale wooden shafts, narrow iron points, tied in the middle with a red ribbon')]
 # (ce que la demande nomme, l'époque, le nom du trait, ce qu'on demande à l'œil) : vrai, le dessin est refusé
 TRAITS = [(r'helmet', None, 0, 'visiere', "vrai si du métal couvre la bouche, le nez ou le menton, ou ne laisse que des fentes pour les yeux"),
           (r'helmet', r'wearing|soldier|legionar|officer|general|m[ae]n', 0, 'col', "vrai si une collerette de métal entoure le cou, sous le casque"),
-          (r'sword|gladius|dagger|officer|soldier|legionar', None, 0, 'croix', "vrai si on voit une épée dont la garde est une barre en croix, plus large que la lame des deux côtés"),
+          (r'sword|gladius|dagger', None, 0, 'croix', "vrai si on voit une épée dont la garde est une barre en croix, plus large que la lame des deux côtés"),
           (r'shield', None, 0, 'rond', "vrai si le bouclier est un disque, rond comme une assiette"),
           (r'bell', None, 1, 'joug', "vrai si la cloche pend à une pièce de MÉTAL épaisse et découpée, au lieu d'une poutre de bois ou d'un simple anneau"),
-          (r'm[ae]n|wom[ae]n|king|people|soldier|peasant|merchant|baker|famil\w+', None, None, 'moderne', "vrai si un vêtement, une coiffure ou un objet est d'une époque plus récente que la phrase")]
+          (r'm[ae]n|wom[ae]n|king|queen|people|soldier|commander|monk|peasant|merchant|baker|famil\w+', None, None, 'moderne', "vrai si un vêtement, une coiffure ou un objet est d'une époque plus récente que la phrase")]
 # ce qui trahit une époque, dit à l'œil qui juge
 REPERES = """casque : romain ou grec antique, le visage reste découvert ou presque ; une visière, une plaque percée de fentes, un gorgerin, c'est le Moyen Âge ou après.
 épée : le glaive romain est court et large, avec une petite garde de bois ovale ; une garde en croix à deux branches qui dépassent, c'est le Moyen Âge.

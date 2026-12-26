@@ -3,7 +3,7 @@
  "question": "Pourquoi l'année commence le 1er janvier ?",
  "essai": 11,
  "fiche": "documentaires/fiche-nouvel-an.json",
- "reprise": 8,
+ "reprise": 9,
  "redecouper": 2,
  "etiquettes": {
   "Départ": "Premier mois",
@@ -12,7 +12,7 @@
   "Changement": "Ou mars, ou Pâques"
  },
  "dessins": {
-  "casque": "one ancient roman general standing, full body, wearing an open bronze helmet with a red crest, face fully visible, long red cloak, bronze muscled breastplate, white tunic with leather strips, sandals, one arm pointing forward",
+  "casque": "one ancient roman army commander standing, full body, bareheaded, short dark hair, clean shaven, long red cloak, bronze muscled breastplate, white tunic with leather strips, sandals, one arm pointing forward",
   "epee": "two crossed ancient roman spears, long pale wooden shafts, narrow iron points, tied in the middle with a red ribbon",
   "bouclier": "an ancient roman legionary scutum, tall curved rectangular red shield standing upright, golden wings and lightning painted on it, one round iron boss in the center",
   "cloche": {
