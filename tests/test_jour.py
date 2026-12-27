@@ -24,7 +24,7 @@ def film(nom='bon', duree=50, taille='1080x1920', volume=1.0):
 
 
 def fiche(f, **k):
-    return {'release': 'film-castor', 'sha256': hashlib.sha256(open(f, 'rb').read()).hexdigest(), 'titre': 'Il ne manque que toi', 'sujet': 'Culture générale', 'quiz': 'https://flitnco.com/quiz?q=Culture%20g%C3%A9n%C3%A9rale',
+    return {'release': 'film-castor', 'sha256': hashlib.sha256(open(f, 'rb').read()).hexdigest(), 'valide': {'version': 'hybride', 'le': '2026-12-28'}, 'titre': 'Il ne manque que toi', 'sujet': 'Culture générale', 'quiz': 'https://flitnco.com/quiz?q=Culture%20g%C3%A9n%C3%A9rale',
             'legendes': {'tiktok': 'Viens jouer.', 'instagram': 'Viens jouer.', 'linkedin': 'Jouez.', 'youtube': {'titre': 'Il ne manque que toi', 'description': 'Le castor.'}}, **k}
 
 
@@ -72,6 +72,14 @@ def passer():
 
 
 QUATRE, TROIS = ['instagram', 'linkedin', 'tiktok', 'youtube'], ['instagram', 'linkedin', 'tiktok']
+
+
+def test_un_film_sans_version_hybride_validee_ne_part_pas():
+    """Fondateur, 27/12/2026 : « ne jamais laisser une vidéo marquée programmée si sa version hybride n'est pas validée »."""
+    bonne = fiche(film())
+    for valide in (None, {}, True, {'version': 'hybride'}, {'version': 'ancienne', 'le': '2026-12-28'}, {'version': 'hybride', 'le': 'demain'}):
+        non = castor.reproches_fiche({**bonne, 'valide': valide}); assert any('hybride' in x for x in non), (valide, non)
+    assert castor.reproches_fiche({**bonne, 'valide': {'version': 'hybride', 'le': '2026-12-28'}}) == []
 
 
 def test_le_film_du_castor_part_une_fois_sur_les_quatre_reseaux():

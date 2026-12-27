@@ -1,7 +1,7 @@
 """Les films du castor (fondateur, 26/12/2026 : « des video viral meme pour les pub donc aussi longue que les documentaire »), le mardi et le samedi.
 La file est etat/films_castor.json, remplie par la session principale, film par film, APRÈS les avoir regardés en entier :
   {"2026-12-29": {"release": "film-castor-2912", "sha256": "empreinte de video.mp4", "titre": "Il ne manque que toi", "sujet": "Culture générale",
-                  "quiz": "https://flitnco.com/quiz?q=Culture%20g%C3%A9n%C3%A9rale", "ia": true,
+                  "quiz": "https://flitnco.com/quiz?q=Culture%20g%C3%A9n%C3%A9rale", "ia": true, "valide": {"version": "hybride", "le": "2026-12-28"},
                   "legendes": {"tiktok": "…", "instagram": "…", "linkedin": "…", "youtube": {"titre": "…", "description": "…"}}}}
 `release` : une release BROUILLON de ce dépôt qui porte video.mp4 (personne ne la voit). Rien ne part si l'empreinte n'est pas celle du film regardé,
 si le film n'a pas la forme voulue ou si une légende manque : un carrousel prend alors sa place (jour.py), jamais un film raté."""
@@ -37,6 +37,8 @@ def reproches_fiche(f):
     if not isinstance(f, dict): return ['fiche illisible']
     non = [f'{c} manquant' for c in ('release', 'sha256', 'titre') if not str(f.get(c) or '').strip()]
     if not re.fullmatch(r'[0-9a-f]{64}', str(f.get('sha256') or '')): non.append('empreinte sha256 mal écrite')
+    v = f.get('valide') if isinstance(f.get('valide'), dict) else {}      # le verrou de version (fondateur, 27/12/2026) : posé par la session principale après son accord, jamais avant
+    if v.get('version') != 'hybride' or not re.fullmatch(r'20\d\d-\d\d-\d\d', str(v.get('le') or '')): non.append('version hybride pas validée par le fondateur')
     if not _lien(f.get('quiz')): return non + ['le lien du quiz n’est pas une adresse https de flitnco.com']
     L = f.get('legendes') or {}; yt = L.get('youtube') if isinstance(L.get('youtube'), dict) else {}
     non += [f'légende {r} manquante' for r in MAXI if not str(L.get(r) or '').strip()] + [f'YouTube sans {c}' for c in ('titre', 'description') if not str(yt.get(c) or '').strip()]
