@@ -1,0 +1,277 @@
+{
+ "jour": {
+  "date": "L'INFO CULTURE DU 28 DÉCEMBRE",
+  "couverture": {
+   "photo": "jour/2812/couverture.jpg",
+   "zoom": 1,
+   "pos": "50% 50%",
+   "ty": 0,
+   "titre": [
+    {
+     "t": "QUELLE VILLE BÂTIT DES "
+    },
+    {
+     "t": "PALAIS DE GLACE",
+     "h": true
+    },
+    {
+     "t": " CHAQUE HIVER ?"
+    }
+   ],
+   "aussi": "Et aussi : un poisson de 148 ans, Harry Potter, LeBron James",
+   "credit": "Palais de glace à Harbin, en 2009 : Rincewind42 from China, CC BY 2.0"
+  },
+  "actus": [
+   {
+    "rubrique": "CHINE",
+    "photo": "jour/2812/harbinlavilledeglace1.jpg",
+    "zoom": 1,
+    "pos": "50% 50%",
+    "ty": -300,
+    "phrase": "À Harbin, en Chine, la ville de glace couvre 125 hectares",
+    "detail": "Palais, tours, toboggans géants : il a fallu 400 000 m³ de glace et de neige, et plus de 10 000 personnes. Une partie de la glace vient de la rivière Songhua, le reste attendait depuis l’hiver dernier. Il y fait moins 20 degrés. En mars, tout aura fondu. En photo : une édition passée.",
+    "sources": "Sources : franceinfo, Le Quotidien du Peuple, Global Times",
+    "credit": "Palais de glace à Harbin, en 2009 : Rincewind42 from China, CC BY 2.0"
+   },
+   {
+    "rubrique": "NATURE",
+    "photo": "jour/2812/buffalograndebouche1.jpg",
+    "zoom": 1,
+    "pos": "50% 50%",
+    "ty": -300,
+    "large": true,
+    "phrase": "Un poisson d’eau douce né en 1876 a vécu 148 ans, selon des biologistes",
+    "detail": "C’est un buffalo à grande bouche, d’Amérique du Nord. Son âge se lit dans de petites pierres de son oreille, qui prennent un cerne par an, comme un arbre. Et il ne semble pas décliner en vieillissant. On le confond avec la carpe commune, qui vit environ cinquante ans.",
+    "sources": "Sources : franceinfo, ZME Science",
+    "credit": "Buffalo à grande bouche : Merlordin, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "SÉRIES",
+    "photo": "jour/2812/poudlarddanslasrieharryp1.jpg",
+    "zoom": 1,
+    "pos": "50% 50%",
+    "ty": -300,
+    "phrase": "« Harry Potter » devient une série : les deux premiers épisodes sont là",
+    "detail": "Ils sont sur HBO Max depuis le 25 décembre. La première saison raconte tout le premier livre, en huit épisodes. La suite arrive en janvier, un épisode par semaine. En photo : la maquette de Poudlard qui a servi aux films, exposée aux studios de Leavesden, près de Londres.",
+    "sources": "Sources : franceinfo, Gameblog",
+    "credit": "Maquette de Poudlard : CapStudio, Clementp.fr, CC BY‑SA 4.0"
+   },
+   {
+    "rubrique": "BASKET",
+    "photo": "jour/2812/lebronjamescontresonfils1.jpg",
+    "zoom": 1,
+    "pos": "50.0% 0.0%",
+    "ty": 0,
+    "phrase": "LeBron James affronte son fils Bronny : une première dans l’histoire de la NBA",
+    "detail": "C’était le 25 décembre à Los Angeles. Le père, 41 ans, joue pour Philadelphie, le fils pour les Lakers. Philadelphie gagne 126 à 104, avec 24 points de LeBron. En 2024, ils étaient déjà le premier duo père et fils à jouer dans la même équipe. En photo : LeBron aux Jeux de Paris.",
+    "sources": "Sources : franceinfo, CBS Sports, Sky Sports",
+    "credit": "LeBron James en 2024 : Clément Bardot, CC BY‑SA 4.0"
+   }
+  ],
+  "sujet": "Géographie"
+ },
+ "actus": [
+  {
+   "histoire": "1",
+   "rubrique": "CHINE",
+   "phrase": "À Harbin, en Chine, la ville de glace couvre 125 hectares",
+   "detail": "Palais, tours, toboggans géants : il a fallu 400 000 m³ de glace et de neige, et plus de 10 000 personnes. Une partie de la glace vient de la rivière Songhua, le reste attendait depuis l’hiver dernier. Il y fait moins 20 degrés. En mars, tout aura fondu. En photo : une édition passée.",
+   "sources": "Sources : franceinfo, Le Quotidien du Peuple, Global Times",
+   "images": [
+    "Harbin Ice and Snow World"
+   ],
+   "organisations": [],
+   "sujet": "Harbin, la ville de glace",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "125 hectares de bâtiments en glace : en Chine, le festival de Harbin dresse un village enchanté aux airs de conte de fées",
+     "lien": "https://www.franceinfo.fr/monde/chine/125-hectares-de-batiments-en-glace-en-chine-le-festival-de-harbin-dresse-un-village-enchante-aux-airs-de-conte-de-fees_8345522.html#xtor=RSS-3-%5Bculture%5D"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Snow and Ice World festival in Harbin, China (3238482324).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Snow_and_Ice_World_festival_in_Harbin%2C_China_%283238482324%29.jpg/1920px-Snow_and_Ice_World_festival_in_Harbin%2C_China_%283238482324%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238482324).jpg",
+    "licence": "CC BY 2.0",
+    "auteur": "Rincewind42 from China",
+    "largeur": 2640,
+    "hauteur": 1980,
+    "description": "Palais de glace à Harbin, en 2009"
+   },
+   "photo": "jour/2812/harbinlavilledeglace1.jpg",
+   "credit": "Palais de glace à Harbin, en 2009 : Rincewind42 from China, CC BY 2.0",
+   "cadre": {
+    "pos": "50% 50%",
+    "ty": -300
+   }
+  },
+  {
+   "histoire": "2",
+   "rubrique": "NATURE",
+   "phrase": "Un poisson d’eau douce né en 1876 a vécu 148 ans, selon des biologistes",
+   "detail": "C’est un buffalo à grande bouche, d’Amérique du Nord. Son âge se lit dans de petites pierres de son oreille, qui prennent un cerne par an, comme un arbre. Et il ne semble pas décliner en vieillissant. On le confond avec la carpe commune, qui vit environ cinquante ans.",
+   "sources": "Sources : franceinfo, ZME Science",
+   "images": [
+    "Bigmouth buffalo"
+   ],
+   "organisations": [],
+   "sujet": "Buffalo à grande bouche",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "Les carpes centenaires du Missouri",
+     "lien": "https://www.franceinfo.fr/replay-radio/le-billet-sciences-du-week-end/les-carpes-centenaires-du-missouri_8314308.html#xtor=RSS-3-%5Bsciences%5D"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:100 year old bigmouth buffalo.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/100_year_old_bigmouth_buffalo.jpg/1920px-100_year_old_bigmouth_buffalo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:100_year_old_bigmouth_buffalo.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Merlordin",
+    "largeur": 4076,
+    "hauteur": 1589,
+    "description": "Buffalo à grande bouche"
+   },
+   "photo": "jour/2812/buffalograndebouche1.jpg",
+   "credit": "Buffalo à grande bouche : Merlordin, CC BY‑SA 4.0",
+   "cadre": {
+    "pos": "50% 50%",
+    "ty": -300,
+    "large": true
+   }
+  },
+  {
+   "histoire": "3",
+   "rubrique": "SÉRIES",
+   "phrase": "« Harry Potter » devient une série : les deux premiers épisodes sont là",
+   "detail": "Ils sont sur HBO Max depuis le 25 décembre. La première saison raconte tout le premier livre, en huit épisodes. La suite arrive en janvier, un épisode par semaine. En photo : la maquette de Poudlard qui a servi aux films, exposée aux studios de Leavesden, près de Londres.",
+   "sources": "Sources : franceinfo, Gameblog",
+   "images": [
+    "Hogwarts model Leavesden"
+   ],
+   "organisations": [],
+   "sujet": "Poudlard dans la série Harry Potter",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "\"Pour nous, c'est culte\" : près de 30 ans après la sortie du premier livre, la magie de Harry Potter opère toujours",
+     "lien": "https://www.franceinfo.fr/culture/livres/harry-potter/pour-nous-c-est-culte-pres-de-30-ans-apres-la-sortie-du-premier-livre-la-magie-de-harry-potter-opere-toujours_8344649.html#xtor=RSS-3-%5Bculture%5D"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:Studio model of Hogwarts at Leavesden Studios.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Studio_model_of_Hogwarts_at_Leavesden_Studios.jpg/1920px-Studio_model_of_Hogwarts_at_Leavesden_Studios.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Studio_model_of_Hogwarts_at_Leavesden_Studios.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "CapStudio - Clementp.fr",
+    "largeur": 6000,
+    "hauteur": 4000,
+    "description": "Maquette de Poudlard"
+   },
+   "photo": "jour/2812/poudlarddanslasrieharryp1.jpg",
+   "credit": "Maquette de Poudlard : CapStudio, Clementp.fr, CC BY‑SA 4.0",
+   "cadre": {
+    "pos": "50% 50%",
+    "ty": -300
+   }
+  },
+  {
+   "histoire": "4",
+   "rubrique": "BASKET",
+   "phrase": "LeBron James affronte son fils Bronny : une première dans l’histoire de la NBA",
+   "detail": "C’était le 25 décembre à Los Angeles. Le père, 41 ans, joue pour Philadelphie, le fils pour les Lakers. Philadelphie gagne 126 à 104, avec 24 points de LeBron. En 2024, ils étaient déjà le premier duo père et fils à jouer dans la même équipe. En photo : LeBron aux Jeux de Paris.",
+   "sources": "Sources : franceinfo, CBS Sports, Sky Sports",
+   "images": [
+    "LeBron James"
+   ],
+   "organisations": [],
+   "sujet": "LeBron James contre son fils Bronny",
+   "articles": [
+    {
+     "source": "franceinfo",
+     "titre": "LeBron James devient le premier père à jouer contre son fils en NBA lors de la victoire des Sixers contre les Lakers",
+     "lien": "https://www.franceinfo.fr/sports/basket/nba/lebron-james-devient-le-premier-pere-a-jouer-contre-son-fils-en-nba-lors-de-la-victoire-des-sixers-contre-les-lakers_8345048.html#xtor=RSS-3-%5Bsports%5D"
+    }
+   ],
+   "photo_info": {
+    "titre": "File:LeBron James, Olympic Games 2024.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/LeBron_James%2C_Olympic_Games_2024.jpg/1920px-LeBron_James%2C_Olympic_Games_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:LeBron_James,_Olympic_Games_2024.jpg",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Clément Bardot",
+    "largeur": 2022,
+    "hauteur": 2602,
+    "description": "LeBron James en 2024"
+   },
+   "photo": "jour/2812/lebronjamescontresonfils1.jpg",
+   "credit": "LeBron James en 2024 : Clément Bardot, CC BY‑SA 4.0",
+   "cadre": {
+    "pos": "50.0% 0.0%",
+    "ty": 0
+   }
+  }
+ ],
+ "textes_actus": [
+  [
+   "125 hectares de bâtiments en glace : en Chine, le festival de Harbin dresse un village enchanté aux airs de conte de fées. Imaginez des toboggans géants, des palais ou encore des sculptures entièrement composés de glace… En Chine, le festival de sculptures sur glace et de neige de Harbin vient d'ouvrir ses portes. Découvrez le chantier titanesque derrière ce décor féerique."
+  ],
+  [
+   "Les carpes centenaires du Missouri. Des chercheurs du Minnesota viennent de s’apercevoir que certaines carpes qui nagent dans les cours d’eau d’aujourd’hui sont nées au XIXe siècle. Et plus elles vieillissent, plus elles sont en forme !"
+  ],
+  [
+   "\"Pour nous, c'est culte\" : près de 30 ans après la sortie du premier livre, la magie de Harry Potter opère toujours. Après sept livres et huit films, les aventures de Harry Potter se déclinent désormais en série, dont les deux premiers épisodes sont sortis vendredi 25 décembre. L'occasion de revenir sur les ingrédients du succès planétaire de l'apprenti sorcier imaginé par J.K. Rowling."
+  ],
+  [
+   "LeBron James devient le premier père à jouer contre son fils en NBA lors de la victoire des Sixers contre les Lakers. Le joueur de 41 ans a passé plusieurs minutes sur le parquet face à son fils aîné, Bronny, vendredi."
+  ]
+ ],
+ "habit": {
+  "date": "L'INFO CULTURE DU 28 DÉCEMBRE",
+  "titre": [
+   {
+    "t": "QUELLE VILLE BÂTIT DES "
+   },
+   {
+    "t": "PALAIS DE GLACE",
+    "h": true
+   },
+   {
+    "t": " CHAQUE HIVER ?"
+   }
+  ],
+  "reponse": "Harbin",
+  "aussi": "Et aussi : un poisson de 148 ans, Harry Potter, LeBron James",
+  "titre_tiktok": "Quelle ville bâtit des palais de glace chaque hiver ?",
+  "legende_tiktok": "C’est Harbin, en Chine. Des palais, des tours et des toboggans géants, taillés dans 400 000 m³ de glace et de neige. Une partie de la glace vient de la rivière d’à côté. En mars, tout aura fondu.\n\n🐟 Un poisson d’eau douce né en 1876 aurait vécu 148 ans\n⚡ « Harry Potter » devient une série\n🏀 LeBron James affronte son fils Bronny, une première en NBA\n\nEnvoie ça à quelqu’un qui n’a jamais froid.\n\nTu tiendrais combien de temps par moins 20 ? Réponds en commentaire 👇",
+  "legende_instagram": "❄️ Harbin, en Chine, bâtit chaque hiver des palais de glace. Cette année : 125 hectares, 400 000 m³ de glace et de neige, plus de 10 000 personnes au travail. En mars, tout aura fondu.\n🐟 Un poisson d’eau douce né en 1876 a vécu 148 ans, selon des biologistes\n⚡ « Harry Potter » devient une série : les deux premiers épisodes sont là\n🏀 LeBron James affronte son fils Bronny, une première dans l’histoire de la NBA\n\n🔖 Enregistre ce post pour ton prochain quiz entre amis.\n\nTu tiendrais combien de temps par moins 20 ?",
+  "hashtags": [
+   "#infodujour",
+   "#bonnenouvelle",
+   "#harbin",
+   "#harrypotter",
+   "#nba"
+  ],
+  "sujet_flit": "Géographie",
+  "quiz": "https://flitnco.com/quiz?q=G%C3%A9ographie"
+ },
+ "carrousel": {
+  "format": "carrousel",
+  "quiz": "https://flitnco.com/quiz?q=G%C3%A9ographie",
+  "tiktok": "sp_VLhFwD6j5oJ3e615dXsT",
+  "instagram": "sp_jEy7rhRm1PEtUMUjMfs",
+  "linkedin": "sp_1nK6RE3WtRBkSkI4l5Ks",
+  "heures": {
+   "tiktok": "2026-12-28T17:49:00Z",
+   "instagram": "2026-12-28T07:30:00Z",
+   "linkedin": "2026-12-28T11:15:00Z"
+  },
+  "tiktok_raison": "18 h 49",
+  "comptes": {},
+  "legende_tiktok": "C’est Harbin, en Chine. Des palais, des tours et des toboggans géants, taillés dans 400 000 m³ de glace et de neige. Une partie de la glace vient de la rivière d’à côté. En mars, tout aura fondu.\n\n🐟 Un poisson d’eau douce né en 1876 aurait vécu 148 ans\n⚡ « Harry Potter » devient une série\n🏀 LeBron James affronte son fils Bronny, une première en NBA\n\nEnvoie ça à quelqu’un qui n’a jamais froid.\n\nTu tiendrais combien de temps par moins 20 ? Réponds en commentaire 👇\n\n🎯 Le quiz : tape « Géographie » dans Flit ou sur flitnco.com/quiz\n\nSources : franceinfo, Le Quotidien du Peuple, Global Times, ZME Science, Gameblog, CBS Sports, Sky Sports\nImages : Rincewind42 from China, CC BY 2.0 ; Rincewind42 from China, CC BY 2.0 ; Merlordin, CC BY‑SA 4.0 ; CapStudio, Clementp.fr, CC BY‑SA 4.0 ; Clément Bardot, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #harbin #harrypotter #nba",
+  "legende_instagram": "❄️ Harbin, en Chine, bâtit chaque hiver des palais de glace. Cette année : 125 hectares, 400 000 m³ de glace et de neige, plus de 10 000 personnes au travail. En mars, tout aura fondu.\n🐟 Un poisson d’eau douce né en 1876 a vécu 148 ans, selon des biologistes\n⚡ « Harry Potter » devient une série : les deux premiers épisodes sont là\n🏀 LeBron James affronte son fils Bronny, une première dans l’histoire de la NBA\n\n🔖 Enregistre ce post pour ton prochain quiz entre amis.\n\nTu tiendrais combien de temps par moins 20 ?\n\nEnvie de tester ta culture ? Tape « Géographie » dans Flit ou sur flitnco.com/quiz et joue seul, ou en soirée quiz sur la télé avec tes amis (flitnco.com/soiree-quiz).\n\nSources : franceinfo, Le Quotidien du Peuple, Global Times, ZME Science, Gameblog, CBS Sports, Sky Sports\nImages : Rincewind42 from China, CC BY 2.0 ; Rincewind42 from China, CC BY 2.0 ; Merlordin, CC BY‑SA 4.0 ; CapStudio, Clementp.fr, CC BY‑SA 4.0 ; Clément Bardot, CC BY‑SA 4.0\n\n#infodujour #bonnenouvelle #harbin #harrypotter #nba",
+  "legende_linkedin": "Quelle ville bâtit des palais de glace chaque hiver ?\n\nL'actu culture du jour en 4 points :\n1. À Harbin, en Chine, la ville de glace couvre 125 hectares\n2. Un poisson d’eau douce né en 1876 a vécu 148 ans, selon des biologistes\n3. « Harry Potter » devient une série : les deux premiers épisodes sont là\n4. LeBron James affronte son fils Bronny : une première dans l’histoire de la NBA\n\nJouez ces sujets en soirée quiz d'équipe : https://flitnco.com/soiree-quiz\nOu seul, dans l'application : tapez « Géographie » dans Flit (https://flitnco.com/quiz?q=G%C3%A9ographie).\n\nSources : franceinfo, Le Quotidien du Peuple, Global Times, ZME Science, Gameblog, CBS Sports, Sky Sports\n\n#culture #actualité #soireequiz",
+  "erreurs": {}
+ }
+}
