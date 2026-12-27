@@ -33,7 +33,11 @@ def img(chemin, style):
     return f'<img src="@img/{chemin}" alt="" style="{style}">'
 
 
-def fond(photo, pos='50% 50%', zoom=1, ty=0):
+def fond(photo, pos='50% 50%', zoom=1, ty=0, large=False):
+    if large:  # un poisson, un panorama : la photo entière entre le logo et la pastille, sur elle même floutée (27/12/2026)
+        src = photo if photo.endswith('.jpg') else f'carrousel/{photo}.jpg'
+        return (img(src, f'position:absolute;left:-60px;top:-60px;width:{W + 120}px;height:{H + 120}px;object-fit:cover;filter:blur(38px) brightness(.55)')
+                + img(src, f'position:absolute;left:0;top:150px;width:{W}px;height:540px;object-fit:contain;filter:saturate(1.1) contrast(1.03)'))
     masque = ';-webkit-mask-image:linear-gradient(#000 62%,transparent 99%);mask-image:linear-gradient(#000 62%,transparent 99%)' if ty < 0 else ''
     return img(photo if photo.endswith('.jpg') else f'carrousel/{photo}.jpg', f'position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover;object-position:{pos};'
                                           f'transform:translateY({ty}px) scale({zoom});filter:saturate(1.1) contrast(1.03){masque}')
@@ -78,7 +82,7 @@ def couverture(j):
     longueur = len(''.join(m['t'] for m in c['titre']))
     taille = 88 if longueur <= 42 else 78 if longueur <= 58 else 70
     return ''.join([
-        fond(c['photo'], c.get('pos', '50% 50%'), c.get('zoom', 1), c.get('ty', 0)), degrade(30), logo(78, 56, 40), credit(c['credit']),
+        fond(c['photo'], c.get('pos', '50% 50%'), c.get('zoom', 1), c.get('ty', 0), c.get('large', False)), degrade(30), logo(78, 56, 40), credit(c['credit']),
         f'<div style="position:absolute;left:60px;right:60px;bottom:{1350 - 1030}px;text-align:center;font-family:{F};font-weight:900;font-size:{taille}px;'
         f'line-height:1.16;color:{PAPIER};letter-spacing:-1px">{titre}</div>',
         f'<div style="position:absolute;left:80px;right:80px;top:1056px;text-align:center;font-family:{F};font-weight:800;font-size:30px;'
@@ -91,7 +95,7 @@ def couverture(j):
 
 def actu(a, n):
     return ''.join([
-        fond(a['photo'], a.get('pos', '50% 50%'), a.get('zoom', 1), a.get('ty', 0)), degrade(), logo(78, 56, 40), credit(a['credit']),
+        fond(a['photo'], a.get('pos', '50% 50%'), a.get('zoom', 1), a.get('ty', 0), a.get('large', False)), degrade(), logo(78, 56, 40), credit(a['credit']),
         f'<div style="position:absolute;left:64px;right:64px;bottom:130px;display:flex;flex-direction:column;gap:22px;align-items:flex-start">',
         f'<div style="display:flex;align-items:center;gap:14px;background:{CREME};border-radius:999px;padding:8px 26px 8px 8px">'
         f'<span style="width:50px;height:50px;border-radius:25px;background:{ORANGE};color:{ENCRE};display:grid;place-items:center;font-family:{F};'

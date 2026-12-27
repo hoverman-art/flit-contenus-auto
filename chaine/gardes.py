@@ -5,7 +5,8 @@ import json, os, re, subprocess, sys
 from commun import GENERIQUES, Attendu, log, normaliser
 
 PARTICULE = r"(?:de |du |des |d['’]|le |la |von |van |der |ben |el )*"
-PERSONNE = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ]+(?:[ -][A-ZÀ-Ý][a-zà-ÿ]+)?) (" + PARTICULE + r")([A-ZÀ-Ý][a-zà-ÿ]+(?:[ -][A-ZÀ-Ý][a-zà-ÿ]+)*)")
+NOM = r"[A-ZÀ-Ý][a-zà-ÿ]+(?:[A-ZÀ-Ý][a-zà-ÿ]+)?"  # « LeBron », « McLaughlin » : une capitale au milieu (27/12/2026)
+PERSONNE = re.compile(rf"\b({NOM}(?:[ -]{NOM})?) ({PARTICULE})({NOM}(?:[ -]{NOM})*)")
 # Une bâtisse ou un décor qui n'est jamais « à peu près » le sujet : la photo qui en montre une n'illustre que l'actu qui en parle
 DECORS = [('eglise', 'church', 'chapelle', 'cathedrale', 'cathedral', 'basilique'), ('mairie', 'hotel de ville', 'town hall', 'rathaus'), ('gare', 'station'),
           ('ecole', 'school', 'college', 'lycee'), ('cimetiere', 'cemetery', 'monument aux morts', 'war memorial'), ('plaque', 'panneau', 'sign', 'lapide'),
@@ -75,7 +76,7 @@ def cadrer(lus, haut=150, bas=600, monte=-300, L=1080, H=1350):
     l, h = lus['largeur'], lus['hauteur']
     grands = [v for v in lus['visages'] if v[3] >= .04 * h]
     if not grands:
-        return {'pos': '50% 50%', 'ty': monte}
+        return {'pos': '50% 50%', 'ty': monte, **({'large': True} if l >= 2 * h else {})}  # deux fois plus large que haute : en entier (27/12/2026)
     e = max(L / l, H / h)
     x, y, w, hh = grands[0]
     tete_h, tete_b = y - .45 * hh, y + 1.12 * hh          # les cheveux et le menton

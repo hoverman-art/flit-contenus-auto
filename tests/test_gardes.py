@@ -50,6 +50,24 @@ def test_une_photo_sans_personne_garde_son_cadrage():
     assert K.cadrer(face()) == {'pos': '50% 50%', 'ty': -300}
 
 
+# 27/12/2026, carrousel du 28 : la photo « LeBron James, Olympic Games 2024 » refusée, parce qu'un nom à deux capitales n'était pas lu
+def test_un_nom_a_deux_capitales_est_un_nom():
+    lebron = {'sujet': 'LeBron James contre son fils Bronny', 'phrase': 'LeBron James affronte son fils Bronny : une première dans l’histoire de la NBA', 'detail': 'Dominic McLaughlin.'}
+    assert K.personnes(lebron) == ['james'], K.personnes(lebron)
+    assert K.personnes({'detail': 'Dominic McLaughlin joue Harry.'}) == ['mclaughlin']
+    assert K.raison_visages(lebron, photo('File:LeBron James, Olympic Games 2024.jpg'), face((700, 500, 500, 700))) is None
+    assert K.raison_visages(lebron, photo('File:Joel Embiid, Olympic Games 2024.jpg'), face((700, 500, 500, 700)))
+
+
+# 27/12/2026 : un poisson de 4076 x 1589 remplissait la diapo, on n'en voyait que les écailles et une main
+def test_une_photo_tres_large_se_montre_en_entier():
+    c = K.cadrer({'largeur': 4076, 'hauteur': 1589, 'visages': []})
+    assert c.get('large'), c
+    assert 'object-fit:contain' in G.fond('x.jpg', **c) and 'blur(' in G.fond('x.jpg', **c)
+    assert 'large' not in K.cadrer({'largeur': 3000, 'hauteur': 2000, 'visages': []})
+    assert 'object-fit:contain' not in G.fond('x.jpg')
+
+
 # 3. la photo montre le sujet, ou l'actu saute
 def test_l_eglise_du_village_n_illustre_pas_le_cabaret():
     assert K.raison_sujet(PALACE, photo('File:Kirrwiller Eglises.JPG', 'Royal Palace de Kirrwiller'))
