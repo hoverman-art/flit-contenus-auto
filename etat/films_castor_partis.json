@@ -18,5 +18,15 @@
   "jour": "2027-01-02",
   "release": "film-castor-0201-reparee",
   "sha256": "de8bf575f1b0451670719a2ce164a2ea7aefa750592e6454e8e97f5fe4cdea8e"
+ },
+ {
+  "jour": "2027-01-03",
+  "release": "film-castor-0301",
+  "sha256": "d21ed941f698fdf295ff4b0c09d1fca6d0b188ad1942bb99e907d91d4997f460"
+ },
+ {
+  "jour": "2027-01-06",
+  "release": "film-castor-0601",
+  "sha256": "5cd54db1cc6a09c58f9e02fd047de7ac589c0ae0537291e668acff409cd48ffc"
  }
 ]
