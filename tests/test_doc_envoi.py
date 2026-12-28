@@ -116,6 +116,18 @@ def test_redecouper_garde_le_texte_et_ne_se_refait_pas():
         assert P.redecouper(c, {'redecouper': 1}) is c and P.redecouper({'id': 'x'}, {}) == {'id': 'x'}; P.image_f = vrai
 
 
+def test_linkedin_seulement_en_semaine():
+    """Le samedi 2 et le dimanche 3 janvier 2027 : rien sur LinkedIn, et YouTube garde SON heure (FLIT_RESEAUX le ferait partir tout de suite)."""
+    import importlib.util, video as V
+    vrai, pris = V.diffuser, []; V.diffuser = lambda serie, *a: pris.append(V.reseaux_de(serie)) or {}
+    propre = importlib.util.spec_from_file_location('envoi_semaine', E.__file__); m = importlib.util.module_from_spec(propre); propre.loader.exec_module(m)
+    L = {'tiktok': 'a', 'instagram': 'b', 'youtube': {'titre': 't', 'description': 'd'}, 'linkedin': 'l'}; jour = os.environ['FLIT_JOUR']
+    try:
+        for j in ('2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04'): os.environ['FLIT_JOUR'] = j; m.diffuser('https://m', {'question': 'Pourquoi le ciel est bleu ?', 'legendes': L})
+    finally: V.diffuser = vrai; os.environ['FLIT_JOUR'] = jour
+    assert pris == [('tiktok', 'instagram', 'linkedin'), ('tiktok', 'instagram'), ('tiktok', 'instagram'), ('tiktok', 'instagram', 'linkedin')], pris
+
+
 if __name__ == '__main__':
     R_ = [(n, f) for n, f in list(globals().items()) if n.startswith('test_')]; rates = 0
     for n, f in R_:

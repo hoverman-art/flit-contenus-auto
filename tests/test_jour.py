@@ -176,14 +176,16 @@ def test_un_vrai_defaut_laisse_sortir_le_carrousel_et_se_dit():
 
 def test_deux_mois_de_posts_jamais_deux_le_meme_jour_sur_un_reseau():
     import collections
-    vus = collections.Counter(); f = fiche(film()); vraie, castor.reproches_film = castor.reproches_film, lambda x: (50.0, []); m = Monde()
+    vus = collections.Counter(); sans_li = 0; f = fiche(film()); vraie, castor.reproches_film = castor.reproches_film, lambda x: (50.0, []); m = Monde()
     try:
         for k in range(60):
             d = datetime.date(2026, 12, 27) + datetime.timedelta(days=k); m = Monde(jour=d, file={d.isoformat(): f} if k % 2 else {}, carrousel_rate=C.Attendu('non') if k % 5 == 0 else None)
             for h in (1, 8, 14, 18): m.heure(d, h, 0); passer()
-            par = m.par_reseau(); assert par in (TROIS, QUATRE), (d, par); vus.update(par)
+            par = m.par_reseau(); vus.update(par)
+            sans = 'linkedin' not in par; sans_li += sans   # LinkedIn : un film n'y part que du lundi au vendredi
+            assert (par == ['instagram', 'tiktok', 'youtube'] and d.weekday() >= 5) if sans else par in (TROIS, QUATRE), (d, par)
     finally: castor.reproches_film = vraie
-    assert vus['tiktok'] == vus['instagram'] == vus['linkedin'] == 60
+    assert vus['tiktok'] == vus['instagram'] == 60 and sans_li and vus['linkedin'] == 60 - sans_li
 
 
 def test_le_quiz_d_un_carrousel_existe_dans_flit():
