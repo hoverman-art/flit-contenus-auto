@@ -53,5 +53,10 @@
   "jour": "2027-01-07",
   "release": "film-castor-0701",
   "sha256": "91896eb398ea83a01b384b692106d91879aabc0b3e7d44c05f21e3408d8748ae"
+ },
+ {
+  "jour": "2027-01-06",
+  "release": "film-midi-0601",
+  "sha256": "865c22c2fab880c809adb6f3a69455ca262bc48cd4c445da31226c7178b256d5"
  }
 ]
