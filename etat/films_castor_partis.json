@@ -38,5 +38,10 @@
   "jour": "2027-01-04",
   "release": "film-midi-0401",
   "sha256": "4c7fcafb076cc846b8155b0e25eb25d6a9a51460a87eafe0e9a8090083155c58"
+ },
+ {
+  "jour": "2027-01-04",
+  "release": "film-castor-0401",
+  "sha256": "f444c104d9bb6b6a1bcbff5eeb44266ad48d35d406f2336e8d1039fae17d0d3a"
  }
 ]
