@@ -8,5 +8,10 @@
   "jour": "2026-12-30",
   "release": "film-castor-3012",
   "sha256": "3c53a542da088879e3600f8f59b411d4844b718f688b3812547c39180876ba23"
+ },
+ {
+  "jour": "2027-01-01",
+  "release": "film-castor-0101",
+  "sha256": "16663f8eebe5b837814cc09f54d2f1e95e723ebdc6d86adcf645e31ebac82430"
  }
 ]
