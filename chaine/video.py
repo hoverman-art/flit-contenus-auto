@@ -748,7 +748,7 @@ def diffuser(serie, media, tk, conf_tk, ig, ig_p, yt, legende_li):
         conf_ig = {'instagram': {'placement': 'reels', 'share_to_feed': True, **({'collaborators': ig_p} if ig_p else {}), **(serie.get('conf_ig') or {})}}
         quand_ig = heure_utc(*serie['heure_ig'])
         id_ig = tenter(erreurs, 'instagram', lambda: pfm_publier(INSTAGRAM, [media_ig], ig[:2150], conf_ig, quand_ig))
-    quand_yt, id_yt = (None if a_la_main else Y.heure()), None
+    quand_yt, id_yt = heure_utc(*serie['heure_yt']) if serie.get('heure_yt') else None if a_la_main else Y.heure(), None      # heure_yt : midi.py seulement
     if reseau_voulu('youtube'):
         id_yt = tenter(erreurs, 'youtube', lambda: Y.publier(media, *yt, quand_yt, **({'ia': True} if serie.get('ia') else {})))
     id_li, quand_li = None, None

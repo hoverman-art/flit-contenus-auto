@@ -52,11 +52,11 @@ def reproches_fiche(f):
     return non
 
 
-def reproches_film(mp4):
-    """La forme du film, mesurée : 45 à 60 secondes, 1080x1920, H.264, une bande son au niveau des autres vidéos."""
+def reproches_film(mp4, bornes=DUREE):
+    """La forme du film, mesurée : 45 à 60 secondes (12 à 30 pour midi.py), 1080x1920, H.264, une bande son au niveau des autres vidéos."""
     s = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,codec_name,width,height', '-of', 'json', mp4], capture_output=True, text=True).stdout or '{}')
     image = next((x for x in s.get('streams', []) if x['codec_type'] == 'video'), {}); son = any(x['codec_type'] == 'audio' for x in s.get('streams', [])); duree = float((s.get('format') or {}).get('duration') or 0); non = []
-    if not DUREE[0] <= duree <= DUREE[1]: non.append(f'{duree:.1f} s au lieu de 45 à 60')
+    if not bornes[0] <= duree <= bornes[1]: non.append(f'{duree:.1f} s au lieu de {bornes[0]} à {int(bornes[1])}')
     if (image.get('width'), image.get('height')) != TAILLE: non.append(f"image de {image.get('width')}x{image.get('height')} au lieu de 1080x1920")
     if image.get('codec_name') != 'h264': non.append(f"image en {image.get('codec_name')}, pas en H.264")
     if not son: return duree, non + ['aucun son']

@@ -21,13 +21,14 @@ def reglage(): return _json('documentaire_reglage.json', {})
 def actif(): return reglage().get('publier') is True
 
 
-def diffuser(media, fiche):
-    """Les comptes de Flit, chacun à son heure, par la fonction de la vidéo du jour. LinkedIn : du lundi au vendredi seulement."""
+def diffuser(media, fiche, serie=None):
+    """Les comptes de Flit, chacun à son heure, par la fonction de la vidéo du jour. LinkedIn : du lundi au vendredi seulement.
+    `serie` : les réseaux et les heures d'un autre rendez vous (midi.py)."""
     import linkedin, video, youtube
     L, q = fiche['legendes'], fiche['question']; cles = sorted(R.cles(q)); assert linkedin and youtube
     conf = {'title': commun.sans_tirets(q)[:90], 'privacy_status': 'public', 'allow_comment': True, 'allow_duet': True, 'allow_stitch': True, 'disclose_your_brand': True, 'disclose_branded_content': False, 'is_ai_generated': fiche.get('ia') is True}
     reseaux = ('tiktok', 'instagram') + (('linkedin',) if commun.aujourdhui().weekday() < 5 else ())
-    return video.diffuser({'reseaux': reseaux, 'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig'], 'ia': fiche.get('ia') is True, 'conf_ig': {'is_ai_generated': fiche.get('ia') is True}}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], fiche.get('mots') or cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
+    return video.diffuser({'reseaux': reseaux, 'creneaux_tk': video.ACTU['creneaux_tk'], 'heure_ig': video.ACTU['heure_ig'], 'ia': fiche.get('ia') is True, 'conf_ig': {'is_ai_generated': fiche.get('ia') is True}, **(serie or {})}, media, L['tiktok'], conf, L['instagram'], [], (L['youtube']['titre'], L['youtube']['description'], fiche.get('mots') or cles + ['culture générale', 'histoire', "d'où ça vient"]), L['linkedin'])
 
 
 def gh(*a, essais=3):

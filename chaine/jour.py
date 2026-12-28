@@ -29,7 +29,8 @@ FAIRE = {'castor': lambda: castor.publier(), 'documentaire': documentaire, 'carr
 
 def deja_pris():
     """Ce qui occupe déjà la journée sur un des réseaux de ce lancement : [(réseau, identifiant)]. Post for Me fait foi, même si l'état s'est perdu."""
-    return [(r, i) for _, i, comptes in commun.posts_du_jour() for r, c in COMPTES.items() if c in comptes and commun.reseau_voulu(r)]
+    midi = etat_lire().get('midi') or {}; a_part = {midi.get(r) for r in COMPTES}      # la pub de 12 h 15 (midi.py) est un second rendez vous : ses posts, et eux seuls, ne prennent pas la journée
+    return [(r, i) for _, i, comptes in commun.posts_du_jour() for r, c in COMPTES.items() if c in comptes and i not in a_part and commun.reseau_voulu(r)]
 
 
 def main():
