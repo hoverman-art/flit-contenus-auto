@@ -146,6 +146,27 @@
    "le": "2026-12-28"
   }
  },
+ "2027-01-05": {
+  "release": "film-castor-0501",
+  "sha256": "148c6d76877469344e3d7eb9013abaf7f17ee90686d41a916dce6e897aff8405",
+  "titre": "De quelle couleur est la peau de l'ours blanc ?",
+  "sujet": "Les animaux",
+  "quiz": "https://flitnco.com/s/PA8NGA8K",
+  "ia": true,
+  "valide": {
+   "version": "hybride",
+   "le": "2026-12-28"
+  },
+  "legendes": {
+   "tiktok": "De quelle couleur est la peau de l'ours blanc ? 🐻‍❄️ Réponds avant que la fourrure s'ouvre, puis pose la question à quelqu'un.\n\nJoue avec tes amis sur Flit. Sur iPhone, Android et ordinateur, tous ensemble : https://flitnco.com/s/PA8NGA8K\n\nSources : Polar Bears International ; WWF Royaume Uni ; zoo de San Diego ; SeaWorld (le nez).\n\nDémonstration et schéma animés. Photos modifiées : USGS (ours, banquise), NASA/Nathan Kurtz (montagnes d'Ellesmere). Musique : Grieg, Dans l'antre du roi de la montagne, Musopen Symphony (domaine public). Voix de synthèse.\n\n#ours #animaux #lesaviezvous #nature #quiz",
+   "instagram": "Blanc dehors. Et dessous ? 🐻‍❄️\n\nLa peau de l'ours blanc est noire. Un indice se voit à l'œil nu : son nez.\n\nEt ses poils ne sont pas blancs non plus. Chacun est transparent, et creux comme une paille. Ensemble, ils renvoient la lumière, et l'ours paraît blanc.\n\nEnvoie ce film à la personne qui aurait dit « blanche, évidemment ».\n\nJoue avec tes amis sur Flit. Sur iPhone, Android et ordinateur, tous ensemble : https://flitnco.com/s/PA8NGA8K\n\nSources : Polar Bears International ; WWF Royaume Uni ; zoo de San Diego ; SeaWorld (le nez).\n\nDémonstration et schéma animés. Photos modifiées : USGS (ours, banquise), NASA/Nathan Kurtz (montagnes d'Ellesmere). Musique : Grieg, Dans l'antre du roi de la montagne, Musopen Symphony (domaine public). Voix de synthèse.\n\n#ours #animaux #lesaviezvous #nature #quiz",
+   "youtube": {
+    "titre": "De quelle couleur est la peau de l'ours blanc ?",
+    "description": "Presque tout le monde répond « blanche ». Un indice est pourtant au bout de son museau.\n\nLa peau de l'ours blanc est noire. Ses poils, eux, sont transparents et creux : ensemble, ils renvoient la lumière, et l'ours paraît blanc.\n\nJoue avec tes amis sur Flit. Sur iPhone, Android et ordinateur, tous ensemble : https://flitnco.com/s/PA8NGA8K\n\nSources : Polar Bears International ; WWF Royaume Uni ; zoo de San Diego ; SeaWorld (le nez).\n\nDémonstration et schéma animés. Photos modifiées : USGS (ours, banquise), NASA/Nathan Kurtz (montagnes d'Ellesmere). Musique : Grieg, Dans l'antre du roi de la montagne, Musopen Symphony (domaine public). Voix de synthèse.\n\n#ours #animaux #quiz"
+   },
+   "linkedin": "« De quelle couleur est la peau de l'ours blanc ? » La question paraît contenir sa réponse. Elle contient surtout un piège.\n\nLa peau est noire. Les poils n'ont pas de couleur : ils sont transparents et creux, et c'est la lumière qu'ils renvoient ensemble qui fait paraître l'animal blanc.\n\nUne bonne question de quiz fait cela : elle nous montre ce que nous n'avions jamais regardé.\n\nJoue avec tes amis sur Flit. Sur iPhone, Android et ordinateur, tous ensemble : https://flitnco.com/s/PA8NGA8K\n\nSources : Polar Bears International ; WWF Royaume Uni ; zoo de San Diego ; SeaWorld (le nez).\n\nDémonstration et schéma animés. Photos modifiées : USGS (ours, banquise), NASA/Nathan Kurtz (montagnes d'Ellesmere). Musique : Grieg, Dans l'antre du roi de la montagne, Musopen Symphony (domaine public). Voix de synthèse."
+  }
+ },
  "2027-01-05-midi": {
   "release": "film-midi-0501",
   "sha256": "a57026dc4bd639877a417b252bc0c288b0dd80d0ad9490eb4b6fefb9ed6ff9e3",
