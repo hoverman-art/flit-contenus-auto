@@ -53,7 +53,7 @@ def reproches_fiche(f):
 
 
 def reproches_film(mp4, bornes=DUREE):
-    """La forme du film, mesurée : 45 à 60 secondes (12 à 30 pour midi.py), 1080x1920, H.264, une bande son au niveau des autres vidéos."""
+    """La forme du film, mesurée : 45 à 60 secondes (12 à 60 pour midi.py), 1080x1920, H.264, une bande son au niveau des autres vidéos."""
     s = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,codec_name,width,height', '-of', 'json', mp4], capture_output=True, text=True).stdout or '{}')
     image = next((x for x in s.get('streams', []) if x['codec_type'] == 'video'), {}); son = any(x['codec_type'] == 'audio' for x in s.get('streams', [])); duree = float((s.get('format') or {}).get('duration') or 0); non = []
     if not bornes[0] <= duree <= bornes[1]: non.append(f'{duree:.1f} s au lieu de {bornes[0]} à {int(bornes[1])}')

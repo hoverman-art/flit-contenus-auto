@@ -1,4 +1,4 @@
-"""La pub question de 12 h 15 (fondateur, 28/12/2026 : une pub courte, sans voix, avant le post du soir). TikTok, Instagram et YouTube, pas LinkedIn.
+"""La pub question de 12 h 15 (fondateur, 28/12/2026 : une pub courte avant le post du soir ; avec voix permise depuis le 29/12/2026). TikTok, Instagram et YouTube, pas LinkedIn.
 Lancée À LA MAIN seulement, depuis le Mac, film par film ; aucun horaire automatique ne l'appelle, et l'oubli de FLIT_PUBLIER=oui reste un essai.
 Sa fiche est dans etat/films_castor.json, comme celles du soir, sous la clé « AAAA-MM-JJ-midi » : mêmes contrôles que castor.py, sauf la durée.
 L'envoi se retient dans l'état du jour sous « midi » : jour.py met ces posts là de côté, et eux seuls, quand il regarde si la journée est prise.
@@ -11,7 +11,8 @@ import castor, commun, doc_envoi, medias
 from commun import INSTAGRAM, TIKTOK, Attendu, log
 from youtube import YOUTUBE
 
-HEURE, DERNIERE_MINUTE, DUREE = (12, 15), (11, 45), (12, 30)
+# 60 s depuis le 29/12/2026 : le fondateur a accepté pour midi un film raconté de 48 s, dans la méthode de la galette (avant : 30 s, des pubs sans voix).
+HEURE, DERNIERE_MINUTE, DUREE = (12, 15), (11, 45), (12, 60.5)
 COMPTES = {'tiktok': TIKTOK, 'instagram': INSTAGRAM, 'youtube': YOUTUBE}
 SERIE = {'reseaux': ('tiktok', 'instagram'), 'creneaux_tk': [HEURE], 'heure_ig': HEURE, 'heure_yt': HEURE}      # YouTube reçoit toujours la vidéo (video.diffuser)
 
