@@ -93,5 +93,10 @@
   "jour": "2027-01-02",
   "release": "film-castor-0201-reparee-abo",
   "sha256": "81d6e549afb803d84d9d2af7d80968b65e65cc91ef6777ec8e2f0d17b79a7ee2"
+ },
+ {
+  "jour": "2027-01-03",
+  "release": "film-castor-0301-abo",
+  "sha256": "d912897f3377cdc469d2dfe017056c41a6f330abaac960480db836edfaacc811"
  }
 ]
