@@ -108,5 +108,10 @@
   "jour": "2027-01-04",
   "release": "film-castor-0401-abo",
   "sha256": "e2f577893097ac7d7711292ef5486c57244bbc35a5e0ba70f4c4a1f23be3bb71"
+ },
+ {
+  "jour": "2027-01-05",
+  "release": "film-midi-0501-abo",
+  "sha256": "ac0536dd11ed8ca4fbd8771a9ea03ff311cbf7ee66b4683efcd1b89829c532b8"
  }
 ]
