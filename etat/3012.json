@@ -27,8 +27,15 @@
   },
   "rapporte": true,
   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544077705965654017",
-  "linkedin_ok": true
+  "linkedin_ok": true,
+  "tiktok_url": "https://www.tiktok.com/@flitquiz1/video/7725155940936255527",
+  "tiktok_ok": true,
+  "instagram_url": "https://www.instagram.com/reel/DhlRsQ_vzBu/",
+  "instagram_ok": true,
+  "youtube_url": "https://www.youtube.com/watch?v=SdVST3Z2Wns",
+  "youtube_ok": true
  },
  "manques": [],
- "soir_juge": false
+ "soir_juge": true,
+ "reserve_signalee": true
 }
