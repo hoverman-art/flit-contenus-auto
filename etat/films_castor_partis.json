@@ -123,5 +123,10 @@
   "jour": "2027-01-06",
   "release": "film-midi-0601-abo",
   "sha256": "291455f4fe870b40f3903b6ded49be79ee14d39b8b65e5dea5bc461825890445"
+ },
+ {
+  "jour": "2027-01-06",
+  "release": "film-castor-0601-dessin-abo",
+  "sha256": "9a352059be64ebc65c1e5f29a7ac88017bc4c8efe884d88256dd6cb7f9c06100"
  }
 ]
