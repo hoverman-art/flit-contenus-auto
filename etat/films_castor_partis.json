@@ -143,5 +143,10 @@
   "jour": "2027-01-10",
   "release": "film-castor-1001-dessin-abo",
   "sha256": "e210550c89c9d9f2ccd70dfbe5e9f8ba55c9057bcd5d786bcc575861c5b4d0fc"
+ },
+ {
+  "jour": "2027-01-11",
+  "release": "film-castor-1101-abo",
+  "sha256": "2a4c39e7d2c7e202b3841bcfe2432cdaf07f8bd112293bb69d648f4206b5a075"
  }
 ]
