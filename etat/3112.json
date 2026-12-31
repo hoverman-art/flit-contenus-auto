@@ -37,10 +37,16 @@
   },
   "rapporte": true,
   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544440178543579136",
-  "linkedin_ok": true
+  "linkedin_ok": true,
+  "tiktok_url": "https://www.tiktok.com/@flitquiz1/video/7725542851882420257",
+  "tiktok_ok": true,
+  "instagram_url": "https://www.instagram.com/reel/Dhn2er6qwEt/",
+  "instagram_ok": true,
+  "youtube_url": "https://www.youtube.com/watch?v=gvzz922vPSM",
+  "youtube_ok": true
  },
  "manques": [],
- "soir_juge": false,
+ "soir_juge": true,
  "midi": {
   "format": "video",
   "castor": "film-hf-2-bande-annonce-portrait",
@@ -65,5 +71,6 @@
    "linkedin": "2026-12-31T14:10:00Z"
   },
   "legende_linkedin": "Tu t'ennuies ? Attrape le coffre.\n\nUne bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nFlit est un jeu de quiz gratuit, seul ou à plusieurs, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nSuis la page pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public."
- }
+ },
+ "reserve_signalee": true
 }
