@@ -35,7 +35,9 @@
    "youtube": "2026-12-31T18:30:00Z",
    "linkedin": "2026-12-31T16:30:00Z"
   },
-  "rapporte": true
+  "rapporte": true,
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544440178543579136",
+  "linkedin_ok": true
  },
  "manques": [],
  "soir_juge": false,
