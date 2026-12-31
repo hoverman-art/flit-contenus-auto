@@ -148,5 +148,10 @@
   "jour": "2027-01-11",
   "release": "film-castor-1101-abo",
   "sha256": "2a4c39e7d2c7e202b3841bcfe2432cdaf07f8bd112293bb69d648f4206b5a075"
+ },
+ {
+  "jour": "2027-01-01",
+  "release": "film-hf-1-nouvel-an-2027",
+  "sha256": "4a604aa6aa34b866bfeba0e65e51dfe9108c2e5331ea4cfeadf53a51ba2a4b63"
  }
 ]
