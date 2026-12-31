@@ -38,5 +38,29 @@
   "rapporte": true
  },
  "manques": [],
- "soir_juge": false
+ "soir_juge": false,
+ "midi": {
+  "format": "video",
+  "castor": "film-hf-2-bande-annonce-portrait",
+  "actu": "Flit, le quiz où chaque réponse ouvre un monde",
+  "quiz": "https://flitnco.com",
+  "duree": 42.5,
+  "texte": [],
+  "legende_tiktok": "Tu t'ennuies ? Attrape le coffre. 🎁 Une bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nLe jeu est gratuit, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nAbonne-toi au compte pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.\n\n#quiz #jeu #culturegenerale #apprendre",
+  "legende_instagram": "Tu t'ennuies ? Attrape le coffre. 🎁\n\nUne bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nLe jeu est gratuit, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nAbonne-toi au compte pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.\n\n#quiz #jeu #culturegenerale #apprendre",
+  "youtube_titre": "Flit, le quiz où chaque réponse ouvre un monde",
+  "youtube_description": "Tu t'ennuies ? Attrape le coffre. 🎁 Une bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nLe jeu est gratuit, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nAbonne-toi au compte pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.\n\n#quiz #jeu #culturegenerale #apprendre",
+  "tiktok": "sp_4pY8mA3AbqA1KZwFPIBb",
+  "instagram": "sp_Ot5gMebDYLcK10Q1HyDAC",
+  "youtube": "sp_mqxmGp619zBqbnSoiOQqo",
+  "linkedin": null,
+  "erreurs": {},
+  "tiktok_raison": "15 h 10",
+  "heures": {
+   "tiktok": "2026-12-31T14:10:00Z",
+   "instagram": "2026-12-31T14:10:00Z",
+   "youtube": "2026-12-31T14:10:00Z",
+   "linkedin": null
+  }
+ }
 }

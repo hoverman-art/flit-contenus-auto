@@ -153,5 +153,10 @@
   "jour": "2027-01-01",
   "release": "film-hf-1-nouvel-an-2027",
   "sha256": "4a604aa6aa34b866bfeba0e65e51dfe9108c2e5331ea4cfeadf53a51ba2a4b63"
+ },
+ {
+  "jour": "2026-12-31",
+  "release": "film-hf-2-bande-annonce-portrait",
+  "sha256": "ed375dc1b5a8201c5f19904b6922959bb90584e64cc4cecc1cd0bf19562ae2bd"
  }
 ]

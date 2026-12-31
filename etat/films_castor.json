@@ -41,6 +41,27 @@
    }
   }
  },
+ "2026-12-31-midi": {
+  "release": "film-hf-2-bande-annonce-portrait",
+  "sha256": "ed375dc1b5a8201c5f19904b6922959bb90584e64cc4cecc1cd0bf19562ae2bd",
+  "titre": "Flit, le quiz où chaque réponse ouvre un monde",
+  "sujet": "Culture générale",
+  "quiz": "https://flitnco.com",
+  "ia": true,
+  "legendes": {
+   "tiktok": "Tu t'ennuies ? Attrape le coffre. 🎁 Une bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nLe jeu est gratuit, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nAbonne-toi au compte pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.\n\n#quiz #jeu #culturegenerale #apprendre",
+   "instagram": "Tu t'ennuies ? Attrape le coffre. 🎁\n\nUne bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nLe jeu est gratuit, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nAbonne-toi au compte pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.\n\n#quiz #jeu #culturegenerale #apprendre",
+   "linkedin": "Tu t'ennuies ? Attrape le coffre.\n\nUne bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nFlit est un jeu de quiz gratuit, seul ou à plusieurs, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.",
+   "youtube": {
+    "titre": "Flit, le quiz où chaque réponse ouvre un monde",
+    "description": "Tu t'ennuies ? Attrape le coffre. 🎁 Une bonne réponse, une nouvelle aventure. Tu pars où en premier : l'espace, la mer ou le désert ?\n\nLe jeu est gratuit, sur iPhone, Android et ordinateur : https://flitnco.com\n\nFlit Pro, 7 jours offerts : essai de la formule annuelle sur iPhone, renouvelée ensuite sauf si tu l'arrêtes avant la fin.\n\nAbonne-toi au compte pour ne pas rater la prochaine question.\n\nImages créées avec une IA. Musique créée pour Flit. La Grande Vague de Kanagawa, Hokusai, domaine public.\n\n#quiz #jeu #culturegenerale #apprendre"
+   }
+  },
+  "valide": {
+   "version": "hybride",
+   "le": "2026-12-31"
+  }
+ },
  "2027-01-01": {
   "release": "film-hf-1-nouvel-an-2027",
   "sha256": "4a604aa6aa34b866bfeba0e65e51dfe9108c2e5331ea4cfeadf53a51ba2a4b63",
