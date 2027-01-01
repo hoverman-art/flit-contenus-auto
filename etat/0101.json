@@ -36,5 +36,6 @@
   "linkedin_ok": true
  },
  "manques": [],
- "soir_juge": false
+ "soir_juge": true,
+ "reserve_signalee": true
 }
